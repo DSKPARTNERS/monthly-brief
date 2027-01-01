@@ -1,0 +1,65 @@
+/* DSK PARTNERS MONTHLY BRIEF — offline fallback service worker (network first) */
+const CACHE_NAME = 'dsk-brief-v5-2027-01';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/apple-touch-icon.png',
+  './2027-01/assets/hero-visual.png',
+  './2027-01/assets/visual-us-rates.png',
+  './2027-01/assets/visual-global-markets.png',
+  './2027-01/page1.png',
+  './2027-01/page2.png',
+  './2027-01/page3.png',
+  './2027-01/page4.png',
+  './2027-01/dsk_letter_2027_01_card.png',
+  './2027-01/dsk_letter_2027_01.pdf'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(function (cache) { return cache.addAll(CORE_ASSETS); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys()
+      .then(function (keys) {
+        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+      })
+      .then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(req)
+      .then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      })
+      .catch(function () {
+        return caches.match(req).then(function (hit) {
+          if (hit) return hit;
+          if (req.mode === 'navigate') return caches.match('./index.html');
+          return new Response('오프라인 상태입니다.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+        });
+      })
+  );
+});

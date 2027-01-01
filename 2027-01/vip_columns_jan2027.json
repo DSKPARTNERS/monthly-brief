@@ -1,0 +1,680 @@
+{
+  "schema": "dsk-monthly-brief-vip-columns/1.0",
+  "section": "VIP COLUMNS — 원장님·VIP 전용 4대 코너",
+  "edition": "2027-01",
+  "issued_for": "월간 브리프 2027년 1월호",
+  "as_of": "2027-01-01",
+  "timezone": "Asia/Seoul",
+  "source_brief": "work/monthly-brief/2027-01/README.md",
+  "editorial": {
+    "kicker": "VIP COLUMNS · JANUARY 2027",
+    "heading": "원장님·VIP를 위한 네 개의 스크린",
+    "lead": "새해 첫 달, 병·의원 원장님이 가장 먼저 확인할 세무·노무 일정부터 글로벌 미용·헬스케어 뉴스, 청담·압구정의 프라이빗 룸과 제주의 겨울 5성급 호텔, 그리고 1분 요약과 이달의 책까지 — 2027년 1월 1일 기준으로 직접 확인한 정보만 담았습니다."
+  },
+  "corners": [
+    {
+      "id": "clinic-tax-calendar",
+      "index": 1,
+      "title": "CLINIC & TAX CALENDAR",
+      "title_ko": "원장님 이달의 세무·노무 3줄",
+      "subtitle": "2027년 1월, 병·의원 원장님이 놓치면 안 되는 신고·인건비 일정 3",
+      "editorial": {
+        "kicker": "CLINIC & TAX CALENDAR · 2027.01",
+        "heading": "1월의 세무·노무, 이 세 줄만",
+        "lead": "1월 1일 최저임금 시행, 1월 15일 연말정산 간소화 개통, 2월 10일 면세사업장 현황신고. 부가가치세 확정신고(1월 25일)는 과세 매출이 있는 의원만 해당되며 별도 확인 항목으로 덧붙였습니다."
+      },
+      "items": [
+        {
+          "rank": 1,
+          "date": "2027-01-01",
+          "date_label": "1월 1일(금) 시행",
+          "title": "2027년 최저임금 시간급 10,700원 시행",
+          "one_liner": "시간급 10,700원·월 환산 2,236,300원(주 40시간, 월 209시간 기준)으로 2026년(10,320원)보다 3.7%(380원) 인상 — 업종 구분 없이 모든 사업장에 적용되므로 1월 급여부터 직원 인건비 기준을 다시 맞춰야 합니다.",
+          "clinic_note": "간호조무사·간호사·피부관리사·행정·청소 등 직원을 1명 이상 쓰는 모든 의원이 대상입니다. 고용노동부 고시(제2026-60호)로 확정된 수치이므로 1월 급여명세서의 기본시급을 이 값과 대조해 두세요.",
+          "facts": [
+            "시간급 10,700원 · 일급 85,600원(8시간) · 월 환산 2,236,300원(209시간)",
+            "인상률 3.7%(+380원) — 2026년 10,320원 → 2027년 10,700원",
+            "적용기간 2027.1.1.~2027.12.31. · 업종 구분 없이 모든 사업장 동일 적용",
+            "고용노동부 고시 제2026-60호(2026.8.5.)"
+          ],
+          "official_links": [
+            {
+              "label": "최저임금위원회 — 2027년 적용 최저임금 고시(고용노동부 고시 제2026-60호)",
+              "url": "https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774"
+            },
+            {
+              "label": "국가법령정보센터 — 2027년 적용 최저임금 고시 [시행 2027.1.1.]",
+              "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564"
+            },
+            {
+              "label": "고시 원문 PDF(최저임금위원회 첨부)",
+              "url": "https://www.minimumwage.go.kr/file/downloadSeq.do?bultnId=4774&fileSeq=3"
+            }
+          ],
+          "checked_on": "2027-01-01",
+          "verified": true
+        },
+        {
+          "rank": 2,
+          "date": "2027-01-15",
+          "date_label": "1월 15일(금) 개통 · 명단 등록 1/14·동의 1/19",
+          "title": "2026년 귀속 연말정산 간소화 서비스 개통",
+          "one_liner": "홈택스에서 2026년 귀속 소득·세액공제 증명자료 46종(국민성장펀드 납입액 신규) 조회 시작 — 의원은 1월 14일까지 직원 명단을 홈택스에 등록하고, 직원이 1월 19일까지 일괄제공에 동의하면 1월 20~22일 국세청이 회사에 자료를 넘깁니다.",
+          "clinic_note": "환자(비급여 진료비) 자료가 아니라 직원 급여에 대한 연말정산 자료입니다. 직원이 적은 의원은 간소화 서비스에서 직접 내려받아 제출하는 방식이 간단하고, 직원이 많으면 일괄제공 서비스를 신청하세요.",
+          "facts": [
+            "개통 2027.1.15.(금) — 2026년 귀속 공제자료 46종(국민성장펀드 납입액 자료 신규 추가)",
+            "회사(의원) 근로자 명단 등록 2027.1.14.(목)까지",
+            "조회되지 않는 의료비 신고센터 2027.1.15.~1.17.",
+            "근로자 일괄제공 동의 2027.1.19.(화)까지 · 국세청 자료 제공 1.20.(수)~22.(금)",
+            "연말정산 상담: 국세상담센터 126 → 1 → 5(간소화 서비스 상담)"
+          ],
+          "official_links": [
+            {
+              "label": "국세청 보도자료 — 연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요(2026.12.16.)",
+              "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&mi=2201&nttSn=1356780"
+            },
+            {
+              "label": "국세청 보도참고 — 연말정산 간소화 자료 일괄제공 서비스 이용 안내(2026.12.2.)",
+              "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356610"
+            },
+            {
+              "label": "국세청 홈택스 — 연말정산 간소화",
+              "url": "https://www.hometax.go.kr"
+            }
+          ],
+          "checked_on": "2027-01-01",
+          "verified": true
+        },
+        {
+          "rank": 3,
+          "date": "2027-02-10",
+          "date_label": "2월 10일(수) 마감 · 신고기간 1월 1일~2월 10일",
+          "title": "2026년 귀속 면세사업장 현황신고",
+          "one_liner": "병·의원(의료업)은 부가가치세 면세사업자로, 2026년 1~12월 수입금액과 사업장 현황을 2월 10일까지 관할 세무서에 신고 — 의료업은 미신고·과소신고 시 해당 수입금액의 0.5%가 종합소득세 결정세액에 가산됩니다.",
+          "clinic_note": "1월 부가가치세 신고 대상이 아닌 순수 면세 의원도 이 신고는 반드시 해야 합니다. 2026년에 문을 닫았거나 쉬었어도 대상이며, 이 신고 내용이 5월 종합소득세 신고의 기초가 됩니다.",
+          "facts": [
+            "신고 대상: 병·의원, 치과, 한의원 등 의료업자(2026년 중 휴업·폐업자 포함)",
+            "기한: 2027.1.1.~2.10.(수) — 기한일이 수요일이어서 순연 없음",
+            "납부할 세금은 없음(5월 종합소득세 신고의 기초 자료)",
+            "가산세: 의료업 미신고·과소신고 시 신고 누락 수입금액의 0.5%",
+            "제출 서류: 사업장현황신고서 + 업종별 수입금액검토(부)표(의료업) + 매출·매입처별 (세금)계산서합계표",
+            "홈택스·손택스 전자신고, 무실적자는 ARS 1544-9944, 문의 국세상담센터 126",
+            "설 연휴(2.6.~2.9.) 직후가 마감일이므로 2월 5일(금)까지 마쳐 두는 편이 안전"
+          ],
+          "official_links": [
+            {
+              "label": "국세청 — 사업장현황신고 안내(대상·기한·가산세)",
+              "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7699"
+            },
+            {
+              "label": "국세청 — 2027년 2월 세무일정('2026년 귀속 부가가치세 면세사업자 사업장 현황신고' 2월 10일)",
+              "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=02&taxYear=2027"
+            }
+          ],
+          "checked_on": "2027-01-01",
+          "verified": true
+        }
+      ],
+      "also_check": [
+        {
+          "date": "2027-01-25",
+          "date_label": "1월 25일(월)",
+          "title": "2026년 제2기 부가가치세 확정신고·납부",
+          "one_liner": "부가가치세 과세 매출(미용 목적 시술·임대·판매 등)이 있는 의원은 2026년 7~12월분을 1월 25일(월)까지 신고·납부합니다. 10월 예정고지 납부액은 기납부세액으로 차감하며, 1월 25일은 월요일이라 기한이 늘어나지 않습니다. 순수 면세 진료만 하는 의원은 부가세 신고 대상이 아닙니다.",
+          "official_links": [
+            {
+              "label": "국세청 — 2027년 1월 세무일정('2026.2기 부가가치세 확정신고 납부' 1월 25일)",
+              "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027"
+            },
+            {
+              "label": "국세청 — 부가가치세 신고납부기한",
+              "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238927&mi=2402"
+            },
+            {
+              "label": "국세청 홈택스",
+              "url": "https://www.hometax.go.kr"
+            }
+          ]
+        },
+        {
+          "date": "2027-01-11",
+          "date_label": "1월 11일(월)",
+          "title": "2026년 12월분 원천세(근로소득) 신고·납부",
+          "one_liner": "매월 10일이 기한이나 2027년 1월 10일이 일요일이어서 1월 11일(월)이 기한입니다. 직원 급여에서 원천징수한 소득세를 신고·납부합니다.",
+          "official_links": [
+            {
+              "label": "국세청 — 2027년 1월 세무일정('원천세 신고 납부기한' 1월 11일)",
+              "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "method": "국세청 세무일정(2027년 1·2월), 국세청 사업장현황신고 안내, 국세청 보도자료(2026.12.16.·12.2.), 최저임금위원회 고시 원문, 국가법령정보센터를 직접 열어 날짜·수치·가산세율을 확인했습니다."
+      }
+    },
+    {
+      "id": "global-med-beauty",
+      "index": 2,
+      "title": "GLOBAL MED & BEAUTY",
+      "title_ko": "글로벌 미용·헬스케어 3줄 뉴스",
+      "subtitle": "2026년 하반기 ~ 2027년 1월 1일 보도 기준",
+      "editorial": {
+        "kicker": "GLOBAL MED & BEAUTY · 2027.01",
+        "heading": "화장품을 넘어 피부과·미용의료기기·비만약으로",
+        "lead": "K-뷰티 수출이 150억 달러를 눈앞에 두고, 사모펀드 자금은 화장품 매대에서 피부과 시술 제품과 미용의료기기로 옮겨가고 있습니다. 1월 11일 개막하는 JP모건 헬스케어 콘퍼런스에서는 차세대 비만약과 AI 신약이 최대 화두로 오릅니다."
+      },
+      "items": [
+        {
+          "rank": 1,
+          "date": "2026-12-30",
+          "category": "K-뷰티 수출",
+          "title": "[2026 유통 결산] 올해도 'K뷰티'…제조사·유통사 모두 웃었다",
+          "summary": "2026년 1~11월 화장품 수출은 138억 9,500만 달러(전년 대비 +34.2%)로 지난해 연간 실적(114억 1,800만 달러)을 한 달 남기고 넘어섰고, 연간 150억 달러 돌파가 확실시됩니다. 미국 비중 21.1%, 영국 수출 +179.3%로 시장이 다변화됐습니다.",
+          "media": "비즈워치",
+          "published_date": "2026-12-30",
+          "url": "https://news.bizwatch.co.kr/article/consumer/2026/12/29/0017",
+          "facts": [
+            "2026년 1~11월 화장품 수출 138억 9,500만 달러(전년 동기 대비 +34.2%)",
+            "2025년 연간 수출액 114억 1,800만 달러를 이미 20% 이상 상회",
+            "9~11월 3개월 연속 월 14억 달러 이상 수출",
+            "1~3분기 대미 수출 23억 5,000만 달러(+40.6%), 전체 수출 비중 21.1%",
+            "1~3분기 영국 수출 4억 4,300만 달러(+179.3%) — 수출 대상국 상위 5위권 진입",
+            "중소기업 1~3분기 화장품 수출 76억 5,000만 달러(+26.4%)"
+          ],
+          "clinic_angle": "원장님 관점: K-뷰티의 글로벌 확장은 국내 피부과·성형외과를 찾는 외국인 환자 유입과 같은 방향입니다. 홈케어·시술 후 관리(애프터케어) 제품 수요까지 함께 커지는 흐름입니다.",
+          "verified": true
+        },
+        {
+          "rank": 2,
+          "date": "2026-12-26",
+          "category": "미용의료기기·피부과 투자",
+          "title": "\"화장품 다음은 피부과\"…돈 냄새 맡은 사모펀드들 몰려간다",
+          "summary": "국내 사모펀드 UCK가 메디컬 에스테틱 기업 에이치투메디의 경영권 지분 51%를 약 350억 원에 인수했습니다. 10월 쎄라덤(지분 100%) 인수에 이은 볼트온으로, 화장품 브랜드에 쏠렸던 투자금이 피부과 시술용 필러·미용의료기기·병의원용 스킨케어로 옮겨가는 흐름입니다.",
+          "media": "이데일리",
+          "published_date": "2026-12-26",
+          "url": "https://www.edaily.co.kr/news/read?newsid=01207046645682456",
+          "facts": [
+            "UCK, 에이치투메디 경영권 지분 51%를 약 350억 원에 인수",
+            "에이치투메디는 필링 제품 '라라필' 운영사 — 50여 개국 진출, 해외 매출 비중 70%",
+            "2026년 10월 쎄라덤 지분 100% 인수(200억 원 중후반)에 이은 두 번째 거래",
+            "쎄라덤: 국내 병·의원 3,000여 곳 거래, 해외 매출 비중 50% 이상",
+            "MBK가 스킨이데아 인수, 케이스톤이 필러 제조사 제이원글로벌 경영권 인수 계약",
+            "베인캐피탈(클래시스·이루다), 한앤컴퍼니(루트로닉·사이노슈어) 등 미용의료기기 볼트온 투자 이어져"
+          ],
+          "clinic_angle": "원장님 관점: 병·의원용 시술 제품은 거래처 신뢰와 반복 시술 수요가 진입장벽이라 사모펀드가 눈독을 들입니다. 장비·필러·필링제의 유통 주인이 바뀌면 도입 조건과 가격 협상력에도 영향이 생길 수 있습니다.",
+          "verified": true
+        },
+        {
+          "rank": 3,
+          "date": "2027-01-01",
+          "category": "바이오·헬스케어 투자",
+          "title": "K바이오, 새해 벽두 샌프란시스코행… JP모건서 '빅딜' 타진",
+          "summary": "세계 최대 제약·바이오 투자 행사인 JP모건 헬스케어 콘퍼런스가 1월 11~14일(현지) 샌프란시스코에서 열립니다. 삼성바이오로직스·셀트리온이 12일 메인 무대에, 한미약품·SK바이오팜·롯데바이오로직스가 14일 공식 발표에 나서며, 차세대 비만약과 AI 신약이 최대 화두로 꼽힙니다.",
+          "media": "조선비즈",
+          "published_date": "2027-01-01",
+          "url": "https://biz.chosun.com/science-chosun/bio/2027/01/01/HDMF3FQHLRFW3DGGORGFKHA7FE/",
+          "facts": [
+            "제45회 JP모건 헬스케어 콘퍼런스: 2027.1.11.~14.(현지), 미국 샌프란시스코",
+            "공식 발표 5곳: 삼성바이오로직스·셀트리온(1.12. 메인 무대), 한미약품·SK바이오팜·롯데바이오로직스(1.14.)",
+            "삼성바이오로직스, 2026년 말 누적 수주액 223억 달러(약 30조 원)",
+            "셀트리온, 4중 작용 비만약 후보 'CT-G32(SCO-940)' 임상 1상을 1월 FDA에 신청 예정",
+            "세계 비만 치료제 시장: 2025년 74억 8,000만 달러 → 2034년 671억 6,000만 달러 전망(포춘 비즈니스 인사이트)"
+          ],
+          "clinic_angle": "원장님 관점: 미용·웰니스의 다음 축은 비만 치료입니다. 비만약 대중화 이후 리프팅·보톡스 수요가 새로 창출된다는 분석이 나오는 만큼, 1월 JP모건 발표 내용은 원내 비만·체형 관리 프로그램의 방향을 잡는 참고가 됩니다.",
+          "verified": true
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "method": "세 기사 원문을 직접 열어 제목·발행일·매체·본문 수치를 대조했습니다. 발행일은 한국시간 기준입니다."
+      }
+    },
+    {
+      "id": "private-dining-stay",
+      "index": 3,
+      "title": "PRIVATE DINING & STAY",
+      "title_ko": "프라이빗 룸 다이닝 2곳 · 계절 호텔 1곳",
+      "subtitle": "청담·압구정 프라이빗 룸 2곳과 제주 중문 5성급 호텔의 1월",
+      "editorial": {
+        "kicker": "PRIVATE DINING & STAY · 2027.01",
+        "heading": "접대는 문을 닫은 방에서, 휴식은 바다를 앞둔 제주에서",
+        "lead": "청담의 프라이빗 룸 세 실을 갖춘 프렌치 파인다이닝과 전담 서버가 룸에서 고기를 구워 주는 한우 갈비 다이닝, 그리고 중문 해변 앞 5성급 호텔의 겨울 패키지를 골랐습니다. 세 곳 모두 2027년 1월 1일 공식 페이지에서 영업·운영 정보를 확인했습니다."
+      },
+      "restaurants": [
+        {
+          "rank": 1,
+          "name": "르루아",
+          "name_en": "Leroy",
+          "category": "프라이빗 파인다이닝 · 프렌치",
+          "area": "서울 강남구 청담동",
+          "address": "서울특별시 강남구 도산대로57길 8, 1F (청담동 91)",
+          "private_rooms": "2층 프라이빗 룸 3실(룸 I 6인 · 룸 II 8인 · 룸 III 8인) + 2층 라운지(8인). 1층 메인 다이닝 최대 16인. 룸 단독 또는 전관 대관 시 최대 46인.",
+          "point": "한국 제철 식재료를 장작과 숯불로 다루는 프렌치 코스. 부르고뉴 그랑크뤼 중심의 와인 셀러(435종)로 와인스펙테이터 2026 'Best of Award of Excellence(2글라스)'를 받았습니다.",
+          "price": "디너 코스 220,000원 · 라 그랑 플래터 560,000원(4인 기준) · 콜키지 와인 50,000원/병, 위스키 100,000원/병",
+          "hours": "디너 18:00~02:00(라스트오더 23:00) · 점심 미운영 · 매주 일요일 정기 휴무",
+          "booking": "캐치테이블 · 네이버 예약 · 전화 010-4544-6078 (대관 문의 contact@leroy.wine)",
+          "notes": [
+            "주류 필수 업장 — 1인 1글라스 또는 테이블당 1병 이상 와인 주문(논알코올 와인 판매)",
+            "룸은 코스 또는 라 그랑 플래터로 운영",
+            "발렛 2시간 5,000원(이후 10분당 1,000원)",
+            "2027년 1월 1일(금)은 정기 휴무일(일요일)이 아니어서 정상 영업"
+          ],
+          "why": "6~8인 룸 3실과 전관 46인 대관이 가능해 원장님 소규모 만찬·임원 접대에 맞고, 룸 단독 대관으로 옆 테이블의 시선과 소음을 차단할 수 있습니다.",
+          "links": [
+            {
+              "label": "공식 홈페이지",
+              "type": "official",
+              "url": "https://leroy.wine/"
+            },
+            {
+              "label": "예약 안내(공식)",
+              "type": "reservation",
+              "url": "https://leroy.wine/reservation.html"
+            },
+            {
+              "label": "메뉴 안내(공식)",
+              "type": "official",
+              "url": "https://leroy.wine/menu.html"
+            },
+            {
+              "label": "공간 안내(공식)",
+              "type": "official",
+              "url": "https://leroy.wine/venue.html"
+            },
+            {
+              "label": "캐치테이블 예약",
+              "type": "booking",
+              "url": "https://app.catchtable.co.kr/ct/shop/leroy"
+            },
+            {
+              "label": "네이버 지도 — 르루아",
+              "type": "map",
+              "url": "https://map.naver.com/p/entry/place/2146022697"
+            }
+          ],
+          "verified_on": "2027-01-01",
+          "verified": true
+        },
+        {
+          "rank": 2,
+          "name": "설야갈비 청담",
+          "name_en": "Seolya Galbi Cheongdam",
+          "category": "한우 1++ 숙성 갈비 다이닝",
+          "area": "서울 강남구 청담동(압구정로데오역 4번 출구 도보 6분)",
+          "address": "서울특별시 강남구 선릉로152길 18, 1~2층",
+          "private_rooms": "프라이빗 룸 3실 — 4인실 1실 · 6인실 2실(매장 총 88석)",
+          "point": "세 번 숙성한 한우 1++ 갈비를 전담 서버가 룸 안 테이블 화로에서 처음부터 끝까지 직접 구워 주는 갈비 다이닝. 설야 양념갈비·특상 생갈비 100g 59,000원.",
+          "price": "저녁 1인 90,000~150,000원 · 룸차지: 4인실 3인 이상 무료(2인 40,000원·400,000원 이상 결제 시 면제), 6인실 4~6인 무료(2~3인 40,000원·500,000원 이상 결제 시 면제)",
+          "hours": "저녁 17:30~22:00(라스트오더 21:00) · 점심 임시 중단 · 연중무휴",
+          "booking": "캐치테이블 온라인 예약(2~6인) · 7인 이상 전화 02-6941-1179",
+          "notes": [
+            "와인 콜키지 1병 무료(2병째부터 30,000원), 위스키 50,000원/병",
+            "발렛 주차 운영 · 실내 전 구역 금연",
+            "금·토요일 저녁은 2~3주 전 예약 권장",
+            "2025년 12월 오픈 · 2027년 1월 1일(금) 정상 영업"
+          ],
+          "why": "룸 문을 닫으면 옆 자리 소리가 들리지 않고 서버가 굽기와 커팅을 맡아 호스트가 대화에 집중할 수 있어 거래처 접대·상견례 자리에 알맞습니다.",
+          "links": [
+            {
+              "label": "공식 홈페이지",
+              "type": "official",
+              "url": "https://www.seolya.com/ko"
+            },
+            {
+              "label": "프라이빗 룸 안내(공식)",
+              "type": "official",
+              "url": "https://www.seolya.com/ko/private-dining"
+            },
+            {
+              "label": "캐치테이블 예약",
+              "type": "booking",
+              "url": "https://www.catchtable.net/shop/seolyagalbi"
+            }
+          ],
+          "verified_on": "2027-01-01",
+          "verified": true
+        }
+      ],
+      "hotel": {
+        "name": "파르나스 호텔 제주",
+        "name_en": "Parnas Hotel Jeju",
+        "category": "5성급 호텔 · 제주 중문관광단지",
+        "address": "제주특별자치도 서귀포시 중문관광로72번길 100",
+        "point": "제주 바다를 마주한 야외 인피니티 풀과 실내 수영장 '에스추어리', 프리미엄 웰니스 시설 '본에스티스 스파'를 갖춘 5성급 호텔. 겨울 1월 주말 호캉스에 어울리는 오션뷰 객실과 스파·가족 패키지가 운영 중입니다.",
+        "winter_offers": [
+          {
+            "name": "Family Delight in Jeju",
+            "period": "예약·투숙 2026.11.23.~2027.02.14.",
+            "price": "1박당 KRW 338,800~",
+            "includes": "객실 1박 + 파더스가든 체험 2인(감귤 수확 1인당 1.5kg·동물 먹이주기) + 폰드메르 감귤 착즙주스 2잔 + 미니바 1일 1회 + 에스추어리 실내·인피니티 풀",
+            "url": "https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=231487"
+          },
+          {
+            "name": "Parnas Spa Sanctuary",
+            "period": "예약 2026.02.12.~2027.12.31. · 투숙 2026.03.01.~2027.12.31.",
+            "price": "요금은 예약 시점·객실에 따라 변동",
+            "includes": "객실 2박 + 본에스티스 테라피 60분 2인(투숙당 1회) + 셀룰러 라인 기프트(16만 원 상당)",
+            "url": "https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=196929"
+          }
+        ],
+        "facilities": [
+          "에스추어리 풀 — 야외 인피니티 풀 09:00~22:00, 실내 수영장 07:00~22:00",
+          "본에스티스 스파 — WEST동 3층, 오션뷰 커플 스위트룸 운영",
+          "올데이 다이닝 '콘페티' · 폰드메르 라운지"
+        ],
+        "contact": "객실 예약·문의 064-801-5555 · parnashoteljeju@parnas.co.kr",
+        "notes": [
+          "2027년 1월 1일 확인 시 그룹 멤버십·예약 시스템 점검 안내가 게시되어 있어, 공식 예약실(064-801-5555)로 문의하는 편이 빠릅니다",
+          "요금·패키지 구성은 투숙일과 잔여 객실에 따라 달라지므로 예약 전 공식 페이지에서 최종 확인"
+        ],
+        "why": "서울에서 비행기로 1시간 남짓, 중문 해변 앞 오션뷰 객실과 사계절 온수 인피니티 풀·스파를 한 자리에서 누릴 수 있어 1월 주말 휴식형 호캉스에 맞습니다.",
+        "links": [
+          {
+            "label": "공식 홈페이지",
+            "type": "official",
+            "url": "https://www.parnashoteljeju.com/ko/main.do"
+          },
+          {
+            "label": "Family Delight in Jeju 패키지",
+            "type": "offer",
+            "url": "https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=231487"
+          },
+          {
+            "label": "Parnas Spa Sanctuary 패키지",
+            "type": "offer",
+            "url": "https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=196929"
+          },
+          {
+            "label": "GQ Korea — 새해맞이 겨울 여행, 바다가 보이는 5성급 웰니스 호텔 5(2026.12.30.)",
+            "type": "press",
+            "url": "https://www.gqkorea.co.kr/2026/12/30/%ec%83%88%ed%95%b4%eb%a7%9e%ec%9d%b4-%ea%b2%a8%ec%9a%b8-%ec%97%ac%ed%96%89-%eb%b0%94%eb%8b%a4%ea%b0%80-%eb%b3%b4%ec%9d%b4%eb%8a%94-5%ec%84%b1%ea%b8%89-%ec%9b%b0%eb%8b%88%ec%8a%a4-%ed%98%b8%ed%85%94-5/"
+          }
+        ],
+        "verified_on": "2027-01-01",
+        "verified": true
+      },
+      "verification": {
+        "checked_on": "2027-01-01",
+        "method": "두 레스토랑의 공식 홈페이지와 프라이빗 룸 안내 페이지, 예약 페이지를 직접 열어 룸 구성·영업시간·휴무·가격을 확인했습니다. 호텔은 공식 홈페이지와 겨울 패키지 상세 페이지에서 패키지 기간·구성·가격을, 5성급 여부는 GQ Korea(2026.12.30.) 보도로 대조했습니다."
+      }
+    },
+    {
+      "id": "one-min-brief-book",
+      "index": 4,
+      "title": "1-MIN BRIEF & BOOK",
+      "title_ko": "1분 핵심 요약 · 이달의 책 1권",
+      "subtitle": "2027년 1월호 「2026년, 돈의 방향이 뒤집혔다」 3줄 요약과 이달의 책",
+      "editorial": {
+        "kicker": "1-MIN BRIEF & BOOK · 2027.01",
+        "heading": "1분이면 충분한 새해 첫 판단",
+        "lead": "한 해 결산의 핵심은 세 문장으로 압축됩니다. 그리고 그 판을 2027년 한 해로 넓혀 볼 책 한 권을 골랐습니다."
+      },
+      "brief": {
+        "theme": "2026년, 돈의 방향이 뒤집혔다",
+        "subtitle": "한 해 총결산으로 읽는 2027년 금리·환율·자산의 새 판",
+        "as_of": "2026-12-31",
+        "source": "work/monthly-brief/2027-01/README.md",
+        "conclusion_3_lines": [
+          {
+            "line": 1,
+            "keyword": "금리 — 방향을 틀었다",
+            "text": "연준과 한국은행이 3년 만에 긴축으로 돌아섰다. 미국 기준금리는 4.00~4.25%, 한국은 2.50%에서 3.25%로 올랐고, 12월 점도표에서는 18명 중 17명이 2027년 추가 인상을 내다봤다."
+          },
+          {
+            "line": 2,
+            "keyword": "환율 — 반대로 움직였다",
+            "text": "원/달러는 6월 1,561.5원까지 갔다가 12월 31일 1,325.9원(-7.9%)으로 마감했고, 달러인덱스는 +7.9% 올랐다. '달러 강세'와 '원화가 달러보다 더 강세'가 같은 해에 참이었다."
+          },
+          {
+            "line": 3,
+            "keyword": "그래서 2027년은 예측이 아니라 비중",
+            "text": "미 10년물 5.06%, 한국 기준금리 3.25%, 주담대 4.49~6.61%를 같은 표에 놓고, 통화별 쏠림과 '견딜 수 있는 비중'부터 점검한다."
+          }
+        ],
+        "checkpoints": [
+          "통화를 나눠서 본다 — 개인 해외주식형 ETF 환헤지 비중 2.5%(2026년 2월 말, 한국은행)",
+          "금리로 기준선을 다시 세운다 — 수익률이 국채 금리·대출 금리보다 높은지 같은 표에서 비교",
+          "변동성은 예측이 아니라 비중의 문제다 — 코스피 상반기 +101.1%·하반기 -38.9%"
+        ],
+        "key_dates_january": [
+          "1/8(금) 미국 12월 고용보고서",
+          "1/13(수) 미국 12월 소비자물가(CPI)",
+          "1/14(목) 한국은행 금통위 · 2027년 첫 기준금리 결정",
+          "1/28(목) 새벽 美 FOMC 결과(1/26~27 회의) · 4분기 GDP 속보 · 12월 PCE"
+        ]
+      },
+      "book": {
+        "title": "이코노미스트 2027 세계대전망",
+        "title_en": "The World Ahead 2027",
+        "author": "영국 이코노미스트 (The Economist)",
+        "publisher": "한국경제신문",
+        "published_date": "2026-12-12",
+        "pages": 444,
+        "isbn": "9788947503556",
+        "price": "정가 23,000원 · 교보문고·알라딘 10% 할인 20,700원 · 교보 eBook 16,560원",
+        "one_line_recommendation": "금리·관세·지정학이 뒤엉킨 2027년, 41번째 글로벌 전망서로 '돈의 방향'을 남보다 먼저 읽는 한 권.",
+        "why_this_book": "2026년 말 연준의 긴축 전환과 301조 관세 체제, 중동전쟁의 여파가 2027년 자산 시장을 흔드는 지금, 한 해의 판을 국가·산업별로 미리 그려 보기에 가장 맞는 책입니다. 교보문고 '이달의 책'(2027년 1월) 이벤트에 올라 있고, 2027년 1월 1일 기준 주간베스트 국내도서 24위·경제/경영 2위입니다.",
+        "whats_inside": [
+          "PART 1 — 리더스·국제·비즈니스·금융&경제·과학&기술·문화: 'AI가 지정학과 충돌할 때', '트럼프 드라마의 마지막 장', '다음번 대폭락', '오젬픽 효과' 등",
+          "PART 2 — 미국·유럽·영국·미주·중동&아프리카·아시아·중국: 트럼프 이후의 미국, 이란 전쟁의 후폭풍, 중국의 2027년 대만 시한 등",
+          "부록 — 2027년 세계 주요 지표(81개국·16개 산업별 전망), 2027년 세계 주요 일정, 특별 섹션 '지금 인류는 어디에 있는가'"
+        ],
+        "reading_tip": "전체를 앞에서부터 읽기보다, 1월호 브리프의 세 축(금리·환율·통화 분산)과 겹치는 '금융&경제'·'미국'·'아시아' 파트부터 펼쳐 읽고, '2027년 세계 주요 지표'로 숫자를 확인하는 순서가 효율적입니다.",
+        "links": [
+          {
+            "label": "교보문고 — 이코노미스트 2027 세계대전망(종이책)",
+            "type": "official",
+            "url": "https://product.kyobobook.co.kr/detail/S000222083410"
+          },
+          {
+            "label": "알라딘 — 이코노미스트 2027 세계대전망",
+            "type": "official",
+            "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408052172"
+          },
+          {
+            "label": "교보eBook — 이코노미스트 2027 세계대전망",
+            "type": "ebook",
+            "url": "https://ebook-product.kyobobook.co.kr/ebook/E000013972001"
+          }
+        ],
+        "verified_on": "2027-01-01",
+        "verified": true
+      },
+      "verification": {
+        "checked_on": "2027-01-01",
+        "method": "3줄 요약은 work/monthly-brief/2027-01/README.md(기준일 2026-12-31)의 수치를 그대로 인용해 압축했습니다. 도서 정보(제목·저자·출판사·출간일·쪽수·ISBN·정가·랭킹)는 교보문고·알라딘 공식 상품 페이지에서 확인했습니다."
+      }
+    }
+  ],
+  "verification": {
+    "checked_on": "2027-01-01",
+    "timezone": "Asia/Seoul",
+    "method": "각 코너의 공식 기관·공식 사이트·원문 기사 페이지를 직접 열어 내용을 확인했습니다. 수록된 모든 URL은 2027년 1월 1일(한국시간) 기준으로 직접 접속해 응답을 확인했으며, 아래 url_checks에 상태를 기록했습니다.",
+    "url_checks": [
+      {
+        "label": "최저임금위원회 — 2027년 적용 최저임금 고시",
+        "url": "https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국가법령정보센터 — 2027년 적용 최저임금 고시",
+        "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "최저임금위원회 — 고시 원문 PDF",
+        "url": "https://www.minimumwage.go.kr/file/downloadSeq.do?bultnId=4774&fileSeq=3",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국세청 — 연말정산 보도자료(2026.12.16.)",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&mi=2201&nttSn=1356780",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국세청 — 일괄제공 서비스 안내(2026.12.2.)",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356610",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국세청 홈택스",
+        "url": "https://www.hometax.go.kr",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국세청 — 사업장현황신고 안내",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7699",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국세청 — 2027년 2월 세무일정",
+        "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=02&taxYear=2027",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국세청 — 2027년 1월 세무일정",
+        "url": "https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&taxMonth=01&taxYear=2027",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "국세청 — 부가가치세 신고납부기한",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238927&mi=2402",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "비즈워치 — 2026 유통 결산 K뷰티",
+        "url": "https://news.bizwatch.co.kr/article/consumer/2026/12/29/0017",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "이데일리 — 화장품 다음은 피부과",
+        "url": "https://www.edaily.co.kr/news/read?newsid=01207046645682456",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "조선비즈 — K바이오 JP모건 헬스케어 콘퍼런스",
+        "url": "https://biz.chosun.com/science-chosun/bio/2027/01/01/HDMF3FQHLRFW3DGGORGFKHA7FE/",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "르루아 — 공식 홈페이지",
+        "url": "https://leroy.wine/",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "르루아 — 예약 안내",
+        "url": "https://leroy.wine/reservation.html",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "르루아 — 캐치테이블 예약",
+        "url": "https://app.catchtable.co.kr/ct/shop/leroy",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "르루아 — 네이버 지도",
+        "url": "https://map.naver.com/p/entry/place/2146022697",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "설야갈비 청담 — 공식 홈페이지",
+        "url": "https://www.seolya.com/ko",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "설야갈비 청담 — 프라이빗 룸 안내",
+        "url": "https://www.seolya.com/ko/private-dining",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "설야갈비 청담 — 캐치테이블 예약",
+        "url": "https://www.catchtable.net/shop/seolyagalbi",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "파르나스 호텔 제주 — 공식 홈페이지",
+        "url": "https://www.parnashoteljeju.com/ko/main.do",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "파르나스 호텔 제주 — Family Delight in Jeju 패키지",
+        "url": "https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=231487",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "파르나스 호텔 제주 — Parnas Spa Sanctuary 패키지",
+        "url": "https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=196929",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "GQ Korea — 5성급 웰니스 호텔 5(2026.12.30.)",
+        "url": "https://www.gqkorea.co.kr/2026/12/30/%ec%83%88%ed%95%b4%eb%a7%9e%ec%9d%b4-%ea%b2%a8%ec%9a%b8-%ec%97%ac%ed%96%89-%eb%b0%94%eb%8b%a4%ea%b0%80-%eb%b3%b4%ec%9d%b4%eb%8a%94-5%ec%84%b1%ea%b8%89-%ec%9b%b0%eb%8b%88%ec%8a%a4-%ed%98%b8%ed%85%94-5/",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "르루아 — 메뉴 안내",
+        "url": "https://leroy.wine/menu.html",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "르루아 — 공간 안내",
+        "url": "https://leroy.wine/venue.html",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "교보문고 — 이코노미스트 2027 세계대전망(종이책)",
+        "url": "https://product.kyobobook.co.kr/detail/S000222083410",
+        "http_status": 200,
+        "body_confirmed": true,
+        "note": "일반 curl 요청에는 CDN이 빈 본문을 반환했으나, 브라우저 방식(web_fetch)으로 상품명·출간일·ISBN·가격·랭킹 본문을 확인했습니다."
+      },
+      {
+        "label": "알라딘 — 이코노미스트 2027 세계대전망",
+        "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408052172",
+        "http_status": 200,
+        "body_confirmed": true
+      },
+      {
+        "label": "교보eBook — 이코노미스트 2027 세계대전망",
+        "url": "https://ebook-product.kyobobook.co.kr/ebook/E000013972001",
+        "http_status": 200,
+        "body_confirmed": true
+      }
+    ],
+    "notes": [
+      "모든 날짜는 2027년 1월 1일(한국시간) 기준으로 공식 기관 발표·공식 페이지에서 확인한 값입니다.",
+      "세무 일정은 국세기본법 제5조에 따라 기한일이 토요일·공휴일이면 다음 날로 순연되며, 2027년 1월 25일(월)·2월 10일(수)은 순연 사유가 없습니다. 정부의 추가 세정지원·임시공휴일 지정이 발표되면 기한이 달라질 수 있으므로 신고 직전 국세청 공지를 확인해야 합니다.",
+      "호텔·레스토랑 요금과 운영시간은 예약 시점·현장 상황에 따라 변동될 수 있으므로 방문·예약 전 각 공식 페이지에서 최종 확인이 필요합니다.",
+      "뉴스 발행일은 한국시간 기준이며, 기사 원문의 수치는 보도 시점 값입니다."
+    ]
+  },
+  "disclaimer": "정보 제공 목적의 정리이며, 세무·법률 자문이나 투자·예약 권유가 아닙니다. 세금 신고와 인사 기준은 반드시 세무·노무 전문가와 최신 국세청·고용노동부 공지를 함께 확인하시기 바랍니다. 업장·숙소의 요금과 운영 정보는 주최 측 사정에 따라 변경될 수 있습니다."
+}

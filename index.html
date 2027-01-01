@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DSK PARTNERS MONTHLY BRIEF — 2027년 1월호 · 2026년, 돈의 방향이 뒤집혔다</title>
-<meta name="description" content="DSK PARTNERS MONTHLY BRIEF 공식 아카이브. 2027년 1월호(Vol. 01) 「2026년, 돈의 방향이 뒤집혔다」 — 한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. 이달의 핵심 뉴스 카드 · 2026 한눈에 차트 · 4페이지 웹 뷰어 · PDF 다운로드 · 카톡 요약 카드.">
+<meta name="description" content="DSK PARTNERS MONTHLY BRIEF 공식 아카이브. 2027년 1월호(Vol. 01) 「2026년, 돈의 방향이 뒤집혔다」 — 한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. 1분 요약·추천도서, 핵심 뉴스 카드 8장, 2026 한눈에 차트, 실시간 시세 데스크, 원장님 세무·노무 캘린더, 글로벌 미용·헬스케어, 서울 전시·공연 6선, 프라이빗 다이닝·호텔, 전국 골프장 부킹 허브, 4페이지 웹 뷰어와 PDF, 홈 화면 앱(PWA).">
 <meta name="theme-color" content="#0D1B2A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DSK PARTNERS MONTHLY BRIEF · 2027년 1월호 — 2026년, 돈의 방향이 뒤집혔다">
-<meta property="og:description" content="한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. 핵심 뉴스 카드 · 2026 한눈에 차트 · 큰 글씨 4페이지 레터 · PDF · 카톡 요약 카드.">
+<meta property="og:description" content="한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. 1분 요약·추천도서 · 핵심 뉴스 카드 · 실시간 시세 · 세무 캘린더 · 전시/공연 · 다이닝/호텔 · 전국 골프장 부킹 허브.">
 <meta property="og:url" content="https://dskpartners.github.io/monthly-brief/">
 <meta property="og:image" content="https://dskpartners.github.io/monthly-brief/2027-01/page1.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,6 +16,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DSK Brief">
 <style>
   :root{
     --navy-1:#0D1B2A;
@@ -392,9 +398,384 @@
     .nc-sum{font-size:13px;}
     .chart-head{gap:6px 12px;}
   }
+
+  /* ================= V5 · 1-MIN BRIEF · MARKET DESK · TAX CALENDAR · MED & BEAUTY · CULTURE · DINING · GOLF · PWA ================= */
+  #latest,#headlines,#glance,#brief,#market,#clinic,#med,#culture,#dining,#golf,#viewer,#archive{scroll-margin-top:54px;}
+  section.alt{background:linear-gradient(180deg,#F2EEE4 0%,#F8F6F1 82%);border-top:1px solid var(--line);}
+  .sec-fine{font-size:11.5px;line-height:1.65;color:var(--muted);margin:12px 0 0;}
+  .accent{color:var(--gold);}
+
+  /* ---------- Sticky mini TOC ---------- */
+  .mini-toc{
+    position:fixed;top:0;left:0;right:0;z-index:70;background:rgba(13,27,42,.95);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(197,160,89,.36);box-shadow:0 8px 24px rgba(13,27,42,.20);
+    transform:translateY(-110%);transition:transform .28s ease;pointer-events:none;
+  }
+  .mini-toc.is-visible{transform:translateY(0);pointer-events:auto;}
+  .mini-toc-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:6px;height:48px;padding:0 18px;}
+  .mini-toc-brand{
+    flex:none;display:inline-flex;align-items:center;gap:7px;height:48px;padding-right:12px;margin-right:2px;
+    border-right:1px solid rgba(197,160,89,.3);text-decoration:none;color:var(--gold-light);
+    font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.16em;white-space:nowrap;
+  }
+  .mini-toc-brand .mk{
+    width:23px;height:23px;border:1px solid var(--gold);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;
+    font-family:Georgia,'Times New Roman',serif;font-size:8px;letter-spacing:.01em;color:var(--gold-light);flex:none;
+  }
+  .mini-toc-track{
+    display:flex;align-items:center;gap:1px;flex:1;min-width:0;height:48px;overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);
+  }
+  .mini-toc-track::-webkit-scrollbar{display:none;}
+  .mini-toc a.toc-link{
+    position:relative;flex:none;display:inline-flex;align-items:center;height:48px;padding:0 11px;white-space:nowrap;
+    font-size:12.5px;color:rgba(248,246,241,.76);text-decoration:none;letter-spacing:.01em;transition:color .15s ease;
+  }
+  .mini-toc a.toc-link:hover{color:#fff;}
+  .mini-toc a.toc-link.is-active{color:var(--gold-light);font-weight:700;}
+  .mini-toc a.toc-link.is-active::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;border-radius:2px;background:var(--gold);}
+  .mini-toc a.toc-link:focus-visible{outline:2px solid var(--gold-light);outline-offset:-2px;}
+  @media (max-width:620px){
+    .mini-toc-inner{padding:0 10px;gap:2px;}
+    .mini-toc-brand{display:none;}
+    .mini-toc a.toc-link{padding:0 10px;font-size:12px;}
+  }
+
+  /* ---------- Install button & modal ---------- */
+  .topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+  .install-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 11px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(197,160,89,.45);background:rgba(13,27,42,.42);color:var(--ivory);
+    font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.02em;white-space:nowrap;line-height:1.2;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .install-btn svg{width:13px;height:13px;flex:none;}
+  .install-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
+  .install-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .foot-install{
+    appearance:none;background:none;border:0;padding:0 0 1px;cursor:pointer;font-family:var(--sans);
+    font-size:12.5px;color:rgba(248,246,241,.8);border-bottom:1px solid rgba(197,160,89,.4);
+  }
+  .foot-install:hover{color:var(--gold-light);}
+  .tip-modal{
+    position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:20px;
+    background:rgba(8,16,26,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  }
+  .tip-modal.open{display:flex;}
+  .tip-card{
+    position:relative;width:100%;max-width:410px;padding:28px 24px 22px;border-radius:18px;color:var(--ivory);
+    background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy-1) 100%);
+    border:1px solid rgba(197,160,89,.55);box-shadow:0 26px 70px rgba(0,0,0,.5);text-align:center;
+  }
+  .tip-card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .tip-close{
+    position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(197,160,89,.45);background:rgba(13,27,42,.55);color:var(--gold-light);font-size:20px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tip-close:hover{background:var(--gold);color:var(--navy-1);}
+  .tip-icon{width:58px;height:58px;border-radius:13px;margin:0 auto 12px;box-shadow:0 8px 20px rgba(0,0,0,.35);border:1px solid rgba(197,160,89,.45);}
+  .tip-title{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.36;color:#fff;margin:0 0 6px;letter-spacing:-.01em;}
+  .tip-lead{font-size:12.5px;color:rgba(248,246,241,.78);margin:0 0 16px;line-height:1.6;}
+  .tip-step{text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(197,160,89,.28);border-radius:11px;padding:11px 14px;margin-bottom:8px;}
+  .tip-os{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--gold-light);margin-bottom:3px;}
+  .tip-step p{margin:0;font-size:12.8px;line-height:1.6;color:rgba(248,246,241,.9);}
+  .tip-step b{color:var(--gold-light);font-weight:700;}
+  .tip-fine{font-size:11px;color:rgba(248,246,241,.5);margin:10px 0 0;}
+
+  /* ---------- 1-MIN BRIEF & BOOK ---------- */
+  .brief-panel{
+    position:relative;overflow:hidden;border-radius:18px;padding:30px 30px 26px;color:var(--ivory);
+    background:linear-gradient(155deg,var(--navy-1) 0%,var(--navy-2) 100%);box-shadow:0 16px 40px rgba(13,27,42,.18);
+  }
+  .brief-panel::after{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(197,160,89,.22) 0%,rgba(197,160,89,0) 68%);}
+  .brief-panel > *{position:relative;z-index:1;}
+  .bp-kicker{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-light);margin:0 0 8px;}
+  .bp-theme{font-family:var(--serif);font-weight:700;font-size:clamp(20px,3.2vw,27px);line-height:1.34;color:#fff;margin:0 0 4px;letter-spacing:-.01em;}
+  .bp-sub{font-size:13px;color:rgba(248,246,241,.72);margin:0 0 20px;}
+  .brief-lines{list-style:none;margin:0 0 22px;padding:0;}
+  .brief-line{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(197,160,89,.24);}
+  .brief-line:last-child{border-bottom:1px solid rgba(197,160,89,.24);}
+  .bl-no{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.05;color:var(--gold-light);letter-spacing:.02em;}
+  .bl-key{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--gold-light);margin:0 0 4px;letter-spacing:-.005em;line-height:1.45;}
+  .bl-text{font-size:13.5px;line-height:1.74;color:rgba(248,246,241,.9);margin:0;}
+  .brief-sub{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .brief-col h4{font-size:10.5px;letter-spacing:.2em;font-weight:700;color:var(--gold-light);margin:0 0 10px;}
+  .brief-check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.62;color:rgba(248,246,241,.84);}
+  .brief-check li{position:relative;padding-left:13px;}
+  .brief-check li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .brief-check strong{color:var(--gold-light);font-weight:700;}
+  .brief-dates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+  .bd-chip{background:rgba(255,255,255,.06);border:1px solid rgba(197,160,89,.32);border-radius:10px;padding:9px 11px;min-width:0;}
+  .bd-date{display:block;font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.2;color:var(--gold-light);}
+  .bd-date small{font-family:var(--sans);font-weight:500;font-size:10.5px;color:rgba(248,246,241,.68);margin-left:3px;letter-spacing:0;}
+  .bd-label{display:block;font-size:11.5px;line-height:1.5;color:rgba(248,246,241,.84);margin-top:3px;}
+
+  .book-card{
+    position:relative;overflow:hidden;margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:26px 26px 24px;box-shadow:0 10px 30px rgba(13,27,42,.07);
+  }
+  .book-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .book-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px;}
+  .book-body{display:grid;grid-template-columns:1fr 1.02fr;gap:24px;align-items:start;}
+  .book-title{font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.1vw,28px);line-height:1.32;color:var(--navy-1);margin:0 0 3px;letter-spacing:-.015em;}
+  .book-en{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold-deep);margin:0 0 10px;}
+  .book-meta{font-size:12.5px;line-height:1.72;color:#4a5d70;margin:0 0 3px;}
+  .book-meta strong{color:var(--navy-1);font-weight:700;}
+  .book-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .book-quote{font-family:var(--serif);font-weight:600;font-size:clamp(15.5px,2vw,18px);line-height:1.62;color:var(--navy-1);border-left:3px solid var(--gold);padding-left:14px;margin:0 0 12px;letter-spacing:-.005em;}
+  .book-why{font-size:13px;line-height:1.74;color:#3b5064;margin:0;}
+  .book-more{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;}
+
+  .cul-more{margin:0 0 10px;border-top:1px dashed var(--line);padding-top:9px;}
+  .cul-more summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--gold-deep);list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;}
+  .cul-more summary::-webkit-details-marker{display:none;}
+  .cul-more summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--gold);font-size:12px;line-height:1;color:var(--gold-deep);flex:none;}
+  .cul-more[open] summary::before{content:"–";}
+  .cul-more p{margin:4px 0 6px;font-size:12px;line-height:1.68;color:#4a5d70;}
+  .cul-more ul{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:4px;}
+  .cul-more li{position:relative;padding-left:11px;font-size:12px;line-height:1.62;color:#4a5d70;}
+  .cul-more li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--gold);}
+
+  /* ---------- LIVE MARKET DESK ---------- */
+  .desk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .desk-card{
+    position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;box-shadow:0 8px 22px rgba(13,27,42,.06);
+  }
+  .desk-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));}
+  .desk-head{display:flex;align-items:center;gap:11px;margin-bottom:13px;}
+  .desk-ico{width:36px;height:36px;border-radius:10px;background:var(--navy-1);color:var(--gold-light);display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .desk-ico svg{width:19px;height:19px;}
+  .desk-cat-en{display:block;font-size:9.5px;letter-spacing:.2em;font-weight:700;color:var(--gold-deep);margin-bottom:1px;}
+  .desk-cat{font-family:var(--serif);font-weight:700;font-size:17.5px;line-height:1.25;color:var(--navy-1);margin:0;letter-spacing:-.01em;}
+  .desk-links{display:flex;flex-direction:column;gap:8px;margin-top:auto;}
+  .desk-link{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 13px;border-radius:10px;
+    border:1px solid var(--line);background:#FBFAF5;text-decoration:none;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease,background .14s ease;
+  }
+  .desk-link:hover{background:#fff;border-color:rgba(197,160,89,.8);transform:translateY(-1px);box-shadow:0 6px 16px rgba(13,27,42,.09);}
+  .desk-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .dl-name{display:block;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--navy-1);}
+  .dl-desc{display:block;font-size:11.5px;line-height:1.45;color:var(--muted);margin-top:1px;}
+  .dl-go{flex:none;font-size:11.5px;font-weight:700;color:var(--gold-deep);white-space:nowrap;}
+  .desk-card--wide{grid-column:span 2;}
+  .desk-card--wide .desk-links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .desk-note{font-size:11.5px;line-height:1.65;color:var(--muted);margin:14px 0 0;}
+
+  /* ---------- CLINIC & TAX CALENDAR ---------- */
+  .timeline{display:flex;flex-direction:column;gap:14px;}
+  .tl-item{
+    position:relative;display:grid;grid-template-columns:118px 1fr;overflow:hidden;min-width:0;
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 22px rgba(13,27,42,.06);
+  }
+  .tl-date{
+    position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 14px;color:var(--ivory);
+    background:linear-gradient(165deg,var(--navy-1) 0%,var(--navy-2) 100%);
+  }
+  .tl-date::after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--gold);}
+  .tl-mm{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.05;color:var(--gold-light);letter-spacing:.01em;}
+  .tl-day{font-size:11px;line-height:1.5;color:rgba(248,246,241,.78);letter-spacing:.01em;}
+  .tl-body{padding:18px 20px 16px;min-width:0;}
+  .tl-rank{font-size:10.5px;letter-spacing:.18em;font-weight:700;color:var(--gold-deep);margin:0 0 4px;}
+  .tl-title{font-family:var(--serif);font-weight:700;font-size:clamp(17px,2.2vw,20px);line-height:1.42;color:var(--navy-1);margin:0 0 8px;letter-spacing:-.01em;}
+  .tl-lead{font-size:13.5px;line-height:1.74;color:#33485c;margin:0 0 10px;}
+  .tl-note{background:#FAF6EC;border:1px solid #EADFC4;border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:10px 12px;font-size:12.5px;line-height:1.68;color:#5a4a26;margin:0 0 10px;}
+  .tl-note b{color:var(--gold-deep);font-weight:700;}
+  .tl-facts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:4px;}
+  .tl-facts li{position:relative;padding-left:12px;font-size:12.5px;line-height:1.62;color:#42586c;}
+  .tl-facts li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--gold);}
+  .tl-links{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:10px;border-top:1px dashed var(--line);}
+  .tl-link{font-size:12px;line-height:1.5;color:var(--slate);text-decoration:none;border-bottom:1px solid rgba(62,92,118,.35);padding-bottom:1px;}
+  .tl-link:hover{color:var(--gold-deep);border-color:var(--gold);}
+  .tl-link::after{content:" ↗";font-size:10px;}
+  .also-card{margin-top:16px;padding:18px 20px 16px;border:1px dashed rgba(197,160,89,.62);border-radius:16px;background:rgba(255,255,255,.62);}
+  .also-head{font-size:10.5px;letter-spacing:.2em;font-weight:700;color:var(--gold-deep);margin:0 0 12px;}
+  .also-item{padding:12px 0;border-top:1px solid var(--line);}
+  .also-item:first-of-type{border-top:0;padding-top:0;}
+  .also-item:last-child{padding-bottom:0;}
+  .also-date{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--gold-deep);}
+  .also-title{font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.42;color:var(--navy-1);margin:2px 0 5px;}
+  .also-text{font-size:12.5px;line-height:1.68;color:#42586c;margin:0 0 8px;}
+  .also-links{display:flex;flex-wrap:wrap;gap:5px 14px;}
+
+  /* ---------- GLOBAL MED & BEAUTY ---------- */
+  .med-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .med-card{
+    position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 19px 16px;box-shadow:0 8px 22px rgba(13,27,42,.06);
+  }
+  .med-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));}
+  .med-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;}
+  .med-cat{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.05em;line-height:1.3;color:var(--gold-light);background:var(--navy-1);padding:4px 9px;border-radius:999px;}
+  .med-no{font-family:var(--serif);font-weight:700;font-size:13px;color:var(--gold-deep);letter-spacing:.06em;}
+  .med-title{font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.46;color:var(--navy-1);margin:0 0 8px;letter-spacing:-.01em;}
+  .med-sum{font-size:12.8px;line-height:1.72;color:#3b5064;margin:0 0 12px;}
+  .med-angle{background:#FAF6EC;border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:10px 12px;font-size:12px;line-height:1.68;color:#5a4a26;margin:0 0 12px;}
+  .med-angle b{display:block;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--gold-deep);margin-bottom:3px;}
+  .med-foot{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .med-src{font-size:11.5px;color:var(--muted);}
+  .med-go{font-size:12px;font-weight:700;color:var(--gold-deep);text-decoration:none;white-space:nowrap;}
+  .med-go:hover{color:var(--navy-1);}
+
+  /* ---------- CULTURE & ARTS ---------- */
+  .sub-label{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-deep);margin:28px 0 12px;}
+  .sub-label:first-of-type{margin-top:0;}
+  .sub-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  .culture-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .cul-card{
+    position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;box-shadow:0 8px 22px rgba(13,27,42,.06);
+  }
+  .cul-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));}
+  .cul-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .cul-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1.3;padding:4px 9px;border-radius:999px;background:var(--navy-1);color:var(--gold-light);white-space:nowrap;}
+  .cul-badge.is-perf{background:var(--gold);color:var(--navy-1);}
+  .cul-genre{font-size:11.5px;color:var(--muted);}
+  .cul-no{margin-left:auto;font-family:var(--serif);font-weight:700;font-size:13px;color:var(--gold-deep);letter-spacing:.06em;}
+  .cul-title{font-family:var(--serif);font-weight:700;font-size:clamp(17px,2vw,19px);line-height:1.44;color:var(--navy-1);margin:0 0 9px;letter-spacing:-.01em;}
+  .cul-meta{display:flex;flex-direction:column;gap:3px;font-size:12.3px;line-height:1.58;color:#42586c;margin:0 0 10px;}
+  .cul-meta span{display:block;position:relative;padding-left:13px;}
+  .cul-meta span::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--gold);}
+  .cul-meta b{color:var(--navy-1);font-weight:700;margin-right:5px;}
+  .cul-point{font-family:var(--serif);font-weight:600;font-size:14px;line-height:1.64;color:var(--navy-1);margin:0 0 10px;letter-spacing:-.005em;}
+  .cul-jan{font-size:11.5px;line-height:1.6;color:var(--gold-deep);margin:0 0 10px;}
+  .cul-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--line);}
+  .cul-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:7px 13px;border-radius:8px;
+    font-size:12.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--navy-1);color:var(--navy-1);background:transparent;line-height:1.3;
+    transition:background .14s ease,color .14s ease,transform .14s ease;
+  }
+  .cul-btn:hover{background:rgba(13,27,42,.07);}
+  .cul-btn.primary{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
+  .cul-btn.primary:hover{background:var(--gold-light);border-color:var(--gold-light);}
+
+  /* ---------- PRIVATE DINING & STAY ---------- */
+  .dine-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .dine-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 22px rgba(13,27,42,.06);}
+  .dine-head{position:relative;padding:18px 20px 16px;color:var(--ivory);background:linear-gradient(150deg,var(--navy-1) 0%,var(--navy-2) 100%);}
+  .dine-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .dine-cat{font-size:10.5px;letter-spacing:.1em;font-weight:700;color:var(--gold-light);margin:0 0 4px;}
+  .dine-name{font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.6vw,25px);line-height:1.28;color:#fff;margin:0 0 2px;letter-spacing:-.01em;}
+  .dine-en{font-family:var(--serif);font-style:italic;font-size:12.5px;color:rgba(248,246,241,.66);}
+  .dine-body{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px;}
+  .dine-rows{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;}
+  .dine-row{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:12.5px;line-height:1.62;color:#3b5064;}
+  .dine-row dt{font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--gold-deep);padding-top:1px;}
+  .dine-row dd{margin:0;}
+  .dine-point{font-size:13px;line-height:1.72;color:#33485c;margin:0 0 10px;}
+  .dine-why{background:#FAF6EC;border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:10px 12px;font-size:12px;line-height:1.68;color:#5a4a26;margin:0 0 12px;}
+  .dine-why b{display:block;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--gold-deep);margin-bottom:2px;}
+  .dine-notes{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:11.8px;line-height:1.62;color:var(--muted);}
+  .dine-notes li{position:relative;padding-left:11px;}
+  .dine-notes li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:1px;background:var(--gold);}
+  .dine-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);}
+  .stay-card{margin-top:14px;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 22px rgba(13,27,42,.06);}
+  .stay-head{position:relative;padding:22px 24px 18px;color:var(--ivory);background:linear-gradient(150deg,var(--navy-1) 0%,var(--navy-2) 100%);}
+  .stay-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .stay-head .dine-name{font-size:clamp(23px,3vw,28px);}
+  .stay-body{padding:20px 24px 22px;}
+  .stay-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 22px;margin-bottom:14px;}
+  .stay-point{font-size:13.5px;line-height:1.74;color:#33485c;margin:0 0 14px;}
+  .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 14px;}
+  .offer{display:flex;flex-direction:column;min-width:0;background:#FBFAF5;border:1px solid var(--line);border-radius:12px;padding:14px 15px;}
+  .offer-name{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.38;color:var(--navy-1);margin:0 0 3px;}
+  .offer-period{font-size:11.5px;font-weight:700;line-height:1.5;color:var(--gold-deep);margin:0 0 5px;}
+  .offer-price{font-size:13px;font-weight:700;color:var(--navy-1);margin:0 0 6px;}
+  .offer-inc{font-size:11.8px;line-height:1.62;color:var(--muted);margin:0 0 10px;}
+  .offer-go{margin-top:auto;font-size:12px;font-weight:700;color:var(--gold-deep);text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}
+  .offer-go:hover{color:var(--navy-1);}
+  .stay-fac{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+  .stay-fac span{font-size:11.5px;line-height:1.5;color:var(--slate);background:#EEF2F6;border-radius:999px;padding:4px 10px;}
+  .stay-contact{font-size:12.5px;line-height:1.6;color:#3b5064;margin:0 0 10px;}
+  .stay-contact b{color:var(--gold-deep);font-size:11.5px;letter-spacing:.03em;margin-right:6px;}
+
+  /* ---------- GOLF & LEISURE ---------- */
+  .golf-filter{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px;}
+  .gf-btn{
+    appearance:none;cursor:pointer;font-family:var(--sans);font-size:12.5px;font-weight:700;line-height:1.2;
+    color:var(--slate);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:38px;
+    transition:background .14s ease,color .14s ease,border-color .14s ease;
+  }
+  .gf-btn:hover{border-color:var(--gold);color:var(--navy-1);}
+  .gf-btn.is-active{background:var(--navy-1);border-color:var(--navy-1);color:var(--gold-light);}
+  .gf-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .gf-btn .cnt{font-family:var(--serif);font-weight:700;font-size:11.5px;margin-left:4px;opacity:.72;}
+  .golf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .golf-card{
+    position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:16px 16px 13px;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;
+    box-shadow:0 6px 18px rgba(13,27,42,.05);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .golf-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));}
+  .golf-card:hover{transform:translateY(-3px);border-color:rgba(197,160,89,.75);box-shadow:0 14px 28px rgba(13,27,42,.13);}
+  .golf-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .golf-card.is-hidden{display:none;}
+  .golf-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+  .golf-region{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1.2;padding:4px 9px;border-radius:999px;background:#EEF2F6;color:var(--slate);white-space:nowrap;}
+  .golf-region.is-hub{background:var(--navy-1);color:var(--gold-light);}
+  .golf-name{font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.42;color:var(--navy-1);margin:0 0 6px;letter-spacing:-.01em;}
+  .golf-desc{font-size:12.3px;line-height:1.64;color:#42586c;margin:0 0 12px;}
+  .golf-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .golf-go{font-size:11.8px;font-weight:700;color:var(--gold-deep);white-space:nowrap;}
+  .golf-host{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:56%;}
+  .golf-card:hover .golf-go{color:var(--navy-1);}
+
+  /* ---------- Responsive ---------- */
+  @media (min-width:681px){ .hero-body{max-width:680px;} }
+  @media (max-width:900px){
+    .med-grid{grid-template-columns:1fr;}
+    .golf-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:820px){
+    .culture-grid{grid-template-columns:1fr;}
+    .book-body{grid-template-columns:1fr;gap:16px;}
+  }
+  @media (max-width:720px){
+    .desk-grid{grid-template-columns:1fr;}
+    .desk-card--wide{grid-column:auto;}
+    .desk-card--wide .desk-links{grid-template-columns:1fr;}
+    .dine-grid{grid-template-columns:1fr;}
+    .offer-grid{grid-template-columns:1fr;}
+    .stay-rows{grid-template-columns:1fr;}
+  }
+  @media (max-width:680px){
+    .brief-panel{padding:24px 18px 20px;}
+    .brief-sub{grid-template-columns:1fr;gap:18px;}
+    .book-card{padding:22px 18px 20px;}
+    .stay-head{padding:20px 18px 16px;}
+    .stay-body{padding:18px 18px 20px;}
+    .dine-head{padding:16px 18px 14px;}
+    .dine-body{padding:15px 18px 16px;}
+  }
+  @media (max-width:600px){
+    .golf-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .tl-item{grid-template-columns:1fr;}
+    .tl-date{flex-direction:row;align-items:baseline;gap:9px;padding:11px 16px 10px;}
+    .tl-date::after{right:auto;left:0;top:0;bottom:0;width:3px;}
+    .tl-mm{font-size:20px;}
+    .tl-body{padding:15px 16px 14px;}
+    .brief-line{grid-template-columns:38px 1fr;gap:10px;}
+    .bl-no{font-size:20px;}
+    .dine-row{grid-template-columns:58px 1fr;}
+    .also-card{padding:16px 16px 14px;}
+  }
+
 </style>
 </head>
 <body>
+
+<!-- ================= STICKY MINI TOC ================= -->
+<nav class="mini-toc" id="miniToc" aria-label="빠른 목차">
+  <div class="mini-toc-inner">
+    <a class="mini-toc-brand" href="#top" aria-label="맨 위로"><span class="mk">DSK</span>BRIEF</a>
+    <div class="mini-toc-track"><a class="toc-link" href="#headlines">핵심뉴스</a><a class="toc-link" href="#glance">2026 한눈에</a><a class="toc-link" href="#brief">1분 요약</a><a class="toc-link" href="#market">실시간 시세</a><a class="toc-link" href="#clinic">세무 캘린더</a><a class="toc-link" href="#med">미용·헬스</a><a class="toc-link" href="#culture">전시·공연</a><a class="toc-link" href="#dining">다이닝·호텔</a><a class="toc-link" href="#golf">골프 부킹</a><a class="toc-link" href="#viewer">웹 뷰어</a><a class="toc-link" href="#archive">아카이브</a></div>
+  </div>
+</nav>
 
 <!-- ================= HERO ================= -->
 <header class="hero">
@@ -411,7 +792,10 @@
           <span class="brand-sub">MONTHLY BRIEF</span>
         </span>
       </a>
-      <span class="topbar-vol">2027년 1월호 · Vol. 01</span>
+      <div class="topbar-right">
+        <span class="topbar-vol">2027년 1월호 · Vol. 01</span>
+        <button type="button" class="install-btn" data-install-tip aria-label="홈 화면에 앱으로 추가 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 18.2h.01"/></svg><span>앱으로 추가</span></button>
+      </div>
     </div>
 
     <div class="hero-body" id="top">
@@ -428,8 +812,12 @@
       <nav class="hero-nav" aria-label="주요 섹션 바로가기">
         <a href="#headlines">이달의 핵심 뉴스</a>
         <a href="#glance">2026 한눈에</a>
-        <a href="#viewer">4페이지 웹 뷰어</a>
-        <a href="#archive">아카이브</a>
+        <a href="#brief">1분 요약 · 추천도서</a>
+        <a href="#market">실시간 시세</a>
+        <a href="#clinic">세무·노무 캘린더</a>
+        <a href="#culture">전시·공연</a>
+        <a href="#dining">다이닝·호텔</a>
+        <a href="#golf">골프 부킹</a>
       </nav>
     </div>
   </div>
@@ -502,6 +890,63 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
           4페이지 웹 뷰어로 읽기
         </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ================= 1-MIN BRIEF & BOOK ================= -->
+<section id="brief" aria-labelledby="brief-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">1-MIN BRIEF &amp; BOOK · 2027.01</p>
+      <h2 class="sec-title" id="brief-title">1분이면 충분한 <span class="accent">새해 첫 판단</span></h2>
+      <p class="sec-desc">한 해 결산의 핵심은 세 문장으로 압축됩니다. 그리고 그 판을 2027년 한 해로 넓혀 볼 책 한 권을 골랐습니다.</p>
+    </div>
+
+    <div class="brief-panel">
+      <p class="bp-kicker" lang="en">THE 1-MINUTE BRIEF · AS OF 2026.12.31</p>
+      <h3 class="bp-theme">「2026년, 돈의 방향이 뒤집혔다」</h3>
+      <p class="bp-sub">한 해 총결산으로 읽는 2027년 금리·환율·자산의 새 판</p>
+      <ol class="brief-lines">
+        <li class="brief-line"><span class="bl-no">01</span><div><p class="bl-key">금리 — 방향을 틀었다</p><p class="bl-text">연준과 한국은행이 3년 만에 긴축으로 돌아섰다. 미국 기준금리는 4.00~4.25%, 한국은 2.50%에서 3.25%로 올랐고, 12월 점도표에서는 18명 중 17명이 2027년 추가 인상을 내다봤다.</p></div></li><li class="brief-line"><span class="bl-no">02</span><div><p class="bl-key">환율 — 반대로 움직였다</p><p class="bl-text">원/달러는 6월 1,561.5원까지 갔다가 12월 31일 1,325.9원(-7.9%)으로 마감했고, 달러인덱스는 +7.9% 올랐다. '달러 강세'와 '원화가 달러보다 더 강세'가 같은 해에 참이었다.</p></div></li><li class="brief-line"><span class="bl-no">03</span><div><p class="bl-key">그래서 2027년은 예측이 아니라 비중</p><p class="bl-text">미 10년물 5.06%, 한국 기준금리 3.25%, 주담대 4.49~6.61%를 같은 표에 놓고, 통화별 쏠림과 '견딜 수 있는 비중'부터 점검한다.</p></div></li>
+      </ol>
+      <div class="brief-sub">
+        <div class="brief-col">
+          <h4 lang="en">CHECKPOINT · 실전 체크포인트 3</h4>
+          <ul class="brief-check"><li><strong>통화를 나눠서 본다</strong> — 개인 해외주식형 ETF 환헤지 비중 2.5%(2026년 2월 말, 한국은행)</li><li><strong>금리로 기준선을 다시 세운다</strong> — 수익률이 국채 금리·대출 금리보다 높은지 같은 표에서 비교</li><li><strong>변동성은 예측이 아니라 비중의 문제다</strong> — 코스피 상반기 +101.1%·하반기 -38.9%</li></ul>
+        </div>
+        <div class="brief-col">
+          <h4 lang="en">JANUARY 2027 · 1월 주요 경제 일정</h4>
+          <div class="brief-dates"><div class="bd-chip"><span class="bd-date">1/8<small>(금)</small></span><span class="bd-label">미국 12월 고용보고서</span></div><div class="bd-chip"><span class="bd-date">1/13<small>(수)</small></span><span class="bd-label">미국 12월 소비자물가(CPI)</span></div><div class="bd-chip"><span class="bd-date">1/14<small>(목)</small></span><span class="bd-label">한국은행 금통위 · 2027년 첫 기준금리 결정</span></div><div class="bd-chip"><span class="bd-date">1/28<small>(목)</small></span><span class="bd-label">새벽 美 FOMC 결과(1/26~27 회의) · 4분기 GDP 속보 · 12월 PCE</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <article class="book-card" aria-labelledby="book-title">
+      <div class="book-head">
+        <span class="badge">이달의 추천 도서</span>
+        <span class="issue-vol">The World Ahead 2027 · 2026.12.12 출간 · 444쪽</span>
+      </div>
+      <div class="book-body">
+        <div class="book-left">
+          <h3 class="book-title" id="book-title">이코노미스트 2027 세계대전망</h3>
+          <p class="book-en">The World Ahead 2027</p>
+          <p class="book-meta"><strong>영국 이코노미스트 (The Economist)</strong> 지음 · 한국경제신문</p>
+          <p class="book-meta">정가 23,000원 · 교보문고·알라딘 10% 할인 20,700원 · 교보 eBook 16,560원</p>
+          <p class="book-meta">ISBN 9788947503556</p>
+          <div class="book-actions actions"><a class="btn btn-primary btn-sm" href="https://product.kyobobook.co.kr/detail/S000222083410" target="_blank" rel="noopener">교보문고 <span aria-hidden="true">↗</span></a><a class="btn btn-outline btn-sm" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408052172" target="_blank" rel="noopener">알라딘 <span aria-hidden="true">↗</span></a><a class="btn btn-outline btn-sm" href="https://ebook-product.kyobobook.co.kr/ebook/E000013972001" target="_blank" rel="noopener">교보 eBook <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="book-right">
+          <p class="book-quote">“금리·관세·지정학이 뒤엉킨 2027년, 41번째 글로벌 전망서로 '돈의 방향'을 남보다 먼저 읽는 한 권.”</p>
+          <p class="book-why">2026년 말 연준의 긴축 전환과 301조 관세 체제, 중동전쟁의 여파가 2027년 자산 시장을 흔드는 지금, 한 해의 판을 국가·산업별로 미리 그려 보기에 가장 맞는 책입니다. 교보문고 '이달의 책'(2027년 1월) 이벤트에 올라 있고, 2027년 1월 1일 기준 주간베스트 국내도서 24위·경제/경영 2위입니다.</p>
+          <details class="cul-more book-more">
+            <summary>이 책의 구성 미리보기</summary>
+            <ul><li>PART 1 — 리더스·국제·비즈니스·금융&amp;경제·과학&amp;기술·문화: 'AI가 지정학과 충돌할 때', '트럼프 드라마의 마지막 장', '다음번 대폭락', '오젬픽 효과' 등</li><li>PART 2 — 미국·유럽·영국·미주·중동&amp;아프리카·아시아·중국: 트럼프 이후의 미국, 이란 전쟁의 후폭풍, 중국의 2027년 대만 시한 등</li><li>부록 — 2027년 세계 주요 지표(81개국·16개 산업별 전망), 2027년 세계 주요 일정, 특별 섹션 '지금 인류는 어디에 있는가'</li></ul>
+            <p>전체를 앞에서부터 읽기보다, 1월호 브리프의 세 축(금리·환율·통화 분산)과 겹치는 '금융&amp;경제'·'미국'·'아시아' 파트부터 펼쳐 읽고, '2027년 세계 주요 지표'로 숫자를 확인하는 순서가 효율적입니다.</p>
+          </details>
+        </div>
       </div>
     </article>
   </div>
@@ -836,6 +1281,106 @@
   </div>
 </section>
 
+
+<!-- ================= LIVE MARKET DESK ================= -->
+<section id="market" class="alt" aria-labelledby="market-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">LIVE MARKET DESK · JANUARY 2027</p>
+      <h2 class="sec-title" id="market-title">실시간 시세, <span class="accent">공식 창구로 바로</span></h2>
+      <p class="sec-desc">아파트 실거래·환율·금리·금값·국제 유가 — 2027년 1월 1일 직접 접속해 확인한 공식 페이지만 모았습니다. 카드를 누르면 해당 창구가 새 창으로 열립니다.</p>
+    </div>
+    <div class="desk-grid">
+      <article class="desk-card desk-card--wide"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><div><span class="desk-cat-en" lang="en">REAL ESTATE</span><h3 class="desk-cat">아파트 실거래·시세</h3></div></div><div class="desk-links"><a class="desk-link" href="https://kbland.kr" target="_blank" rel="noopener"><span><span class="dl-name">KB부동산</span><span class="dl-desc">KB시세·매물·시세지도</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><span><span class="dl-name">국토교통부 실거래가 공개시스템</span><span class="dl-desc">아파트·토지 등 실제 거래가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://hogangnono.com" target="_blank" rel="noopener"><span><span class="dl-name">호갱노노</span><span class="dl-desc">실거래가·학군·생활권 분석</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14"/><path d="M14 3l4 4-4 4"/><path d="M20 17H6"/><path d="M10 13l-4 4 4 4"/></svg></span><div><span class="desk-cat-en" lang="en">FX · EXCHANGE</span><h3 class="desk-cat">환율</h3></div></div><div class="desk-links"><a class="desk-link" href="https://finance.naver.com/marketindex/" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 환율</span><span class="dl-desc">원/달러·유로·엔화 시장지표</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://www.kebhana.com/cont/mall/mall15/mall1501/index.jsp" target="_blank" rel="noopener"><span><span class="dl-name">하나은행 환율</span><span class="dl-desc">고시 환율·환전 우대 조회</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span><div><span class="desk-cat-en" lang="en">RATES</span><h3 class="desk-cat">금리</h3></div></div><div class="desk-links"><a class="desk-link" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200761" target="_blank" rel="noopener"><span><span class="dl-name">한국은행 기준금리</span><span class="dl-desc">기준금리 결정·추이 공식 공시</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener"><span><span class="dl-name">미국 재무부 일별 국채금리</span><span class="dl-desc">미국 10년물 포함 공식 수익률 곡선</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-2-5H6l-2 5z"/><path d="M7 12l2-4h6l2 4"/></svg></span><div><span class="desk-cat-en" lang="en">GOLD</span><h3 class="desk-cat">금값</h3></div></div><div class="desk-links"><a class="desk-link" href="https://www.koreagoldx.co.kr/" target="_blank" rel="noopener"><span><span class="dl-name">한국금거래소</span><span class="dl-desc">국내 금·은 시세와 국제 금값</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://stock.naver.com/marketindex/metals/M04020000/price" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 금시세</span><span class="dl-desc">국내 금 시세 바로보기</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></span><div><span class="desk-cat-en" lang="en">OIL · ENERGY</span><h3 class="desk-cat">국제 유가</h3></div></div><div class="desk-links"><a class="desk-link" href="https://stock.naver.com/market/marketindex/energy" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 유가</span><span class="dl-desc">WTI·브렌트유·국내 유가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article>
+    </div>
+    <p class="desk-note">모든 링크는 2027년 1월 1일(한국시간) 접속을 확인한 공식 주소입니다. 미국 10년물은 미 재무부 공식 일별 국채금리 페이지로 연결하며, 시세는 조회 시점에 따라 달라집니다.</p>
+  </div>
+</section>
+
+
+<!-- ================= CLINIC & TAX CALENDAR ================= -->
+<section id="clinic" aria-labelledby="clinic-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">CLINIC &amp; TAX CALENDAR · 2027.01</p>
+      <h2 class="sec-title" id="clinic-title">1월의 세무·노무, <span class="accent">이 세 줄만</span></h2>
+      <p class="sec-desc">1월 1일 최저임금 시행, 1월 15일 연말정산 간소화 개통, 2월 10일 면세사업장 현황신고. 부가가치세 확정신고(1월 25일)는 과세 매출이 있는 의원만 해당되며 별도 확인 항목으로 덧붙였습니다.</p>
+    </div>
+    <div class="timeline">
+      <article class="tl-item"><div class="tl-date"><span class="tl-mm">01.01</span><span class="tl-day">1월 1일(금) 시행</span></div><div class="tl-body"><p class="tl-rank">01 / 03</p><h3 class="tl-title">2027년 최저임금 시간급 10,700원 시행</h3><p class="tl-lead">시간급 10,700원·월 환산 2,236,300원(주 40시간, 월 209시간 기준)으로 2026년(10,320원)보다 3.7%(380원) 인상 — 업종 구분 없이 모든 사업장에 적용되므로 1월 급여부터 직원 인건비 기준을 다시 맞춰야 합니다.</p><p class="tl-note"><b>원장님 메모 ·</b> 간호조무사·간호사·피부관리사·행정·청소 등 직원을 1명 이상 쓰는 모든 의원이 대상입니다. 고용노동부 고시(제2026-60호)로 확정된 수치이므로 1월 급여명세서의 기본시급을 이 값과 대조해 두세요.</p><ul class="tl-facts"><li>시간급 10,700원 · 일급 85,600원(8시간) · 월 환산 2,236,300원(209시간)</li><li>인상률 3.7%(+380원) — 2026년 10,320원 → 2027년 10,700원</li><li>적용기간 2027.1.1.~2027.12.31. · 업종 구분 없이 모든 사업장 동일 적용</li><li>고용노동부 고시 제2026-60호(2026.8.5.)</li></ul><div class="tl-links"><a class="tl-link" href="https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774" target="_blank" rel="noopener">최저임금위원회 고시</a><a class="tl-link" href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener">국가법령정보센터</a><a class="tl-link" href="https://www.minimumwage.go.kr/file/downloadSeq.do?bultnId=4774&amp;fileSeq=3" target="_blank" rel="noopener">고시 원문 PDF</a></div></div></article><article class="tl-item"><div class="tl-date"><span class="tl-mm">01.15</span><span class="tl-day">1월 15일(금) 개통 · 명단 등록 1/14·동의 1/19</span></div><div class="tl-body"><p class="tl-rank">02 / 03</p><h3 class="tl-title">2026년 귀속 연말정산 간소화 서비스 개통</h3><p class="tl-lead">홈택스에서 2026년 귀속 소득·세액공제 증명자료 46종(국민성장펀드 납입액 신규) 조회 시작 — 의원은 1월 14일까지 직원 명단을 홈택스에 등록하고, 직원이 1월 19일까지 일괄제공에 동의하면 1월 20~22일 국세청이 회사에 자료를 넘깁니다.</p><p class="tl-note"><b>원장님 메모 ·</b> 환자(비급여 진료비) 자료가 아니라 직원 급여에 대한 연말정산 자료입니다. 직원이 적은 의원은 간소화 서비스에서 직접 내려받아 제출하는 방식이 간단하고, 직원이 많으면 일괄제공 서비스를 신청하세요.</p><ul class="tl-facts"><li>개통 2027.1.15.(금) — 2026년 귀속 공제자료 46종(국민성장펀드 납입액 자료 신규 추가)</li><li>회사(의원) 근로자 명단 등록 2027.1.14.(목)까지</li><li>조회되지 않는 의료비 신고센터 2027.1.15.~1.17.</li><li>근로자 일괄제공 동의 2027.1.19.(화)까지 · 국세청 자료 제공 1.20.(수)~22.(금)</li><li>연말정산 상담: 국세상담센터 126 → 1 → 5(간소화 서비스 상담)</li></ul><div class="tl-links"><a class="tl-link" href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1028&amp;mi=2201&amp;nttSn=1356780" target="_blank" rel="noopener">국세청 보도자료</a><a class="tl-link" href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356610" target="_blank" rel="noopener">일괄제공 서비스 안내</a><a class="tl-link" href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a></div></div></article><article class="tl-item"><div class="tl-date"><span class="tl-mm">02.10</span><span class="tl-day">2월 10일(수) 마감 · 신고기간 1월 1일~2월 10일</span></div><div class="tl-body"><p class="tl-rank">03 / 03</p><h3 class="tl-title">2026년 귀속 면세사업장 현황신고</h3><p class="tl-lead">병·의원(의료업)은 부가가치세 면세사업자로, 2026년 1~12월 수입금액과 사업장 현황을 2월 10일까지 관할 세무서에 신고 — 의료업은 미신고·과소신고 시 해당 수입금액의 0.5%가 종합소득세 결정세액에 가산됩니다.</p><p class="tl-note"><b>원장님 메모 ·</b> 1월 부가가치세 신고 대상이 아닌 순수 면세 의원도 이 신고는 반드시 해야 합니다. 2026년에 문을 닫았거나 쉬었어도 대상이며, 이 신고 내용이 5월 종합소득세 신고의 기초가 됩니다.</p><ul class="tl-facts"><li>신고 대상: 병·의원, 치과, 한의원 등 의료업자(2026년 중 휴업·폐업자 포함)</li><li>기한: 2027.1.1.~2.10.(수) — 기한일이 수요일이어서 순연 없음</li><li>납부할 세금은 없음(5월 종합소득세 신고의 기초 자료)</li><li>가산세: 의료업 미신고·과소신고 시 신고 누락 수입금액의 0.5%</li><li>제출 서류: 사업장현황신고서 + 업종별 수입금액검토(부)표(의료업) + 매출·매입처별 (세금)계산서합계표</li><li>홈택스·손택스 전자신고, 무실적자는 ARS 1544-9944, 문의 국세상담센터 126</li><li>설 연휴(2.6.~2.9.) 직후가 마감일이므로 2월 5일(금)까지 마쳐 두는 편이 안전</li></ul><div class="tl-links"><a class="tl-link" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7699" target="_blank" rel="noopener">사업장현황신고 안내</a><a class="tl-link" href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&amp;taxMonth=02&amp;taxYear=2027" target="_blank" rel="noopener">국세청 2월 세무일정</a></div></div></article>
+    </div>
+    <div class="also-card">
+      <p class="also-head" lang="en">ALSO CHECK · 함께 확인하세요</p>
+      <div class="also-item"><span class="also-date">1월 25일(월)</span><h3 class="also-title">2026년 제2기 부가가치세 확정신고·납부</h3><p class="also-text">부가가치세 과세 매출(미용 목적 시술·임대·판매 등)이 있는 의원은 2026년 7~12월분을 1월 25일(월)까지 신고·납부합니다. 10월 예정고지 납부액은 기납부세액으로 차감하며, 1월 25일은 월요일이라 기한이 늘어나지 않습니다. 순수 면세 진료만 하는 의원은 부가세 신고 대상이 아닙니다.</p><div class="also-links"><a class="tl-link" href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&amp;taxMonth=01&amp;taxYear=2027" target="_blank" rel="noopener">국세청 1월 세무일정</a><a class="tl-link" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238927&amp;mi=2402" target="_blank" rel="noopener">부가세 신고납부기한</a><a class="tl-link" href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a></div></div><div class="also-item"><span class="also-date">1월 11일(월)</span><h3 class="also-title">2026년 12월분 원천세(근로소득) 신고·납부</h3><p class="also-text">매월 10일이 기한이나 2027년 1월 10일이 일요일이어서 1월 11일(월)이 기한입니다. 직원 급여에서 원천징수한 소득세를 신고·납부합니다.</p><div class="also-links"><a class="tl-link" href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&amp;taxMonth=01&amp;taxYear=2027" target="_blank" rel="noopener">국세청 1월 세무일정</a></div></div>
+    </div>
+    <p class="sec-fine">세무 일정은 기한일이 토요일·공휴일이면 순연되며, 정부의 추가 세정지원·임시공휴일 지정에 따라 달라질 수 있습니다. 신고 직전 국세청 공지로 최종 확인하세요.</p>
+  </div>
+</section>
+
+
+<!-- ================= GLOBAL MED & BEAUTY ================= -->
+<section id="med" class="alt" aria-labelledby="med-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">GLOBAL MED &amp; BEAUTY · 2027.01</p>
+      <h2 class="sec-title" id="med-title">화장품을 넘어 <span class="accent">피부과·미용의료기기·비만약</span>으로</h2>
+      <p class="sec-desc">K-뷰티 수출이 150억 달러를 눈앞에 두고, 사모펀드 자금은 화장품 매대에서 피부과 시술 제품과 미용의료기기로 옮겨가고 있습니다. 1월 11일 개막하는 JP모건 헬스케어 콘퍼런스에서는 차세대 비만약과 AI 신약이 최대 화두로 오릅니다.</p>
+    </div>
+    <div class="med-grid">
+      <article class="med-card"><div class="med-top"><span class="med-cat">K-뷰티 수출</span><span class="med-no">01</span></div><h3 class="med-title">[2026 유통 결산] 올해도 'K뷰티'…제조사·유통사 모두 웃었다</h3><p class="med-sum">2026년 1~11월 화장품 수출은 138억 9,500만 달러(전년 대비 +34.2%)로 지난해 연간 실적(114억 1,800만 달러)을 한 달 남기고 넘어섰고, 연간 150억 달러 돌파가 확실시됩니다. 미국 비중 21.1%, 영국 수출 +179.3%로 시장이 다변화됐습니다.</p><div class="med-angle"><b>원장님 관점</b>K-뷰티의 글로벌 확장은 국내 피부과·성형외과를 찾는 외국인 환자 유입과 같은 방향입니다. 홈케어·시술 후 관리(애프터케어) 제품 수요까지 함께 커지는 흐름입니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>2026년 1~11월 화장품 수출 138억 9,500만 달러(전년 동기 대비 +34.2%)</li><li>2025년 연간 수출액 114억 1,800만 달러를 이미 20% 이상 상회</li><li>9~11월 3개월 연속 월 14억 달러 이상 수출</li><li>1~3분기 대미 수출 23억 5,000만 달러(+40.6%), 전체 수출 비중 21.1%</li><li>1~3분기 영국 수출 4억 4,300만 달러(+179.3%) — 수출 대상국 상위 5위권 진입</li><li>중소기업 1~3분기 화장품 수출 76억 5,000만 달러(+26.4%)</li></ul></details><div class="med-foot"><span class="med-src">비즈워치 · 2026-12-30</span><a class="med-go" href="https://news.bizwatch.co.kr/article/consumer/2026/12/29/0017" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">미용의료기기·피부과 투자</span><span class="med-no">02</span></div><h3 class="med-title">"화장품 다음은 피부과"…돈 냄새 맡은 사모펀드들 몰려간다</h3><p class="med-sum">국내 사모펀드 UCK가 메디컬 에스테틱 기업 에이치투메디의 경영권 지분 51%를 약 350억 원에 인수했습니다. 10월 쎄라덤(지분 100%) 인수에 이은 볼트온으로, 화장품 브랜드에 쏠렸던 투자금이 피부과 시술용 필러·미용의료기기·병의원용 스킨케어로 옮겨가는 흐름입니다.</p><div class="med-angle"><b>원장님 관점</b>병·의원용 시술 제품은 거래처 신뢰와 반복 시술 수요가 진입장벽이라 사모펀드가 눈독을 들입니다. 장비·필러·필링제의 유통 주인이 바뀌면 도입 조건과 가격 협상력에도 영향이 생길 수 있습니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>UCK, 에이치투메디 경영권 지분 51%를 약 350억 원에 인수</li><li>에이치투메디는 필링 제품 '라라필' 운영사 — 50여 개국 진출, 해외 매출 비중 70%</li><li>2026년 10월 쎄라덤 지분 100% 인수(200억 원 중후반)에 이은 두 번째 거래</li><li>쎄라덤: 국내 병·의원 3,000여 곳 거래, 해외 매출 비중 50% 이상</li><li>MBK가 스킨이데아 인수, 케이스톤이 필러 제조사 제이원글로벌 경영권 인수 계약</li><li>베인캐피탈(클래시스·이루다), 한앤컴퍼니(루트로닉·사이노슈어) 등 미용의료기기 볼트온 투자 이어져</li></ul></details><div class="med-foot"><span class="med-src">이데일리 · 2026-12-26</span><a class="med-go" href="https://www.edaily.co.kr/news/read?newsid=01207046645682456" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">바이오·헬스케어 투자</span><span class="med-no">03</span></div><h3 class="med-title">K바이오, 새해 벽두 샌프란시스코행… JP모건서 '빅딜' 타진</h3><p class="med-sum">세계 최대 제약·바이오 투자 행사인 JP모건 헬스케어 콘퍼런스가 1월 11~14일(현지) 샌프란시스코에서 열립니다. 삼성바이오로직스·셀트리온이 12일 메인 무대에, 한미약품·SK바이오팜·롯데바이오로직스가 14일 공식 발표에 나서며, 차세대 비만약과 AI 신약이 최대 화두로 꼽힙니다.</p><div class="med-angle"><b>원장님 관점</b>미용·웰니스의 다음 축은 비만 치료입니다. 비만약 대중화 이후 리프팅·보톡스 수요가 새로 창출된다는 분석이 나오는 만큼, 1월 JP모건 발표 내용은 원내 비만·체형 관리 프로그램의 방향을 잡는 참고가 됩니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>제45회 JP모건 헬스케어 콘퍼런스: 2027.1.11.~14.(현지), 미국 샌프란시스코</li><li>공식 발표 5곳: 삼성바이오로직스·셀트리온(1.12. 메인 무대), 한미약품·SK바이오팜·롯데바이오로직스(1.14.)</li><li>삼성바이오로직스, 2026년 말 누적 수주액 223억 달러(약 30조 원)</li><li>셀트리온, 4중 작용 비만약 후보 'CT-G32(SCO-940)' 임상 1상을 1월 FDA에 신청 예정</li><li>세계 비만 치료제 시장: 2025년 74억 8,000만 달러 → 2034년 671억 6,000만 달러 전망(포춘 비즈니스 인사이트)</li></ul></details><div class="med-foot"><span class="med-src">조선비즈 · 2027-01-01</span><a class="med-go" href="https://biz.chosun.com/science-chosun/bio/2027/01/01/HDMF3FQHLRFW3DGGORGFKHA7FE/" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article>
+    </div>
+    <p class="sec-fine">기사 제목·수치는 보도 시점 기준이며 발행일은 한국시간입니다. 원문은 각 카드의 ‘원문 기사’에서 확인하실 수 있습니다.</p>
+  </div>
+</section>
+
+
+<!-- ================= CULTURE & ARTS ================= -->
+<section id="culture" aria-labelledby="culture-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">CULTURE &amp; ARTS · JANUARY 2027</p>
+      <h2 class="sec-title" id="culture-title">르네상스에서 AI까지, <span class="accent">새해의 첫 무대</span></h2>
+      <p class="sec-desc">새해 첫 달, 서울의 미술관과 공연장이 나란히 문을 엽니다. 20여 년 만에 새 단장한 한가람미술관의 르네상스, 덕수궁에 걸린 ‘파리의 이방인’, 서울시립미술관의 미디어아트 — 그리고 정명훈·정경화, 조수미, 브로드웨이 &lt;해밀턴&gt;까지. 바쁜 1월, 귀한 시간을 위한 여섯 자리를 골랐습니다.</p>
+    </div>
+    <p class="sub-label" lang="en">EXHIBITION · 미술 전시 3선</p>
+    <div class="culture-grid"><article class="cul-card"><div class="cul-top"><span class="cul-badge">미술 전시</span><span class="cul-genre">르네상스 회화</span><span class="cul-no">01</span></div><h3 class="cul-title">우피치미술관 특별전: 보티첼리, 르네상스의 서막을 열다</h3><div class="cul-meta"><span><b>장소</b>예술의전당 한가람미술관 제1·2전시실 (1층)</span><span><b>기간</b>2027. 1. 22.(금) ~ 5. 30.(일)</span><span><b>관람</b>화~일 10:00~19:00 (입장 마감 18:00) · 매주 월요일 휴관</span><span><b>요금</b>성인 25,000원 · 청소년 20,000원 · 어린이 16,000원 · 만 65세 이상 13,000원 · 얼리버드 16,000원(연령 무관 단일권) — 2027. 1. 21.까지 예매분, 1. 22.~3. 21. 관람분 한정</span></div><p class="cul-point">20여 년 만에 새 단장한 한가람미술관의 재개관전. 우피치가 들여온 르네상스 명작 50여 점의 중심에 보티첼리 대표작 10점이 있습니다.</p><p class="cul-jan">1월 관람 · 1월 22일 개막, 1월 31일까지 관람 가능. 매주 월요일 휴관(1월 25일 휴관).</p><details class="cul-more"><summary>전시 소개 보기</summary><p>이탈리아 피렌체 우피치미술관 소장품을 국내 처음 대규모로 선보이는 특별전입니다. 산드로 보티첼리의 대표작 10점을 포함해 르네상스 명작 50여 점을 통해 메디치가의 후원 아래 꽃핀 피렌체 르네상스의 예술적 성취와 당시의 정치·종교·사회·문화적 배경을 조명합니다. 2025년 10월부터 1~3층 전면 리모델링을 마치고 1월 22일 다시 문을 여는 한가람미술관의 재개관전이기도 합니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="https://www.sac.or.kr/site/main/show/show_view?SN=82980" target="_blank" rel="noopener">공식 페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.sac.or.kr/site/main/board/pressrelease/319536" target="_blank" rel="noopener">재개관 보도자료 <span aria-hidden="true">↗</span></a></div></article><article class="cul-card"><div class="cul-top"><span class="cul-badge">미술 전시</span><span class="cul-genre">한국 근현대미술</span><span class="cul-no">02</span></div><h3 class="cul-title">파리(巴里)의 이방인</h3><div class="cul-meta"><span><b>장소</b>국립현대미술관 덕수궁 1·2·3·4전시실</span><span><b>기간</b>2026. 12. 17. ~ 2027. 5. 9.</span><span><b>관람</b>화·목·금·일 10:00~18:00 / 수·토 10:00~21:00 (18:00~21:00 야간 개장 무료) · 매주 월요일·1월 1일 휴관</span><span><b>요금</b>2,000원 (덕수궁 입장료 1,000원 별도) · 수·토요일 18:00~21:00 무료 · 매월 마지막 수요일(문화가 있는 날) 무료 · 만 24세 이하·만 65세 이상·대학생 등 무료</span></div><p class="cul-point">낯선 파리에서 ‘나는 누구인가’를 묻던 한국 작가 60명의 백 년. 이응노·김창열·이우환의 청춘이 덕수궁에 걸려 있습니다.</p><p class="cul-jan">1월 관람 · 1월 1일과 매주 월요일 휴관. 1월 2일부터 정상 관람 가능. 수·토요일은 21:00까지 야간 개장.</p><details class="cul-more"><summary>전시 소개 보기</summary><p>한국전쟁 이후 파리를 ‘현대예술의 수도’로 여기고 건너간 도불(渡佛) 작가들의 세계를 조명하는 전시입니다. 한국 미술가 최초로 1925년 파리에 간 이종우를 시작으로 1950~70년대 활동한 한국 작가 60명, 알베르토 마넬리·조안 미첼·자오우키 등 외국 작가 23명의 작품 170여 점과 아카이브 100여 점을 선보입니다. 한불 수교 140주년을 맞아 기획되었습니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&amp;exhId=202601120002030" target="_blank" rel="noopener">공식 페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.mmca.go.kr/deoksugung/viewingInfo/information.do" target="_blank" rel="noopener">관람정보 <span aria-hidden="true">↗</span></a></div></article><article class="cul-card"><div class="cul-top"><span class="cul-badge">미술 전시</span><span class="cul-genre">미디어아트</span><span class="cul-no">03</span></div><h3 class="cul-title">린 허쉬만 리슨: 나의 [나]들</h3><div class="cul-meta"><span><b>장소</b>서울시립미술관 서소문본관 2·3층 전시실 및 3층 크리스탈 갤러리</span><span><b>기간</b>2026. 10. 21. ~ 2027. 2. 21.</span><span><b>관람</b>화~목 10:00~20:00 / 금 10:00~21:00 / 토·일·공휴일 10:00~18:00 (동절기) · 입장은 관람 종료 1시간 전까지</span><span><b>요금</b>무료 · 예약 없이 입장 가능 · 매일 오후 3시 도슨트</span></div><p class="cul-point">비디오·인터넷·AI의 역사를 1960년대부터 미리 살아온 작가. 기술이 ‘나’를 복제하고 확장하는 방식을 200여 점으로 마주하는, 무료 전시.</p><p class="cul-jan">1월 관람 · 1월 1일과 매주 월요일 휴관. 1월 내내 관람 가능하며 2월 21일 종료.</p><details class="cul-more"><summary>전시 소개 보기</summary><p>미국 원로 미디어아티스트이자 영화감독인 린 허쉬만 리슨(1941~)의 아시아 최초 미술관 개인전입니다. 드로잉·회화·사진·조각·미디어 설치·영상·영화 등 200여 점으로 60여 년의 작업 세계를 보여줍니다. ‘로나’, ‘딥 컨택트’, ‘에이전트 루비’ 등 인터랙티브 작품에는 처음으로 한국어 자막이 더해졌습니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1559068" target="_blank" rel="noopener">공식 페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://korean.visitseoul.net/exhibition/First-Person-Plural/KOPay5o6v" target="_blank" rel="noopener">Visit Seoul 소개 <span aria-hidden="true">↗</span></a></div></article></div>
+    <p class="sub-label" lang="en">STAGE · 공연 3선</p>
+    <div class="culture-grid"><article class="cul-card"><div class="cul-top"><span class="cul-badge is-perf">공연</span><span class="cul-genre">클래식 · 교향악</span><span class="cul-no">04</span></div><h3 class="cul-title">KBS교향악단 제834회 정기연주회</h3><div class="cul-meta"><span><b>장소</b>예술의전당 콘서트홀</span><span><b>일시</b>2027. 1. 15.(금) 19:30 (1회)</span><span><b>요금</b>R 150,000원 · S 120,000원 · A 80,000원 · B 50,000원 · C 10,000원 · 관람연령 초등학생 이상</span></div><p class="cul-point">정명훈과 정경화, 한 시대를 이끈 두 거장이 같은 무대에. 브루흐 협주곡 1번과 말러 교향곡 1번 &lt;거인&gt;으로 채우는 1월의 밤.</p><p class="cul-jan">1월 관람 · 1월 15일 금요일 저녁 7시 30분, 1회 공연.</p><details class="cul-more"><summary>출연 · 프로그램 보기</summary><ul><li><b>출연</b> 지휘 정명훈 · 바이올린 정경화 · KBS교향악단</li><li>베토벤 — 코리올란 서곡, Op. 62</li><li>브루흐 — 바이올린 협주곡 제1번 g단조, Op. 26</li><li>말러 — 교향곡 제1번 D장조 &lt;거인&gt;</li></ul><p>2027년은 베토벤이 세상을 떠난 지 200년이 되는 해입니다. KBS교향악단 제834회 정기연주회는 베토벤 &lt;코리올란 서곡&gt;으로 문을 열어, 정경화의 브루흐 바이올린 협주곡 제1번, 정명훈의 말러 교향곡 제1번 &lt;거인&gt;으로 이어집니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="http://kbssymphony.org/ko/concerts/concerts_view.php?number=29617" target="_blank" rel="noopener">공식 예매·안내 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="http://kbssymphony.org/eng/m/concerts/concerts_view.php?number=29635" target="_blank" rel="noopener">영문 공연 페이지 <span aria-hidden="true">↗</span></a></div></article><article class="cul-card"><div class="cul-top"><span class="cul-badge is-perf">공연</span><span class="cul-genre">클래식 · 성악(신년음악회)</span><span class="cul-no">05</span></div><h3 class="cul-title">조수미 &amp; 빈 요한 슈트라우스 오케스트라 &lt;신년음악회&gt;</h3><div class="cul-meta"><span><b>장소</b>롯데콘서트홀</span><span><b>일시</b>2027. 1. 18.(월) 19:30 (1회)</span><span><b>요금</b>R 220,000원 · S 160,000원 · A 120,000원 · B 90,000원 (시야방해석 별도) · 관람연령 초등학생 이상</span></div><p class="cul-point">조수미와 빈 요한 슈트라우스 오케스트라가 전하는 새해의 왈츠. &lt;박쥐&gt;와 &lt;유쾌한 미망인&gt;의 아리아로 롯데콘서트홀을 빈으로 바꿉니다.</p><p class="cul-jan">1월 관람 · 1월 18일 월요일 저녁 7시 30분, 1회 공연.</p><details class="cul-more"><summary>출연 · 프로그램 보기</summary><ul><li><b>출연</b> 소프라노 조수미 · 지휘 요하네스 빌트너 · 빈 요한 슈트라우스 오케스트라</li><li>요한 슈트라우스 2세 — 오페레타 &lt;집시 남작&gt; 서곡</li><li>요한 슈트라우스 2세 — 왈츠 &lt;빈 기질&gt;, 폴카 등</li><li>2부: 조수미 — 왈츠 &lt;레몬꽃이 피는 곳&gt;, &lt;박쥐&gt; 중 ‘나는 시골 처녀인 척해요’, &lt;유쾌한 미망인&gt; 중 ‘빌야의 노래’ 등</li></ul><p>롯데콘서트홀이 새 10년을 여는 2027 시즌의 첫 기획공연입니다. 요하네스 빌트너의 지휘로 슈트라우스 왕조의 왈츠와 폴카를 연주하고, 2부에는 소프라노 조수미가 왈츠 ‘레몬꽃이 피는 곳’, &lt;박쥐&gt;의 ‘나는 시골 처녀인 척해요’, &lt;유쾌한 미망인&gt;의 ‘빌야의 노래’ 등을 들려줍니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="https://www.lotteconcerthall.com/product/ko/performance/261252" target="_blank" rel="noopener">공식 예매·안내 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.yna.co.kr/view/AKR20261215081400005" target="_blank" rel="noopener">연합뉴스 보도 <span aria-hidden="true">↗</span></a></div></article><article class="cul-card"><div class="cul-top"><span class="cul-badge is-perf">공연</span><span class="cul-genre">뮤지컬</span><span class="cul-no">06</span></div><h3 class="cul-title">뮤지컬 &lt;해밀턴&gt; 내한공연 — 서울 (Musical HAMILTON)</h3><div class="cul-meta"><span><b>장소</b>세종문화회관 대극장</span><span><b>일시</b>2027. 1. 21.(목) ~ 3. 20.(토)</span><span><b>요금</b>VIP 220,000원 · R 180,000원 · S 140,000원 · A 100,000원 · B 70,000원 · 관람연령 중학생 이상 (2027년 기준 2014년 포함 이전 출생자)</span></div><p class="cul-point">브로드웨이 원작의 내한 무대. 랩과 재즈로 미국 건국의 서사를 풀어낸 시대의 뮤지컬을 세종문화회관 대극장에서.</p><p class="cul-jan">1월 관람 · 1월 21일 개막. 1월 21~31일 회차 운영, 월요일 공연 없음(1월 25일). 1월 29일(금) 14:30 마티네 추가, 1월 31일(일) 15:00 1회.</p><details class="cul-more"><summary>출연 · 프로그램 보기</summary><ul><li><b>출연</b> 브로드웨이 프로덕션 내한 캐스트</li></ul><p>미국 건국사상가 알렉산더 해밀턴의 삶을 랩과 재즈, R&amp;B로 풀어낸 브로드웨이 뮤지컬의 내한공연입니다. 2027년 1월 21일 세종문화회관 대극장에서 개막해 3월 20일까지 이어집니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79530" target="_blank" rel="noopener">공식 예매·안내 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://hamiltonmusical.clipservice.co.kr/" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a></div></article></div>
+    <p class="sec-fine">일정·요금·출연진은 주최 측 사정에 따라 변경될 수 있으니 방문·예매 전 각 기관 공식 페이지에서 최종 확인하시기 바랍니다. 정보 제공 목적의 큐레이션이며, 특정 단체·상품의 광고가 아닙니다.</p>
+  </div>
+</section>
+
+
+<!-- ================= PRIVATE DINING & STAY ================= -->
+<section id="dining" class="alt" aria-labelledby="dining-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">PRIVATE DINING &amp; STAY · 2027.01</p>
+      <h2 class="sec-title" id="dining-title">접대는 문을 닫은 방에서, <span class="accent">휴식은 바다를 앞둔 제주에서</span></h2>
+      <p class="sec-desc">청담의 프라이빗 룸 세 실을 갖춘 프렌치 파인다이닝과 전담 서버가 룸에서 고기를 구워 주는 한우 갈비 다이닝, 그리고 중문 해변 앞 5성급 호텔의 겨울 패키지를 골랐습니다. 세 곳 모두 2027년 1월 1일 공식 페이지에서 영업·운영 정보를 확인했습니다.</p>
+    </div>
+    <div class="dine-grid"><article class="dine-card"><header class="dine-head"><p class="dine-cat">프라이빗 파인다이닝 · 프렌치 · 서울 강남구 청담동</p><h3 class="dine-name">르루아</h3><p class="dine-en">Leroy</p></header><div class="dine-body"><dl class="dine-rows"><div class="dine-row"><dt>주소</dt><dd>서울특별시 강남구 도산대로57길 8, 1F (청담동 91)</dd></div><div class="dine-row"><dt>프라이빗 룸</dt><dd>2층 프라이빗 룸 3실(룸 I 6인 · 룸 II 8인 · 룸 III 8인) + 2층 라운지(8인). 1층 메인 다이닝 최대 16인. 룸 단독 또는 전관 대관 시 최대 46인.</dd></div><div class="dine-row"><dt>가격</dt><dd>디너 코스 220,000원 · 라 그랑 플래터 560,000원(4인 기준) · 콜키지 와인 50,000원/병, 위스키 100,000원/병</dd></div><div class="dine-row"><dt>영업시간</dt><dd>디너 18:00~02:00(라스트오더 23:00) · 점심 미운영 · 매주 일요일 정기 휴무</dd></div><div class="dine-row"><dt>예약</dt><dd>캐치테이블 · 네이버 예약 · 전화 010-4544-6078 (대관 문의 contact@leroy.wine)</dd></div></dl><p class="dine-point">한국 제철 식재료를 장작과 숯불로 다루는 프렌치 코스. 부르고뉴 그랑크뤼 중심의 와인 셀러(435종)로 와인스펙테이터 2026 'Best of Award of Excellence(2글라스)'를 받았습니다.</p><div class="dine-why"><b>원장님께 맞는 이유</b>6~8인 룸 3실과 전관 46인 대관이 가능해 원장님 소규모 만찬·임원 접대에 맞고, 룸 단독 대관으로 옆 테이블의 시선과 소음을 차단할 수 있습니다.</div><ul class="dine-notes"><li>주류 필수 업장 — 1인 1글라스 또는 테이블당 1병 이상 와인 주문(논알코올 와인 판매)</li><li>룸은 코스 또는 라 그랑 플래터로 운영</li><li>발렛 2시간 5,000원(이후 10분당 1,000원)</li><li>2027년 1월 1일(금)은 정기 휴무일(일요일)이 아니어서 정상 영업</li></ul><div class="dine-links"><a class="cul-btn" href="https://leroy.wine/" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn primary" href="https://app.catchtable.co.kr/ct/shop/leroy" target="_blank" rel="noopener">캐치테이블 예약 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://map.naver.com/p/entry/place/2146022697" target="_blank" rel="noopener">네이버 지도 <span aria-hidden="true">↗</span></a></div></div></article><article class="dine-card"><header class="dine-head"><p class="dine-cat">한우 1++ 숙성 갈비 다이닝 · 서울 강남구 청담동(압구정로데오역 4번 출구 도보 6분)</p><h3 class="dine-name">설야갈비 청담</h3><p class="dine-en">Seolya Galbi Cheongdam</p></header><div class="dine-body"><dl class="dine-rows"><div class="dine-row"><dt>주소</dt><dd>서울특별시 강남구 선릉로152길 18, 1~2층</dd></div><div class="dine-row"><dt>프라이빗 룸</dt><dd>프라이빗 룸 3실 — 4인실 1실 · 6인실 2실(매장 총 88석)</dd></div><div class="dine-row"><dt>가격</dt><dd>저녁 1인 90,000~150,000원 · 룸차지: 4인실 3인 이상 무료(2인 40,000원·400,000원 이상 결제 시 면제), 6인실 4~6인 무료(2~3인 40,000원·500,000원 이상 결제 시 면제)</dd></div><div class="dine-row"><dt>영업시간</dt><dd>저녁 17:30~22:00(라스트오더 21:00) · 점심 임시 중단 · 연중무휴</dd></div><div class="dine-row"><dt>예약</dt><dd>캐치테이블 온라인 예약(2~6인) · 7인 이상 전화 02-6941-1179</dd></div></dl><p class="dine-point">세 번 숙성한 한우 1++ 갈비를 전담 서버가 룸 안 테이블 화로에서 처음부터 끝까지 직접 구워 주는 갈비 다이닝. 설야 양념갈비·특상 생갈비 100g 59,000원.</p><div class="dine-why"><b>원장님께 맞는 이유</b>룸 문을 닫으면 옆 자리 소리가 들리지 않고 서버가 굽기와 커팅을 맡아 호스트가 대화에 집중할 수 있어 거래처 접대·상견례 자리에 알맞습니다.</div><ul class="dine-notes"><li>와인 콜키지 1병 무료(2병째부터 30,000원), 위스키 50,000원/병</li><li>발렛 주차 운영 · 실내 전 구역 금연</li><li>금·토요일 저녁은 2~3주 전 예약 권장</li><li>2025년 12월 오픈 · 2027년 1월 1일(금) 정상 영업</li></ul><div class="dine-links"><a class="cul-btn" href="https://www.seolya.com/ko" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.seolya.com/ko/private-dining" target="_blank" rel="noopener">프라이빗 룸 안내 <span aria-hidden="true">↗</span></a><a class="cul-btn primary" href="https://www.catchtable.net/shop/seolyagalbi" target="_blank" rel="noopener">캐치테이블 예약 <span aria-hidden="true">↗</span></a></div></div></article></div>
+    <article class="stay-card"><header class="stay-head"><p class="dine-cat">5성급 호텔 · 제주 중문관광단지 · 제주특별자치도 서귀포시 중문관광로72번길 100</p><h3 class="dine-name">파르나스 호텔 제주</h3><p class="dine-en">Parnas Hotel Jeju</p></header><div class="stay-body"><div class="stay-rows"><div class="dine-row"><dt>주소</dt><dd>제주특별자치도 서귀포시 중문관광로72번길 100</dd></div><div class="dine-row"><dt>문의</dt><dd>객실 예약·문의 064-801-5555 · parnashoteljeju@parnas.co.kr</dd></div></div><p class="stay-point">제주 바다를 마주한 야외 인피니티 풀과 실내 수영장 '에스추어리', 프리미엄 웰니스 시설 '본에스티스 스파'를 갖춘 5성급 호텔. 겨울 1월 주말 호캉스에 어울리는 오션뷰 객실과 스파·가족 패키지가 운영 중입니다.</p><p class="sub-label" lang="en">WINTER OFFERS · 겨울 패키지</p><div class="offer-grid"><div class="offer"><p class="offer-name">Family Delight in Jeju</p><p class="offer-period">예약·투숙 2026.11.23.~2027.02.14.</p><p class="offer-price">1박당 KRW 338,800~</p><p class="offer-inc">객실 1박 + 파더스가든 체험 2인(감귤 수확 1인당 1.5kg·동물 먹이주기) + 폰드메르 감귤 착즙주스 2잔 + 미니바 1일 1회 + 에스추어리 실내·인피니티 풀</p><a class="offer-go" href="https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=231487" target="_blank" rel="noopener">패키지 자세히 보기 <span aria-hidden="true">↗</span></a></div><div class="offer"><p class="offer-name">Parnas Spa Sanctuary</p><p class="offer-period">예약 2026.02.12.~2027.12.31. · 투숙 2026.03.01.~2027.12.31.</p><p class="offer-price">요금은 예약 시점·객실에 따라 변동</p><p class="offer-inc">객실 2박 + 본에스티스 테라피 60분 2인(투숙당 1회) + 셀룰러 라인 기프트(16만 원 상당)</p><a class="offer-go" href="https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=196929" target="_blank" rel="noopener">패키지 자세히 보기 <span aria-hidden="true">↗</span></a></div></div><div class="stay-fac"><span>에스추어리 풀 — 야외 인피니티 풀 09:00~22:00, 실내 수영장 07:00~22:00</span><span>본에스티스 스파 — WEST동 3층, 오션뷰 커플 스위트룸 운영</span><span>올데이 다이닝 '콘페티' · 폰드메르 라운지</span></div><ul class="dine-notes"><li>2027년 1월 1일 확인 시 그룹 멤버십·예약 시스템 점검 안내가 게시되어 있어, 공식 예약실(064-801-5555)로 문의하는 편이 빠릅니다</li><li>요금·패키지 구성은 투숙일과 잔여 객실에 따라 달라지므로 예약 전 공식 페이지에서 최종 확인</li></ul><div class="dine-why"><b>원장님께 맞는 이유</b>서울에서 비행기로 1시간 남짓, 중문 해변 앞 오션뷰 객실과 사계절 온수 인피니티 풀·스파를 한 자리에서 누릴 수 있어 1월 주말 휴식형 호캉스에 맞습니다.</div><div class="dine-links"><a class="cul-btn primary" href="https://www.parnashoteljeju.com/ko/main.do" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.gqkorea.co.kr/2026/12/30/%ec%83%88%ed%95%b4%eb%a7%9e%ec%9d%b4-%ea%b2%a8%ec%9a%b8-%ec%97%ac%ed%96%89-%eb%b0%94%eb%8b%a4%ea%b0%80-%eb%b3%b4%ec%9d%b4%eb%8a%94-5%ec%84%b1%ea%b8%89-%ec%9b%b0%eb%8b%88%ec%8a%a4-%ed%98%b8%ed%85%94-5/" target="_blank" rel="noopener">소개 보도 <span aria-hidden="true">↗</span></a></div></div></article>
+    <p class="sec-fine">요금·운영시간·패키지 구성은 예약 시점과 현장 상황에 따라 달라질 수 있습니다. 방문·예약 전 각 공식 페이지나 예약실에서 최종 확인하세요.</p>
+  </div>
+</section>
+
+
+<!-- ================= GOLF & LEISURE ================= -->
+<section id="golf" aria-labelledby="golf-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">GOLF &amp; LEISURE · JANUARY 2027</p>
+      <h2 class="sec-title" id="golf-title">전국 골프장 <span class="accent">부킹 허브</span>, 18곳을 한 화면에</h2>
+      <p class="sec-desc">모든 URL은 2027-01-01(한국시간) 직접 접속해 응답을 확인한 공식 주소만 수록했습니다. 일부 골프장은 회원가입·로그인 후 예약할 수 있으며, 그린피·잔여 티타임·예약 오픈 일정은 수시로 바뀌므로 예약 전 각 공식 페이지에서 확인하세요.</p>
+    </div>
+    <div class="golf-filter" role="group" aria-label="골프장 권역 필터"><button type="button" class="gf-btn is-active" data-filter="all" aria-pressed="true">전체<span class="cnt">18</span></button><button type="button" class="gf-btn" data-filter="통합 부킹" aria-pressed="false">통합 부킹<span class="cnt">6</span></button><button type="button" class="gf-btn" data-filter="수도권" aria-pressed="false">수도권<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="강원" aria-pressed="false">강원<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="충청" aria-pressed="false">충청<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="경상" aria-pressed="false">경상<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="전라" aria-pressed="false">전라<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="제주" aria-pressed="false">제주<span class="cnt">2</span></button></div>
+    <div class="golf-grid"><a class="golf-card" href="https://www.kakao.golf/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">카카오골프예약</h3><p class="golf-desc">카카오VX가 운영하는 전국 골프장 티타임 예약 플랫폼, 카카오 계정으로 검색·예약·조인까지.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">kakao.golf</span></div></a><a class="golf-card" href="https://www.teescanner.com/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">골프존 티스캐너</h3><p class="golf-desc">골프존카운티가 운영하는 전국 370여 개 골프장 예약 플랫폼, 티타임 매칭·특가 알림·1/N 분할결제.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">teescanner.com</span></div></a><a class="golf-card" href="https://www.xgolf.com/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">XGOLF (엑스골프)</h3><p class="golf-desc">2003년부터 이어온 전국 360여 개 골프장 실시간 부킹, 당일 예약·조인·골프투어까지.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">xgolf.com</span></div></a><a class="golf-card" href="https://www.smartscore.global/kr/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">스마트스코어</h3><p class="golf-desc">스코어 기록과 골프장 예약을 한곳에서, 전국 골프장 티타임 검색과 조인·투어.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">smartscore.global</span></div></a><a class="golf-card" href="https://www.golfzoncounty.com/reserve/main" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">골프존카운티</h3><p class="golf-desc">골프존카운티 직영 골프장(이글몬트·진천·무주 등) 공식 예약, 매주 월요일 오전 9시 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">golfzoncounty.com</span></div></a><a class="golf-card" href="https://www.golfpang.com/web/index.do" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">골팡</h3><p class="golf-desc">수도권 중심 할인부킹·조인 플랫폼, 1박 2일 패키지와 해외 골프투어까지.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">golfpang.com</span></div></a><a class="golf-card" href="https://www.onetheclub.com/reservation/golf" target="_blank" rel="noopener" data-cat="수도권"><div class="golf-top"><span class="golf-region">수도권</span></div><h3 class="golf-name">클럽72CC (인천 영종도)</h3><p class="golf-desc">수도권 최대 규모 대중제 골프장, 바다코스 선착순·하늘코스 추첨으로 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">onetheclub.com</span></div></a><a class="golf-card" href="https://golf.pineresort.com/Reservation/Reservation.aspx" target="_blank" rel="noopener" data-cat="수도권"><div class="golf-top"><span class="golf-region">수도권</span></div><h3 class="golf-name">양지파인CC (경기 용인)</h3><p class="golf-desc">용인 처인구 27홀(서·남·동 코스), 공식 홈페이지 실시간 예약 시 예약자 본인 1만원 할인.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">golf.pineresort.com</span></div></a><a class="golf-card" href="https://www.sunvalley.co.kr/reservation/golf" target="_blank" rel="noopener" data-cat="강원"><div class="golf-top"><span class="golf-region">강원</span></div><h3 class="golf-name">설악썬밸리CC (강원 고성)</h3><p class="golf-desc">설악산과 동해를 품은 27홀, 2주 전 월요일 오전 9시부터 인터넷 실시간 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">sunvalley.co.kr</span></div></a><a class="golf-card" href="https://reservation.oakvalley.co.kr/frontoffice/p_entrance.jsp" target="_blank" rel="noopener" data-cat="강원"><div class="golf-top"><span class="golf-region">강원</span></div><h3 class="golf-name">오크밸리 (강원 원주)</h3><p class="golf-desc">오크밸리·오크힐스·성문안·월송리 4개 코스 총 90홀, 통합 온라인 예약 시스템 운영.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">reservation.oakvalley.co.kr</span></div></a><a class="golf-card" href="https://www.sollago.co.kr/GolfRes/onepage/real_reservation.asp" target="_blank" rel="noopener" data-cat="충청"><div class="golf-top"><span class="golf-region">충청</span></div><h3 class="golf-name">솔라고CC (충남 태안)</h3><p class="golf-desc">충남 태안 기업도시의 리조트형 골프장, 매주 4주 전 같은 요일 오전 1시 예약 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">sollago.co.kr</span></div></a><a class="golf-card" href="https://bsbf.belleforetresort.com/content/golf_blackstone" target="_blank" rel="noopener" data-cat="충청"><div class="golf-top"><span class="golf-region">충청</span></div><h3 class="golf-name">블랙스톤 벨포레 CC (충북 증평)</h3><p class="golf-desc">충북 증평 벨포레 리조트 안 18홀(레이크·마운틴 코스), 리조트 공식 사이트에서 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">bsbf.belleforetresort.com</span></div></a><a class="golf-card" href="https://www.gayacc.com/reservation" target="_blank" rel="noopener" data-cat="경상"><div class="golf-top"><span class="golf-region">경상</span></div><h3 class="golf-name">가야CC (경남 김해)</h3><p class="golf-desc">KLPGA 대회가 열린 신어·낙동 코스를 포함한 골프장, 공식 홈페이지에서 잔여 티타임 실시간 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">gayacc.com</span></div></a><a class="golf-card" href="https://www.mauna.co.kr/field/main" target="_blank" rel="noopener" data-cat="경상"><div class="golf-top"><span class="golf-region">경상</span></div><h3 class="golf-name">마우나오션CC (경북 경주)</h3><p class="golf-desc">경주 동해 바다를 바라보는 코스, 회원·온라인 회원·비회원 모두 온라인 예약 가능.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">mauna.co.kr</span></div></a><a class="golf-card" href="https://www.theoceanresort.co.kr/country" target="_blank" rel="noopener" data-cat="전라"><div class="golf-top"><span class="golf-region">전라</span></div><h3 class="golf-name">디오션CC (전남 여수)</h3><p class="golf-desc">전 홀에서 바다를 조망하는 여수 리조트형 골프장, 18·36홀 골프패키지 운영.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">theoceanresort.co.kr</span></div></a><a class="golf-card" href="https://www.gochangcc.co.kr/" target="_blank" rel="noopener" data-cat="전라"><div class="golf-top"><span class="golf-region">전라</span></div><h3 class="golf-name">고창CC (전북 고창)</h3><p class="golf-desc">전북 고창 서해안권 골프장, 매월 1일 오전 9시 다음 달 티타임 선착순 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">gochangcc.co.kr</span></div></a><a class="golf-card" href="https://www.raon.co.kr/html/reservation/reservation01.asp" target="_blank" rel="noopener" data-cat="제주"><div class="golf-top"><span class="golf-region">제주</span></div><h3 class="golf-name">라온골프클럽 (제주시 한경면)</h3><p class="golf-desc">제주시 한경면 골프장, 매달 첫 번째 평일 2개월 전 티타임 선착순 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">raon.co.kr</span></div></a><a class="golf-card" href="https://www.haevichi.com/ccjeju/ko/" target="_blank" rel="noopener" data-cat="제주"><div class="golf-top"><span class="golf-region">제주</span></div><h3 class="golf-name">해비치 컨트리클럽 제주 (서귀포 남원)</h3><p class="golf-desc">서귀포 남원 해비치 리조트의 골프장, 공식 홈페이지에서 캐디·셀프·드라이빙 캐디를 골라 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">haevichi.com</span></div></a></div>
+    <p class="sec-fine">그린피·잔여 티타임·예약 오픈 일정은 수시로 바뀌므로 예약 전 각 공식 페이지에서 확인하세요. 일부 골프장은 회원가입·로그인 후 예약할 수 있습니다.</p>
+  </div>
+</section>
+
+
 <!-- ================= WEB VIEWER ================= -->
 <section id="viewer">
   <div class="wrap">
@@ -942,9 +1487,10 @@
     <p class="foot-sig">DSK PARTNERS · KIMDONG SUB, Director</p>
     <p class="foot-org">MONTHLY LETTER ARCHIVE</p>
     <div class="foot-rule"></div>
-    <p class="foot-notice">※ 정보 제공 목적 · 투자 권유 아님</p>
+    <p class="foot-notice">※ 정보 제공 목적 · 투자 권유 아님 · 일정/가격/예약 조건은 변동될 수 있습니다.</p>
     <p class="foot-fine">본 레터의 수치는 공개된 발표·보도 자료를 기준일 시점에 정리한 것이며, 전망치는 확정치가 아닙니다.<br>투자 판단과 그 결과는 각자의 책임입니다.</p>
     <div class="foot-links">
+      <button type="button" class="foot-install" data-install-tip>홈 화면에 앱으로 추가</button>
       <a href="2027-01/dsk_letter_2027_01.pdf" download="dsk_letter_2027_01.pdf">PDF 다운로드</a>
       <a href="2027-01/dsk_letter_2027_01_card.png" data-lightbox data-caption="카톡 요약 카드 · 1080×2175 큰 글씨판">카톡 요약 카드</a>
       <a href="https://github.com/DSKPARTNERS/monthly-brief" target="_blank" rel="noopener">GitHub 저장소</a>
@@ -1000,5 +1546,119 @@
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
 })();
 </script>
+
+<!-- ================= INSTALL TIP MODAL ================= -->
+<div class="tip-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <div class="tip-card">
+    <button type="button" class="tip-close" id="installClose" aria-label="닫기">×</button>
+    <img class="tip-icon" src="./assets/apple-touch-icon.png" width="58" height="58" alt="">
+    <h2 class="tip-title" id="installTitle">DSK PARTNERS를<br>홈 화면 앱으로</h2>
+    <p class="tip-lead">아이콘 한 번으로 매달 새 호를 바로 열 수 있습니다.</p>
+    <div class="tip-step"><span class="tip-os">iPhone · Safari</span><p>하단 <b>공유(↑)</b> 버튼 → <b>홈 화면에 추가</b> → <b>추가</b></p></div>
+    <div class="tip-step"><span class="tip-os">Galaxy · Chrome</span><p>오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b> → <b>추가</b></p></div>
+    <p class="tip-fine">이미 앱으로 보고 계시면 이 안내는 닫으셔도 됩니다.</p>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  /* 1) Sticky mini TOC — show after hero, highlight the section in view */
+  var toc = document.getElementById('miniToc');
+  if(toc){
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a.toc-link'));
+    var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+    var secs = ids.map(function(id){ return document.getElementById(id); });
+    var track = toc.querySelector('.mini-toc-track');
+    var ticking = false;
+    var lastCur = null;
+    function updateToc(){
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      toc.classList.toggle('is-visible', y > 460);
+      var cur = null;
+      for(var i = 0; i < secs.length; i++){
+        var el = secs[i];
+        if(!el) continue;
+        var top = el.getBoundingClientRect().top + y - 110;
+        if(top <= y) cur = ids[i];
+      }
+      if(cur !== lastCur){
+        lastCur = cur;
+        links.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur); });
+        if(cur && track){
+          var act = toc.querySelector('a.toc-link.is-active');
+          if(act){
+            var target = act.offsetLeft - 60;
+            if(target < track.scrollLeft || act.offsetLeft + act.offsetWidth > track.scrollLeft + track.clientWidth - 24){
+              if(track.scrollTo){ track.scrollTo({left: Math.max(0, target), behavior: 'smooth'}); }
+            }
+          }
+        }
+      }
+    }
+    function onTocScroll(){ if(!ticking){ ticking = true; window.requestAnimationFrame(updateToc); } }
+    window.addEventListener('scroll', onTocScroll, {passive:true});
+    window.addEventListener('resize', onTocScroll);
+    updateToc();
+  }
+
+  /* 2) Golf booking hub — region filter */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.gf-btn'));
+  var golfCards = Array.prototype.slice.call(document.querySelectorAll('.golf-card'));
+  if(filterBtns.length && golfCards.length){
+    filterBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var f = btn.getAttribute('data-filter');
+        filterBtns.forEach(function(b){
+          var on = (b === btn);
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        golfCards.forEach(function(card){
+          var show = (f === 'all' || card.getAttribute('data-cat') === f);
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  }
+
+  /* 3) Home-screen install tip modal */
+  var modal = document.getElementById('installModal');
+  var installClose = document.getElementById('installClose');
+  var lastFocus = null;
+  function openInstall(){
+    if(!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if(installClose) installClose.focus();
+  }
+  function closeInstall(){
+    if(!modal) return;
+    modal.classList.remove('open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-install-tip]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); openInstall(); });
+  });
+  if(installClose) installClose.addEventListener('click', closeInstall);
+  if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) closeInstall(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal && modal.classList.contains('open')) closeInstall();
+  });
+
+  /* 4) PWA service worker */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
