@@ -26,6 +26,9 @@
 | 구분 | 바로가기 |
 |---|---|
 | 🌐 웹 뷰어 (스크롤로 4페이지 바로 읽기) | [index.html](index.html) · <https://dskpartners.github.io/monthly-brief/> |
+| 📰 KEY HEADLINES (핵심 뉴스 카드 8 · 원문 기사 바로가기) | <https://dskpartners.github.io/monthly-brief/#headlines> |
+| 📊 2026 AT A GLANCE (한·미 금리 경로 · 자산 등락률 인라인 SVG 차트 2) | <https://dskpartners.github.io/monthly-brief/#glance> |
+| 🎨 에디토리얼 일러스트 3종 (히어로 · 금리 · 글로벌 마켓) | [`2027-01/assets/hero-visual.png`](2027-01/assets/hero-visual.png) · [`visual-us-rates.png`](2027-01/assets/visual-us-rates.png) · [`visual-global-markets.png`](2027-01/assets/visual-global-markets.png) |
 | 📄 PDF 다운로드 (A4 4페이지·큰 글씨판·차트 4개·원문 링크 18개) | [`2027-01/dsk_letter_2027_01.pdf`](2027-01/dsk_letter_2027_01.pdf) |
 | 💬 카톡 요약 카드 (1080×2175 큰 글씨판) | [`2027-01/dsk_letter_2027_01_card.png`](2027-01/dsk_letter_2027_01_card.png) |
 | 🖼 웹 뷰어 이미지 (4페이지) | [1p](2027-01/page1.png) · [2p](2027-01/page2.png) · [3p](2027-01/page3.png) · [4p](2027-01/page4.png) |
@@ -45,12 +48,16 @@
 
 ```
 monthly-brief/
-├── index.html                     # GitHub Pages 메인 랜딩 + 웹 뷰어
+├── index.html                     # GitHub Pages 메인 랜딩 + 핵심 뉴스 카드 · 한눈에 차트 · 웹 뷰어
 ├── README.md                      # 이 문서 (아카이브 안내)
 └── 2027-01/                       # 2027년 1월호 (Vol. 01)
     ├── dsk_letter_2027_01.pdf     # A4 4페이지 큰 글씨판 PDF
     ├── dsk_letter_2027_01_card.png# 카톡 요약 카드 (1080×2175)
     ├── page1.png ~ page4.png      # 웹 뷰어용 페이지 이미지
+    ├── assets/                    # 웹 전용 에디토리얼 일러스트 3종 (텍스트·로고 없음)
+    │   ├── hero-visual.png        #   히어로 우측 아트워크 (1344×756)
+    │   ├── visual-us-rates.png    #   KEY HEADLINES 배너 (1493×640)
+    │   └── visual-global-markets.png # 2026 AT A GLANCE 섹션 (1344×756)
     └── README.md                  # 1월호 요약 · 출처 · 검증 메모
 ```
 

@@ -1,0 +1,451 @@
+{
+  "schema": "dsk-monthly-brief-culture-arts/1.0",
+  "section": "CULTURE & ARTS",
+  "edition": "2027-01",
+  "issued_for": "DSK MONTHLY BRIEF 2027년 1월호",
+  "title": "2027년 1월, 서울에서 만나는 전시·공연 6선",
+  "subtitle": "르네상스에서 AI까지, 그리고 새해의 첫 음악",
+  "as_of": "2027-01-01",
+  "timezone": "Asia/Seoul",
+  "window": {
+    "start": "2027-01-01",
+    "end": "2027-01-31"
+  },
+  "criteria": {
+    "region": "서울·수도권",
+    "counts": {
+      "exhibition": 3,
+      "performance": 3
+    },
+    "rule": "2027년 1월 1일~31일 사이에 실제로 관람 가능하거나 1월에 개막하는 프로그램만 수록. 제목·기간·장소·공식 링크는 기관 공식 페이지에서 확인."
+  },
+  "editorial": {
+    "kicker": "CULTURE & ARTS · JANUARY 2027",
+    "heading": "르네상스에서 AI까지, 새해의 첫 무대",
+    "lead": "새해 첫 달, 서울의 미술관과 공연장이 나란히 문을 엽니다. 20여 년 만에 새 단장한 한가람미술관의 르네상스, 덕수궁에 걸린 ‘파리의 이방인’, 서울시립미술관의 미디어아트 — 그리고 정명훈·정경화, 조수미, 브로드웨이 <해밀턴>까지. 바쁜 1월, 귀한 시간을 위한 여섯 자리를 골랐습니다.",
+    "thread": "미술은 르네상스 회화 → 20세기 파리의 한국 근현대미술 → 21세기 AI·미디어아트로, 공연은 교향악 → 신년 왈츠 → 브로드웨이 뮤지컬로 이어집니다."
+  },
+  "items": [
+    {
+      "rank": 1,
+      "id": "exhibition-01-botticelli",
+      "category": "exhibition",
+      "category_ko": "미술 전시",
+      "genre": "르네상스 회화",
+      "title": "우피치미술관 특별전: 보티첼리, 르네상스의 서막을 열다",
+      "title_en": "UFFIZI Galleries: Botticelli & Renaissance",
+      "venue": "예술의전당 한가람미술관 제1·2전시실 (1층)",
+      "venue_name": "예술의전당 한가람미술관",
+      "city": "서울",
+      "district": "서초구",
+      "address": "서울특별시 서초구 남부순환로 2406",
+      "start_date": "2027-01-22",
+      "end_date": "2027-05-30",
+      "period_ko": "2027. 1. 22.(금) ~ 5. 30.(일)",
+      "january_2027": {
+        "available": true,
+        "status": "개막 (2027-01-22)",
+        "first_date": "2027-01-22",
+        "last_date": "2027-01-31",
+        "closed_dates": ["2027-01-25"],
+        "note": "1월 22일 개막, 1월 31일까지 관람 가능. 매주 월요일 휴관(1월 25일 휴관)."
+      },
+      "hours": "화~일 10:00~19:00 (입장 마감 18:00) · 매주 월요일 휴관",
+      "admission": "성인 25,000원 · 청소년 20,000원 · 어린이 16,000원 · 만 65세 이상 13,000원",
+      "admission_note": "얼리버드 16,000원(연령 무관 단일권) — 2027. 1. 21.까지 예매분, 1. 22.~3. 21. 관람분 한정",
+      "booking": "예술의전당 홈페이지 · NOL 티켓 · 티켓링크 · 카카오톡 예약하기 등",
+      "point": "20여 년 만에 새 단장한 한가람미술관의 재개관전. 우피치가 들여온 르네상스 명작 50여 점의 중심에 보티첼리 대표작 10점이 있습니다.",
+      "description": "이탈리아 피렌체 우피치미술관 소장품을 국내 처음 대규모로 선보이는 특별전입니다. 산드로 보티첼리의 대표작 10점을 포함해 르네상스 명작 50여 점을 통해 메디치가의 후원 아래 꽃핀 피렌체 르네상스의 예술적 성취와 당시의 정치·종교·사회·문화적 배경을 조명합니다. 2025년 10월부터 1~3층 전면 리모델링을 마치고 1월 22일 다시 문을 여는 한가람미술관의 재개관전이기도 합니다.",
+      "keywords": ["보티첼리", "우피치미술관", "르네상스", "한가람미술관 재개관", "예술의전당"],
+      "official_url": "https://www.sac.or.kr/site/main/show/show_view?SN=82980",
+      "additional_urls": [
+        {
+          "label": "예술의전당 보도자료 — 한가람미술관, 새 단장을 마치고 2027년 1월 재개관",
+          "url": "https://www.sac.or.kr/site/main/board/pressrelease/319536"
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "official_domain": "sac.or.kr",
+        "official_page_loaded": true,
+        "confirmed_on_official": ["제목", "기간(2027-01-22~2027-05-30)", "장소(한가람미술관 1층·제1·2전시실)", "관람시간·휴관일(미술관 안내)", "주최·전시 구성(보도자료)"],
+        "confirmed_on_secondary": ["요금", "얼리버드 마감일"],
+        "secondary_sources": [
+          "NOL World 상품 페이지(얼리버드 16,000원)",
+          "카카오톡 예약하기 상품 페이지(정상가 25,000원·얼리버드 16,000원)",
+          "티켓 예매처 안내(관람시간 10:00~19:00, 입장 마감 18:00)"
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "id": "exhibition-02-strangers-in-paris",
+      "category": "exhibition",
+      "category_ko": "미술 전시",
+      "genre": "한국 근현대미술",
+      "title": "파리(巴里)의 이방인",
+      "title_en": "Strangers in Paris",
+      "venue": "국립현대미술관 덕수궁 1·2·3·4전시실",
+      "venue_name": "국립현대미술관 덕수궁",
+      "city": "서울",
+      "district": "중구",
+      "address": "서울특별시 중구 세종대로 99 (덕수궁 내)",
+      "start_date": "2026-12-17",
+      "end_date": "2027-05-09",
+      "period_ko": "2026. 12. 17. ~ 2027. 5. 9.",
+      "january_2027": {
+        "available": true,
+        "status": "전시 중 (2026-12-17 개막)",
+        "first_date": "2027-01-02",
+        "last_date": "2027-01-31",
+        "closed_dates": ["2027-01-01", "2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
+        "note": "1월 1일과 매주 월요일 휴관. 1월 2일부터 정상 관람 가능. 수·토요일은 21:00까지 야간 개장."
+      },
+      "hours": "화·목·금·일 10:00~18:00 / 수·토 10:00~21:00 (18:00~21:00 야간 개장 무료) · 매주 월요일·1월 1일 휴관",
+      "admission": "2,000원 (덕수궁 입장료 1,000원 별도) · 수·토요일 18:00~21:00 무료",
+      "admission_note": "매월 마지막 수요일(문화가 있는 날) 무료 · 만 24세 이하·만 65세 이상·대학생 등 무료",
+      "booking": "국립현대미술관 홈페이지 · 현장 발권",
+      "point": "낯선 파리에서 ‘나는 누구인가’를 묻던 한국 작가 60명의 백 년. 이응노·김창열·이우환의 청춘이 덕수궁에 걸려 있습니다.",
+      "description": "한국전쟁 이후 파리를 ‘현대예술의 수도’로 여기고 건너간 도불(渡佛) 작가들의 세계를 조명하는 전시입니다. 한국 미술가 최초로 1925년 파리에 간 이종우를 시작으로 1950~70년대 활동한 한국 작가 60명, 알베르토 마넬리·조안 미첼·자오우키 등 외국 작가 23명의 작품 170여 점과 아카이브 100여 점을 선보입니다. 한불 수교 140주년을 맞아 기획되었습니다.",
+      "keywords": ["파리의 이방인", "국립현대미술관 덕수궁", "도불 작가", "한불 수교 140주년", "이응노", "김창열", "이우환"],
+      "official_url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202601120002030",
+      "additional_urls": [
+        {
+          "label": "국립현대미술관 덕수궁 관람정보(관람시간·요금·휴관일)",
+          "url": "https://www.mmca.go.kr/deoksugung/viewingInfo/information.do"
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "official_domain": "mmca.go.kr",
+        "official_page_loaded": true,
+        "confirmed_on_official": ["제목", "기간(2026-12-17~2027-05-09)", "장소(덕수궁 1·2·3·4전시실)", "관람료(2,000원, 덕수궁 입장료 1,000원 별도)", "작가 60+23명·작품 170여 점·아카이브 100여 점", "관람시간·휴관일(덕수궁 관람정보)"],
+        "confirmed_on_secondary": ["수·토요일 야간 무료 운영 안내(공식 관람정보와 일치)"],
+        "secondary_sources": []
+      }
+    },
+    {
+      "rank": 3,
+      "id": "exhibition-03-lynn-hershman-leeson",
+      "category": "exhibition",
+      "category_ko": "미술 전시",
+      "genre": "미디어아트",
+      "title": "린 허쉬만 리슨: 나의 [나]들",
+      "title_en": "Lynn Hershman Leeson: First Person Plural",
+      "venue": "서울시립미술관 서소문본관 2·3층 전시실 및 3층 크리스탈 갤러리",
+      "venue_name": "서울시립미술관 서소문본관",
+      "city": "서울",
+      "district": "중구",
+      "address": "서울특별시 중구 덕수궁길 61",
+      "start_date": "2026-10-21",
+      "end_date": "2027-02-21",
+      "period_ko": "2026. 10. 21. ~ 2027. 2. 21.",
+      "january_2027": {
+        "available": true,
+        "status": "전시 중 (2027-02-21 종료)",
+        "first_date": "2027-01-02",
+        "last_date": "2027-01-31",
+        "closed_dates": ["2027-01-01", "2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
+        "note": "1월 1일과 매주 월요일 휴관. 1월 내내 관람 가능하며 2월 21일 종료."
+      },
+      "hours": "화~목 10:00~20:00 / 금 10:00~21:00 / 토·일·공휴일 10:00~18:00 (동절기) · 입장은 관람 종료 1시간 전까지",
+      "admission": "무료",
+      "admission_note": "예약 없이 입장 가능 · 매일 오후 3시 도슨트",
+      "booking": "예약 없이 무료 관람",
+      "point": "비디오·인터넷·AI의 역사를 1960년대부터 미리 살아온 작가. 기술이 ‘나’를 복제하고 확장하는 방식을 200여 점으로 마주하는, 무료 전시.",
+      "description": "미국 원로 미디어아티스트이자 영화감독인 린 허쉬만 리슨(1941~)의 아시아 최초 미술관 개인전입니다. 드로잉·회화·사진·조각·미디어 설치·영상·영화 등 200여 점으로 60여 년의 작업 세계를 보여줍니다. ‘로나’, ‘딥 컨택트’, ‘에이전트 루비’ 등 인터랙티브 작품에는 처음으로 한국어 자막이 더해졌습니다.",
+      "keywords": ["린 허쉬만 리슨", "서울시립미술관", "미디어아트", "AI", "무료 전시"],
+      "official_url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1559068",
+      "additional_urls": [
+        {
+          "label": "서울 공식 관광정보(Visit Seoul) 전시 소개",
+          "url": "https://korean.visitseoul.net/exhibition/First-Person-Plural/KOPay5o6v"
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "official_domain": "seoul.go.kr",
+        "official_page_loaded": true,
+        "confirmed_on_official": ["제목", "기간(2026-10-21~2027-02-21)", "장소(서소문본관 2·3층, 크리스탈 갤러리)", "관람료(무료)", "관람시간·휴관일", "도슨트(화~일 오후 3시)"],
+        "confirmed_on_secondary": [],
+        "secondary_sources": []
+      }
+    },
+    {
+      "rank": 4,
+      "id": "performance-01-kbso-834",
+      "category": "performance",
+      "category_ko": "공연",
+      "genre": "클래식 · 교향악",
+      "title": "KBS교향악단 제834회 정기연주회",
+      "title_en": "KBSSO 834th Subscription Concert",
+      "venue": "예술의전당 콘서트홀",
+      "venue_name": "예술의전당 콘서트홀",
+      "city": "서울",
+      "district": "서초구",
+      "address": "서울특별시 서초구 남부순환로 2406",
+      "start_date": "2027-01-15",
+      "end_date": "2027-01-15",
+      "period_ko": "2027. 1. 15.(금) 19:30 (1회)",
+      "january_2027": {
+        "available": true,
+        "status": "단일 회차 (2027-01-15)",
+        "first_date": "2027-01-15",
+        "last_date": "2027-01-15",
+        "closed_dates": [],
+        "note": "1월 15일 금요일 저녁 7시 30분, 1회 공연."
+      },
+      "hours": "2027. 1. 15.(금) 19:30 · 약 120분",
+      "admission": "R 150,000원 · S 120,000원 · A 80,000원 · B 50,000원 · C 10,000원",
+      "admission_note": "관람연령 초등학생 이상",
+      "booking": "예술의전당 1668-1352 · NOL 티켓 1544-1555",
+      "cast": ["지휘 정명훈", "바이올린 정경화", "KBS교향악단"],
+      "program": [
+        "베토벤 — 코리올란 서곡, Op. 62",
+        "브루흐 — 바이올린 협주곡 제1번 g단조, Op. 26",
+        "말러 — 교향곡 제1번 D장조 <거인>"
+      ],
+      "point": "정명훈과 정경화, 한 시대를 이끈 두 거장이 같은 무대에. 브루흐 협주곡 1번과 말러 교향곡 1번 <거인>으로 채우는 1월의 밤.",
+      "description": "2027년은 베토벤이 세상을 떠난 지 200년이 되는 해입니다. KBS교향악단 제834회 정기연주회는 베토벤 <코리올란 서곡>으로 문을 열어, 정경화의 브루흐 바이올린 협주곡 제1번, 정명훈의 말러 교향곡 제1번 <거인>으로 이어집니다.",
+      "keywords": ["KBS교향악단", "정명훈", "정경화", "말러", "브루흐", "예술의전당 콘서트홀"],
+      "official_url": "http://kbssymphony.org/ko/concerts/concerts_view.php?number=29617",
+      "additional_urls": [
+        {
+          "label": "KBS교향악단 영문 공연 페이지",
+          "url": "http://kbssymphony.org/eng/m/concerts/concerts_view.php?number=29635"
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "official_domain": "kbssymphony.org",
+        "official_page_loaded": true,
+        "confirmed_on_official": ["제목", "일시(2027-01-15 19:30)", "장소(예술의전당 콘서트홀)", "출연(정명훈·정경화)", "프로그램", "가격"],
+        "confirmed_on_secondary": ["관람연령(초등학생 이상)", "소요시간(약 120분)"],
+        "secondary_sources": ["예술의전당 검색 목록(2027/01/15 19:30, 콘서트홀)"]
+      }
+    },
+    {
+      "rank": 5,
+      "id": "performance-02-sumi-jo-new-year",
+      "category": "performance",
+      "category_ko": "공연",
+      "genre": "클래식 · 성악(신년음악회)",
+      "title": "조수미 & 빈 요한 슈트라우스 오케스트라 <신년음악회>",
+      "title_en": "Sumi Jo & Wiener Johann Strauss Orchestra <New Year's Concert>",
+      "venue": "롯데콘서트홀",
+      "venue_name": "롯데콘서트홀",
+      "city": "서울",
+      "district": "송파구",
+      "address": "서울특별시 송파구 올림픽로 300 롯데월드몰 8층",
+      "start_date": "2027-01-18",
+      "end_date": "2027-01-18",
+      "period_ko": "2027. 1. 18.(월) 19:30 (1회)",
+      "january_2027": {
+        "available": true,
+        "status": "단일 회차 (2027-01-18)",
+        "first_date": "2027-01-18",
+        "last_date": "2027-01-18",
+        "closed_dates": [],
+        "note": "1월 18일 월요일 저녁 7시 30분, 1회 공연."
+      },
+      "hours": "2027. 1. 18.(월) 19:30 · 120분 (인터미션 20분)",
+      "admission": "R 220,000원 · S 160,000원 · A 120,000원 · B 90,000원 (시야방해석 별도)",
+      "admission_note": "관람연령 초등학생 이상",
+      "booking": "롯데콘서트홀 1544-7744 · 티켓링크 · 예스24 · NOL 티켓",
+      "cast": ["소프라노 조수미", "지휘 요하네스 빌트너", "빈 요한 슈트라우스 오케스트라"],
+      "program": [
+        "요한 슈트라우스 2세 — 오페레타 <집시 남작> 서곡",
+        "요한 슈트라우스 2세 — 왈츠 <빈 기질>, 폴카 등",
+        "2부: 조수미 — 왈츠 <레몬꽃이 피는 곳>, <박쥐> 중 ‘나는 시골 처녀인 척해요’, <유쾌한 미망인> 중 ‘빌야의 노래’ 등"
+      ],
+      "point": "조수미와 빈 요한 슈트라우스 오케스트라가 전하는 새해의 왈츠. <박쥐>와 <유쾌한 미망인>의 아리아로 롯데콘서트홀을 빈으로 바꿉니다.",
+      "description": "롯데콘서트홀이 새 10년을 여는 2027 시즌의 첫 기획공연입니다. 요하네스 빌트너의 지휘로 슈트라우스 왕조의 왈츠와 폴카를 연주하고, 2부에는 소프라노 조수미가 왈츠 ‘레몬꽃이 피는 곳’, <박쥐>의 ‘나는 시골 처녀인 척해요’, <유쾌한 미망인>의 ‘빌야의 노래’ 등을 들려줍니다.",
+      "keywords": ["조수미", "빈 요한 슈트라우스 오케스트라", "신년음악회", "롯데콘서트홀", "왈츠"],
+      "official_url": "https://www.lotteconcerthall.com/product/ko/performance/261252",
+      "additional_urls": [
+        {
+          "label": "연합뉴스 — 조수미·빈 요한 슈트라우스 오케스트라 신년음악회",
+          "url": "https://www.yna.co.kr/view/AKR20261215081400005"
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "official_domain": "lotteconcerthall.com",
+        "official_page_loaded": true,
+        "confirmed_on_official": ["제목", "일시(2027-01-18 19:30)", "장소(롯데콘서트홀)", "출연(조수미·요하네스 빌트너·빈 요한 슈트라우스 오케스트라)", "가격", "소요시간(120분, 인터미션 20분)", "관람연령(초등학생 이상)"],
+        "confirmed_on_secondary": ["프로그램 세부(연합뉴스 보도)"],
+        "secondary_sources": ["연합뉴스 2026-12-15 보도", "문화체육관광부 문화예술공연 안내"]
+      }
+    },
+    {
+      "rank": 6,
+      "id": "performance-03-hamilton",
+      "category": "performance",
+      "category_ko": "공연",
+      "genre": "뮤지컬",
+      "title": "뮤지컬 <해밀턴> 내한공연 — 서울 (Musical HAMILTON)",
+      "title_en": "Musical HAMILTON — Seoul",
+      "venue": "세종문화회관 대극장",
+      "venue_name": "세종문화회관 대극장",
+      "city": "서울",
+      "district": "종로구",
+      "address": "서울특별시 종로구 세종대로 175",
+      "start_date": "2027-01-21",
+      "end_date": "2027-03-20",
+      "period_ko": "2027. 1. 21.(목) ~ 3. 20.(토)",
+      "january_2027": {
+        "available": true,
+        "status": "개막 (2027-01-21)",
+        "first_date": "2027-01-21",
+        "last_date": "2027-01-31",
+        "closed_dates": ["2027-01-25"],
+        "note": "1월 21일 개막. 1월 21~31일 회차 운영, 월요일 공연 없음(1월 25일). 1월 29일(금) 14:30 마티네 추가, 1월 31일(일) 15:00 1회."
+      },
+      "hours": "화~금 19:30 · 토·일 14:00, 19:00 (월 공연 없음) · 170분 (인터미션 20분)",
+      "admission": "VIP 220,000원 · R 180,000원 · S 140,000원 · A 100,000원 · B 70,000원",
+      "admission_note": "관람연령 중학생 이상 (2027년 기준 2014년 포함 이전 출생자)",
+      "booking": "클립서비스 1577-3363 · NOL 티켓 · 예스24 · 세종문화회관",
+      "cast": ["브로드웨이 프로덕션 내한 캐스트"],
+      "point": "브로드웨이 원작의 내한 무대. 랩과 재즈로 미국 건국의 서사를 풀어낸 시대의 뮤지컬을 세종문화회관 대극장에서.",
+      "description": "미국 건국사상가 알렉산더 해밀턴의 삶을 랩과 재즈, R&B로 풀어낸 브로드웨이 뮤지컬의 내한공연입니다. 2027년 1월 21일 세종문화회관 대극장에서 개막해 3월 20일까지 이어집니다.",
+      "keywords": ["해밀턴", "HAMILTON", "뮤지컬", "세종문화회관 대극장", "내한공연"],
+      "official_url": "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79530",
+      "additional_urls": [
+        {
+          "label": "공식 홈페이지",
+          "url": "https://hamiltonmusical.clipservice.co.kr/"
+        }
+      ],
+      "verification": {
+        "checked_on": "2027-01-01",
+        "official_domain": "clipservice.co.kr",
+        "official_page_loaded": true,
+        "confirmed_on_official": ["제목", "기간(2027-01-21~2027-03-20)", "장소(세종문화회관 대극장)", "가격", "관람등급(중학생 이상)", "관람시간(170분, 인터미션 20분)", "공연시간(화~금 19:30, 토·일 14:00·19:00, 월 공연 없음)"],
+        "confirmed_on_secondary": ["1월 29일 마티네·1월 31일 15:00 회차(주최 측 티켓오픈 공지)"],
+        "secondary_sources": ["클립서비스 공지사항(2026-12-21, 2차 티켓오픈 안내)"]
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "category": "exhibition",
+      "title": "보이만스 판뵈닝언 미술관 소장품전 — 새로운 지평: 모네에서 몬드리안까지",
+      "venue": "예술의전당 한가람미술관 제3·4전시실 (2층)",
+      "period_ko": "2027. 1. 28.(목) ~ 5. 30.(일)",
+      "january_note": "1월 28일 개막. 매주 월요일 휴관.",
+      "admission": "성인 25,000원 (얼리버드 18,000원 ~1. 27.)",
+      "official_url": "https://www.sac.or.kr/site/main/show/show_view?SN=82979",
+      "note": "모네·드가·르누아르·반 고흐·피카소·칸딘스키·몬드리안 등 서양 근대미술 100년, 작품 약 100점."
+    },
+    {
+      "category": "exhibition",
+      "title": "블랙 큐브(BLACK CUBE)",
+      "venue": "예술의전당 한가람미술관 3층",
+      "period_ko": "2027. 1. 23.(토) ~ 5. 30.(일)",
+      "january_note": "1월 23일 개막. 매주 월요일 휴관.",
+      "admission": "일반 10,000원 (얼리버드 4,000원 ~1. 22.)",
+      "official_url": "https://www.sac.or.kr/site/main/show/show_view?SN=82981",
+      "note": "최우람·양정욱·신미경 등 국내 작가 8팀의 빛·소리·움직임 동시대 미술 기획전."
+    },
+    {
+      "category": "exhibition",
+      "title": "샤갈, 너머의 여정",
+      "venue": "퐁피두센터 한화 1전시실 (여의도 63빌딩)",
+      "period_ko": "2026. 11. 24. ~ 2027. 3. 28.",
+      "january_note": "1월 내내 관람 가능. 월요일 격주 휴관(둘째·넷째 주).",
+      "admission": "성인 25,000원",
+      "official_url": "https://www.centrepompidou-hanwha.kr/exhibition/detail?seq=174",
+      "note": "마르크 샤갈 특별전. 2전시실 《레픽 아나돌, 기계 기억: 우주》와 통합권 35,000원."
+    },
+    {
+      "category": "exhibition",
+      "title": "현대카드 컬처프로젝트 31 웨인 티보 전",
+      "venue": "DDP(동대문디자인플라자)",
+      "period_ko": "2026. 9. 19. ~ 2027. 2. 21.",
+      "january_note": "1월 내내 관람 가능.",
+      "admission": "",
+      "official_url": "http://ddp.or.kr/index.html?menuno=240&siteno=2&bbsno=610&boardno=15&bbstopno=610&act=view&subno=1",
+      "note": "미국 화가 웨인 티보의 회화 세계를 조명하는 대형 전시."
+    },
+    {
+      "category": "exhibition",
+      "title": "이우환 <실렌티움(묵시암)>",
+      "venue": "호암미술관 전통정원 희원 (용인)",
+      "period_ko": "상설 (2025년 11월 일반 공개)",
+      "january_note": "1월 1일 휴관, 1월 2일부터 정상 개관. 매주 월요일 휴관.",
+      "admission": "성인 16,000원(통합권)",
+      "official_url": "https://www.leeumhoam.org/hoam/",
+      "note": "이우환의 실내 작품 3점과 야외 설치 1점이 어우러진 상설 프로젝트."
+    },
+    {
+      "category": "performance",
+      "title": "2027 서울시향 신년 음악회",
+      "venue": "롯데콘서트홀",
+      "period_ko": "2027. 1. 9.(토) 19:30",
+      "january_note": "1회 공연. 지휘 얍 판 츠베덴, 바이올린 히마리.",
+      "admission": "R 120,000원 · S 90,000원 · A 60,000원 · B 40,000원 · C 20,000원",
+      "official_url": "https://www.seoulphil.or.kr/perf/view?langCd=ko&perfNo=7675",
+      "note": "프로코피예프 바이올린 협주곡 2번, 베토벤 교향곡 7번."
+    },
+    {
+      "category": "performance",
+      "title": "뮤지컬 <모차르트!>",
+      "venue": "예술의전당 오페라극장",
+      "period_ko": "2027. 1. 16.(토) ~ 3. 14.(일)",
+      "january_note": "1월 16일 개막. 월 공연 없음.",
+      "admission": "R·OP석 180,000원 · S석 150,000원 · A석 120,000원 · B석 90,000원",
+      "official_url": "https://www.sac.or.kr/site/main/show/show_view?SN=76572",
+      "note": "박은태·김준수·규현·김지훈의 볼프강. 여덟 번째 시즌."
+    },
+    {
+      "category": "performance",
+      "title": "2027 빈 소년 합창단 신년음악회",
+      "venue": "예술의전당 콘서트홀",
+      "period_ko": "2027. 1. 23.(토) 17:00",
+      "january_note": "1회 공연. 지휘 마놀로 까닌.",
+      "admission": "",
+      "official_url": "https://www.sac.or.kr/site/main/show/show_view?SN=80736",
+      "note": "베토벤 <환희의 송가>, 오르프 <카르미나 부라나>, 슈트라우스 왈츠 등."
+    },
+    {
+      "category": "performance",
+      "title": "뮤지컬 <시카고>",
+      "venue": "LG아트센터 서울 LG SIGNATURE 홀",
+      "period_ko": "2026. 12. 5. ~ 2027. 3. 14.",
+      "january_note": "1월 내내 공연. 월 공연 없음.",
+      "admission": "VIP 170,000원 · R 150,000원 · S 110,000원 · A 80,000원",
+      "official_url": "https://m.lgart.com/product/ko/performance/252983",
+      "note": "브로드웨이 뮤지컬 <시카고>. 관람연령 14세 이상, 145분."
+    }
+  ],
+  "quick_calendar": [
+    {"date": "2027-01-01", "label": "신정 — 국립현대미술관·서울시립미술관 등 주요 미술관 휴관"},
+    {"date": "2027-01-09", "label": "(예비) 2027 서울시향 신년 음악회 · 롯데콘서트홀"},
+    {"date": "2027-01-15", "label": "KBS교향악단 제834회 정기연주회 · 예술의전당 콘서트홀"},
+    {"date": "2027-01-18", "label": "조수미 & 빈 요한 슈트라우스 오케스트라 <신년음악회> · 롯데콘서트홀"},
+    {"date": "2027-01-21", "label": "뮤지컬 <해밀턴> 내한공연 개막 · 세종문화회관 대극장"},
+    {"date": "2027-01-22", "label": "한가람미술관 재개관 · 우피치미술관 특별전 <보티첼리> 개막"},
+    {"date": "2027-01-23", "label": "(예비) <블랙 큐브> 개막 · 한가람미술관 3층"},
+    {"date": "2027-01-25", "label": "한가람미술관 휴관 (매주 월요일)"},
+    {"date": "2027-01-28", "label": "(예비) <새로운 지평: 모네에서 몬드리안까지> 개막 · 한가람미술관 2층"}
+  ],
+  "verification": {
+    "checked_on": "2027-01-01",
+    "method": "각 수록작의 기관 공식 상세 페이지를 직접 열어 제목·기간·장소를 확인하고, 요금·관람시간·출연진은 기관 안내 페이지 또는 예매처·보도자료로 대조했습니다.",
+    "official_pages": [
+      {"item": "exhibition-01-botticelli", "url": "https://www.sac.or.kr/site/main/show/show_view?SN=82980", "status": "loaded"},
+      {"item": "exhibition-02-strangers-in-paris", "url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202601120002030", "status": "loaded"},
+      {"item": "exhibition-03-lynn-hershman-leeson", "url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1559068", "status": "loaded"},
+      {"item": "performance-01-kbso-834", "url": "http://kbssymphony.org/ko/concerts/concerts_view.php?number=29617", "status": "loaded"},
+      {"item": "performance-02-sumi-jo-new-year", "url": "https://www.lotteconcerthall.com/product/ko/performance/261252", "status": "loaded"},
+      {"item": "performance-03-hamilton", "url": "https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79530", "status": "loaded"}
+    ],
+    "notes": [
+      "모든 수록작은 2027년 1월 1일~31일 사이에 서울에서 실제로 관람 가능함을 확인했습니다.",
+      "1월 1일(금)은 국립현대미술관(덕수궁)·서울시립미술관·리움미술관 등 주요 미술관이 휴관합니다.",
+      "한가람미술관은 매주 월요일 휴관이므로 1월 25일(월)에는 <보티첼리>를 관람할 수 없습니다.",
+      "상세 페이지 로딩 시점(2027-01-01, Asia/Seoul) 기준 정보이며, 일정·요금·출연진은 주최 측 사정에 따라 변경될 수 있습니다."
+    ]
+  },
+  "disclaimer": "일정·요금·출연진은 주최 측 사정에 따라 변경될 수 있으니 방문·예매 전 각 기관 공식 페이지에서 최종 확인하시기 바랍니다. 정보 제공 목적의 큐레이션이며, 특정 단체·상품의 광고가 아닙니다."
+}

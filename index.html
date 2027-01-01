@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DSK PARTNERS MONTHLY BRIEF — 2027년 1월호 · 2026년, 돈의 방향이 뒤집혔다</title>
-<meta name="description" content="DSK PARTNERS MONTHLY BRIEF 공식 아카이브. 2027년 1월호(Vol. 01) 「2026년, 돈의 방향이 뒤집혔다」 — 한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. PDF 다운로드 · 카톡 요약 카드 · 4페이지 웹 뷰어.">
+<meta name="description" content="DSK PARTNERS MONTHLY BRIEF 공식 아카이브. 2027년 1월호(Vol. 01) 「2026년, 돈의 방향이 뒤집혔다」 — 한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. 이달의 핵심 뉴스 카드 · 2026 한눈에 차트 · 4페이지 웹 뷰어 · PDF 다운로드 · 카톡 요약 카드.">
 <meta name="theme-color" content="#0D1B2A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DSK PARTNERS MONTHLY BRIEF · 2027년 1월호 — 2026년, 돈의 방향이 뒤집혔다">
-<meta property="og:description" content="한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. 큰 글씨 4페이지 레터 · PDF · 카톡 요약 카드.">
+<meta property="og:description" content="한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판. 핵심 뉴스 카드 · 2026 한눈에 차트 · 큰 글씨 4페이지 레터 · PDF · 카톡 요약 카드.">
 <meta property="og:url" content="https://dskpartners.github.io/monthly-brief/">
 <meta property="og:image" content="https://dskpartners.github.io/monthly-brief/2027-01/page1.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -236,13 +236,170 @@
     html{scroll-behavior:auto;}
     *{transition:none!important;}
   }
+
+  /* ================= V4 · Hero artwork · KEY HEADLINES · 2026 AT A GLANCE ================= */
+  .wrap.wrap-wide{max-width:1080px;padding-left:24px;padding-right:24px;}
+
+  /* ---------- Hero artwork & quick nav ---------- */
+  .hero-inner{z-index:3;}
+  .hero::before,.hero::after{z-index:2;}
+  .hero-art{
+    position:absolute;top:0;right:0;bottom:0;width:min(64%,760px);z-index:1;pointer-events:none;opacity:.96;
+    background:url("2027-01/assets/hero-visual.png") right center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.32) 16%,rgba(0,0,0,.84) 44%,#000 72%);
+    mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.32) 16%,rgba(0,0,0,.84) 44%,#000 72%);
+  }
+  .hero-art::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(13,27,42,.82) 0%,rgba(13,27,42,0) 22%,rgba(13,27,42,0) 62%,rgba(13,27,42,.88) 100%);
+  }
+  .hero-body{max-width:640px;}
+  .hero-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-nav a{
+    display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 14px;border-radius:999px;
+    font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--ivory);text-decoration:none;
+    border:1px solid rgba(197,160,89,.5);background:rgba(13,27,42,.48);
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .hero-nav a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;transition:background .15s ease;}
+  .hero-nav a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
+  .hero-nav a:hover::before{background:var(--navy-1);}
+  .hero-nav a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+
+  /* ---------- KEY HEADLINES ---------- */
+  #headlines{background:linear-gradient(180deg,#F1ECE1 0%,#F8F6F1 72%);border-top:1px solid var(--line);padding-top:50px;}
+  .news-banner{position:relative;margin:0 0 16px;border-radius:16px;overflow:hidden;background:var(--navy-1);box-shadow:0 14px 36px rgba(13,27,42,.16);}
+  .news-banner img{width:100%;height:auto;aspect-ratio:1493/640;object-fit:cover;object-position:center;}
+  .news-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(8,16,26,.92) 0%,rgba(8,16,26,.42) 26%,rgba(8,16,26,0) 54%);}
+  .news-banner-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:18px 24px 16px;display:flex;flex-direction:column;gap:3px;color:var(--ivory);}
+  .nb-kicker{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-light);}
+  .nb-line{font-family:var(--serif);font-weight:600;font-size:clamp(14.5px,2.2vw,18px);line-height:1.4;letter-spacing:-.005em;}
+
+  .news-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .news-card{
+    position:relative;display:flex;flex-direction:column;min-width:0;padding:18px 17px 14px;overflow:hidden;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;
+    box-shadow:0 6px 18px rgba(13,27,42,.05);
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .news-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));}
+  .news-card:hover{transform:translateY(-3px);border-color:rgba(197,160,89,.7);box-shadow:0 14px 30px rgba(13,27,42,.14);}
+  .news-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .nc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;}
+  .nc-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.14em;line-height:1;color:var(--gold-light);background:var(--navy-1);padding:5px 9px;border-radius:999px;white-space:nowrap;}
+  .nc-no{font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--gold-deep);}
+  .nc-figure{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.5vw,30px);line-height:1.15;letter-spacing:-.02em;color:var(--navy-1);}
+  .nc-figure.is-down{color:var(--slate);}
+  .nc-title{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.42;color:var(--navy-1);margin:7px 0 6px;letter-spacing:-.01em;}
+  .nc-sum{font-size:12.5px;line-height:1.62;color:#42586c;margin:0 0 15px;}
+  .nc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid var(--line);}
+  .nc-src{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap;}
+  .nc-go{font-size:12px;font-weight:700;color:var(--gold-deep);white-space:nowrap;transition:color .16s ease;}
+  .nc-go .arr{display:inline-block;margin-left:1px;transition:transform .16s ease;}
+  .news-card:hover .nc-go{color:var(--navy-1);}
+  .news-card:hover .nc-go .arr{transform:translate(2px,-2px);}
+
+  /* ---------- 2026 AT A GLANCE ---------- */
+  #glance{padding-top:56px;}
+  .glance-intro{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch;margin-bottom:16px;}
+  .glance-art{position:relative;margin:0;aspect-ratio:1344/756;border-radius:16px;overflow:hidden;background:#EAE5DA;border:1px solid var(--line);box-shadow:0 12px 30px rgba(13,27,42,.10);}
+  .glance-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .glance-note{
+    position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+    background:linear-gradient(160deg,var(--navy-1) 0%,var(--navy-2) 100%);color:var(--ivory);border-radius:16px;padding:24px 26px 22px;
+    box-shadow:0 12px 30px rgba(13,27,42,.14);
+  }
+  .glance-note::after{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(197,160,89,.24) 0%,rgba(197,160,89,0) 68%);}
+  .gn-kicker{position:relative;z-index:1;font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-light);margin:0 0 10px;}
+  .gn-lead{position:relative;z-index:1;font-family:var(--serif);font-weight:600;font-size:clamp(17px,2.1vw,21px);line-height:1.5;letter-spacing:-.01em;color:#fff;margin:0 0 14px;}
+  .gn-lead .accent{color:var(--gold-light);}
+  .gn-list{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.6;color:rgba(248,246,241,.86);}
+  .gn-list li{position:relative;padding-left:13px;}
+  .gn-list li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .gn-list strong{color:var(--gold-light);font-weight:700;margin-right:6px;}
+
+  .chart-stack{display:flex;flex-direction:column;gap:18px;}
+  .chart-card{
+    position:relative;margin:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px 15px;box-shadow:0 10px 28px rgba(13,27,42,.06);
+  }
+  .chart-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .chart-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px;margin-bottom:6px;}
+  .chart-kicker{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-deep);margin:0 0 4px;}
+  .chart-title{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.3vw,22px);line-height:1.35;letter-spacing:-.01em;color:var(--navy-1);margin:0;}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px;color:var(--muted);}
+  .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .lg i{display:inline-block;width:18px;height:3px;border-radius:2px;flex:none;}
+  .lg strong{color:var(--navy-1);font-weight:700;}
+  .lg-kr i{background:#16263A;}
+  .lg-us i{background:#C5A059;}
+  .lg-up i{background:linear-gradient(90deg,#A9873F,#D4B475);}
+  .lg-down i{background:linear-gradient(90deg,#3E5C76,#7089A3);}
+  .chart-svg svg{display:block;width:100%;height:auto;}
+  .chart-svg--mobile{display:none;}
+  .chart-foot{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.6;color:var(--muted);}
+  .chart-svg text{font-family:var(--sans);}
+  .chart-svg .sv-ax{font-size:12.5px;fill:#6A7A89;}
+  .chart-svg .sv-month{font-size:12.5px;font-weight:500;fill:#5D6E7E;}
+  .chart-svg .sv-tick{font-size:11.5px;fill:#5D6E7E;}
+  .chart-svg .sv-num{font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:-.01em;}
+  .chart-svg .sv-num.is-kr{fill:#16263A;}
+  .chart-svg .sv-num.is-us{fill:#A9873F;}
+  .chart-svg .sv-cat{font-size:14.5px;font-weight:500;fill:#16263A;}
+  .chart-svg .sv-barval{font-family:var(--serif);font-weight:700;font-size:15px;}
+  .chart-svg .sv-barval.is-up{fill:#8E6F2E;}
+  .chart-svg .sv-barval.is-down{fill:#3E5C76;}
+
+  @media (max-width:1100px) and (min-width:681px){
+    .hero-art{width:60%;opacity:.86;-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.18) 22%,rgba(0,0,0,.66) 52%,#000 82%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.18) 22%,rgba(0,0,0,.66) 52%,#000 82%);}
+  }
+  @media (max-width:900px){
+    .news-grid{grid-template-columns:repeat(2,1fr);}
+    .glance-intro{grid-template-columns:1fr;}
+  }
+  @media (max-width:820px){
+    .chart-svg--desktop{display:none;}
+    .chart-svg--mobile{display:block;max-width:560px;margin:0 auto;}
+    .chart-svg .sv-ax{font-size:10px;}
+    .chart-svg .sv-month{font-size:10.5px;}
+    .chart-svg .sv-tick{font-size:10.5px;}
+    .chart-svg .sv-num{font-size:11px;}
+    .chart-svg .sv-cat{font-size:12.5px;}
+    .chart-svg .sv-barval{font-size:11.5px;}
+  }
+  @media (max-width:680px){
+    .hero-art{
+      top:auto;left:0;right:0;bottom:0;width:100%;height:200px;opacity:.9;background-position:center bottom;
+      -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.6) 30%,#000 65%);
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.6) 30%,#000 65%);
+    }
+    .hero-art::after{background:linear-gradient(to bottom,rgba(13,27,42,.92) 0%,rgba(13,27,42,0) 42%,rgba(13,27,42,0) 76%,rgba(13,27,42,.62) 100%);}
+    .hero-inner{padding-bottom:204px;}
+    .hero-body{max-width:none;}
+    .hero-nav{margin-top:20px;}
+    .hero-nav a{min-height:32px;padding:5px 12px;font-size:12px;}
+    .news-banner{border-radius:14px;}
+    .news-banner img{aspect-ratio:16/8;object-position:center;}
+    .news-banner-cap{padding:14px 16px 12px;}
+    .chart-card{padding:18px 15px 13px;}
+    .glance-note{padding:22px 20px 20px;}
+  }
+  @media (max-width:560px){
+    .wrap.wrap-wide{padding-left:16px;padding-right:16px;}
+    .news-grid{grid-template-columns:1fr;gap:12px;}
+    .nc-figure{font-size:27px;}
+    .nc-title{font-size:15.5px;}
+    .nc-sum{font-size:13px;}
+    .chart-head{gap:6px 12px;}
+  }
 </style>
 </head>
 <body>
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="wrap hero-inner">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="wrap wrap-wide hero-inner">
     <div class="topbar">
       <a class="brand" href="#top" aria-label="DSK PARTNERS MONTHLY BRIEF">
         <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
@@ -268,12 +425,18 @@
         <span>발행 2027. 01. 01</span>
         <span>DSK PARTNERS MONTHLY BRIEF</span>
       </div>
+      <nav class="hero-nav" aria-label="주요 섹션 바로가기">
+        <a href="#headlines">이달의 핵심 뉴스</a>
+        <a href="#glance">2026 한눈에</a>
+        <a href="#viewer">4페이지 웹 뷰어</a>
+        <a href="#archive">아카이브</a>
+      </nav>
     </div>
   </div>
 </header>
 
 <!-- ================= KEY METRICS ================= -->
-<div class="wrap metrics">
+<div class="wrap wrap-wide metrics">
   <div class="metrics-grid">
     <div class="metric">
       <div class="label">원/달러 환율</div>
@@ -341,6 +504,335 @@
         </a>
       </div>
     </article>
+  </div>
+</section>
+
+<!-- ================= KEY HEADLINES ================= -->
+<section id="headlines" aria-labelledby="headlines-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">KEY HEADLINES</p>
+      <h2 class="sec-title" id="headlines-title">이달의 핵심 뉴스, <span class="accent">카드로 먼저</span></h2>
+      <p class="sec-desc">PDF를 열지 않아도 됩니다. 카드를 누르면 원문 기사가 새 창으로 바로 열립니다.</p>
+    </div>
+
+    <figure class="news-banner">
+      <img src="2027-01/assets/visual-us-rates.png" width="1493" height="640" loading="lazy" alt="고전 기둥의 중앙은행 건물과 상승하는 금리 곡선, 지구본을 그린 미드나잇 네이비·골드 에디토리얼 일러스트">
+      <figcaption class="news-banner-cap">
+        <span class="nb-kicker" lang="en">RESEARCH DESK · 2027. 01</span>
+        <span class="nb-line">금리·환율·자산, 2026년의 숫자 8개를 한 화면에.</span>
+      </figcaption>
+    </figure>
+
+    <div class="news-grid">
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261210008700072" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">US RATES</span><span class="nc-no">01</span></div>
+        <div class="nc-figure">4.00~4.25%</div>
+        <h3 class="nc-title">연준, 3년 만에 긴축으로 선회</h3>
+        <p class="nc-sum">1~7월 다섯 차례 동결 뒤 9월·12월 두 차례 인상. 점도표는 2027년 두 차례 추가 인상을 시사.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261231126600002" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">FX</span><span class="nc-no">02</span></div>
+        <div class="nc-figure">1,325.9원</div>
+        <h3 class="nc-title">상고하저 ‘출렁’… 연말 1,325.9원</h3>
+        <p class="nc-sum">6월 6일 장중 1,561.5원(2009년 3월 이후 최고)까지 갔다가 연말 1,325.9원. 연간 −113.1원(−7.9%).</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261119094200003" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">KOREA</span><span class="nc-no">03</span></div>
+        <div class="nc-figure">1조 달러</div>
+        <h3 class="nc-title">수출, 사상 첫 1조 달러 돌파</h3>
+        <p class="nc-sum">11월 19일 돌파. 미국·독일·중국에 이어 세계 4번째 수출 강국에 올랐습니다.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261230133751008" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">MARKETS</span><span class="nc-no">04</span></div>
+        <div class="nc-figure">+22.9%</div>
+        <h3 class="nc-title">코스피, 9,114 찍고 5,177 마감</h3>
+        <p class="nc-sum">연간 +22.9%로 G20 1위. 하지만 6월 고점 대비 −43.2%, 하반기에만 −38.9%.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261230025600009" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">US RATES</span><span class="nc-no">05</span></div>
+        <div class="nc-figure">5.06%</div>
+        <h3 class="nc-title">美 10년물, 2001년 이후 첫 5%대 연말</h3>
+        <p class="nc-sum">10월 5.31% 고점 뒤 12월 30일 5.06% 마감. 국채 입찰 부진이 배경입니다.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200761" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">KOREA</span><span class="nc-no">06</span></div>
+        <div class="nc-figure">3.25%</div>
+        <h3 class="nc-title">한국은행 기준금리, 연 3.25%</h3>
+        <p class="nc-sum">7월 2.75% → 8월 3.00% → 11월 3.25%로 세 차례 인상. 10월은 3.00% 동결.</p>
+        <div class="nc-foot"><span class="nc-src">한국은행</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.newspim.com/news/view/20270101000040" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">COMMODITIES</span><span class="nc-no">07</span></div>
+        <div class="nc-figure is-down">−17%</div>
+        <h3 class="nc-title">금값, 13년 만에 최악의 한 해</h3>
+        <p class="nc-sum">1월 고점(온스당 5,595달러) 뒤 연간 −17%. 같은 해 WTI 유가는 +40%.</p>
+        <div class="nc-foot"><span class="nc-src">뉴스핌</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261231082051003" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">REAL ESTATE</span><span class="nc-no">08</span></div>
+        <div class="nc-figure">+8.55%</div>
+        <h3 class="nc-title">서울 아파트, 연간 8.55% 올랐지만</h3>
+        <p class="nc-sum">11월 말부터 5주 연속 하락. 서울 전세는 +9.89%, 99주 만에 상승 행진 종료.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2026 AT A GLANCE ================= -->
+<section id="glance" aria-labelledby="glance-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">2026 AT A GLANCE</p>
+      <h2 class="sec-title" id="glance-title">한눈에 보는 2026 — <span class="accent">금리와 자산의 방향</span></h2>
+      <p class="sec-desc">확인된 수치만으로 그린 두 장의 차트. 2026년 한 해 동안 돈의 방향이 어떻게 바뀌었는지 웹 화면에서 바로 봅니다.</p>
+    </div>
+
+    <div class="glance-intro">
+      <figure class="glance-art">
+        <img src="2027-01/assets/visual-global-markets.png" width="1344" height="756" loading="lazy" alt="항만 크레인과 컨테이너선, 도시 스카이라인과 지구본, 상승하는 골드 라인 차트를 그린 웜 아이보리·네이비 에디토리얼 일러스트">
+      </figure>
+      <div class="glance-note">
+        <p class="gn-kicker" lang="en">GLOBAL MARKETS · KOREA</p>
+        <p class="gn-lead">상반기는 반도체와 AI가, 하반기는 <span class="accent">금리와 달러</span>가 움직였습니다.</p>
+        <ul class="gn-list">
+          <li><strong>금리</strong>한국은행 2.50 → 3.25% · 연준 3.50~3.75 → 4.00~4.25%</li>
+          <li><strong>증시</strong>코스피 +22.9%(고점 대비 −43.2%) · 코스닥 −15.8%</li>
+          <li><strong>환율</strong>원/달러 1,439.0 → 1,325.9원(−7.9%) · 달러인덱스 +7.9%</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-stack">
+      <figure class="chart-card" id="chart-rates">
+        <header class="chart-head">
+          <div>
+            <p class="chart-kicker" lang="en">CHART 01</p>
+            <h3 class="chart-title">2026 한·미 기준금리 경로</h3>
+          </div>
+          <div class="chart-legend">
+            <span class="lg lg-kr"><i></i>한국 기준금리 <strong>2.50 → 3.25%</strong></span>
+            <span class="lg lg-us"><i></i>미국 목표범위 상단 <strong>3.75 → 4.25%</strong></span>
+          </div>
+        </header>
+        <div class="chart-svg chart-svg--desktop">
+<svg viewBox="0 0 960 330" role="img" aria-label="2026년 한·미 기준금리 경로 스텝 차트. 한국은 연초 2.50%에서 7월 16일 2.75%, 8월 27일 3.00%, 11월 26일 3.25%로 세 차례 인상. 미국은 목표범위 상단 기준 연초 3.75%에서 9월 16일 4.00%, 12월 9일 4.25%로 두 차례 인상.">
+  <defs>
+    <linearGradient id="krAreaD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16263A" stop-opacity=".16"/><stop offset="1" stop-color="#16263A" stop-opacity="0"/></linearGradient>
+    <linearGradient id="usAreaD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5A059" stop-opacity=".24"/><stop offset="1" stop-color="#C5A059" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g stroke="#E8E2D5" stroke-width="1">
+    <line x1="58" y1="256.2" x2="934" y2="256.2"/>
+    <line x1="58" y1="200.7" x2="934" y2="200.7"/>
+    <line x1="58" y1="145.1" x2="934" y2="145.1"/>
+    <line x1="58" y1="89.6" x2="934" y2="89.6"/>
+    <line x1="58" y1="34" x2="934" y2="34"/>
+  </g>
+  <text class="sv-ax" x="50" y="260.2" text-anchor="end">2.5%</text>
+  <text class="sv-ax" x="50" y="204.7" text-anchor="end">3.0%</text>
+  <text class="sv-ax" x="50" y="149.1" text-anchor="end">3.5%</text>
+  <text class="sv-ax" x="50" y="93.6" text-anchor="end">4.0%</text>
+  <text class="sv-ax" x="50" y="38" text-anchor="end">4.5%</text>
+  <g stroke="#C9C1AE" stroke-width="1">
+    <line x1="94.1" y1="284" x2="94.1" y2="289"/>
+    <line x1="308.3" y1="284" x2="308.3" y2="289"/>
+    <line x1="527.3" y1="284" x2="527.3" y2="289"/>
+    <line x1="748.7" y1="284" x2="748.7" y2="289"/>
+    <line x1="897.9" y1="284" x2="897.9" y2="289"/>
+  </g>
+  <text class="sv-month" x="94.1" y="305" text-anchor="middle">1월</text>
+  <text class="sv-month" x="308.3" y="305" text-anchor="middle">4월</text>
+  <text class="sv-month" x="527.3" y="305" text-anchor="middle">7월</text>
+  <text class="sv-month" x="748.7" y="305" text-anchor="middle">10월</text>
+  <text class="sv-month" x="897.9" y="305" text-anchor="middle">12월</text>
+  <line x1="58" y1="284" x2="934" y2="284" stroke="#C9C1AE" stroke-width="1"/>
+  <path d="M 58,284 L 58,117.3 H 678.9 V 89.6 H 881.1 V 61.8 H 934 V 284 Z" fill="url(#usAreaD)"/>
+  <path d="M 58,284 L 58,256.2 H 529.7 V 228.4 H 630.8 V 200.7 H 849.8 V 172.9 H 934 V 284 Z" fill="url(#krAreaD)"/>
+  <path d="M 58,117.3 H 678.9 V 89.6 H 881.1 V 61.8 H 934" fill="none" stroke="#C5A059" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 58,256.2 H 529.7 V 228.4 H 630.8 V 200.7 H 849.8 V 172.9 H 934" fill="none" stroke="#16263A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#16263A">
+    <circle cx="58" cy="256.2" r="3.5"/>
+    <circle cx="529.7" cy="228.4" r="4.8" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="630.8" cy="200.7" r="4.8" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="849.8" cy="172.9" r="4.8" stroke="#fff" stroke-width="1.8"/>
+  </g>
+  <g fill="#C5A059">
+    <circle cx="58" cy="117.3" r="3.5"/>
+    <circle cx="678.9" cy="89.6" r="4.8" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="881.1" cy="61.8" r="4.8" stroke="#fff" stroke-width="1.8"/>
+  </g>
+  <text class="sv-num is-us" x="70" y="107.3" text-anchor="start">3.75%</text>
+  <text class="sv-num is-us" x="780" y="79.6" text-anchor="middle">4.00% · 9/16</text>
+  <text class="sv-num is-us" x="934" y="51.8" text-anchor="end">4.25% · 12/9</text>
+  <text class="sv-num is-kr" x="70" y="246.2" text-anchor="start">2.50%</text>
+  <text class="sv-num is-kr" x="580.2" y="218.4" text-anchor="middle">2.75% · 7/16</text>
+  <text class="sv-num is-kr" x="740.3" y="190.7" text-anchor="middle">3.00% · 8/27</text>
+  <text class="sv-num is-kr" x="893.9" y="162.9" text-anchor="middle">3.25% · 11/26</text>
+</svg>
+        </div>
+        <div class="chart-svg chart-svg--mobile">
+<svg viewBox="0 0 360 300" role="img" aria-label="2026년 한·미 기준금리 경로 스텝 차트. 한국은 연초 2.50%에서 7월 16일 2.75%, 8월 27일 3.00%, 11월 26일 3.25%로 세 차례 인상. 미국은 목표범위 상단 기준 연초 3.75%에서 9월 16일 4.00%, 12월 9일 4.25%로 두 차례 인상.">
+  <defs>
+    <linearGradient id="krAreaM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16263A" stop-opacity=".16"/><stop offset="1" stop-color="#16263A" stop-opacity="0"/></linearGradient>
+    <linearGradient id="usAreaM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5A059" stop-opacity=".24"/><stop offset="1" stop-color="#C5A059" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g stroke="#E8E2D5" stroke-width="1">
+    <line x1="34" y1="235.3" x2="348" y2="235.3"/>
+    <line x1="34" y1="182" x2="348" y2="182"/>
+    <line x1="34" y1="128.7" x2="348" y2="128.7"/>
+    <line x1="34" y1="75.3" x2="348" y2="75.3"/>
+    <line x1="34" y1="22" x2="348" y2="22"/>
+  </g>
+  <text class="sv-ax" x="26" y="239.3" text-anchor="end">2.5%</text>
+  <text class="sv-ax" x="26" y="186" text-anchor="end">3.0%</text>
+  <text class="sv-ax" x="26" y="132.7" text-anchor="end">3.5%</text>
+  <text class="sv-ax" x="26" y="79.3" text-anchor="end">4.0%</text>
+  <text class="sv-ax" x="26" y="26" text-anchor="end">4.5%</text>
+  <g stroke="#C9C1AE" stroke-width="1">
+    <line x1="46.9" y1="262" x2="46.9" y2="267"/>
+    <line x1="123.7" y1="262" x2="123.7" y2="267"/>
+    <line x1="202.2" y1="262" x2="202.2" y2="267"/>
+    <line x1="281.6" y1="262" x2="281.6" y2="267"/>
+    <line x1="335.1" y1="262" x2="335.1" y2="267"/>
+  </g>
+  <text class="sv-month" x="46.9" y="283" text-anchor="middle">1월</text>
+  <text class="sv-month" x="123.7" y="283" text-anchor="middle">4월</text>
+  <text class="sv-month" x="202.2" y="283" text-anchor="middle">7월</text>
+  <text class="sv-month" x="281.6" y="283" text-anchor="middle">10월</text>
+  <text class="sv-month" x="335.1" y="283" text-anchor="middle">12월</text>
+  <line x1="34" y1="262" x2="348" y2="262" stroke="#C9C1AE" stroke-width="1"/>
+  <path d="M 34,262 L 34,102 H 256.6 V 75.3 H 329 V 48.7 H 348 V 262 Z" fill="url(#usAreaM)"/>
+  <path d="M 34,262 L 34,235.3 H 203.1 V 208.7 H 239.3 V 182 H 317.8 V 155.3 H 348 V 262 Z" fill="url(#krAreaM)"/>
+  <path d="M 34,102 H 256.6 V 75.3 H 329 V 48.7 H 348" fill="none" stroke="#C5A059" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 34,235.3 H 203.1 V 208.7 H 239.3 V 182 H 317.8 V 155.3 H 348" fill="none" stroke="#16263A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#16263A">
+    <circle cx="34" cy="235.3" r="3.5"/>
+    <circle cx="203.1" cy="208.7" r="4.8" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="239.3" cy="182" r="4.8" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="317.8" cy="155.3" r="4.8" stroke="#fff" stroke-width="1.8"/>
+  </g>
+  <g fill="#C5A059">
+    <circle cx="34" cy="102" r="3.5"/>
+    <circle cx="256.6" cy="75.3" r="4.8" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="329" cy="48.7" r="4.8" stroke="#fff" stroke-width="1.8"/>
+  </g>
+  <text class="sv-num is-us" x="39" y="96" text-anchor="start">3.75%</text>
+  <text class="sv-num is-us" x="292.8" y="69.3" text-anchor="middle">4.00%</text>
+  <text class="sv-num is-us" x="348" y="39.7" text-anchor="end">4.25%</text>
+  <text class="sv-num is-kr" x="39" y="229.3" text-anchor="start">2.50%</text>
+  <text class="sv-num is-kr" x="221.2" y="202.7" text-anchor="middle">2.75%</text>
+  <text class="sv-num is-kr" x="278.6" y="176" text-anchor="middle">3.00%</text>
+  <text class="sv-num is-kr" x="348" y="146.3" text-anchor="end">3.25%</text>
+</svg>
+        </div>
+        <figcaption class="chart-foot">확인된 주요 시점 기준 · 한국 7/16 · 8/27 · 11/26 인상, 미국 9/16 · 12/9 인상(미국은 목표범위 상단 기준). 출처: 한국은행 · 미 연방준비제도</figcaption>
+      </figure>
+
+      <figure class="chart-card" id="chart-assets">
+        <header class="chart-head">
+          <div>
+            <p class="chart-kicker" lang="en">CHART 02</p>
+            <h3 class="chart-title">2026 주요 자산·지표 연간 등락률</h3>
+          </div>
+          <div class="chart-legend">
+            <span class="lg lg-up"><i></i>상승</span>
+            <span class="lg lg-down"><i></i>하락</span>
+          </div>
+        </header>
+        <div class="chart-svg chart-svg--desktop">
+<svg viewBox="0 0 960 322" role="img" aria-label="2026년 주요 자산·지표 연간 등락률 가로 막대 차트. WTI 유가 +40%, 코스피 +22.9%, 서울 아파트 +8.55%, 달러인덱스 +7.9%, 원/달러 −7.9%, 금 −17%.">
+  <defs>
+    <linearGradient id="upBarD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9873F"/><stop offset="1" stop-color="#D4B475"/></linearGradient>
+    <linearGradient id="downBarD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E5C76"/><stop offset="1" stop-color="#7089A3"/></linearGradient>
+  </defs>
+  <g stroke="#E8E2D5" stroke-width="1">
+    <line x1="225.1" y1="26" x2="225.1" y2="282"/>
+    <line x1="335.4" y1="26" x2="335.4" y2="282"/>
+    <line x1="556" y1="26" x2="556" y2="282"/>
+    <line x1="666.3" y1="26" x2="666.3" y2="282"/>
+    <line x1="776.6" y1="26" x2="776.6" y2="282"/>
+    <line x1="886.9" y1="26" x2="886.9" y2="282"/>
+  </g>
+  <rect x="445.7" y="34" width="441.1" height="30" rx="4" fill="url(#upBarD)"/>
+  <text class="sv-cat" x="148" y="54.2" text-anchor="end">WTI(유가)</text>
+  <text class="sv-barval is-up" x="894.9" y="54.4" text-anchor="start">+40%</text>
+  <rect x="445.7" y="76" width="252.6" height="30" rx="4" fill="url(#upBarD)"/>
+  <text class="sv-cat" x="148" y="96.2" text-anchor="end">코스피</text>
+  <text class="sv-barval is-up" x="706.3" y="96.4" text-anchor="start">+22.9%</text>
+  <rect x="445.7" y="118" width="94.3" height="30" rx="4" fill="url(#upBarD)"/>
+  <text class="sv-cat" x="148" y="138.2" text-anchor="end">서울 아파트</text>
+  <text class="sv-barval is-up" x="548" y="138.4" text-anchor="start">+8.55%</text>
+  <rect x="445.7" y="160" width="87.1" height="30" rx="4" fill="url(#upBarD)"/>
+  <text class="sv-cat" x="148" y="180.2" text-anchor="end">달러인덱스</text>
+  <text class="sv-barval is-up" x="540.8" y="180.4" text-anchor="start">+7.9%</text>
+  <rect x="358.6" y="202" width="87.1" height="30" rx="4" fill="url(#downBarD)"/>
+  <text class="sv-cat" x="148" y="222.2" text-anchor="end">원/달러</text>
+  <text class="sv-barval is-down" x="350.6" y="222.4" text-anchor="end">−7.9%</text>
+  <rect x="258.2" y="244" width="187.5" height="30" rx="4" fill="url(#downBarD)"/>
+  <text class="sv-cat" x="148" y="264.2" text-anchor="end">금(온스)</text>
+  <text class="sv-barval is-down" x="250.2" y="264.4" text-anchor="end">−17%</text>
+  <line x1="445.7" y1="26" x2="445.7" y2="282" stroke="#16263A" stroke-width="1.6"/>
+  <text class="sv-tick" x="225.1" y="304" text-anchor="middle">−20%</text>
+  <text class="sv-tick" x="335.4" y="304" text-anchor="middle">−10%</text>
+  <text class="sv-tick" x="445.7" y="304" text-anchor="middle">0</text>
+  <text class="sv-tick" x="556" y="304" text-anchor="middle">+10%</text>
+  <text class="sv-tick" x="666.3" y="304" text-anchor="middle">+20%</text>
+  <text class="sv-tick" x="776.6" y="304" text-anchor="middle">+30%</text>
+  <text class="sv-tick" x="886.9" y="304" text-anchor="middle">+40%</text>
+</svg>
+        </div>
+        <div class="chart-svg chart-svg--mobile">
+<svg viewBox="0 0 360 268" role="img" aria-label="2026년 주요 자산·지표 연간 등락률 가로 막대 차트. WTI 유가 +40%, 코스피 +22.9%, 서울 아파트 +8.55%, 달러인덱스 +7.9%, 원/달러 −7.9%, 금 −17%.">
+  <defs>
+    <linearGradient id="upBarM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9873F"/><stop offset="1" stop-color="#D4B475"/></linearGradient>
+    <linearGradient id="downBarM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E5C76"/><stop offset="1" stop-color="#7089A3"/></linearGradient>
+  </defs>
+  <g stroke="#E8E2D5" stroke-width="1">
+    <line x1="105.6" y1="12" x2="105.6" y2="232"/>
+    <line x1="246.4" y1="12" x2="246.4" y2="232"/>
+    <line x1="316.8" y1="12" x2="316.8" y2="232"/>
+  </g>
+  <rect x="176" y="20" width="140.8" height="24" rx="3" fill="url(#upBarM)"/>
+  <text class="sv-cat" x="80" y="36.5" text-anchor="end">WTI(유가)</text>
+  <text class="sv-barval is-up" x="324.8" y="36.1" text-anchor="start">+40%</text>
+  <rect x="176" y="56" width="80.6" height="24" rx="3" fill="url(#upBarM)"/>
+  <text class="sv-cat" x="80" y="72.5" text-anchor="end">코스피</text>
+  <text class="sv-barval is-up" x="264.6" y="72.1" text-anchor="start">+22.9%</text>
+  <rect x="176" y="92" width="30.1" height="24" rx="3" fill="url(#upBarM)"/>
+  <text class="sv-cat" x="80" y="108.5" text-anchor="end">서울 아파트</text>
+  <text class="sv-barval is-up" x="214.1" y="108.1" text-anchor="start">+8.55%</text>
+  <rect x="176" y="128" width="27.8" height="24" rx="3" fill="url(#upBarM)"/>
+  <text class="sv-cat" x="80" y="144.5" text-anchor="end">달러인덱스</text>
+  <text class="sv-barval is-up" x="211.8" y="144.1" text-anchor="start">+7.9%</text>
+  <rect x="148.2" y="164" width="27.8" height="24" rx="3" fill="url(#downBarM)"/>
+  <text class="sv-cat" x="80" y="180.5" text-anchor="end">원/달러</text>
+  <text class="sv-barval is-down" x="140.2" y="180.1" text-anchor="end">−7.9%</text>
+  <rect x="116.2" y="200" width="59.8" height="24" rx="3" fill="url(#downBarM)"/>
+  <text class="sv-cat" x="80" y="216.5" text-anchor="end">금(온스)</text>
+  <text class="sv-barval is-down" x="108.2" y="216.1" text-anchor="end">−17%</text>
+  <line x1="176" y1="12" x2="176" y2="232" stroke="#16263A" stroke-width="1.6"/>
+  <text class="sv-tick" x="105.6" y="252" text-anchor="middle">−20%</text>
+  <text class="sv-tick" x="176" y="252" text-anchor="middle">0</text>
+  <text class="sv-tick" x="246.4" y="252" text-anchor="middle">+20%</text>
+  <text class="sv-tick" x="316.8" y="252" text-anchor="middle">+40%</text>
+</svg>
+        </div>
+        <figcaption class="chart-foot">기준: 2026년 한 해 · 금은 1월 고점(온스당 5,595달러) 이후 연간 −17%이며, 원/달러 하락(−)은 원화 강세를 뜻합니다. 출처: 연합뉴스 · 뉴스핌 · ChainCatcher</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 

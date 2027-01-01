@@ -13,7 +13,10 @@
 | [`dsk_letter_2027_01.pdf`](./dsk_letter_2027_01.pdf) | A4 세로 4페이지 큰 글씨판 (인쇄·파일 전달용 · 벡터 차트 4개 · 클릭되는 원문 링크 18개) |
 | [`dsk_letter_2027_01_card.png`](./dsk_letter_2027_01_card.png) | 카톡 요약 카드 1080×2175 (큰 글씨판) |
 | [`page1.png`](./page1.png) ~ [`page4.png`](./page4.png) | 웹 뷰어용 페이지 이미지 (PDF를 열지 않고 바로 크게 보기) |
-| [웹 페이지](../index.html) | GitHub Pages 랜딩 + 4페이지 스크롤 뷰어 |
+| [`assets/hero-visual.png`](./assets/hero-visual.png) | 히어로 아트워크 — 미드나잇 네이비·샴페인 골드 글로벌 금융 추상화 (1344×756, 텍스트·로고 없음) |
+| [`assets/visual-us-rates.png`](./assets/visual-us-rates.png) | KEY HEADLINES 배너 — 중앙은행 기둥·금리 곡선·지구본 (1493×640, 텍스트·로고 없음) |
+| [`assets/visual-global-markets.png`](./assets/visual-global-markets.png) | 2026 AT A GLANCE — 항만·무역·도시 스카이라인 (1344×756, 텍스트·로고 없음) |
+| [웹 페이지](../index.html) | GitHub Pages 랜딩 — 히어로 아트 · KEY HEADLINES 카드 8(원문 기사 바로가기) · 2026 AT A GLANCE 인라인 SVG 차트 2 · 4페이지 스크롤 뷰어 |
 
 ---
 
