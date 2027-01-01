@@ -59,7 +59,7 @@
     background:radial-gradient(circle,rgba(197,160,89,.16) 0%,rgba(197,160,89,0) 68%);
   }
   .hero-inner{position:relative;z-index:1;padding:22px 0 52px;}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(197,160,89,.32);}
+  .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding-bottom:18px;border-bottom:1px solid rgba(197,160,89,.32);}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
   .emblem{width:44px;height:44px;flex:none;}
   .brand-text{display:flex;flex-direction:column;line-height:1.25;}
@@ -214,6 +214,10 @@
   .lightbox-close:hover{background:var(--gold);color:var(--navy-1);}
 
   /* ---------- Motion / small screens ---------- */
+  @media (max-width:380px){
+    .topbar-vol{display:none;}
+    .brand-name{letter-spacing:.16em;}
+  }
   @media (max-width:520px){
     .wrap{padding:0 16px;}
     .hero-inner{padding:18px 0 48px;}
