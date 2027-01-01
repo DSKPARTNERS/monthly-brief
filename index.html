@@ -270,24 +270,33 @@
     background:linear-gradient(to bottom,rgba(13,27,42,.82) 0%,rgba(13,27,42,0) 22%,rgba(13,27,42,0) 62%,rgba(13,27,42,.88) 100%);
   }
   .hero-body{max-width:640px;}
-  .hero-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-nav-cap{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;margin:26px 0 0;font-size:11px;font-weight:700;letter-spacing:.05em;color:#E7CF9C;line-height:1.45;}
+  .hero-nav-cap .hnc-en{font-family:var(--sans);font-size:8.5px;letter-spacing:.24em;font-weight:700;color:var(--navy-1);background:linear-gradient(90deg,#D4B475,#EBD5A6);padding:2px 6px 2px 7px;border-radius:3px;line-height:1.5;}
+  .hero-nav-cap .hnc-sep{color:rgba(212,180,117,.6);}
+  .hero-nav-cap .hnc-down{display:inline-block;font-size:12px;line-height:1;color:var(--gold-light);transform:translateY(1px);}
+  .hero-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;}
   .hero-nav a{
-    display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 14px;border-radius:999px;
-    font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--ivory);text-decoration:none;
-    border:1px solid rgba(197,160,89,.5);background:rgba(13,27,42,.48);
-    transition:background .15s ease,color .15s ease,border-color .15s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 12px 6px 15px;border-radius:999px;
+    font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ivory);text-decoration:none;
+    border:1px solid rgba(212,175,85,.5);background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.055) 100%);
+    box-shadow:0 3px 10px rgba(5,12,22,.34),inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease,box-shadow .15s ease;
   }
-  .hero-nav a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;transition:background .15s ease;}
-  .hero-nav a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
-  .hero-nav a:hover::before{background:var(--navy-1);}
+  .hero-nav a::after{content:"\203A";flex:none;font-family:var(--sans);font-size:15px;font-weight:700;line-height:1;color:var(--gold-light);margin-top:-1px;transition:transform .15s ease,color .15s ease;}
+  .hero-nav a:hover{background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);border-color:var(--gold-light);color:var(--navy-1);box-shadow:0 6px 16px rgba(197,160,89,.36),inset 0 1px 0 rgba(255,255,255,.3);}
+  .hero-nav a:hover::after{color:var(--navy-1);transform:translateX(2px);}
+  .hero-nav a:active{transform:translateY(1px);box-shadow:0 1px 4px rgba(5,12,22,.4),inset 0 1px 0 rgba(255,255,255,.12);}
   .hero-nav a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
-  .hero-nav a.hero-nav-sim{background:var(--gold);border-color:var(--gold);color:var(--navy-1);font-weight:700;}
-  .hero-nav a.hero-nav-sim::before{background:var(--navy-1);}
-  .hero-nav a.hero-nav-sim:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--navy-1);}
-  .hero-nav a.hero-nav-yt{border-color:var(--gold-light);background:rgba(197,160,89,.18);color:#fff;font-weight:700;}
-  .hero-nav a.hero-nav-yt::before{background:var(--gold-light);}
-  .hero-nav a.hero-nav-yt:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--navy-1);}
-  .hero-nav a.hero-nav-yt:hover::before{background:var(--navy-1);}
+  .hero-nav a.hero-nav-key{background:linear-gradient(180deg,rgba(212,180,117,.26) 0%,rgba(197,160,89,.12) 100%);border-color:rgba(222,194,140,.78);color:#F9EBCB;font-weight:700;}
+  .hero-nav a.hero-nav-key::after{color:#F0D9A8;}
+  .hero-nav a.hero-nav-key:hover{background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);border-color:var(--gold-light);color:var(--navy-1);}
+  .hero-nav a.hero-nav-key:hover::after{color:var(--navy-1);}
+  .hero-nav a.hero-nav-sim{background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);border-color:var(--gold-light);color:var(--navy-1);font-weight:700;padding-right:14px;box-shadow:0 5px 14px rgba(197,160,89,.34),inset 0 1px 0 rgba(255,255,255,.35);}
+  .hero-nav a.hero-nav-sim::after,.hero-nav a.hero-nav-yt::after{content:none;}
+  .hero-nav a.hero-nav-sim:hover{background:linear-gradient(180deg,#EBD5A6 0%,var(--gold-light) 100%);border-color:var(--gold-light);color:var(--navy-1);}
+  .hero-nav a.hero-nav-yt{border-color:rgba(212,180,117,.82);background:linear-gradient(180deg,rgba(197,160,89,.30) 0%,rgba(197,160,89,.14) 100%);color:#FFF3D8;font-weight:700;}
+  .hero-nav a.hero-nav-yt:hover{background:linear-gradient(180deg,var(--gold-light),var(--gold));border-color:var(--gold-light);color:var(--navy-1);}
   @media (min-width:681px){.hero-nav{margin-right:-80px;}}
 
   /* ---------- KEY HEADLINES ---------- */
@@ -400,8 +409,12 @@
     .hero-art::after{background:linear-gradient(to bottom,rgba(13,27,42,.92) 0%,rgba(13,27,42,0) 42%,rgba(13,27,42,0) 76%,rgba(13,27,42,.62) 100%);}
     .hero-inner{padding-bottom:204px;}
     .hero-body{max-width:none;}
-    .hero-nav{margin-top:20px;}
-    .hero-nav a{min-height:32px;padding:5px 12px;font-size:12px;}
+    .hero-nav-cap{margin-top:22px;font-size:10.5px;letter-spacing:.02em;gap:4px 6px;}
+    .hero-nav-cap .hnc-en{font-size:8px;letter-spacing:.2em;}
+    .hero-nav{margin-top:8px;gap:7px;}
+    .hero-nav a{min-height:34px;padding:5px 10px 5px 13px;font-size:12px;}
+    .hero-nav a::after{font-size:14px;}
+    .hero-nav a.hero-nav-sim{padding-right:12px;}
     .news-banner{border-radius:14px;}
     .news-banner img{aspect-ratio:16/8;object-position:center;}
     .news-banner-cap{padding:14px 16px 12px;}
@@ -880,7 +893,7 @@
     .lv-thumb img{transition:none;}
   }
 
-  /* ================= V6 · GLOBAL ASSET INSIGHT · 2027.01 ================= */
+  /* ================= V7 · GLOBAL ASSET INSIGHT · 2027.01 ================= */
   #insight{padding-top:56px;}
   .insight-card{
     position:relative;overflow:hidden;background:#FBF8F2;border:1px solid rgba(197,160,89,.45);border-radius:18px;
@@ -893,52 +906,103 @@
   .insight-badge{display:inline-flex;align-items:center;gap:7px;background:var(--navy-1);color:#E3C994;font-size:11.5px;font-weight:700;letter-spacing:.14em;padding:6px 13px;border-radius:999px;line-height:1.3;}
   .insight-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#C9A96E;flex:none;}
   .insight-meta{font-size:11.5px;letter-spacing:.14em;color:var(--gold-deep);font-weight:700;}
-  .insight-body{list-style:none;margin:0 0 26px;padding:0;}
+  .insight-body{list-style:none;margin:0 0 24px;padding:0;}
   .insight-body li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid rgba(197,160,89,.26);font-size:14.5px;line-height:1.8;color:#2c3f52;letter-spacing:-.002em;}
   .insight-body li:last-child{border-bottom:1px solid rgba(197,160,89,.26);}
   .insight-body li p{margin:0;}
   .ib-no{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.8;color:var(--gold-deep);letter-spacing:.04em;}
-  .insight-compare{margin:0 0 16px;}
-  .insight-compare-cap{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--gold-deep);}
-  .insight-compare-cap .rule{flex:1;height:1px;background:rgba(197,160,89,.42);}
-  .insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;}
-  .insight-col{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:14px;padding:20px 22px 14px;}
-  .insight-col::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;}
-  .insight-col--design{background:linear-gradient(155deg,#FCF4E4 0%,#F1E2C2 100%);border:1px solid rgba(197,160,89,.7);color:var(--navy-1);box-shadow:0 10px 24px rgba(197,160,89,.18);}
-  .insight-col--design::before{background:linear-gradient(90deg,var(--gold-deep),#F0DCB4,var(--gold-deep));}
-  .insight-col--fixed{background:linear-gradient(155deg,var(--navy-1) 0%,var(--navy-2) 100%);border:1px solid rgba(201,169,110,.5);color:var(--ivory);box-shadow:0 14px 30px rgba(13,27,42,.24);}
-  .insight-col--fixed::before{background:linear-gradient(90deg,#C9A96E,#F0DCB4,#C9A96E);}
-  .ic-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 10px;margin:0 0 2px;}
-  .ic-label{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.02em;line-height:1.35;}
-  .insight-col--design .ic-label{color:var(--gold-deep);}
-  .insight-col--fixed .ic-label{color:#E3C994;}
-  .ic-tag{font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.35;}
-  .insight-col--design .ic-tag{background:rgba(169,135,63,.14);color:#7d6129;}
-  .insight-col--fixed .ic-tag{background:rgba(201,169,110,.16);color:#E3C994;border:1px solid rgba(201,169,110,.42);}
-  .ic-stat{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:12px;padding:13px 0 12px;border-top:1px solid rgba(169,135,63,.3);}
-  .insight-col--fixed .ic-stat{border-top-color:rgba(201,169,110,.28);}
-  .ic-num{font-family:var(--serif);font-weight:700;font-size:clamp(23px,3.2vw,31px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap;}
-  .insight-col--design .ic-num{color:var(--navy-1);}
-  .insight-col--fixed .ic-num{color:#E3C994;}
-  .ic-cap{font-size:12px;font-weight:700;line-height:1.5;margin-top:7px;letter-spacing:-.005em;}
-  .insight-col--design .ic-cap{color:#4f3f1c;}
-  .insight-col--fixed .ic-cap{color:rgba(248,246,241,.94);}
-  .ic-desc{font-size:11.5px;line-height:1.55;margin-top:2px;}
-  .insight-col--design .ic-desc{color:#6d5a33;}
-  .insight-col--fixed .ic-desc{color:rgba(248,246,241,.68);}
+
+  /* — comparison chart — */
+  .ins-chart{margin:0 0 20px;padding:20px 22px 14px;background:#FFFFFF;border:1px solid rgba(197,160,89,.34);border-radius:16px;box-shadow:0 10px 26px rgba(13,27,42,.05);}
+  .ins-chart-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 18px;margin-bottom:10px;}
+  .ins-chart-kicker{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-deep);margin:0 0 4px;}
+  .ins-chart-title{font-family:var(--serif);font-weight:700;font-size:clamp(17px,2.1vw,21px);line-height:1.35;letter-spacing:-.01em;color:var(--navy-1);margin:0;}
+  .ins-legend{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px;color:var(--muted);}
+  .ins-legend .ilg{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+  .ins-legend .ilg i{display:inline-block;flex:none;border-radius:2px;}
+  .ins-legend .ilg--gold i{width:22px;height:4px;background:linear-gradient(90deg,#A9873F,#E0BF80,#C5A059);}
+  .ins-legend .ilg--a i{width:20px;border-top:2.5px solid #3E5C76;}
+  .ins-legend .ilg--b i{width:20px;border-top:2.5px dashed #7089A3;}
+  .ins-legend strong{font-weight:700;color:var(--navy-1);}
+  .ins-legend .ilg--gold strong{color:var(--gold-deep);}
+  .ins-svg svg{display:block;width:100%;height:auto;}
+  .ins-chart .chart-svg--mobile{display:none;}
+  .ins-chart-foot{margin:8px 0 0;padding-top:10px;border-top:1px solid rgba(197,160,89,.25);font-size:11px;line-height:1.62;color:var(--muted);}
+
+  /* — KPI cards — */
+  .ins-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px;}
+  .ins-kpi{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;overflow:hidden;padding:16px 18px 14px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(197,160,89,.36);box-shadow:0 6px 18px rgba(13,27,42,.05);}
+  .ins-kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,rgba(169,135,63,.85),rgba(212,180,117,.45));}
+  .ins-kpi-yr{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold-deep);line-height:1.4;}
+  .ins-kpi-big{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.8vw,30px);line-height:1.22;letter-spacing:-.01em;color:var(--navy-1);white-space:nowrap;}
+  .ins-kpi-num{font-family:var(--serif);font-weight:700;font-size:13px;line-height:1.5;color:#3E5C76;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .ins-kpi-num em{font-style:normal;color:var(--gold);margin:0 3px;}
+  .ins-kpi-num b{font-weight:700;color:var(--gold-deep);}
+  .ins-kpi-cap{margin-top:5px;font-size:11px;line-height:1.5;color:var(--muted);}
+  .ins-kpi--feature{background:linear-gradient(155deg,var(--navy-1) 0%,var(--navy-2) 100%);border-color:rgba(201,169,110,.62);box-shadow:0 14px 30px rgba(13,27,42,.24);}
+  .ins-kpi--feature::before{background:linear-gradient(90deg,var(--gold-deep),#F0DCB4,var(--gold-deep));}
+  .ins-kpi--feature .ins-kpi-yr{color:#E3C994;}
+  .ins-kpi--feature .ins-kpi-big{color:#EBCF95;}
+  .ins-kpi--feature .ins-kpi-num{color:rgba(248,246,241,.84);}
+  .ins-kpi--feature .ins-kpi-num em{color:#C9A96E;}
+  .ins-kpi--feature .ins-kpi-num b{color:#EBCF95;}
+  .ins-kpi--feature .ins-kpi-cap{color:rgba(248,246,241,.66);}
+  .ins-kpi-tag{position:absolute;right:14px;top:14px;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:rgba(201,169,110,.16);border:1px solid rgba(201,169,110,.45);color:#E3C994;line-height:1.35;white-space:nowrap;}
+
+  /* — comparison table — */
+  .ins-table-wrap{margin:0 0 18px;}
+  .ins-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums;}
+  .ins-table caption{caption-side:top;text-align:left;padding:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold-deep);}
+  .ins-table caption span{font-weight:500;letter-spacing:.02em;color:var(--muted);margin-left:6px;}
+  .ins-table col.c-yr{width:13%;}
+  .ins-table col.c-a{width:20%;}
+  .ins-table col.c-b{width:20%;}
+  .ins-table col.c-g{width:22%;}
+  .ins-table col.c-x{width:25%;}
+  .ins-table th,.ins-table td{padding:11px 6px;text-align:right;border-bottom:1px solid rgba(197,160,89,.22);white-space:nowrap;line-height:1.4;}
+  .ins-table thead th{padding:8px 6px 10px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;vertical-align:bottom;border-bottom:1.5px solid rgba(197,160,89,.55);}
+  .ins-table thead th b{font-weight:700;color:var(--navy-1);}
+  .ins-table thead th span{font-weight:500;color:#8794a1;}
+  .ins-table th:first-child,.ins-table td:first-child{text-align:left;padding-left:10px;}
+  .ins-table td:last-child{padding-right:10px;}
+  .ins-table tbody th{font-family:var(--serif);font-weight:700;font-size:14.5px;color:var(--navy-1);}
+  .ins-table tbody td{font-family:var(--serif);font-weight:600;font-size:14.5px;color:#3d4f60;}
+  .ins-table thead th.is-gold{color:var(--gold-deep);background:linear-gradient(180deg,rgba(197,160,89,.16),rgba(197,160,89,.07));border-radius:9px 9px 0 0;border-bottom-color:rgba(197,160,89,.8);}
+  .ins-table tbody td.is-gold{font-weight:700;font-size:16px;color:#8E6F2E;background:rgba(197,160,89,.11);border-bottom-color:rgba(197,160,89,.34);}
+  .ins-table tbody td.is-none{color:#B3BCC5;font-weight:500;}
+  .ins-table tbody td:last-child{font-weight:700;color:#5D6E7E;}
+  .ins-table tbody tr.is-peak th,.ins-table tbody tr.is-peak td{border-bottom:1.5px solid rgba(197,160,89,.7);}
+  .ins-table tbody tr.is-peak td:last-child{color:var(--gold-deep);}
+  .ins-table-note{margin:9px 0 0;font-size:11px;line-height:1.65;color:var(--muted);}
+  .ins-table-note b{color:#4d5f70;font-weight:700;}
+
   .insight-notice{margin:0 0 20px;padding:11px 14px;background:rgba(13,27,42,.045);border-left:3px solid rgba(197,160,89,.75);border-radius:0 8px 8px 0;font-size:12px;line-height:1.68;color:#54677a;}
   .insight-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
   .insight-fine{flex:1 1 100%;margin:4px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--gold-deep);}
+  @media (max-width:960px){
+    .ins-chart .chart-svg--desktop{display:none;}
+    .ins-chart .chart-svg--mobile{display:block;max-width:420px;margin:0 auto;}
+  }
   @media (max-width:700px){
     #insight{padding-top:46px;}
     .insight-card{padding:24px 18px 22px;border-radius:16px;}
     .insight-top{margin-bottom:16px;}
-    .insight-body{margin-bottom:22px;}
+    .insight-body{margin-bottom:20px;}
     .insight-body li{grid-template-columns:26px minmax(0,1fr);gap:8px;padding:11px 0;font-size:13.5px;line-height:1.74;}
     .ib-no{font-size:13px;}
-    .insight-grid{grid-template-columns:1fr;gap:12px;}
-    .insight-col{padding:18px 16px 12px;}
-    .ic-num{font-size:27px;}
+    .ins-chart{margin-left:-18px;margin-right:-18px;padding:16px 8px 12px;border-left:0;border-right:0;border-radius:0;box-shadow:none;}
+    .ins-chart-head{padding:0 8px;}
+    .ins-chart-foot{margin-left:8px;margin-right:8px;}
+    .ins-kpis{grid-template-columns:1fr;gap:9px;}
+    .ins-kpi{padding:13px 15px 12px;}
+    .ins-kpi-big{font-size:25px;}
+    .ins-table thead th{font-size:10px;padding:7px 3px 8px;letter-spacing:-.02em;}
+    .ins-table th,.ins-table td{padding:10px 3px;}
+    .ins-table th:first-child,.ins-table td:first-child{padding-left:6px;}
+    .ins-table td:last-child{padding-right:6px;}
+    .ins-table tbody th,.ins-table tbody td{font-size:12.5px;}
+    .ins-table tbody td.is-gold{font-size:13.5px;}
+    .ins-table-note{font-size:10.5px;}
     .insight-notice{font-size:11.5px;padding:10px 12px;}
     .insight-cta .btn{flex:1 1 100%;}
   }
@@ -946,9 +1010,15 @@
     .insight-card{padding:22px 15px 20px;}
     .insight-badge{font-size:10.5px;letter-spacing:.1em;padding:5px 10px;}
     .insight-meta{font-size:10.5px;letter-spacing:.1em;}
-    .ic-num{font-size:25px;}
+    .ins-chart{margin-left:-15px;margin-right:-15px;padding:14px 4px 10px;}
+    .ins-chart-head{padding:0 10px;}
+    .ins-chart-foot{margin-left:10px;margin-right:10px;}
+    .ins-kpi{padding:12px 14px 11px;}
+    .ins-kpi-big{font-size:24px;}
+    .ins-table thead th{font-size:9.6px;}
+    .ins-table tbody th,.ins-table tbody td{font-size:12px;}
+    .ins-table tbody td.is-gold{font-size:13px;}
   }
-
 </style>
 </head>
 <body>
@@ -993,11 +1063,12 @@
         <span>발행 2027. 01. 01</span>
         <span>DSK PARTNERS MONTHLY BRIEF</span>
       </div>
+      <p class="hero-nav-cap"><span class="hnc-en" lang="en">QUICK MENU</span><span>바로가기</span><span class="hnc-sep" aria-hidden="true">·</span><span>누르면 해당 섹션으로 이동합니다</span><span class="hnc-down" aria-hidden="true">↓</span></p>
       <nav class="hero-nav" aria-label="주요 섹션 바로가기">
         <a href="#headlines">이달의 핵심 뉴스</a>
         <a href="#glance">2026 한눈에</a>
         <a href="#brief">1분 요약 · 추천도서</a>
-        <a href="#insight">자산 인사이트</a>
+        <a class="hero-nav-key" href="#insight">자산 인사이트</a>
         <a href="#market">실시간 시세</a>
         <a href="#clinic">세무·노무 캘린더</a>
         <a href="#culture">전시·공연</a>
@@ -1496,60 +1567,192 @@
   </div>
 </section>
 
-<!-- ================= GLOBAL ASSET INSIGHT · 2027.01 (A안) ================= -->
+<!-- ================= GLOBAL ASSET INSIGHT · 2027.01 ================= -->
 <section id="insight" aria-labelledby="insight-title">
   <div class="wrap wrap-wide">
     <div class="sec-head">
       <p class="sec-kicker" lang="en">GLOBAL ASSET INSIGHT · 2027.01</p>
-      <h2 class="sec-title" id="insight-title">설계서에는 <span class="accent">두 개의 숫자가</span> 있다</h2>
-      <p class="sec-desc">같은 표, 같은 해 — 옆에 놓인 두 숫자를 구분하는 것에서 시작합니다.</p>
+      <h2 class="sec-title" id="insight-title">같은 시간, 다른 구조 — <span class="accent">국내 무배당 vs 해외 유배당</span></h2>
+      <p class="sec-desc">10년차까지는 비슷해 보이지만, 시간이 길어질수록 복리 배당 구조의 차이가 선명해집니다.</p>
     </div>
 
-    <article class="insight-card" aria-labelledby="insight-title">
+    <article class="insight-card">
       <div class="insight-top">
         <span class="insight-badge">이달의 글로벌 자산 인사이트</span>
-        <span class="insight-meta">익명 칼럼 · 2027년 1월호</span>
+        <span class="insight-meta">익명 비교 리포트 · 2027년 1월호</span>
       </div>
 
       <ol class="insight-body">
-        <li><span class="ib-no">01</span><p>글로벌 자산 설계서를 넘기다 보면, 같은 해 같은 줄에 두 숫자가 나란히 적혀 있습니다. 하나는 '설계(배당금 포함)', 다른 하나는 '원금 보장'입니다.</p></li>
-        <li><span class="ib-no">02</span><p>40세가 총 10만 달러를 2년에 나눠 넣는 설계 네 가지를 비교하면, 설계 기준으로는 4년차에서 7년차 사이에 납입액을 넘어섭니다. 20년차에는 312~322%입니다.</p></li>
-        <li><span class="ib-no">03</span><p>둘 다 맞는 숫자입니다. 다만 한쪽은 원금 보장 기준이고, 다른 쪽은 과거의 성과를 근거로 배당금을 더한 예시입니다.</p></li>
-        <li><span class="ib-no">04</span><p>설계서를 읽는 첫 질문은 "얼마를 받는가"가 아니라 "이 숫자 가운데 몇 퍼센트가 원금 보장인가"여야 합니다.</p></li>
+        <li><span class="ib-no">01</span><p>국내에서 익숙한 무배당 구조는 처음 정해진 예정이율을 중심으로 원화를 안정적으로 운용합니다. 예측 가능성은 높지만, 시장의 초과 성과는 함께 나누지 않습니다.</p></li>
+        <li><span class="ib-no">02</span><p>반면 해외 유배당 구조는 기본 보증 위에 글로벌 운용사의 초과 성과를 배당으로 공유합니다. 달러 등 다통화로 운용돼 장기 복리와 통화 분산의 이점을 함께 누릴 수 있습니다.</p></li>
+        <li><span class="ib-no">03</span><p>10년차까지는 두 구조의 차이가 크지 않지만, 10년마다 약 2배씩 커지는 복리 리듬이 20년·30년·40년을 지나며 자산의 격차를 완전히 다르게 만듭니다.</p></li>
       </ol>
 
-      <div class="insight-compare">
-        <p class="insight-compare-cap"><span>40세 · 총 10만 달러 · 2년 납 기준</span><span class="rule" aria-hidden="true"></span></p>
-        <div class="insight-grid">
-          <div class="insight-col insight-col--design">
-            <div class="ic-head"><span class="ic-label">설계 예시</span><span class="ic-tag">배당금 포함</span></div>
-            <div class="ic-stat">
-              <div class="ic-num">4~7년차</div>
-              <div class="ic-cap">설계 기준 손익분기</div>
-              <div class="ic-desc">납입액을 넘어서는 해</div>
-            </div>
-            <div class="ic-stat">
-              <div class="ic-num">312~322%</div>
-              <div class="ic-cap">20년차 환급률 — 설계 기준</div>
-              <div class="ic-desc">배당금 포함</div>
-            </div>
+      <figure class="ins-chart" aria-labelledby="ins-chart-title">
+        <div class="ins-chart-head">
+          <div>
+            <p class="ins-chart-kicker" lang="en">COMPOUND RHYTHM · 10 → 40 YEARS</p>
+            <h3 class="ins-chart-title" id="ins-chart-title">10년마다 두 배, 격차가 벌어지는 복리 리듬</h3>
           </div>
-          <div class="insight-col insight-col--fixed">
-            <div class="ic-head"><span class="ic-label">원금 보장</span><span class="ic-tag">원금 보장</span></div>
-            <div class="ic-stat">
-              <div class="ic-num">13~20년차</div>
-              <div class="ic-cap">원금 보장 손익분기</div>
-              <div class="ic-desc">원금 보장 기준 원금 회복</div>
-            </div>
-            <div class="ic-stat">
-              <div class="ic-num">101~112%</div>
-              <div class="ic-cap">20년차 환급률 — 원금 보장 기준</div>
-            </div>
+          <div class="ins-legend" aria-label="범례">
+            <span class="ilg ilg--gold"><i aria-hidden="true"></i><strong>해외 유배당</strong> 성과 공유형</span>
+            <span class="ilg ilg--a"><i aria-hidden="true"></i>국내 무배당 <strong>A</strong></span>
+            <span class="ilg ilg--b"><i aria-hidden="true"></i>국내 무배당 <strong>B</strong></span>
           </div>
+        </div>
+        <div class="chart-svg chart-svg--desktop ins-svg">
+          <svg viewBox="0 0 960 394" role="img" aria-label="연차별 해지환급률 비교 그래프. 해외 유배당(성과 공유형)은 10년 140%, 20년 280%, 30년 560%, 40년 1,120%로 10년마다 두 배씩 커집니다. 국내 무배당 A는 10년 124.0%, 20년 145.6%, 30년 172.2%, 40년 194.2%이고, 국내 무배당 B는 10년 122.0%, 20년 143.3%, 30년 168.0%입니다.">
+            <defs>
+              <linearGradient id="ivGoldStrokeD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9873F"/><stop offset=".45" stop-color="#D4B475"/><stop offset=".72" stop-color="#E8C98A"/><stop offset="1" stop-color="#C5A059"/></linearGradient>
+              <linearGradient id="ivGoldFillD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5A059" stop-opacity=".34"/><stop offset=".5" stop-color="#D4B475" stop-opacity=".13"/><stop offset="1" stop-color="#D4B475" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g>
+              <line x1="64" y1="275.0" x2="800" y2="275.0" stroke="#ECE7DB" stroke-width="1"/>
+              <line x1="64" y1="198.0" x2="800" y2="198.0" stroke="#ECE7DB" stroke-width="1"/>
+              <line x1="64" y1="121.0" x2="800" y2="121.0" stroke="#ECE7DB" stroke-width="1"/>
+              <line x1="64" y1="44.0" x2="800" y2="44.0" stroke="#ECE7DB" stroke-width="1"/>
+              <line x1="64" y1="44" x2="64" y2="352" stroke="#DCD5C6" stroke-width="1"/>
+              <line x1="64" y1="352" x2="800" y2="352" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="100.0" y1="352" x2="100.0" y2="358" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="330.0" y1="352" x2="330.0" y2="358" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="560.0" y1="352" x2="560.0" y2="358" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="790.0" y1="352" x2="790.0" y2="358" stroke="#CFC7B6" stroke-width="1.2"/>
+            </g>
+            <text x="54" y="48.0" text-anchor="end" font-size="11.5" fill="#7A8794">1,200%</text>
+            <text x="54" y="125.0" text-anchor="end" font-size="11.5" fill="#7A8794">900%</text>
+            <text x="54" y="202.0" text-anchor="end" font-size="11.5" fill="#7A8794">600%</text>
+            <text x="54" y="279.0" text-anchor="end" font-size="11.5" fill="#7A8794">300%</text>
+            <text x="54" y="356.0" text-anchor="end" font-size="11.5" fill="#7A8794">0%</text>
+            <path d="M100.0,316.1 L111.5,314.8 L123.0,313.5 L134.5,312.1 L146.0,310.7 L157.5,309.3 L169.0,307.8 L180.5,306.2 L192.0,304.6 L203.5,302.9 L215.0,301.2 L226.5,299.4 L238.0,297.5 L249.5,295.6 L261.0,293.6 L272.5,291.6 L284.0,289.4 L295.5,287.2 L307.0,284.9 L318.5,282.6 L330.0,280.1 L341.5,277.6 L353.0,275.0 L364.5,272.3 L376.0,269.4 L387.5,266.5 L399.0,263.5 L410.5,260.4 L422.0,257.2 L433.5,253.8 L445.0,250.4 L456.5,246.8 L468.0,243.1 L479.5,239.2 L491.0,235.3 L502.5,231.1 L514.0,226.9 L525.5,222.5 L537.0,217.9 L548.5,213.2 L560.0,208.3 L571.5,203.2 L583.0,198.0 L594.5,192.5 L606.0,186.9 L617.5,181.1 L629.0,175.0 L640.5,168.8 L652.0,162.3 L663.5,155.7 L675.0,148.7 L686.5,141.6 L698.0,134.1 L709.5,126.5 L721.0,118.5 L732.5,110.3 L744.0,101.7 L755.5,92.9 L767.0,83.8 L778.5,74.3 L790.0,64.5 L790.0,352 L100.0,352 Z" fill="url(#ivGoldFillD)"/>
+            <path d="M100.0,316.1 L111.5,314.8 L123.0,313.5 L134.5,312.1 L146.0,310.7 L157.5,309.3 L169.0,307.8 L180.5,306.2 L192.0,304.6 L203.5,302.9 L215.0,301.2 L226.5,299.4 L238.0,297.5 L249.5,295.6 L261.0,293.6 L272.5,291.6 L284.0,289.4 L295.5,287.2 L307.0,284.9 L318.5,282.6 L330.0,280.1 L341.5,277.6 L353.0,275.0 L364.5,272.3 L376.0,269.4 L387.5,266.5 L399.0,263.5 L410.5,260.4 L422.0,257.2 L433.5,253.8 L445.0,250.4 L456.5,246.8 L468.0,243.1 L479.5,239.2 L491.0,235.3 L502.5,231.1 L514.0,226.9 L525.5,222.5 L537.0,217.9 L548.5,213.2 L560.0,208.3 L571.5,203.2 L583.0,198.0 L594.5,192.5 L606.0,186.9 L617.5,181.1 L629.0,175.0 L640.5,168.8 L652.0,162.3 L663.5,155.7 L675.0,148.7 L686.5,141.6 L698.0,134.1 L709.5,126.5 L721.0,118.5 L732.5,110.3 L744.0,101.7 L755.5,92.9 L767.0,83.8 L778.5,74.3 L790.0,64.5" fill="none" stroke="#D4B475" stroke-width="13" stroke-opacity=".18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100.0,316.1 L111.5,314.8 L123.0,313.5 L134.5,312.1 L146.0,310.7 L157.5,309.3 L169.0,307.8 L180.5,306.2 L192.0,304.6 L203.5,302.9 L215.0,301.2 L226.5,299.4 L238.0,297.5 L249.5,295.6 L261.0,293.6 L272.5,291.6 L284.0,289.4 L295.5,287.2 L307.0,284.9 L318.5,282.6 L330.0,280.1 L341.5,277.6 L353.0,275.0 L364.5,272.3 L376.0,269.4 L387.5,266.5 L399.0,263.5 L410.5,260.4 L422.0,257.2 L433.5,253.8 L445.0,250.4 L456.5,246.8 L468.0,243.1 L479.5,239.2 L491.0,235.3 L502.5,231.1 L514.0,226.9 L525.5,222.5 L537.0,217.9 L548.5,213.2 L560.0,208.3 L571.5,203.2 L583.0,198.0 L594.5,192.5 L606.0,186.9 L617.5,181.1 L629.0,175.0 L640.5,168.8 L652.0,162.3 L663.5,155.7 L675.0,148.7 L686.5,141.6 L698.0,134.1 L709.5,126.5 L721.0,118.5 L732.5,110.3 L744.0,101.7 L755.5,92.9 L767.0,83.8 L778.5,74.3 L790.0,64.5" fill="none" stroke="url(#ivGoldStrokeD)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100.0,320.2 L330.0,314.6 L560.0,307.8 L790.0,302.2" fill="none" stroke="#3E5C76" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100.0,320.7 L330.0,315.2 L560.0,308.9" fill="none" stroke="#7089A3" stroke-width="1.8" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="100.0" cy="316.1" r="5.6" fill="#C5A059" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="330.0" cy="280.1" r="5.6" fill="#C5A059" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="560.0" cy="208.3" r="5.6" fill="#C5A059" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="790.0" cy="64.5" r="7.4" fill="#C5A059" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="790.0" cy="64.5" r="2.5" fill="#FFF6E0"/>
+            <text x="100.0" y="302.1" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="14" font-weight="700" fill="#8E6F2E" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity=".88" stroke-linejoin="round">140%</text>
+            <text x="330.0" y="267.1" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="16" font-weight="700" fill="#8E6F2E" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity=".88" stroke-linejoin="round">280%</text>
+            <g><rect x="266.5" y="249.1" width="34" height="19" rx="9.5" fill="#FBF1DC" stroke="#C5A059" stroke-opacity=".6" stroke-width="1"/>
+            <text x="283.5" y="262.6" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="11" font-weight="700" fill="#8E6F2E">×2</text></g>
+            <text x="560.0" y="195.3" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="16" font-weight="700" fill="#8E6F2E" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity=".88" stroke-linejoin="round">560%</text>
+            <g><rect x="496.5" y="177.3" width="34" height="19" rx="9.5" fill="#FBF1DC" stroke="#C5A059" stroke-opacity=".6" stroke-width="1"/>
+            <text x="513.5" y="190.7" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="11" font-weight="700" fill="#8E6F2E">×2</text></g>
+            <text x="812.0" y="78.0" text-anchor="start" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="31" font-weight="700" fill="#8E6F2E">1,120%</text>
+            <g><rect x="812.0" y="90.0" width="38" height="21" rx="10.5" fill="#FBF1DC" stroke="#C5A059" stroke-opacity=".6" stroke-width="1"/>
+            <text x="831.0" y="104.6" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="11.5" font-weight="700" fill="#8E6F2E">×2</text></g>
+            <text x="812.0" y="125.0" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="11.5" font-weight="500" fill="#7A8794">10년차 140%의 8배</text>
+            <text x="330.0" y="303.6" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="12.5" font-weight="700" fill="#35506B" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity=".88" stroke-linejoin="round">145.6%</text>
+            <text x="560.0" y="296.8" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="12.5" font-weight="700" fill="#35506B" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity=".88" stroke-linejoin="round">172.2%</text>
+            <text x="790.0" y="291.2" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="12.5" font-weight="700" fill="#35506B" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity=".88" stroke-linejoin="round">194.2%</text>
+            <text x="100.0" y="340.0" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="11" font-weight="500" fill="#5D6E7E">10년차 · A 124.0% / B 122.0%</text>
+            <text x="570.0" y="328.0" text-anchor="start" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="12.5" font-weight="700" fill="#5D7186" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity=".88" stroke-linejoin="round">B 168.0%</text>
+            <text x="100.0" y="380" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="13.5" font-weight="700" fill="#16263A">10년</text>
+            <text x="330.0" y="380" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="13.5" font-weight="700" fill="#16263A">20년</text>
+            <text x="560.0" y="380" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="13.5" font-weight="700" fill="#16263A">30년</text>
+            <text x="790.0" y="380" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="13.5" font-weight="700" fill="#16263A">40년</text>
+          </svg>
+        </div>
+        <div class="chart-svg chart-svg--mobile ins-svg">
+          <svg viewBox="0 0 340 290" role="img" aria-label="연차별 해지환급률 비교 그래프. 해외 유배당(성과 공유형)은 10년 140%, 20년 280%, 30년 560%, 40년 1,120%로 10년마다 두 배씩 커집니다. 국내 무배당 A는 10년 124.0%, 20년 145.6%, 30년 172.2%, 40년 194.2%이고, 국내 무배당 B는 10년 122.0%, 20년 143.3%, 30년 168.0%입니다.">
+            <defs>
+              <linearGradient id="ivGoldStrokeM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9873F"/><stop offset=".45" stop-color="#D4B475"/><stop offset=".72" stop-color="#E8C98A"/><stop offset="1" stop-color="#C5A059"/></linearGradient>
+              <linearGradient id="ivGoldFillM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5A059" stop-opacity=".34"/><stop offset=".5" stop-color="#D4B475" stop-opacity=".13"/><stop offset="1" stop-color="#D4B475" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g>
+              <line x1="40" y1="130.0" x2="270" y2="130.0" stroke="#ECE7DB" stroke-width="1"/>
+              <line x1="40" y1="26.0" x2="270" y2="26.0" stroke="#ECE7DB" stroke-width="1"/>
+              <line x1="40" y1="26" x2="40" y2="234" stroke="#DCD5C6" stroke-width="1"/>
+              <line x1="40" y1="234" x2="270" y2="234" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="48.0" y1="234" x2="48.0" y2="238" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="119.3" y1="234" x2="119.3" y2="238" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="190.7" y1="234" x2="190.7" y2="238" stroke="#CFC7B6" stroke-width="1.2"/>
+              <line x1="262.0" y1="234" x2="262.0" y2="238" stroke="#CFC7B6" stroke-width="1.2"/>
+            </g>
+            <text x="36" y="30.0" text-anchor="end" font-size="9.5" fill="#7A8794">1,200%</text>
+            <text x="36" y="134.0" text-anchor="end" font-size="9.5" fill="#7A8794">600%</text>
+            <text x="36" y="238.0" text-anchor="end" font-size="9.5" fill="#7A8794">0%</text>
+            <path d="M48.0,209.7 L51.6,208.9 L55.1,208.0 L58.7,207.1 L62.3,206.1 L65.8,205.1 L69.4,204.1 L73.0,203.1 L76.5,202.0 L80.1,200.9 L83.7,199.7 L87.2,198.5 L90.8,197.2 L94.4,195.9 L97.9,194.6 L101.5,193.2 L105.1,191.7 L108.6,190.3 L112.2,188.7 L115.8,187.1 L119.3,185.5 L122.9,183.8 L126.5,182.0 L130.0,180.1 L133.6,178.2 L137.2,176.3 L140.7,174.2 L144.3,172.1 L147.9,170.0 L151.4,167.7 L155.0,165.4 L158.6,162.9 L162.1,160.4 L165.7,157.8 L169.3,155.2 L172.8,152.4 L176.4,149.5 L180.0,146.5 L183.5,143.4 L187.1,140.2 L190.7,136.9 L194.2,133.5 L197.8,130.0 L201.4,126.3 L204.9,122.5 L208.5,118.6 L212.1,114.5 L215.6,110.3 L219.2,105.9 L222.8,101.4 L226.3,96.7 L229.9,91.9 L233.5,86.9 L237.0,81.7 L240.6,76.3 L244.2,70.8 L247.7,65.0 L251.3,59.0 L254.9,52.9 L258.4,46.5 L262.0,39.9 L262.0,234 L48.0,234 Z" fill="url(#ivGoldFillM)"/>
+            <path d="M48.0,209.7 L51.6,208.9 L55.1,208.0 L58.7,207.1 L62.3,206.1 L65.8,205.1 L69.4,204.1 L73.0,203.1 L76.5,202.0 L80.1,200.9 L83.7,199.7 L87.2,198.5 L90.8,197.2 L94.4,195.9 L97.9,194.6 L101.5,193.2 L105.1,191.7 L108.6,190.3 L112.2,188.7 L115.8,187.1 L119.3,185.5 L122.9,183.8 L126.5,182.0 L130.0,180.1 L133.6,178.2 L137.2,176.3 L140.7,174.2 L144.3,172.1 L147.9,170.0 L151.4,167.7 L155.0,165.4 L158.6,162.9 L162.1,160.4 L165.7,157.8 L169.3,155.2 L172.8,152.4 L176.4,149.5 L180.0,146.5 L183.5,143.4 L187.1,140.2 L190.7,136.9 L194.2,133.5 L197.8,130.0 L201.4,126.3 L204.9,122.5 L208.5,118.6 L212.1,114.5 L215.6,110.3 L219.2,105.9 L222.8,101.4 L226.3,96.7 L229.9,91.9 L233.5,86.9 L237.0,81.7 L240.6,76.3 L244.2,70.8 L247.7,65.0 L251.3,59.0 L254.9,52.9 L258.4,46.5 L262.0,39.9" fill="none" stroke="#D4B475" stroke-width="9" stroke-opacity=".18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48.0,209.7 L51.6,208.9 L55.1,208.0 L58.7,207.1 L62.3,206.1 L65.8,205.1 L69.4,204.1 L73.0,203.1 L76.5,202.0 L80.1,200.9 L83.7,199.7 L87.2,198.5 L90.8,197.2 L94.4,195.9 L97.9,194.6 L101.5,193.2 L105.1,191.7 L108.6,190.3 L112.2,188.7 L115.8,187.1 L119.3,185.5 L122.9,183.8 L126.5,182.0 L130.0,180.1 L133.6,178.2 L137.2,176.3 L140.7,174.2 L144.3,172.1 L147.9,170.0 L151.4,167.7 L155.0,165.4 L158.6,162.9 L162.1,160.4 L165.7,157.8 L169.3,155.2 L172.8,152.4 L176.4,149.5 L180.0,146.5 L183.5,143.4 L187.1,140.2 L190.7,136.9 L194.2,133.5 L197.8,130.0 L201.4,126.3 L204.9,122.5 L208.5,118.6 L212.1,114.5 L215.6,110.3 L219.2,105.9 L222.8,101.4 L226.3,96.7 L229.9,91.9 L233.5,86.9 L237.0,81.7 L240.6,76.3 L244.2,70.8 L247.7,65.0 L251.3,59.0 L254.9,52.9 L258.4,46.5 L262.0,39.9" fill="none" stroke="url(#ivGoldStrokeM)" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48.0,212.5 L119.3,208.8 L190.7,204.2 L262.0,200.3" fill="none" stroke="#3E5C76" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48.0,212.9 L119.3,209.2 L190.7,204.9" fill="none" stroke="#7089A3" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="48.0" cy="209.7" r="3.8" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="119.3" cy="185.5" r="3.8" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="190.7" cy="136.9" r="3.8" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="262.0" cy="39.9" r="5.0" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="262.0" cy="39.9" r="1.7" fill="#FFF6E0"/>
+            <text x="52.0" y="194.0" text-anchor="start" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="11" font-weight="700" fill="#8E6F2E" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity=".88" stroke-linejoin="round">140%</text>
+            <text x="119.3" y="175.5" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="12" font-weight="700" fill="#8E6F2E" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity=".88" stroke-linejoin="round">280%</text>
+            <g><rect x="72.2" y="161.5" width="26" height="15" rx="7.5" fill="#FBF1DC" stroke="#C5A059" stroke-opacity=".6" stroke-width="1"/>
+            <text x="85.2" y="172.2" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="9" font-weight="700" fill="#8E6F2E">×2</text></g>
+            <text x="190.7" y="126.9" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="12" font-weight="700" fill="#8E6F2E" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity=".88" stroke-linejoin="round">560%</text>
+            <g><rect x="143.6" y="112.9" width="26" height="15" rx="7.5" fill="#FBF1DC" stroke="#C5A059" stroke-opacity=".6" stroke-width="1"/>
+            <text x="156.6" y="123.7" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="9" font-weight="700" fill="#8E6F2E">×2</text></g>
+            <text x="272.0" y="46.0" text-anchor="start" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="16.5" font-weight="700" fill="#8E6F2E">1,120%</text>
+            <g><rect x="272.0" y="56.0" width="28" height="16" rx="8.0" fill="#FBF1DC" stroke="#C5A059" stroke-opacity=".6" stroke-width="1"/>
+            <text x="286.0" y="67.3" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="9.2" font-weight="700" fill="#8E6F2E">×2</text></g>
+            <text x="272.0" y="83.0" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="8.6" font-weight="500" fill="#7A8794">10년차의 8배</text>
+            <text x="262.0" y="192.3" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="9.6" font-weight="700" fill="#35506B" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity=".88" stroke-linejoin="round">194.2%</text>
+            <text x="170.0" y="274.0" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="9.4" font-weight="500" fill="#5D6E7E">10년차 A 124.0% · B 122.0%</text>
+            <text x="190.7" y="222.0" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="9.6" font-weight="700" fill="#5D7186" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity=".88" stroke-linejoin="round">B 168.0%</text>
+            <text x="48.0" y="256" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="10.5" font-weight="700" fill="#16263A">10년</text>
+            <text x="119.3" y="256" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="10.5" font-weight="700" fill="#16263A">20년</text>
+            <text x="190.7" y="256" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="10.5" font-weight="700" fill="#16263A">30년</text>
+            <text x="262.0" y="256" text-anchor="middle" font-family="Noto Serif KR, AppleMyungjo, Georgia, serif" font-size="10.5" font-weight="700" fill="#16263A">40년</text>
+          </svg>
+        </div>
+        <p class="ins-chart-foot">해지환급률(배당금 포함) 예시 수치 기준 · 국내 무배당 A는 40년차, B는 30년차까지 제시된 비교값이며, 해외 유배당은 10년 단위로 제시된 수치입니다.</p>
+      </figure>
+
+      <div class="ins-kpis">
+        <div class="ins-kpi">
+          <span class="ins-kpi-yr">20년차</span>
+          <strong class="ins-kpi-big">약 2배</strong>
+          <span class="ins-kpi-num">145.6% <em aria-hidden="true">→</em> <b>280%</b></span>
+          <span class="ins-kpi-cap">국내 무배당 A 대비 해외 유배당</span>
+        </div>
+        <div class="ins-kpi">
+          <span class="ins-kpi-yr">30년차</span>
+          <strong class="ins-kpi-big">약 3.3배</strong>
+          <span class="ins-kpi-num">172.2% <em aria-hidden="true">→</em> <b>560%</b></span>
+          <span class="ins-kpi-cap">국내 무배당 A 대비 해외 유배당</span>
+        </div>
+        <div class="ins-kpi ins-kpi--feature">
+          <span class="ins-kpi-tag">최대 격차</span>
+          <span class="ins-kpi-yr">40년차</span>
+          <strong class="ins-kpi-big">약 5.8배</strong>
+          <span class="ins-kpi-num">194.2% <em aria-hidden="true">→</em> <b>1,120%</b></span>
+          <span class="ins-kpi-cap">국내 무배당 A 대비 해외 유배당</span>
         </div>
       </div>
 
-      <p class="insight-notice">※ 위 수치는 가입설계서에 기재된 배당금(변동 가능)을 포함한 예시로, 실제 지급액은 달라질 수 있습니다. 정보 제공 목적의 글이며 투자 권유가 아닙니다.</p>
+      <div class="ins-table-wrap">
+        <table class="ins-table">
+          <caption>연차별 해지환급률 비교 <span>배당금 포함 예시</span></caption>
+          <colgroup><col class="c-yr"><col class="c-a"><col class="c-b"><col class="c-g"><col class="c-x"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">연차</th>
+              <th scope="col">국내 무배당 <b>A</b></th>
+              <th scope="col">국내 무배당 <b>B</b></th>
+              <th scope="col" class="is-gold">해외 유배당</th>
+              <th scope="col">배수 <span>(A 대비)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">10년</th><td>124.0%</td><td>122.0%</td><td class="is-gold">140%</td><td>1.13배</td></tr>
+            <tr><th scope="row">20년</th><td>145.6%</td><td>143.3%</td><td class="is-gold">280%</td><td>1.92배</td></tr>
+            <tr><th scope="row">30년</th><td>172.2%</td><td>168.0%</td><td class="is-gold">560%</td><td>3.25배</td></tr>
+            <tr class="is-peak"><th scope="row">40년</th><td>194.2%</td><td class="is-none">—</td><td class="is-gold">1,120%</td><td>5.77배</td></tr>
+          </tbody>
+        </table>
+        <p class="ins-table-note"><b>참고</b> · 6년차 국내 무배당 A 47.7%·B 97.2%, 7년차 99.3%·99.5%, 15년차 134.6%·132.2% — 15년차 국내 무배당(134.6%·132.2%)은 해외 유배당 10년차(140%)보다 낮습니다.</p>
+      </div>
+
+      <p class="insight-notice">※ 위 수치는 구조 이해를 돕기 위한 익명 비교 예시이며, 실제 배당 및 지급률은 운용 성과·가입 조건에 따라 달라집니다. 정보 제공 목적의 글이며 투자 권유가 아닙니다.</p>
 
       <div class="insight-cta">
         <a class="btn btn-primary" href="./simulator.html">달러 시뮬레이터로 직접 계산하기 <span aria-hidden="true">↗</span></a>
