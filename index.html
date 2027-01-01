@@ -281,6 +281,9 @@
   .hero-nav a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
   .hero-nav a:hover::before{background:var(--navy-1);}
   .hero-nav a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .hero-nav a.hero-nav-sim{background:var(--gold);border-color:var(--gold);color:var(--navy-1);font-weight:700;}
+  .hero-nav a.hero-nav-sim::before{background:var(--navy-1);}
+  .hero-nav a.hero-nav-sim:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--navy-1);}
 
   /* ---------- KEY HEADLINES ---------- */
   #headlines{background:linear-gradient(180deg,#F1ECE1 0%,#F8F6F1 72%);border-top:1px solid var(--line);padding-top:50px;}
@@ -436,7 +439,7 @@
   .mini-toc-track{
     display:flex;align-items:center;gap:1px;flex:1;min-width:0;height:48px;overflow-x:auto;overflow-y:hidden;
     scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
-    -webkit-mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to right,#000 0%,#000 97%,transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 97%,transparent 100%);
   }
   .mini-toc-track::-webkit-scrollbar{display:none;}
   .mini-toc a.toc-link{
@@ -447,6 +450,12 @@
   .mini-toc a.toc-link.is-active{color:var(--gold-light);font-weight:700;}
   .mini-toc a.toc-link.is-active::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;border-radius:2px;background:var(--gold);}
   .mini-toc a.toc-link:focus-visible{outline:2px solid var(--gold-light);outline-offset:-2px;}
+  .mini-toc a.toc-sim{
+    position:sticky;right:0;margin-left:2px;padding:0 14px 0 12px;color:var(--gold-light);font-weight:700;
+    background:rgba(13,27,42,.97);border-left:1px solid rgba(197,160,89,.32);
+  }
+  .mini-toc a.toc-sim::after{content:"↗";font-size:10px;line-height:1;margin-left:3px;opacity:.85;}
+  .mini-toc a.toc-sim:hover{color:#fff;}
   @media (max-width:620px){
     .mini-toc-inner{padding:0 10px;gap:2px;}
     .mini-toc-brand{display:none;}
@@ -783,7 +792,7 @@
 <nav class="mini-toc" id="miniToc" aria-label="빠른 목차">
   <div class="mini-toc-inner">
     <a class="mini-toc-brand" href="#top" aria-label="맨 위로"><span class="mk">DSK</span>BRIEF</a>
-    <div class="mini-toc-track"><a class="toc-link" href="#headlines">핵심뉴스</a><a class="toc-link" href="#glance">2026 한눈에</a><a class="toc-link" href="#brief">1분 요약</a><a class="toc-link" href="#market">실시간 시세</a><a class="toc-link" href="#clinic">세무 캘린더</a><a class="toc-link" href="#med">미용·헬스</a><a class="toc-link" href="#culture">전시·공연</a><a class="toc-link" href="#dining">다이닝·호텔</a><a class="toc-link" href="#golf">골프 부킹</a><a class="toc-link" href="#viewer">웹 뷰어</a><a class="toc-link" href="#archive">아카이브</a></div>
+    <div class="mini-toc-track"><a class="toc-link" href="#headlines">핵심뉴스</a><a class="toc-link" href="#glance">2026 한눈에</a><a class="toc-link" href="#brief">1분 요약</a><a class="toc-link" href="#market">실시간 시세</a><a class="toc-link" href="#clinic">세무 캘린더</a><a class="toc-link" href="#med">미용·헬스</a><a class="toc-link" href="#culture">전시·공연</a><a class="toc-link" href="#dining">다이닝·호텔</a><a class="toc-link" href="#golf">골프 부킹</a><a class="toc-link" href="#viewer">웹 뷰어</a><a class="toc-link" href="#archive">아카이브</a><a class="toc-link toc-sim" href="./simulator.html">시뮬레이터</a></div>
   </div>
 </nav>
 
@@ -828,6 +837,7 @@
         <a href="#culture">전시·공연</a>
         <a href="#dining">다이닝·호텔</a>
         <a href="#golf">골프 부킹</a>
+        <a class="hero-nav-sim" href="./simulator.html">달러 시뮬레이터 ↗</a>
       </nav>
     </div>
   </div>
@@ -1501,6 +1511,7 @@
     <p class="foot-fine">본 레터의 수치는 공개된 발표·보도 자료를 기준일 시점에 정리한 것이며, 전망치는 확정치가 아닙니다.<br>투자 판단과 그 결과는 각자의 책임입니다.</p>
     <div class="foot-links">
       <button type="button" class="foot-install" data-install-tip>홈 화면에 앱으로 추가</button>
+      <a href="./simulator.html">달러 자산 시뮬레이터</a>
       <a href="2027-01/dsk_letter_2027_01.pdf" download="dsk_letter_2027_01.pdf">PDF 다운로드</a>
       <a href="2027-01/dsk_letter_2027_01_card.png" data-lightbox data-caption="카톡 요약 카드 · 1080×2175 큰 글씨판">카톡 요약 카드</a>
       <a href="https://github.com/DSKPARTNERS/monthly-brief" target="_blank" rel="noopener">GitHub 저장소</a>
@@ -1576,7 +1587,7 @@
   /* 1) Sticky mini TOC — show after hero, highlight the section in view */
   var toc = document.getElementById('miniToc');
   if(toc){
-    var links = Array.prototype.slice.call(toc.querySelectorAll('a.toc-link'));
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a.toc-link[href^="#"]'));
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
     var secs = ids.map(function(id){ return document.getElementById(id); });
     var track = toc.querySelector('.mini-toc-track');
