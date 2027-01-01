@@ -788,6 +788,97 @@
     .also-card{padding:16px 16px 14px;}
   }
 
+  /* ================= LATEST VIDEO · 해외금융 코치 김쌤 (auto-synced from latest-video.json) ================= */
+  #video{padding:44px 0 0;scroll-margin-top:54px;}
+  .lv-card{
+    position:relative;overflow:hidden;color:var(--ivory);
+    background:linear-gradient(150deg,#0D1B2A 0%,#132539 58%,#0E1C2E 100%);
+    border:1px solid rgba(201,169,110,.36);border-radius:16px;
+    padding:22px 24px 18px;box-shadow:0 16px 40px rgba(13,27,42,.22);
+    display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:16px 24px;align-items:center;
+  }
+  .lv-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#A9873F 0%,#C9A96E 30%,#F0DCB4 50%,#C9A96E 70%,#A9873F 100%);}
+  .lv-card::after{content:"";position:absolute;right:-90px;top:-120px;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(201,169,110,.18) 0%,rgba(201,169,110,0) 70%);}
+  .lv-card > *{position:relative;z-index:1;min-width:0;}
+
+  .lv-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+  .lv-badge{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    background:linear-gradient(135deg,#C9A96E 0%,#E3C994 100%);color:#0D1B2A;
+    font-size:11px;font-weight:700;letter-spacing:.16em;line-height:1;padding:6px 8px 6px 10px;border-radius:999px;
+  }
+  .lv-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#0D1B2A;flex:none;}
+  .lv-badge[hidden]{display:none;}
+  .lv-kicker{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:11px;font-weight:700;letter-spacing:.2em;color:#D9C08E;}
+  .lv-kicker .lv-sep{margin:0 4px;color:rgba(201,169,110,.7);}
+  .lv-kicker .lv-channel{color:#F4E9D2;letter-spacing:.06em;font-size:11.5px;}
+
+  .lv-main{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center;}
+  .lv-thumb{
+    position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:10px;overflow:hidden;text-decoration:none;
+    background:linear-gradient(160deg,#1B3049 0%,#0D1B2A 72%);
+    border:1px solid rgba(201,169,110,.55);box-shadow:0 10px 24px rgba(0,0,0,.38);
+  }
+  .lv-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .35s ease;}
+  .lv-thumb:hover img{transform:scale(1.035);}
+  .lv-thumb:focus-visible{outline:2px solid #EBD7AE;outline-offset:2px;}
+  .lv-thumb .lv-play{
+    position:absolute;right:7px;bottom:7px;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;padding-left:2px;
+    background:rgba(13,27,42,.82);border:1px solid #C9A96E;color:#EBD7AE;font-size:11px;line-height:1;
+  }
+  .lv-title{font-family:var(--serif);font-weight:700;color:#FBF7EF;font-size:clamp(18px,2.2vw,21.5px);line-height:1.4;letter-spacing:-.01em;margin:0 0 8px;word-break:keep-all;}
+  .lv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin:0;font-size:12px;color:rgba(248,246,241,.66);letter-spacing:.01em;}
+  .lv-meta .lv-format{color:#D9C08E;font-weight:700;letter-spacing:.1em;font-size:11px;}
+  .lv-meta time{color:rgba(248,246,241,.82);white-space:nowrap;}
+
+  .lv-side{display:flex;flex-direction:column;gap:9px;}
+  .lv-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;
+    padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;letter-spacing:-.005em;
+    transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
+  }
+  .lv-btn:active{transform:translateY(1px);}
+  .lv-btn:focus-visible{outline:2px solid #EBD7AE;outline-offset:2px;}
+  .lv-btn-gold{background:linear-gradient(135deg,#C9A96E 0%,#DFC592 100%);color:#0D1B2A;box-shadow:0 8px 20px rgba(201,169,110,.26);}
+  .lv-btn-gold:hover{background:linear-gradient(135deg,#D6B981 0%,#EFDCB6 100%);}
+  .lv-btn-line{background:rgba(201,169,110,.1);color:#F4E9D2;border:1.5px solid rgba(201,169,110,.72);}
+  .lv-btn-line:hover{background:rgba(201,169,110,.22);border-color:#E3C994;}
+  .lv-note{margin:1px 0 0;font-size:11.5px;line-height:1.55;color:rgba(248,246,241,.6);}
+
+  .lv-extra{
+    grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:2px;padding-top:12px;
+    border-top:1px solid rgba(201,169,110,.2);text-decoration:none;color:rgba(248,246,241,.78);font-size:12.5px;line-height:1.45;min-width:0;
+  }
+  .lv-extra[hidden]{display:none;}
+  .lv-extra-tag{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#0D1B2A;background:#C9A96E;border-radius:4px;padding:3px 7px;line-height:1;}
+  .lv-extra-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;}
+  .lv-extra-go{flex:none;margin-left:auto;color:#D9C08E;font-weight:700;}
+  .lv-extra:hover .lv-extra-title{color:#F4E9D2;text-decoration:underline;text-underline-offset:3px;}
+  .lv-extra:focus-visible{outline:2px solid #EBD7AE;outline-offset:3px;border-radius:4px;}
+
+  @media (max-width:700px){
+    #video{padding:36px 0 0;}
+    .lv-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 18px 14px;border-radius:14px;}
+    .lv-main{grid-template-columns:94px minmax(0,1fr);gap:13px;}
+    .lv-title{font-size:17px;line-height:1.4;margin-bottom:6px;}
+    .lv-kicker{font-size:10px;letter-spacing:.16em;}
+    .lv-kicker .lv-channel{font-size:10.5px;}
+    .lv-btn{min-height:44px;font-size:13.5px;padding:10px 12px;}
+    .lv-note{font-size:11px;}
+    .lv-extra{font-size:12px;padding-top:11px;}
+    .lv-extra-title{white-space:normal;overflow:visible;text-overflow:clip;}
+  }
+  @media (max-width:380px){
+    .lv-card{padding:16px 15px 12px;}
+    .lv-main{grid-template-columns:84px minmax(0,1fr);gap:11px;}
+    .lv-title{font-size:16.5px;}
+    .lv-kicker{letter-spacing:.14em;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .lv-thumb img{transition:none;}
+  }
+
 </style>
 </head>
 <body>
@@ -876,6 +967,34 @@
 
 <!-- ================= LATEST ISSUE ================= -->
 <main>
+<!-- ================= LATEST VIDEO · 해외금융 코치 김쌤 (auto-synced from latest-video.json) ================= -->
+<section id="video" aria-labelledby="lv-title">
+  <div class="wrap">
+    <article class="lv-card" id="latestVideoCard">
+      <div class="lv-head">
+        <span class="lv-badge" data-lv="badge">NEW</span>
+        <p class="lv-kicker"><span class="lv-kicker-text" lang="en">LATEST VIDEO<span class="lv-sep" aria-hidden="true">·</span></span><span class="lv-channel" data-lv="channel">해외금융 코치 김쌤</span></p>
+      </div>
+      <div class="lv-main">
+        <a class="lv-thumb" data-lv="thumbLink" href="https://youtube.com/shorts/oduho1vE4cE" target="_blank" rel="noopener noreferrer" aria-label="집·주식·병원, 진짜 분산투자일까? 원화 자산의 함정 영상 보기 (YouTube 새 창)">
+          <img data-lv="thumbImg" src="https://i.ytimg.com/vi/oduho1vE4cE/oar2.jpg" alt="집·주식·병원, 진짜 분산투자일까? 원화 자산의 함정 영상 썸네일" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="lv-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="lv-text">
+          <h2 class="lv-title" id="lv-title" data-lv="title">집·주식·병원, 진짜 분산투자일까? 원화 자산의 함정</h2>
+          <p class="lv-meta"><span class="lv-format" data-lv="format">Shorts</span><span aria-hidden="true">·</span><time data-lv="date" datetime="2026-12-31">2026. 12. 31.</time><span>공개</span></p>
+        </div>
+      </div>
+      <div class="lv-side">
+        <a class="lv-btn lv-btn-gold" data-lv="watch" href="https://youtube.com/shorts/oduho1vE4cE" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 영상 바로 보기 <span aria-hidden="true">↗</span></a>
+        <a class="lv-btn lv-btn-line" data-lv="subscribe" href="https://www.youtube.com/channel/UCNdd6FWiL2hc_2L81ikqZUw" target="_blank" rel="noopener noreferrer">구독 · 알림 설정 <span aria-hidden="true">↗</span></a>
+        <p class="lv-note">구독 후 종 모양 알림을 켜두시면 새 영상이 올라올 때 휴대폰으로 바로 알려드립니다.</p>
+      </div>
+      <a class="lv-extra" data-lv="extra" href="https://youtube.com/shorts/vntCnMdXFgI" target="_blank" rel="noopener noreferrer"><span class="lv-extra-tag" data-lv="extraTag">번외</span><span class="lv-extra-title" data-lv="extraTitle">2027년 정미년 새해 복 많이 받으십시오! 🐑</span><span class="lv-extra-go" aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
 <section id="latest">
   <div class="wrap">
     <div class="sec-head">
@@ -1684,6 +1803,83 @@
       navigator.serviceWorker.register('./sw.js').catch(function(){});
     });
   }
+
+  /* 5) LATEST VIDEO card — sync from ./latest-video.json so a new upload swaps the card automatically */
+  (function(){
+    var card = document.getElementById('latestVideoCard');
+    if(!card || !window.fetch || !window.JSON) return;
+    var CHANNEL_FALLBACK = 'https://www.youtube.com/channel/UCNdd6FWiL2hc_2L81ikqZUw';
+    var CHANNEL_NAME_FALLBACK = '해외금융 코치 김쌤';
+    function pick(name){ return card.querySelector('[data-lv="' + name + '"]'); }
+    function setText(name, value){ var el = pick(name); if(el && value !== undefined && value !== null) el.textContent = String(value); }
+    function setHref(name, value){ var el = pick(name); if(el && value) el.setAttribute('href', value); }
+    function shortsUrl(id){ return 'https://youtube.com/shorts/' + encodeURIComponent(id); }
+    function fmtDate(raw){
+      var m = /^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(String(raw || '').trim());
+      if(!m) return raw ? String(raw).trim() : '';
+      return m[1] + '. ' + ('0' + m[2]).slice(-2) + '. ' + ('0' + m[3]).slice(-2) + '.';
+    }
+    function setThumb(videoId, customUrl){
+      var img = pick('thumbImg');
+      if(!img) return;
+      var id = String(videoId || '').trim();
+      var base = id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/' : '';
+      var primary = String(customUrl || '').trim() || (base ? base + 'oar2.jpg' : '');
+      if(!primary) return;
+      img.onerror = function(){
+        if(base && img.getAttribute('src') !== base + 'hqdefault.jpg'){ img.setAttribute('src', base + 'hqdefault.jpg'); }
+        else { img.style.visibility = 'hidden'; img.onerror = null; }
+      };
+      img.setAttribute('src', primary);
+    }
+    function apply(d){
+      if(!d || typeof d !== 'object') return;
+      var id = String(d.video_id || '').trim();
+      var url = String(d.url || '').trim() || (id ? shortsUrl(id) : '');
+      var title = String(d.title || '').trim();
+      if(!title && !url) return; /* nothing usable — keep the static fallback */
+      var channelUrl = String(d.channel_url || '').trim() || CHANNEL_FALLBACK;
+      var channelName = String(d.channel_name || '').trim() || CHANNEL_NAME_FALLBACK;
+      var format = String(d.format || '').trim() || (/\/shorts\//.test(url) ? 'Shorts' : 'YouTube');
+      var rawDate = String(d.published_at || '').trim();
+
+      setText('badge', String(d.badge || '').trim() || 'NEW');
+      setText('channel', channelName);
+      if(title) setText('title', title);
+      setText('format', format);
+      if(rawDate){
+        var dt = pick('date');
+        if(dt){ dt.textContent = fmtDate(rawDate); if(/^\d{4}-\d{2}-\d{2}/.test(rawDate)) dt.setAttribute('datetime', rawDate.slice(0, 10)); }
+      }
+      setHref('watch', url);
+      setHref('thumbLink', url);
+      setHref('subscribe', channelUrl);
+      var thumbLink = pick('thumbLink');
+      if(thumbLink && title) thumbLink.setAttribute('aria-label', title + ' 영상 보기 (YouTube 새 창)');
+      var img = pick('thumbImg');
+      if(img && title) img.setAttribute('alt', title + ' 영상 썸네일');
+      setThumb(id, d.thumbnail_url);
+
+      /* optional bonus video (e.g. seasonal greeting) */
+      var extraEl = pick('extra');
+      if(extraEl){
+        var ex = (d.extra && typeof d.extra === 'object') ? d.extra : null;
+        var exUrl = ex ? (String(ex.url || '').trim() || (ex.video_id ? shortsUrl(ex.video_id) : '')) : '';
+        if(exUrl){
+          extraEl.setAttribute('href', exUrl);
+          setText('extraTag', String(ex.label || '').trim() || '번외');
+          setText('extraTitle', String(ex.title || '').trim() || '번외 영상 보기');
+          extraEl.hidden = false;
+        } else {
+          extraEl.hidden = true;
+        }
+      }
+    }
+    fetch('./latest-video.json', {cache: 'no-store'})
+      .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(apply)
+      .catch(function(){ /* keep the static HTML fallback */ });
+  })();
 })();
 </script>
 
