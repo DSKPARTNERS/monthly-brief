@@ -1,7 +1,7 @@
 {
-  "name": "DSK PARTNERS Monthly Brief",
-  "short_name": "DSK Brief",
-  "description": "한 해 결산으로 읽는 2027년 금리·환율·자산의 새 판 — DSK PARTNERS MONTHLY BRIEF 2027년 1월호",
+  "name": "DSK PARTNERS",
+  "short_name": "DSK PARTNERS",
+  "description": "2026년 결산에서 읽는 2027년 금리·환율·자산의 새 기준 — DSK PARTNERS MONTHLY BRIEF 2027년 1월호",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
