@@ -198,6 +198,7 @@
 
   .ctrl-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.02em;margin-top:-6px;line-height:1.4;}
   .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .chip-row--h9 .chip{flex:0 0 calc(20% - 5px);min-width:0;padding-left:4px;padding-right:4px;text-align:center;}
   .chip{
     min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--slate);
     font-family:var(--sans);font-size:12px;font-weight:500;cursor:pointer;line-height:1.2;white-space:nowrap;
@@ -518,7 +519,6 @@
   .pct-chart-block{margin-top:16px;}
   .pct-legend{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px;color:var(--muted);}
   .lg--total-pct i{background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));height:4px;}
-  .lg--guar i{background:repeating-linear-gradient(90deg,var(--slate) 0 5px,transparent 5px 8px);height:3px;}
   .lg--recv i{background:repeating-linear-gradient(90deg,var(--gold-light) 0 5px,transparent 5px 9px);height:3px;}
   .lg--base100 i{background:repeating-linear-gradient(90deg,#B9B2A2 0 2px,transparent 2px 5px);height:2px;}
   .pct-hint{font-size:11.5px;color:var(--muted);margin:5px 0 2px;line-height:1.55;}
@@ -529,7 +529,6 @@
   .pct-ax-y{font-size:11.5px;fill:#6A7A89;}
   .pct-ax-x{font-size:11.5px;font-weight:500;fill:#5D6E7E;}
   .pct-mk{font-size:10.5px;font-weight:700;fill:var(--gold-deep);paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round;}
-  .pct-mk--guar{fill:var(--slate);font-weight:600;}
   .pct-mk--recv{fill:#A9873F;}
   .pct-mk--start{fill:var(--slate);font-weight:600;}
   .tip-interp{font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--gold-light);border:1px solid rgba(197,160,89,.55);border-radius:999px;padding:1px 5px;margin-left:4px;vertical-align:1px;}
@@ -706,7 +705,7 @@
       <p class="hero-lead">연 납입액·납입 기간(2년 납·5년 납)과 거치 플랜·인출 플랜을 직접 움직여 보세요. 매년 초 1회 납입·연 복리 기준으로 최종 예상 자산과 연도별 흐름, 원화 환산액이 그 자리에서 함께 바뀝니다. 아래에는 실제 설계 예시에서 뽑은 해약환급률(%) 기준표를 10년차부터 함께 담았습니다.</p>
       <div class="hero-meta">
         <span>매년 초 납입 · 연 복리</span>
-        <span>기준 환율 1,325.9원 · 2026.12.31</span>
+        <span>기준 환율 1,326.8원 · 2027.01.01</span>
         <span>비보장 가정 예시</span>
         <span>정보 제공 목적 · 투자 권유 아님</span>
       </div>
@@ -846,12 +845,18 @@
             <span class="ctrl-label" id="horizonLabel">목표 연차 <span class="kpi-sub">운용 기간</span></span>
             <output class="val-out" id="horizonOut" aria-live="polite">총 40년차</output>
           </div>
-          <div class="chip-row" role="group" aria-labelledby="horizonLabel">
+          <div class="chip-row chip-row--h9" role="group" aria-labelledby="horizonLabel">
+            <button type="button" class="chip" data-horizon="10" aria-pressed="false">10년차</button>
+            <button type="button" class="chip" data-horizon="15" aria-pressed="false">15년차</button>
+            <button type="button" class="chip" data-horizon="20" aria-pressed="false">20년차</button>
+            <button type="button" class="chip" data-horizon="25" aria-pressed="false">25년차</button>
             <button type="button" class="chip" data-horizon="30" aria-pressed="false">30년차</button>
+            <button type="button" class="chip" data-horizon="35" aria-pressed="false">35년차</button>
             <button type="button" class="chip is-active" data-horizon="40" aria-pressed="true">40년차</button>
+            <button type="button" class="chip" data-horizon="45" aria-pressed="false">45년차</button>
             <button type="button" class="chip" data-horizon="50" aria-pressed="false">50년차</button>
           </div>
-          <p class="ctrl-hint">인출을 시작한 뒤 몇 년차까지 유지되는지 확인할 기간입니다. 이 연차의 누적 인출·잔여 자산·총 가치를 KPI와 표에 표시합니다.</p>
+          <p class="ctrl-hint">인출을 시작한 뒤 몇 년차까지 유지되는지 확인할 기간입니다. 10년차부터 50년차까지 5년 단위로 고르며, 이 연차의 누적 인출·잔여 자산·총 가치를 KPI와 표에 표시합니다. 인출 시작 시점보다 빠른 연차를 고르면 인출 시작 전(누적 인출 0회) 기준으로 보여드립니다.</p>
         </div>
 
         <!-- 예시 연평균 복리율 -->
@@ -859,11 +864,11 @@
           <div class="ctrl-head">
             <label class="ctrl-label" for="rateRange">예시 연평균 복리율 <span class="mini-badge">비보장 가정치</span></label>
             <div class="val-edit">
-              <input type="number" id="rateNum" class="val-input val-input--rate" min="2" max="8" step="0.5" value="6.0" inputmode="decimal" autocomplete="off" aria-label="예시 연평균 복리율 직접 입력 (퍼센트, 0.5퍼센트 단위)">
+              <input type="number" id="rateNum" class="val-input val-input--rate" min="2" max="8" step="0.5" value="6.5" inputmode="decimal" autocomplete="off" aria-label="예시 연평균 복리율 직접 입력 (퍼센트, 0.5퍼센트 단위)">
               <span class="val-unit">%</span>
             </div>
           </div>
-          <input type="range" id="rateRange" class="range" min="2" max="8" step="0.5" value="6" aria-label="예시 연평균 복리율 슬라이더 (퍼센트)">
+          <input type="range" id="rateRange" class="range" min="2" max="8" step="0.5" value="6.5" aria-label="예시 연평균 복리율 슬라이더 (퍼센트)">
           <div class="ctrl-scale"><span>2.0%</span><span>8.0%</span></div>
           <p class="ctrl-hint">실제 수익률은 시장 상황에 따라 달라질 수 있는 가정치입니다. 0.5% 단위로 조절됩니다.</p>
         </div>
@@ -871,17 +876,17 @@
         <!-- 적용 환율 -->
         <div class="ctrl ctrl--wide">
           <div class="ctrl-head">
-            <label class="ctrl-label" for="fxRange">적용 환율 <span class="mini-badge">기준 1,325.9원 · 2026.12.31</span></label>
+            <label class="ctrl-label" for="fxRange">적용 환율 <span class="mini-badge">기준 1,326.8원 · 2027.01.01</span></label>
             <div class="val-edit">
-              <input type="number" id="fxNum" class="val-input val-input--fx" min="1100" max="1600" step="0.1" value="1325.9" inputmode="decimal" autocomplete="off" aria-label="적용 환율 직접 입력 (원, 0.1원 단위)">
+              <input type="number" id="fxNum" class="val-input val-input--fx" min="1100" max="1600" step="0.1" value="1326.8" inputmode="decimal" autocomplete="off" aria-label="적용 환율 직접 입력 (원, 0.1원 단위)">
               <span class="val-unit">원</span>
             </div>
           </div>
-          <input type="range" id="fxRange" class="range" min="1100" max="1600" step="0.1" value="1325.9" aria-label="적용 환율 슬라이더 (원)">
+          <input type="range" id="fxRange" class="range" min="1100" max="1600" step="0.1" value="1326.8" aria-label="적용 환율 슬라이더 (원)">
           <div class="ctrl-scale"><span>1,100원</span><span>1,600원</span></div>
           <div class="ctrl-foot-row">
-            <p class="ctrl-hint">기본값 1,325.9원은 2026년 12월 31일 기준 환율입니다. 슬라이더나 숫자 칸으로 직접 바꿔 보세요.</p>
-            <button type="button" class="link-btn" id="fxReset">기준 환율 1,325.9원으로</button>
+            <p class="ctrl-hint">기본값 1,326.8원은 2027년 1월 1일 기준 최근 종가(2026년 12월 31일 마감)입니다. 슬라이더나 숫자 칸으로 직접 바꿔 보세요.</p>
+            <button type="button" class="link-btn" id="fxReset">기준 환율 1,326.8원으로</button>
           </div>
         </div>
       </div>
@@ -892,26 +897,26 @@
       <div class="kpi">
         <div class="kpi-label"><span id="kpi1Label">총 납입 원금</span> <span class="kpi-sub" id="kpiPrincipalSub">연 $50,000 × 2년</span></div>
         <div class="kpi-value" id="kpiPrincipal">$100,000</div>
-        <div class="kpi-note" id="kpiPrincipalNote"><span class="nb">₩132,590,000</span><span class="nb-sep"> · </span><span class="nb">약 1억 3,259만 원</span></div>
+        <div class="kpi-note" id="kpiPrincipalNote"><span class="nb">₩132,680,000</span><span class="nb-sep"> · </span><span class="nb">약 1억 3,268만 원</span></div>
       </div>
       <div class="kpi kpi--hero">
         <div class="kpi-label"><span id="kpi2Label">최종 예상 자산</span> <span class="kpi-sub" id="kpi2Sub" hidden></span> <span class="kpi-badge kpi-badge--navy" id="kpi2Badge">비보장 예시</span></div>
-        <div class="kpi-value" id="kpiFinal">$311,637</div>
-        <div class="kpi-note" id="kpiFinalNote"><span class="nb">₩413,199,165</span><span class="nb-sep"> · </span><span class="nb">약 4억 1,320만 원</span></div>
+        <div class="kpi-value" id="kpiFinal">$341,612</div>
+        <div class="kpi-note" id="kpiFinalNote"><span class="nb">₩453,250,269</span><span class="nb-sep"> · </span><span class="nb">약 4억 5,325만 원</span></div>
       </div>
       <div class="kpi">
-        <div class="kpi-label"><span id="kpi3Label">복리 수익금</span> <span class="kpi-sub" id="kpi3Sub" hidden></span> <span class="kpi-badge kpi-badge--gold" id="kpiGainBadge">3.12배</span></div>
-        <div class="kpi-value" id="kpiGain">$211,637</div>
-        <div class="kpi-note" id="kpiGainNote"><span class="nb">원금 대비 3.12배</span><span class="nb-sep"> · </span><span class="nb">₩280,609,165</span></div>
+        <div class="kpi-label"><span id="kpi3Label">복리 수익금</span> <span class="kpi-sub" id="kpi3Sub" hidden></span> <span class="kpi-badge kpi-badge--gold" id="kpiGainBadge">3.42배</span></div>
+        <div class="kpi-value" id="kpiGain">$241,612</div>
+        <div class="kpi-note" id="kpiGainNote"><span class="nb">원금 대비 3.42배</span><span class="nb-sep"> · </span><span class="nb">₩320,570,269</span></div>
       </div>
       <div class="kpi">
         <div class="kpi-label"><span id="kpi4Label">72의 법칙</span> <span class="kpi-sub" id="kpi4Sub">원금 2배 소요 기간</span> <span class="kpi-badge kpi-badge--gold" id="kpi4Badge" hidden></span></div>
-        <div class="kpi-value" id="kpi72">약 12.0년</div>
-        <div class="kpi-note" id="kpi72Note"><span class="nb">연 6.0% 복리 가정</span><span class="nb-sep"> · </span><span class="nb">정밀 계산 약 11.9년</span></div>
+        <div class="kpi-value" id="kpi72">약 11.1년</div>
+        <div class="kpi-note" id="kpi72Note"><span class="nb">연 6.5% 복리 가정</span><span class="nb-sep"> · </span><span class="nb">정밀 계산 약 11.0년</span></div>
       </div>
     </div>
 
-    <p class="result-sentence" id="resultSentence">매년 초 <strong>$50,000</strong>씩 2년 납입하고 18년 더 운용했을 때, 총 납입 원금 <strong>$100,000</strong> 대비 최종 예상 자산은 <strong>$311,637</strong>(약 4억 1,320만 원)입니다.</p>
+    <p class="result-sentence" id="resultSentence">매년 초 <strong>$50,000</strong>씩 2년 납입하고 18년 더 운용했을 때, 총 납입 원금 <strong>$100,000</strong> 대비 최종 예상 자산은 <strong>$341,612</strong>(약 4억 5,325만 원)입니다.</p>
 
     <!-- ============ LEGAL NOTICE (ALWAYS VISIBLE) ============ -->
     <div class="legal-note" role="note" aria-label="법적 고지">
@@ -1001,7 +1006,7 @@
 
       <div class="legal-note pct-legal" role="note" aria-label="해약환급률 기준 고지">
         <span class="legal-tag" lang="en">NOTICE</span>
-        <p class="legal-text">※ 업계 대표 설계 예시 기준 · 총 해약환급금(비보장 예시 포함) %이며 확정 %와 구분해 확인하세요. 실제 지급률은 상품·가입 조건에 따라 달라집니다. 정보 제공 목적 · 투자 권유 아님.</p>
+        <p class="legal-text">※ 업계 대표 설계 예시 기준 · 표시 수치는 비보장 예시가 포함된 총 해약환급금 %이며, 실제 지급률은 상품·가입 조건에 따라 달라집니다. 정보 제공 목적 · 투자 권유 아님.</p>
       </div>
     </article>
 
@@ -1010,7 +1015,7 @@
       <article class="panel fx-card" id="fx" aria-labelledby="fxTitle">
         <p class="panel-kicker" lang="en">FX SENSITIVITY</p>
         <h3 class="panel-title" id="fxTitle">환율 민감도</h3>
-        <p class="fx-sub">세 가지 환율 기준, <span id="fxSubLabel">최종 예상 자산</span> <strong id="fxSubUsd">$311,637</strong>의 원화 환산 참고치입니다.</p>
+        <p class="fx-sub">세 가지 환율 기준, <span id="fxSubLabel">최종 예상 자산</span> <strong id="fxSubUsd">$341,612</strong>의 원화 환산 참고치입니다.</p>
         <table class="fx-table">
           <thead>
             <tr>
@@ -1022,18 +1027,18 @@
           <tbody id="fxBody">
             <tr>
               <td><div class="fx-rate"><span class="fx-rate-num">1,200원</span></div></td>
-              <td><span class="fx-krw-num">₩373,964,098</span><span class="fx-krw-ko">약 3억 7,396만 원</span></td>
-              <td class="fx-diff is-down">−9.5%</td>
+              <td><span class="fx-krw-num">₩409,933,919</span><span class="fx-krw-ko">약 4억 993만 원</span></td>
+              <td class="fx-diff is-down">−9.6%</td>
             </tr>
             <tr class="is-reference">
-              <td><div class="fx-rate"><span class="fx-rate-num">1,325.9원</span><span class="fx-tag fx-tag--base">기준</span><span class="fx-tag fx-tag--on">적용 중</span></div></td>
-              <td><span class="fx-krw-num">₩413,199,165</span><span class="fx-krw-ko">약 4억 1,320만 원</span></td>
+              <td><div class="fx-rate"><span class="fx-rate-num">1,326.8원</span><span class="fx-tag fx-tag--base">기준</span><span class="fx-tag fx-tag--on">적용 중</span></div></td>
+              <td><span class="fx-krw-num">₩453,250,269</span><span class="fx-krw-ko">약 4억 5,325만 원</span></td>
               <td class="fx-diff is-base">—</td>
             </tr>
             <tr>
               <td><div class="fx-rate"><span class="fx-rate-num">1,450원</span></div></td>
-              <td><span class="fx-krw-num">₩451,873,286</span><span class="fx-krw-ko">약 4억 5,187만 원</span></td>
-              <td class="fx-diff is-up">+9.4%</td>
+              <td><span class="fx-krw-num">₩495,336,818</span><span class="fx-krw-ko">약 4억 9,534만 원</span></td>
+              <td class="fx-diff is-up">+9.3%</td>
             </tr>
           </tbody>
         </table>
@@ -1094,7 +1099,7 @@
     <p class="foot-org">DOLLAR ASSET SIMULATOR</p>
     <div class="foot-rule"></div>
     <p class="foot-notice">※ 본 시뮬레이터는 복리·환율 이해를 돕기 위한 비보장 가정 예시이며, 특정 금융상품의 수익률이나 원금을 보장하지 않습니다. 정보 제공 목적 · 투자 권유 아님.</p>
-    <p class="foot-fine"><span id="footBasis">계산 가정 — 매년 초 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영.</span><br>적용 환율 1,325.9원은 2026년 12월 31일 기준값이며, 예시 복리율은 시장 상황에 따라 달라질 수 있는 가정치입니다.</p>
+    <p class="foot-fine"><span id="footBasis">계산 가정 — 매년 초 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영.</span><br>적용 환율 1,326.8원은 2027년 1월 1일 기준 최근 종가(2026년 12월 31일 마감)이며, 예시 복리율은 시장 상황에 따라 달라질 수 있는 가정치입니다.</p>
     <div class="foot-links">
       <a href="./">월간 매거진</a>
       <a href="https://www.youtube.com/channel/UCNdd6FWiL2hc_2L81ikqZUw" target="_blank" rel="noopener noreferrer">유튜브 · 해외금융 코치 김쌤</a>
@@ -1109,13 +1114,13 @@
   'use strict';
 
   /* ================= STATE & CONSTANTS ================= */
-  var DEFAULT_FX = 1325.9;
+  var DEFAULT_FX = 1326.8;
   var FX_ROWS = [1200, DEFAULT_FX, 1450];
   var ANNUAL_MIN = 10000, ANNUAL_MAX = 500000;
   var state = {
     mode: 'defer',
     annual: 50000, fit: 2, defer: 18,
-    rate: 6.0, fx: DEFAULT_FX,
+    rate: 6.5, fx: DEFAULT_FX,
     wStart: 10, wRate: 11, horizon: 40
   };
   var lastResult = null;
@@ -1201,8 +1206,8 @@
   /* ================= ACTUAL SURRENDER VALUE (%) ================= */
   /* 업계 대표 설계 예시 10건(익명)에서 추출한 해약환급금 비율(%)만 수록. 총 납입원금 = 100% 기준.
      10년차~40년차 표시용.
-     defer: [연차, 총 해약환급금 %, 확정 %, 설계서 인쇄 anchor 여부(1/0)]
-     case : [연차, 연 인출 %, 누적 인출 %, 잔여 해약환급금 %, 확정 %, 총수령 %] */
+     defer: [연차, 총 해약환급금 %, (내부 보존 열), 설계서 인쇄 anchor 여부(1/0)]
+     case : [연차, 연 인출 %, 누적 인출 %, 잔여 해약환급금 %, (내부 보존 열), 총수령 %] */
   var PCT_Y0 = 10, PCT_Y1 = 40, PCT_YEARS = [10, 15, 20, 25, 30, 35, 40];
   var PCT = {defer:{"2":[[10,157.27,60.8,1],[11,171.76,71.3,1],[12,183.14,75.9,1],[13,194.99,80.5,1],[14,217.87,100.1,1],[15,236.03,100.2,1],[16,250.65,100.3,1],[17,266.07,100.4,1],[18,282.67,100.6,1],[19,300.09,100.7,1],[20,322.16,100.9,1],[21,343.33,101.0,1],[22,374.48,101.12,0],[23,405.63,101.25,0],[24,436.79,101.38,0],[25,467.94,101.5,1],[26,498.44,101.7,1],[27,534.14,101.83,0],[28,569.85,101.95,0],[29,605.55,102.08,0],[30,641.25,102.2,1],[31,682.89,102.3,1],[32,731.79,102.42,0],[33,780.7,102.55,0],[34,829.61,102.67,0],[35,878.51,102.8,1],[36,935.58,102.9,1],[37,1002.59,103.03,0],[38,1069.6,103.15,0],[39,1136.6,103.28,0],[40,1203.61,103.4,1]],"5":[[10,126.89,65.1,1],[11,134.02,68.0,1],[12,140.91,70.54,1],[13,148.46,73.56,1],[14,160.66,76.58,1],[15,173.99,79.96,1],[16,190.0,83.46,1],[17,207.06,87.45,1],[18,225.76,91.19,1],[19,249.78,95.42,1],[20,279.6,99.77,1],[21,301.37,99.89,0],[22,323.13,100.01,1],[23,349.76,100.25,0],[24,376.39,100.5,1],[25,406.83,100.74,1],[26,445.75,100.92,0],[27,484.67,101.1,1],[28,517.2,101.28,0],[29,549.73,101.46,1],[30,585.47,101.58,1],[31,624.76,101.88,0],[32,664.05,102.19,1],[33,708.62,102.49,0],[34,753.19,102.79,1],[35,805.4,103.11,0],[36,857.6,103.44,0],[37,909.81,103.76,1],[38,970.88,104.0,0],[39,1031.94,104.24,1],[40,1103.47,104.6,0]]},cases:{"2Y_5y8":{"id":"2Y_5y8","when":"5년차~","what":"연 8% 인출","start":5,"rate":8.0,"desc":"2년 납 · 5년차부터 매년 총 납입원금의 8.00% 인출 · 누적 인출이 원금을 넘어도 잔여 해약환급금은 계속 증가(비소진).","pts":[[10,8.0,48.0,105.92,51.41,153.92],[11,8.0,56.0,110.18,57.44,166.18],[12,8.0,64.0,111.34,58.23,175.34],[13,8.0,72.0,112.43,58.78,184.43],[14,8.0,80.0,121.14,69.74,201.14],[15,8.0,88.0,125.79,66.68,213.79],[16,8.0,96.0,126.58,63.43,222.58],[17,8.0,104.0,126.8,60.35,230.8],[18,8.0,112.0,127.05,57.49,239.05],[19,8.0,120.0,127.3,54.73,247.3],[20,8.0,128.0,127.58,52.21,255.58],[21,8.0,136.0,127.87,49.79,263.87],[22,8.0,144.0,128.18,47.51,272.18],[23,8.0,152.0,128.52,45.47,280.52],[24,8.0,160.0,128.87,43.59,288.87],[25,8.0,168.0,129.25,41.83,297.25],[26,8.0,176.0,129.65,40.12,305.65],[27,8.0,184.0,130.07,38.48,314.07],[28,8.0,192.0,130.53,36.95,322.53],[29,8.0,200.0,131.01,35.55,331.01],[30,8.0,208.0,131.53,34.21,339.53],[31,8.0,216.0,132.08,32.96,348.08],[32,8.0,224.0,132.66,31.79,356.66],[33,8.0,232.0,133.29,30.73,365.29],[34,8.0,240.0,133.95,29.7,373.95],[35,8.0,248.0,134.66,28.74,382.66],[36,8.0,256.0,135.41,27.84,391.41],[37,8.0,264.0,136.21,27.03,400.21],[38,8.0,272.0,137.06,26.24,409.06],[39,8.0,280.0,137.97,25.5,417.97],[40,8.0,288.0,138.94,24.81,426.94]]},"2Y_w115":{"id":"2Y_w115","when":"11년차~","what":"연 11.5% 인출","start":11,"rate":11.5,"desc":"2년 납 · 11년차부터 매년 총 납입원금의 11.50% 인출 · 표의 마지막 연차(66년차)까지 지속(비소진).","pts":[[10,0.0,0.0,157.27,60.8,157.27],[11,11.5,11.5,160.26,71.3,171.76],[12,11.5,23.0,160.14,75.9,183.14],[13,11.5,34.5,160.49,80.5,194.99],[14,11.5,46.0,171.87,98.95,217.87],[15,11.5,57.5,178.32,94.52,235.82],[16,11.5,69.0,180.61,89.84,249.61],[17,11.5,80.5,182.92,85.39,263.42],[18,11.5,92.0,185.3,81.27,277.3],[19,11.5,103.5,185.85,77.29,289.35],[20,11.5,115.0,186.43,73.65,301.43],[21,11.5,126.5,187.04,70.16,313.54],[22,11.5,138.0,187.7,66.88,325.7],[23,11.5,149.5,188.4,63.93,337.9],[24,11.5,161.0,189.15,61.22,350.15],[25,11.5,172.5,189.94,58.68,362.44],[26,11.5,184.0,190.79,56.21,374.79],[27,11.5,195.5,191.69,53.86,387.19],[28,11.5,207.0,192.65,51.65,399.65],[29,11.5,218.5,193.67,49.64,412.17],[30,11.5,230.0,194.76,47.71,424.76],[31,11.5,241.5,195.92,45.91,437.42],[32,11.5,253.0,197.16,44.22,450.15],[33,11.5,264.5,198.47,42.68,462.97],[34,11.5,276.0,199.87,41.2,475.87],[35,11.5,287.5,201.36,39.82,488.86],[36,11.5,299.0,202.95,38.53,501.95],[37,11.5,310.5,204.64,37.35,515.14],[38,11.5,322.0,206.44,36.22,528.44],[39,11.5,333.5,208.36,35.15,541.86],[40,11.5,345.0,210.41,34.16,555.41]]},"5Y_w118":{"id":"5Y_w118","when":"14년차~","what":"연 11.8% 인출","start":14,"rate":11.82,"desc":"5년 납 · 14년차부터 매년 총 납입원금의 11.82% 인출 · 만기 79년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,11.82,11.82,148.85,76.58,160.66],[15,11.82,23.64,149.64,79.81,173.27],[16,11.82,35.45,152.13,78.18,187.58],[17,11.82,47.27,154.55,76.94,201.82],[18,11.82,59.09,157.21,75.44,216.31],[19,11.82,70.91,162.71,74.38,233.62],[20,11.82,82.73,170.9,73.5,253.62],[21,11.82,94.55,171.43,69.56,265.98],[22,11.82,106.36,172.91,65.87,279.27],[23,11.82,118.18,174.72,62.57,292.9],[24,11.82,130.0,176.8,59.34,306.8],[25,11.82,141.82,179.21,56.39,321.03],[26,11.82,153.64,182.12,53.64,335.75],[27,11.82,165.45,188.74,51.07,354.19],[28,11.82,177.27,189.36,48.69,366.63],[29,11.82,189.09,190.0,46.38,379.09],[30,11.82,200.91,190.68,44.18,391.59],[31,11.82,212.73,191.43,42.19,404.15],[32,11.82,224.55,192.2,40.26,416.75],[33,11.82,236.36,193.04,38.46,429.4],[34,11.82,248.18,193.91,36.71,442.09],[35,11.82,260.0,194.85,35.1,454.85],[36,11.82,271.82,195.83,33.52,467.64],[37,11.82,283.64,196.87,32.06,480.51],[38,11.82,295.45,197.98,30.63,493.43],[39,11.82,307.27,199.15,29.28,506.42],[40,11.82,319.09,200.39,28.03,519.49]]},"5Y_w173":{"id":"5Y_w173","when":"19년차~","what":"연 17.3% 인출","start":19,"rate":17.27,"desc":"5년 납 · 19년차부터 매년 총 납입원금의 17.27% 인출 · 만기 84년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,0.0,0.0,160.66,76.58,160.66],[15,0.0,0.0,173.99,79.96,173.99],[16,0.0,0.0,190.0,83.46,190.0],[17,0.0,0.0,207.06,87.45,207.06],[18,0.0,0.0,225.76,91.19,225.76],[19,17.27,17.27,232.51,95.42,249.78],[20,17.27,34.55,243.3,99.77,277.85],[21,17.27,51.82,243.63,98.86,295.45],[22,17.27,69.09,245.25,93.43,314.34],[23,17.27,86.36,247.31,88.57,333.67],[24,17.27,103.64,249.71,83.81,353.35],[25,17.27,120.91,252.54,79.46,373.45],[26,17.27,138.18,256.01,75.41,394.19],[27,17.27,155.45,264.65,71.62,420.11],[28,17.27,172.73,264.82,68.1,437.55],[29,17.27,190.0,264.98,64.68,454.98],[30,17.27,207.27,265.14,61.43,472.41],[31,17.27,224.55,265.33,58.48,489.88],[32,17.27,241.82,265.52,55.61,507.34],[33,17.27,259.09,265.73,52.95,524.82],[34,17.27,276.36,265.92,50.35,542.29],[35,17.27,293.64,266.14,47.94,559.77],[36,17.27,310.91,266.35,45.59,577.26],[37,17.27,328.18,266.57,43.4,594.75],[38,17.27,345.45,266.8,41.28,612.25],[39,17.27,362.73,267.02,39.26,629.75],[40,17.27,380.0,267.27,37.38,647.27]]},"5Y_w212":{"id":"5Y_w212","when":"22년차~","what":"연 21.2% 인출","start":22,"rate":21.21,"desc":"5년 납 · 22년차부터 매년 총 납입원금의 21.21% 인출 · 만기 87년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,0.0,0.0,160.66,76.58,160.66],[15,0.0,0.0,173.99,79.96,173.99],[16,0.0,0.0,190.0,83.46,190.0],[17,0.0,0.0,207.06,87.45,207.06],[18,0.0,0.0,225.76,91.19,225.76],[19,0.0,0.0,249.78,95.42,249.78],[20,0.0,0.0,279.6,99.77,279.6],[21,0.0,0.0,299.84,99.89,299.84],[22,21.21,21.21,301.92,100.01,323.13],[23,21.21,42.42,304.5,100.37,346.93],[24,21.21,63.64,307.54,100.5,371.18],[25,21.21,84.85,311.09,97.89,395.94],[26,21.21,106.06,315.44,92.91,421.5],[27,21.21,127.27,326.16,88.26,453.43],[28,21.21,148.48,326.44,83.95,474.93],[29,21.21,169.7,326.71,79.75,496.41],[30,21.21,190.91,326.99,75.76,517.9],[31,21.21,212.12,327.33,72.15,539.45],[32,21.21,233.33,327.65,68.63,560.98],[33,21.21,254.55,328.01,65.36,582.56],[34,21.21,275.76,328.36,62.17,604.12],[35,21.21,296.97,328.74,59.21,625.71],[36,21.21,318.18,329.13,56.33,647.31],[37,21.21,339.39,329.54,53.66,668.93],[38,21.21,360.61,329.95,51.05,690.56],[39,21.21,381.82,330.39,48.57,712.2],[40,21.21,403.03,330.85,46.27,733.88]]},"5Y_w236":{"id":"5Y_w236","when":"24년차~","what":"연 23.6% 인출","start":24,"rate":23.64,"desc":"5년 납 · 24년차부터 매년 총 납입원금의 23.64% 인출 · 만기 89년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,0.0,0.0,160.66,76.58,160.66],[15,0.0,0.0,173.99,79.96,173.99],[16,0.0,0.0,190.0,83.46,190.0],[17,0.0,0.0,207.05,87.45,207.05],[18,0.0,0.0,225.76,91.19,225.76],[19,0.0,0.0,249.78,95.42,249.78],[20,0.0,0.0,279.6,99.77,279.6],[21,0.0,0.0,299.84,99.89,299.84],[22,0.0,0.0,323.13,100.01,323.13],[23,0.0,0.0,348.6,100.37,348.6],[24,23.64,23.64,352.75,100.49,376.39],[25,23.64,47.27,357.61,100.74,404.88],[26,23.64,70.91,363.51,100.98,434.42],[27,23.64,94.55,376.56,101.1,471.1],[28,23.64,118.18,377.73,97.13,495.91],[29,23.64,141.82,378.95,92.5,520.77],[30,23.64,165.45,380.24,88.1,545.7],[31,23.64,189.09,381.66,84.12,570.75],[32,23.64,212.73,383.13,80.25,595.86],[33,23.64,236.36,384.72,76.66,621.08],[34,23.64,260.0,386.38,73.16,646.38],[35,23.64,283.64,388.15,69.91,671.79],[36,23.64,307.27,390.01,66.75,697.28],[37,23.64,330.91,392.0,63.83,722.91],[38,23.64,354.55,394.09,60.97,748.63],[39,23.64,378.18,396.3,58.27,774.48],[40,23.64,401.82,398.67,55.76,800.49]]}},order:{"2":["2Y_5y8","2Y_w115"],"5":["5Y_w118","5Y_w173","5Y_w212","5Y_w236"]}};
   var pctSel = { '2': '2Y_5y8', '5': '5Y_w118' };
@@ -1211,6 +1216,10 @@
 
   function fmtPct2(v){
     return (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+  }
+  function fmtPp(v){
+    var n = Math.round(v * 100) / 100;
+    return (n < 0 ? '−' : '+') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%p';
   }
   function fmtPctAxis(v){
     if (v === 0) return '0%';
@@ -1270,20 +1279,20 @@
       els.pctCaseNote.textContent = curCase.desc;
     }
 
-    /* 핵심 수치 카드 */
-    var p10 = pts[0], p40 = pts[pts.length - 1];
+    /* 핵심 수치 카드 — 거치: 10·20·30·40년차 총 해약환급금 % / 인출: 10·40년차 잔여 · 40년차 누적 인출 · 총수령 */
+    var p10 = pts[0], p20 = pts[20 - PCT_Y0], p30 = pts[30 - PCT_Y0], p40 = pts[pts.length - 1];
     var stats = '';
     if (isW){
       var n40 = Math.max(0, PCT_Y1 - curCase.start + 1);
       stats += pctStatHTML('10년차 잔여 해약환급금', fmtPct2(p10[3]), curCase.start > PCT_Y0 ? '인출 시작 전' : '인출 반영', false);
-      stats += pctStatHTML('40년차 잔여 해약환급금', fmtPct2(p40[3]), '확정 ' + fmtPct2(p40[4]), false);
+      stats += pctStatHTML('40년차 잔여 해약환급금', fmtPct2(p40[3]), '원금 대비 ' + fmtPp(p40[3] - 100), false);
       stats += pctStatHTML('40년차 누적 인출', fmtPct2(p40[2]), curCase.what + ' · ' + n40 + '회', false);
       stats += pctStatHTML('40년차 총수령', fmtPct2(p40[5]), '누적 인출 + 잔여', true);
     } else {
-      stats += pctStatHTML('10년차 총 해약환급금', fmtPct2(p10[1]), '확정 ' + fmtPct2(p10[2]), false);
-      stats += pctStatHTML('10년차 확정', fmtPct2(p10[2]), '보증된 해약환급금', false);
-      stats += pctStatHTML('40년차 총 해약환급금', fmtPct2(p40[1]), '확정 ' + fmtPct2(p40[2]), true);
-      stats += pctStatHTML('40년차 확정', fmtPct2(p40[2]), '보증된 해약환급금', false);
+      stats += pctStatHTML('10년차 총 해약환급금', fmtPct2(p10[1]), '원금 대비 ' + fmtPp(p10[1] - 100), false);
+      stats += pctStatHTML('20년차 총 해약환급금', fmtPct2(p20[1]), '원금 대비 ' + fmtPp(p20[1] - 100), false);
+      stats += pctStatHTML('30년차 총 해약환급금', fmtPct2(p30[1]), '원금 대비 ' + fmtPp(p30[1] - 100), false);
+      stats += pctStatHTML('40년차 총 해약환급금', fmtPct2(p40[1]), '원금 대비 ' + fmtPp(p40[1] - 100), true);
     }
     els.pctStats.innerHTML = stats;
 
@@ -1291,11 +1300,9 @@
     if (isW){
       els.pctLegend.innerHTML = '<span class="lg lg--total-pct"><i></i>잔여 해약환급금 %</span>'
         + '<span class="lg lg--recv"><i></i>총수령 % (누적 인출 + 잔여)</span>'
-        + '<span class="lg lg--guar"><i></i>확정 %</span>'
         + '<span class="lg lg--base100"><i></i>납입원금 100% 기준선</span>';
     } else {
       els.pctLegend.innerHTML = '<span class="lg lg--total-pct"><i></i>총 해약환급금 %</span>'
-        + '<span class="lg lg--guar"><i></i>확정 %</span>'
         + '<span class="lg lg--base100"><i></i>납입원금 100% 기준선</span>';
     }
 
@@ -1307,7 +1314,6 @@
         + '<th scope="col" class="pct-th-sub">연 인출<br>%</th>'
         + '<th scope="col" class="pct-th-sub">누적 인출<br>%</th>'
         + '<th scope="col" class="pct-th-sub">잔여<br>해약환급금 %</th>'
-        + '<th scope="col" class="pct-th-sub">확정<br>%</th>'
         + '<th scope="col" class="pct-th-sub">총수령<br>(인출+잔여) %</th>'
         + '</tr>';
       PCT_YEARS.forEach(function(y){
@@ -1317,7 +1323,6 @@
           + '<td class="pct-val">' + fmtPct2(p[1]) + '</td>'
           + '<td class="pct-val">' + fmtPct2(p[2]) + '</td>'
           + '<td class="pct-val pct-val-main">' + fmtPct2(p[3]) + '</td>'
-          + '<td class="pct-val">' + fmtPct2(p[4]) + '</td>'
           + '<td class="pct-val pct-val-total">' + fmtPct2(p[5]) + '</td>'
           + '</tr>';
       });
@@ -1325,16 +1330,14 @@
       th = '<tr>'
         + '<th scope="col">연차</th>'
         + '<th scope="col" class="pct-th-sub">총 해약환급금<br>%</th>'
-        + '<th scope="col" class="pct-th-sub">확정<br>%</th>'
-        + '<th scope="col" class="pct-th-sub">비보증<br>%</th>'
+        + '<th scope="col" class="pct-th-sub">원금 대비<br>추가 수익 %p</th>'
         + '</tr>';
       PCT_YEARS.forEach(function(y){
         var p = pts[y - PCT_Y0];
         tb += '<tr>'
           + '<th scope="row">' + y + '년차' + (p[3] ? '' : '<span class="pct-star" title="설계서 인쇄 연차 사이 선형 보간">*</span>') + '</th>'
           + '<td class="pct-val pct-val-main">' + fmtPct2(p[1]) + '</td>'
-          + '<td class="pct-val">' + fmtPct2(p[2]) + '</td>'
-          + '<td class="pct-sub-val">' + fmtPct2(p[1] - p[2]) + '</td>'
+          + '<td class="pct-sub-val">' + fmtPp(p[1] - 100) + '</td>'
           + '</tr>';
       });
     }
@@ -1346,9 +1349,9 @@
       note = '표·그래프는 10년차부터 표시합니다(1~9년차 생략). 실제 설계서 인출표의 연차별 인쇄값 그대로이며, <strong>총수령 % = 누적 인출 % + 잔여 해약환급금 %</strong>입니다. '
         + (curCase.start > PCT_Y0 ? '인출 시작 전 연차는 인출이 반영되지 않은 값입니다. '
           : (curCase.start < PCT_Y0 ? curCase.start + '년차부터 인출이 시작되어 표시 구간(10년차~)에는 이미 인출이 반영되어 있습니다. ' : ''))
-        + '확정 %는 보증된 해약환급금, 잔여 해약환급금 %는 비보장 예시를 포함한 총액 기준입니다.';
+        + '잔여 해약환급금 %는 비보장 예시를 포함한 총액 기준입니다.';
     } else {
-      note = '표·그래프는 10년차부터 표시합니다(1~9년차 생략). 총 해약환급금 % = 확정 % + 비보증 %(누적 리버전너리·터미널)이며, 총 납입원금을 100%로 둔 비율입니다. '
+      note = '표·그래프는 10년차부터 표시합니다(1~9년차 생략). 총 해약환급금 %는 총 납입원금을 100%로 둔 비율이며 누적 리버전너리·터미널 등 비보장 예시를 포함합니다. 원금 대비 추가 수익 %p는 총 해약환급금 %에서 100%p를 뺀 값입니다. '
         + (fitKey === '5'
           ? '* 표시한 35·40년차는 설계서에 인쇄된 기준 연차 사이를 선형 보간한 표시용 값입니다.'
           : '2년 납 설계서 4건에 인쇄된 값을 그대로 사용했습니다.');
@@ -1373,8 +1376,8 @@
     var plotW = W - m.l - m.r, plotH = H - m.t - m.b;
     var maxV = 100;
     pts.forEach(function(p){
-      if (isW) maxV = Math.max(maxV, p[3], p[5], p[4]);
-      else maxV = Math.max(maxV, p[1], p[2]);
+      if (isW) maxV = Math.max(maxV, p[3], p[5]);
+      else maxV = Math.max(maxV, p[1]);
     });
     var ticks = niceTicks(maxV, 5);
     var yMax = ticks[ticks.length - 1];
@@ -1418,16 +1421,14 @@
     }
 
     function vTotal(p){ return isW ? p[3] : p[1]; }
-    function vGuar(p){ return isW ? p[4] : p[2]; }
     function pathOf(fn){
       return pts.map(function(p, i){ return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(fn(p)).toFixed(1); }).join(' ');
     }
-    var dTotal = pathOf(vTotal), dGuar = pathOf(vGuar);
+    var dTotal = pathOf(vTotal);
     var baseY = Y(0).toFixed(1), x0 = X(PCT_Y0).toFixed(1), xN = X(PCT_Y1).toFixed(1);
 
     s += '<path d="' + dTotal + ' L ' + xN + ' ' + baseY + ' L ' + x0 + ' ' + baseY + ' Z" fill="url(#pcArea)"/>';
     if (isW) s += '<path d="' + pathOf(function(p){ return p[5]; }) + '" fill="none" stroke="#D4B475" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<path d="' + dGuar + '" fill="none" stroke="#3E5C76" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>';
     s += '<path d="' + dTotal + '" fill="none" stroke="#C5A059" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
 
     var last = pts[pts.length - 1];
@@ -1438,9 +1439,7 @@
       ends.push({ y: Y(last[5]) - 9, cls: 'pct-mk pct-mk--recv', txt: '총수령 ' + fmtPct2(last[5]) });
     }
     s += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(vTotal(last)).toFixed(1) + '" r="4.5" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.6"/>';
-    s += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(vGuar(last)).toFixed(1) + '" r="3.6" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2"/>';
     ends.push({ y: Y(vTotal(last)) - 10, cls: 'pct-mk', txt: fmtPct2(vTotal(last)) });
-    ends.push({ y: Y(vGuar(last)) - 9, cls: 'pct-mk pct-mk--guar', txt: '확정 ' + fmtPct2(vGuar(last)) });
     ends.sort(function(a, b){ return a.y - b.y; });
     for (var ei = 0; ei < ends.length; ei++){
       if (ei > 0 && ends[ei].y < ends[ei - 1].y + 13) ends[ei].y = ends[ei - 1].y + 13;
@@ -1450,7 +1449,6 @@
 
     s += '<g class="hover-layer" opacity="0" pointer-events="none">'
       + '<line class="hv-line" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + plotH) + '" stroke="#16263A" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>'
-      + '<circle class="hv-pct-guar" r="4.2" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2"/>'
       + '<circle class="hv-pct-recv" r="4.2" fill="#FFFFFF" stroke="#A9873F" stroke-width="2"/>'
       + '<circle class="hv-pct-main" r="5.2" fill="#FFFFFF" stroke="#C5A059" stroke-width="2.4"/>'
       + '</g>';
@@ -1471,7 +1469,7 @@
         '. 연차별 값은 아래 기준표에서도 확인할 수 있습니다.';
     } else {
       aria = '실제 해약환급률 기준표 그래프. ' + pctView.fitKey + '년 납 거치 플랜, 10년차 총 해약환급금 ' + fmtPct2(pts[0][1]) +
-        ', 40년차 총 해약환급금 ' + fmtPct2(last[1]) + ', 40년차 확정 ' + fmtPct2(last[2]) +
+        ', 40년차 총 해약환급금 ' + fmtPct2(last[1]) +
         '. 연차별 값은 아래 기준표에서도 확인할 수 있습니다.';
     }
     svg.setAttribute('aria-label', aria);
@@ -1494,8 +1492,6 @@
       ln.setAttribute('x1', px.toFixed(1)); ln.setAttribute('x2', px.toFixed(1));
       var cM = layer.querySelector('.hv-pct-main');
       cM.setAttribute('cx', px.toFixed(1)); cM.setAttribute('cy', g.Y(isW ? p[3] : p[1]).toFixed(1));
-      var cG = layer.querySelector('.hv-pct-guar');
-      cG.setAttribute('cx', px.toFixed(1)); cG.setAttribute('cy', g.Y(isW ? p[4] : p[2]).toFixed(1));
       var cR = layer.querySelector('.hv-pct-recv');
       if (isW){
         cR.style.display = '';
@@ -1510,22 +1506,20 @@
       var head = y + '년차' + (y < cs ? ' · 인출 전' : ' · 인출 ' + (y - cs + 1) + '회차');
       tip.innerHTML = '<div class="tip-head">' + head + '</div>'
         + '<div class="tip-row"><i class="tip-sw sw-asset"></i><span>잔여 해약환급금</span><strong>' + fmtPct2(p[3]) + '</strong></div>'
-        + '<div class="tip-row"><i class="tip-sw sw-principal"></i><span>확정</span><strong>' + fmtPct2(p[4]) + '</strong></div>'
         + '<div class="tip-row"><i class="tip-sw sw-cum"></i><span>연 인출</span><strong>' + fmtPct2(p[1]) + '</strong></div>'
         + '<div class="tip-row"><i class="tip-sw sw-cum"></i><span>누적 인출</span><strong>' + fmtPct2(p[2]) + '</strong></div>'
         + '<div class="tip-row tip-row--gain"><span>총수령</span><strong>' + fmtPct2(p[5]) + '</strong></div>';
     } else {
       tip.innerHTML = '<div class="tip-head">' + y + '년차' + (p[3] ? '' : ' <span class="tip-interp">보간</span>') + '</div>'
         + '<div class="tip-row"><i class="tip-sw sw-asset"></i><span>총 해약환급금</span><strong>' + fmtPct2(p[1]) + '</strong></div>'
-        + '<div class="tip-row"><i class="tip-sw sw-principal"></i><span>확정</span><strong>' + fmtPct2(p[2]) + '</strong></div>'
-        + '<div class="tip-row tip-row--gain"><span>비보증</span><strong>' + fmtPct2(p[1] - p[2]) + '</strong></div>';
+        + '<div class="tip-row tip-row--gain"><span>원금 대비 추가 수익</span><strong>' + fmtPp(p[1] - 100) + '</strong></div>';
     }
     tip.hidden = false;
     var tw = tip.offsetWidth, th = tip.offsetHeight;
     var left = px + 14;
     if (left + tw > g.W - 4) left = px - tw - 14;
     left = Math.max(4, Math.min(g.W - tw - 4, left));
-    var topV = isW ? Math.min(g.Y(p[3]), g.Y(p[4]), g.Y(p[5])) : Math.min(g.Y(p[1]), g.Y(p[2]));
+    var topV = isW ? Math.min(g.Y(p[3]), g.Y(p[5])) : g.Y(p[1]);
     var top = topV - th - 12;
     if (top < 2) top = topV + 12;
     top = Math.max(2, Math.min(g.H - th - 2, top));
@@ -1927,6 +1921,7 @@
     if (r.mode === 'withdraw'){
       var aw = r.annualW, cum = r.cumWithdraw, tv = r.totalValue;
       var awKr = aw * fx, cumKr = cum * fx, tvKr = tv * fx;
+      var beforeStart = r.horizon < state.wStart;
 
       els.kpi2Label.textContent = '매년 예상 인출액';
       els.kpi2Sub.hidden = false;
@@ -1938,28 +1933,37 @@
 
       els.kpi3Label.textContent = '누적 인출액';
       els.kpi3Sub.hidden = false;
-      els.kpi3Sub.textContent = '목표 ' + r.horizon + '년차 기준';
+      els.kpi3Sub.textContent = beforeStart ? '목표 ' + r.horizon + '년차 · 인출 시작 전' : '목표 ' + r.horizon + '년차 기준';
       els.kpiGainBadge.hidden = false;
       els.kpiGainBadge.textContent = r.withdrawCount + '회 인출';
       els.kpiGain.textContent = fmtUSD(cum);
-      els.kpiGainNote.innerHTML = noteHTML([fmtKRW(cumKr), fmtKRWKo(cumKr)]);
+      els.kpiGainNote.innerHTML = beforeStart
+        ? noteHTML([state.wStart + '년차 말부터 인출 시작'])
+        : noteHTML([fmtKRW(cumKr), fmtKRWKo(cumKr)]);
 
       els.kpi4Label.textContent = '총 가치';
-      els.kpi4Sub.textContent = '누적 인출 + 잔여 자산';
+      els.kpi4Sub.textContent = beforeStart ? '인출 시작 전 잔여 자산' : '누적 인출 + 잔여 자산';
       els.kpi4Badge.hidden = false;
       els.kpi4Badge.textContent = '원금 대비 ' + r.multiple.toFixed(2) + '배';
       els.kpi72.textContent = fmtUSD(tv);
       els.kpi72Note.innerHTML = noteHTML([fmtKRW(tvKr), fmtKRWKo(tvKr)]);
 
-      var sentence = '매년 초 <strong>' + fmtUSD(state.annual) + '</strong>씩 ' + state.fit + '년 납입(총 납입 원금 <strong>' + fmtUSD(r.principal) + '</strong>) 후 ' +
-        state.wStart + '년 시점(' + state.wStart + '년차 말)부터 매년 말에 총 납입 원금의 ' + trimNum(state.wRate) + '%인 <strong>' + fmtUSD(r.annualW) + '</strong>을 인출하면, ' +
-        r.horizon + '년차까지 누적 인출 <strong>' + fmtUSD(cum) + '</strong>, 잔여 자산 <strong>' + fmtUSD(r.finalBalance) + '</strong>, 총 가치 <strong>' + fmtUSD(tv) + '</strong>(' + fmtKRWKo(tvKr) + ')입니다.';
+      var sentence;
+      if (beforeStart){
+        sentence = '매년 초 <strong>' + fmtUSD(state.annual) + '</strong>씩 ' + state.fit + '년 납입(총 납입 원금 <strong>' + fmtUSD(r.principal) + '</strong>) 후 ' +
+          state.wStart + '년 시점(' + state.wStart + '년차 말)부터 매년 말에 총 납입 원금의 ' + trimNum(state.wRate) + '%인 <strong>' + fmtUSD(r.annualW) + '</strong>을 인출하는 플랜입니다. ' +
+          '지금 고른 목표 <strong>' + r.horizon + '년차</strong>는 인출 시작 전(' + state.wStart + '년차 시작)이므로 누적 인출은 <strong>$0</strong>(0회), 잔여 자산은 <strong>' + fmtUSD(r.finalBalance) + '</strong>(' + fmtKRWKo(r.finalBalance * fx) + ')입니다.';
+      } else {
+        sentence = '매년 초 <strong>' + fmtUSD(state.annual) + '</strong>씩 ' + state.fit + '년 납입(총 납입 원금 <strong>' + fmtUSD(r.principal) + '</strong>) 후 ' +
+          state.wStart + '년 시점(' + state.wStart + '년차 말)부터 매년 말에 총 납입 원금의 ' + trimNum(state.wRate) + '%인 <strong>' + fmtUSD(r.annualW) + '</strong>을 인출하면, ' +
+          r.horizon + '년차까지 누적 인출 <strong>' + fmtUSD(cum) + '</strong>, 잔여 자산 <strong>' + fmtUSD(r.finalBalance) + '</strong>, 총 가치 <strong>' + fmtUSD(tv) + '</strong>(' + fmtKRWKo(tvKr) + ')입니다.';
+      }
       if (r.depletedYear){
         sentence += ' 잔액은 <strong>' + r.depletedYear + '년차</strong>에 소진되어 그 해부터 추가 인출이 없습니다.';
       }
       els.resultSentence.innerHTML = sentence;
 
-      els.withdrawBasisNow.textContent = '지금 설정 — 총 납입 원금 ' + fmtUSD(r.principal) + ' × ' + trimNum(state.wRate) + '% = 매년 ' + fmtUSD(r.annualW) + ' · ' + state.wStart + '년차 말부터 매년 말 인출 · 목표 ' + r.horizon + '년차';
+      els.withdrawBasisNow.textContent = '지금 설정 — 총 납입 원금 ' + fmtUSD(r.principal) + ' × ' + trimNum(state.wRate) + '% = 매년 ' + fmtUSD(r.annualW) + ' · ' + state.wStart + '년차 말부터 매년 말 인출 · 목표 ' + r.horizon + '년차' + (beforeStart ? ' (인출 시작 전 · 누적 인출 0회)' : '');
       els.fxSubLabel.textContent = '목표 ' + r.horizon + '년차 총 가치';
     } else {
       var fr = r.fvFinal * fx;
@@ -2140,6 +2144,7 @@
         state.wStart + '년차 말부터 매년 말 총 납입 원금의 ' + trimNum(state.wRate) + '%(' + fmtUSD(r.annualW) + ') 인출, 목표 ' + r.horizon + '년차. ' +
         '누적 인출 ' + fmtUSD(r.cumWithdraw) + ', 잔여 자산 ' + fmtUSD(r.finalBalance) + ', 총 가치 ' + fmtUSD(r.totalValue) + '.' +
         (r.depletedYear ? ' 잔액은 ' + r.depletedYear + '년차에 소진됩니다.' : '') +
+        (r.horizon < state.wStart ? ' 목표 ' + r.horizon + '년차는 인출 시작(' + state.wStart + '년차) 전이라 누적 인출은 0달러입니다.' : '') +
         ' 연차별 금액은 아래 연차별 요약표에서도 확인할 수 있습니다.';
       els.growthChart.setAttribute('aria-label', lw);
       return;
@@ -2199,11 +2204,13 @@
     });
 
     if (isW){
-      var wx = X(state.wStart);
-      s += '<line x1="' + wx.toFixed(1) + '" x2="' + wx.toFixed(1) + '" y1="' + (m.t + 2) + '" y2="' + (m.t + plotH) + '" stroke="#3E5C76" stroke-width="1.2" stroke-dasharray="3 4" opacity=".55"/>';
-      var anchorW = wx > W * 0.62 ? 'end' : 'start';
-      var dxW = anchorW === 'end' ? -6 : 6;
-      s += '<text class="mk-label" x="' + (wx + dxW).toFixed(1) + '" y="' + (m.t + 12) + '" text-anchor="' + anchorW + '">' + (compact ? '인출 시작 ' + state.wStart + '년' : '인출 시작 (' + state.wStart + '년차 말)') + '</text>';
+      if (state.wStart <= total){
+        var wx = X(state.wStart);
+        s += '<line x1="' + wx.toFixed(1) + '" x2="' + wx.toFixed(1) + '" y1="' + (m.t + 2) + '" y2="' + (m.t + plotH) + '" stroke="#3E5C76" stroke-width="1.2" stroke-dasharray="3 4" opacity=".55"/>';
+        var anchorW = wx > W * 0.62 ? 'end' : 'start';
+        var dxW = anchorW === 'end' ? -6 : 6;
+        s += '<text class="mk-label" x="' + (wx + dxW).toFixed(1) + '" y="' + (m.t + 12) + '" text-anchor="' + anchorW + '">' + (compact ? '인출 시작 ' + state.wStart + '년' : '인출 시작 (' + state.wStart + '년차 말)') + '</text>';
+      }
       if (r.depletedYear){
         var dx2 = X(r.depletedYear);
         s += '<line x1="' + dx2.toFixed(1) + '" x2="' + dx2.toFixed(1) + '" y1="' + (m.t + 2) + '" y2="' + (m.t + plotH) + '" stroke="#A6442F" stroke-width="1.1" stroke-dasharray="2 4" opacity=".55"/>';
