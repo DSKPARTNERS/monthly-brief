@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>달러 자산 시뮬레이터 — DSK PARTNERS MONTHLY BRIEF</title>
-<meta name="description" content="매년 초 납입하는 달러가 연 복리와 환율에 따라 어떻게 불어나는지 직접 조절해 보는 비보장 가정 예시 시뮬레이터. 연 납입액·납입 기간(2년 납·5년 납)·거치 플랜·인출 플랜·예시 복리율·환율을 움직이면 최종 예상 자산과 원화 환산액이 실시간으로 바뀝니다.">
+<meta name="description" content="매년 초 납입하는 달러가 연 복리와 환율에 따라 어떻게 불어나는지 직접 조절해 보는 비보장 가정 예시 시뮬레이터. 연 납입액·납입 기간(2년 납·5년 납)·거치 플랜·인출 플랜·예시 복리율·환율을 움직이면 최종 예상 자산과 원화 환산액이 실시간으로 바뀝니다. 실제 설계 예시 10건의 해약환급률(%) 기준표(10년차~)도 함께 봅니다.">
 <meta name="theme-color" content="#0D1B2A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="달러 자산 시뮬레이터 · DSK PARTNERS MONTHLY BRIEF">
@@ -470,6 +470,82 @@
   .foot-links a{color:rgba(248,246,241,.8);text-decoration:none;border-bottom:1px solid rgba(197,160,89,.4);padding-bottom:1px;}
   .foot-links a:hover{color:var(--gold-light);}
 
+
+  /* ================= ACTUAL SURRENDER VALUE (%) ================= */
+  .pct-card{margin-top:16px;padding:24px 24px 20px;}
+  .pct-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;}
+  .pct-title-pct{color:var(--gold-deep);}
+  .pct-now{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-deep);
+    background:rgba(197,160,89,.12);border:1px solid rgba(197,160,89,.45);border-radius:999px;padding:5px 12px;line-height:1.35;
+  }
+  .pct-now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;}
+  .pct-sub{font-size:12.5px;color:#42586c;margin:8px 0 0;line-height:1.7;}
+  .pct-sub strong{color:var(--navy-1);font-weight:700;}
+
+  .pct-case-wrap{margin-top:14px;padding:14px 16px 13px;border-radius:14px;background:#FBFAF5;border:1px solid var(--line);min-width:0;}
+  .pct-case-cap{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:8px;}
+  .pct-case-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:8px;}
+  .pct-case{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:56px;
+    padding:8px 8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--navy-1);cursor:pointer;
+    font-family:var(--sans);transition:background .14s ease,border-color .14s ease,box-shadow .14s ease,transform .12s ease;
+  }
+  .pct-case:hover{border-color:var(--gold);}
+  .pct-case:active{transform:translateY(1px);}
+  .pct-case:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .pct-case-when{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4vw,18px);line-height:1.25;letter-spacing:-.01em;white-space:nowrap;}
+  .pct-case-what{font-size:11.5px;font-weight:600;color:var(--gold-deep);line-height:1.35;white-space:nowrap;letter-spacing:.01em;}
+  .pct-case[aria-pressed="true"]{background:var(--navy-1);border-color:var(--navy-1);box-shadow:0 6px 16px rgba(13,27,42,.2);}
+  .pct-case[aria-pressed="true"] .pct-case-when{color:var(--gold-light);}
+  .pct-case[aria-pressed="true"] .pct-case-what{color:rgba(248,246,241,.82);}
+  .pct-case-note{margin:9px 0 0;font-size:11.5px;line-height:1.62;color:var(--muted);}
+
+  .pct-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;}
+  .pct-stat{
+    min-width:0;background:linear-gradient(165deg,#FBFAF5 0%,#FFFFFF 100%);border:1px solid var(--line);border-top:2px solid var(--gold);
+    border-radius:12px;padding:12px 13px 11px;
+  }
+  .pct-stat-label{font-size:11px;color:var(--muted);letter-spacing:.01em;line-height:1.45;margin:0 0 2px;}
+  .pct-stat-value{font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.6vw,25px);line-height:1.25;color:var(--navy-1);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .pct-stat-sub{font-size:10.5px;color:var(--muted);margin:2px 0 0;line-height:1.4;}
+  .pct-stat--hero{background:linear-gradient(158deg,var(--navy-1) 0%,var(--navy-2) 100%);border-color:var(--navy-1);border-top-color:var(--gold-light);}
+  .pct-stat--hero .pct-stat-label{color:rgba(248,246,241,.74);}
+  .pct-stat--hero .pct-stat-value{color:var(--gold-light);}
+  .pct-stat--hero .pct-stat-sub{color:rgba(248,246,241,.64);}
+
+  .pct-chart-block{margin-top:16px;}
+  .pct-legend{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px;color:var(--muted);}
+  .lg--total-pct i{background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));height:4px;}
+  .lg--guar i{background:repeating-linear-gradient(90deg,var(--slate) 0 5px,transparent 5px 8px);height:3px;}
+  .lg--recv i{background:repeating-linear-gradient(90deg,var(--gold-light) 0 5px,transparent 5px 9px);height:3px;}
+  .lg--base100 i{background:repeating-linear-gradient(90deg,#B9B2A2 0 2px,transparent 2px 5px);height:2px;}
+  .pct-hint{font-size:11.5px;color:var(--muted);margin:5px 0 2px;line-height:1.55;}
+  .pct-canvas{position:relative;margin:0 -4px;}
+  .pct-canvas svg{display:block;width:100%;height:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair;}
+  .pct-canvas svg:focus{outline:none;}
+  .pct-canvas svg:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px;}
+  .pct-ax-y{font-size:11.5px;fill:#6A7A89;}
+  .pct-ax-x{font-size:11.5px;font-weight:500;fill:#5D6E7E;}
+  .pct-mk{font-size:10.5px;font-weight:700;fill:var(--gold-deep);paint-order:stroke;stroke:#FFFFFF;stroke-width:3px;stroke-linejoin:round;}
+  .pct-mk--guar{fill:var(--slate);font-weight:600;}
+  .pct-mk--recv{fill:#A9873F;}
+  .pct-mk--start{fill:var(--slate);font-weight:600;}
+  .tip-interp{font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--gold-light);border:1px solid rgba(197,160,89,.55);border-radius:999px;padding:1px 5px;margin-left:4px;vertical-align:1px;}
+
+  .pct-table-scroll{margin-top:12px;max-height:none;overflow-x:auto;}
+  .pct-table th,.pct-table td{padding:8px 10px;}
+  .pct-table thead th.pct-th-sub{white-space:normal;line-height:1.35;vertical-align:bottom;}
+  .pct-table td.pct-val{font-weight:600;color:var(--navy-1);}
+  .pct-table td.pct-val-main{font-weight:700;color:var(--gold-deep);}
+  .pct-table td.pct-val-total{font-weight:700;color:var(--navy-1);}
+  .pct-table td.pct-sub-val{color:var(--muted);}
+  .pct-table .pct-star{color:var(--gold-deep);font-weight:700;margin-left:2px;}
+  .pct-note{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);}
+  .pct-note strong{color:var(--navy-1);font-weight:700;}
+  .pct-legal{margin-top:12px;}
+
   /* ================= RESPONSIVE ================= */
   @media (max-width:980px){
     .hero-motif{display:none;}
@@ -527,6 +603,31 @@
   }
   @media (max-width:350px){
     .topbar-back{padding:5px 9px;}
+  }
+  @media (max-width:860px){
+    .pct-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  }
+  @media (max-width:720px){
+    .pct-card{padding:20px 15px 16px;margin-left:-2px;margin-right:-2px;}
+    .pct-case-group{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .pct-case-wrap{padding:12px 12px 11px;}
+  }
+  @media (max-width:560px){
+    .pct-card{padding:20px 13px 15px;}
+    .pct-now{font-size:10.5px;padding:4px 10px;}
+    .pct-stat{padding:10px 11px 9px;}
+    .pct-stat-value{font-size:18px;}
+    .pct-stat-label{font-size:10.5px;}
+    .pct-stat-sub{font-size:10px;}
+    .pct-legend{font-size:11px;gap:4px 12px;}
+    .pct-hint{font-size:10.5px;}
+    .pct-table th,.pct-table td{padding:7px 4px;font-size:10.5px;}
+    .pct-table thead th{font-size:9.5px;letter-spacing:0;}
+    .pct-table thead th:first-child{padding-left:6px;}
+    .pct-table th[scope="row"]{padding-left:6px;}
+    .pct-table td:last-child,.pct-table th:last-child{padding-right:6px;}
+    .pct-case-when{font-size:16px;}
+    .pct-case-what{font-size:10.5px;}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
@@ -602,7 +703,7 @@
       <h1>달러 자산<br><span class="accent">시뮬레이터</span></h1>
       <p class="hero-sub">매년 넣는 달러, 연 복리와 환율로 얼마가 될까</p>
       <div class="rule-gold"></div>
-      <p class="hero-lead">연 납입액·납입 기간(2년 납·5년 납)과 거치 플랜·인출 플랜을 직접 움직여 보세요. 매년 초 1회 납입·연 복리 기준으로 최종 예상 자산과 연도별 흐름, 원화 환산액이 그 자리에서 함께 바뀝니다.</p>
+      <p class="hero-lead">연 납입액·납입 기간(2년 납·5년 납)과 거치 플랜·인출 플랜을 직접 움직여 보세요. 매년 초 1회 납입·연 복리 기준으로 최종 예상 자산과 연도별 흐름, 원화 환산액이 그 자리에서 함께 바뀝니다. 아래에는 실제 설계 예시에서 뽑은 해약환급률(%) 기준표를 10년차부터 함께 담았습니다.</p>
       <div class="hero-meta">
         <span>매년 초 납입 · 연 복리</span>
         <span>기준 환율 1,325.9원 · 2026.12.31</span>
@@ -612,6 +713,7 @@
       <nav class="hero-nav" aria-label="주요 섹션 바로가기">
         <a href="#sim">저축 조건 입력</a>
         <a href="#growth">연도별 흐름</a>
+        <a href="#pct">해약환급률 %</a>
         <a href="#fx">환율 민감도</a>
         <a href="#cta">맞춤 설계 문의</a>
       </nav>
@@ -861,6 +963,48 @@
       <p class="chart-foot" id="chartFoot">계산 가정 — 매년 초 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영. 그래프와 표의 금액은 모두 비보장 가정 예시입니다.</p>
     </article>
 
+    <!-- ============ ACTUAL SURRENDER VALUE (%) ============ -->
+    <article class="panel pct-card" id="pct" aria-labelledby="pctTitle">
+      <header class="pct-head">
+        <div>
+          <p class="panel-kicker" lang="en">ACTUAL SURRENDER VALUE · %</p>
+          <h3 class="panel-title" id="pctTitle">실제 해약환급률 <span class="pct-title-pct">%</span> 기준표</h3>
+        </div>
+        <span class="pct-now" id="pctNow">2년 납 · 거치 플랜</span>
+      </header>
+      <p class="pct-sub" id="pctSub">위에서 고른 납입 기간과 플랜에 맞춰 실제 설계 예시의 해약환급금을 총 납입원금 대비 %로 보여드립니다.</p>
+
+      <div class="pct-case-wrap" id="pctCaseWrap" hidden>
+        <span class="pct-case-cap" id="pctCaseCap">대표 인출 케이스 선택</span>
+        <div class="pct-case-group" role="group" aria-labelledby="pctCaseCap" id="pctCaseGroup"></div>
+        <p class="pct-case-note" id="pctCaseNote"></p>
+      </div>
+
+      <div class="pct-stats" id="pctStats" aria-label="해약환급률 핵심 수치"></div>
+
+      <div class="pct-chart-block">
+        <div class="pct-legend" id="pctLegend" aria-hidden="true"></div>
+        <p class="pct-hint">그래프에 마우스를 올리거나 누르면 연차별 %가 표시됩니다. (키보드 ←·→ 키로도 이동)</p>
+        <div class="pct-canvas" id="pctCanvas">
+          <svg id="pctChart" viewBox="0 0 960 318" width="960" height="318" role="img" tabindex="0" aria-label="해약환급률 곡선"></svg>
+          <div class="chart-tip" id="pctTip" hidden></div>
+        </div>
+      </div>
+
+      <div class="table-scroll pct-table-scroll">
+        <table class="ytable pct-table">
+          <thead id="pctThead"></thead>
+          <tbody id="pctTbody"></tbody>
+        </table>
+      </div>
+      <p class="pct-note" id="pctNote"></p>
+
+      <div class="legal-note pct-legal" role="note" aria-label="해약환급률 기준 고지">
+        <span class="legal-tag" lang="en">NOTICE</span>
+        <p class="legal-text">※ 업계 대표 설계 예시 기준 · 총 해약환급금(비보장 예시 포함) %이며 확정 %와 구분해 확인하세요. 실제 지급률은 상품·가입 조건에 따라 달라집니다. 정보 제공 목적 · 투자 권유 아님.</p>
+      </div>
+    </article>
+
     <!-- ============ FX SENSITIVITY + CTA ============ -->
     <div class="bottom-grid">
       <article class="panel fx-card" id="fx" aria-labelledby="fxTitle">
@@ -1037,8 +1181,445 @@
     fxBody: document.getElementById('fxBody'),
     withdrawBasis: document.getElementById('withdrawBasis'),
     withdrawBasisNow: document.getElementById('withdrawBasisNow'),
-    footBasis: document.getElementById('footBasis')
+    footBasis: document.getElementById('footBasis'),
+    pctNow: document.getElementById('pctNow'),
+    pctSub: document.getElementById('pctSub'),
+    pctCaseWrap: document.getElementById('pctCaseWrap'),
+    pctCaseGroup: document.getElementById('pctCaseGroup'),
+    pctCaseNote: document.getElementById('pctCaseNote'),
+    pctStats: document.getElementById('pctStats'),
+    pctLegend: document.getElementById('pctLegend'),
+    pctCanvas: document.getElementById('pctCanvas'),
+    pctChart: document.getElementById('pctChart'),
+    pctTip: document.getElementById('pctTip'),
+    pctThead: document.getElementById('pctThead'),
+    pctTbody: document.getElementById('pctTbody'),
+    pctNote: document.getElementById('pctNote')
   };
+
+
+  /* ================= ACTUAL SURRENDER VALUE (%) ================= */
+  /* 업계 대표 설계 예시 10건(익명)에서 추출한 해약환급금 비율(%)만 수록. 총 납입원금 = 100% 기준.
+     10년차~40년차 표시용.
+     defer: [연차, 총 해약환급금 %, 확정 %, 설계서 인쇄 anchor 여부(1/0)]
+     case : [연차, 연 인출 %, 누적 인출 %, 잔여 해약환급금 %, 확정 %, 총수령 %] */
+  var PCT_Y0 = 10, PCT_Y1 = 40, PCT_YEARS = [10, 15, 20, 25, 30, 35, 40];
+  var PCT = {defer:{"2":[[10,157.27,60.8,1],[11,171.76,71.3,1],[12,183.14,75.9,1],[13,194.99,80.5,1],[14,217.87,100.1,1],[15,236.03,100.2,1],[16,250.65,100.3,1],[17,266.07,100.4,1],[18,282.67,100.6,1],[19,300.09,100.7,1],[20,322.16,100.9,1],[21,343.33,101.0,1],[22,374.48,101.12,0],[23,405.63,101.25,0],[24,436.79,101.38,0],[25,467.94,101.5,1],[26,498.44,101.7,1],[27,534.14,101.83,0],[28,569.85,101.95,0],[29,605.55,102.08,0],[30,641.25,102.2,1],[31,682.89,102.3,1],[32,731.79,102.42,0],[33,780.7,102.55,0],[34,829.61,102.67,0],[35,878.51,102.8,1],[36,935.58,102.9,1],[37,1002.59,103.03,0],[38,1069.6,103.15,0],[39,1136.6,103.28,0],[40,1203.61,103.4,1]],"5":[[10,126.89,65.1,1],[11,134.02,68.0,1],[12,140.91,70.54,1],[13,148.46,73.56,1],[14,160.66,76.58,1],[15,173.99,79.96,1],[16,190.0,83.46,1],[17,207.06,87.45,1],[18,225.76,91.19,1],[19,249.78,95.42,1],[20,279.6,99.77,1],[21,301.37,99.89,0],[22,323.13,100.01,1],[23,349.76,100.25,0],[24,376.39,100.5,1],[25,406.83,100.74,1],[26,445.75,100.92,0],[27,484.67,101.1,1],[28,517.2,101.28,0],[29,549.73,101.46,1],[30,585.47,101.58,1],[31,624.76,101.88,0],[32,664.05,102.19,1],[33,708.62,102.49,0],[34,753.19,102.79,1],[35,805.4,103.11,0],[36,857.6,103.44,0],[37,909.81,103.76,1],[38,970.88,104.0,0],[39,1031.94,104.24,1],[40,1103.47,104.6,0]]},cases:{"2Y_5y8":{"id":"2Y_5y8","when":"5년차~","what":"연 8% 인출","start":5,"rate":8.0,"desc":"2년 납 · 5년차부터 매년 총 납입원금의 8.00% 인출 · 누적 인출이 원금을 넘어도 잔여 해약환급금은 계속 증가(비소진).","pts":[[10,8.0,48.0,105.92,51.41,153.92],[11,8.0,56.0,110.18,57.44,166.18],[12,8.0,64.0,111.34,58.23,175.34],[13,8.0,72.0,112.43,58.78,184.43],[14,8.0,80.0,121.14,69.74,201.14],[15,8.0,88.0,125.79,66.68,213.79],[16,8.0,96.0,126.58,63.43,222.58],[17,8.0,104.0,126.8,60.35,230.8],[18,8.0,112.0,127.05,57.49,239.05],[19,8.0,120.0,127.3,54.73,247.3],[20,8.0,128.0,127.58,52.21,255.58],[21,8.0,136.0,127.87,49.79,263.87],[22,8.0,144.0,128.18,47.51,272.18],[23,8.0,152.0,128.52,45.47,280.52],[24,8.0,160.0,128.87,43.59,288.87],[25,8.0,168.0,129.25,41.83,297.25],[26,8.0,176.0,129.65,40.12,305.65],[27,8.0,184.0,130.07,38.48,314.07],[28,8.0,192.0,130.53,36.95,322.53],[29,8.0,200.0,131.01,35.55,331.01],[30,8.0,208.0,131.53,34.21,339.53],[31,8.0,216.0,132.08,32.96,348.08],[32,8.0,224.0,132.66,31.79,356.66],[33,8.0,232.0,133.29,30.73,365.29],[34,8.0,240.0,133.95,29.7,373.95],[35,8.0,248.0,134.66,28.74,382.66],[36,8.0,256.0,135.41,27.84,391.41],[37,8.0,264.0,136.21,27.03,400.21],[38,8.0,272.0,137.06,26.24,409.06],[39,8.0,280.0,137.97,25.5,417.97],[40,8.0,288.0,138.94,24.81,426.94]]},"2Y_w115":{"id":"2Y_w115","when":"11년차~","what":"연 11.5% 인출","start":11,"rate":11.5,"desc":"2년 납 · 11년차부터 매년 총 납입원금의 11.50% 인출 · 표의 마지막 연차(66년차)까지 지속(비소진).","pts":[[10,0.0,0.0,157.27,60.8,157.27],[11,11.5,11.5,160.26,71.3,171.76],[12,11.5,23.0,160.14,75.9,183.14],[13,11.5,34.5,160.49,80.5,194.99],[14,11.5,46.0,171.87,98.95,217.87],[15,11.5,57.5,178.32,94.52,235.82],[16,11.5,69.0,180.61,89.84,249.61],[17,11.5,80.5,182.92,85.39,263.42],[18,11.5,92.0,185.3,81.27,277.3],[19,11.5,103.5,185.85,77.29,289.35],[20,11.5,115.0,186.43,73.65,301.43],[21,11.5,126.5,187.04,70.16,313.54],[22,11.5,138.0,187.7,66.88,325.7],[23,11.5,149.5,188.4,63.93,337.9],[24,11.5,161.0,189.15,61.22,350.15],[25,11.5,172.5,189.94,58.68,362.44],[26,11.5,184.0,190.79,56.21,374.79],[27,11.5,195.5,191.69,53.86,387.19],[28,11.5,207.0,192.65,51.65,399.65],[29,11.5,218.5,193.67,49.64,412.17],[30,11.5,230.0,194.76,47.71,424.76],[31,11.5,241.5,195.92,45.91,437.42],[32,11.5,253.0,197.16,44.22,450.15],[33,11.5,264.5,198.47,42.68,462.97],[34,11.5,276.0,199.87,41.2,475.87],[35,11.5,287.5,201.36,39.82,488.86],[36,11.5,299.0,202.95,38.53,501.95],[37,11.5,310.5,204.64,37.35,515.14],[38,11.5,322.0,206.44,36.22,528.44],[39,11.5,333.5,208.36,35.15,541.86],[40,11.5,345.0,210.41,34.16,555.41]]},"5Y_w118":{"id":"5Y_w118","when":"14년차~","what":"연 11.8% 인출","start":14,"rate":11.82,"desc":"5년 납 · 14년차부터 매년 총 납입원금의 11.82% 인출 · 만기 79년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,11.82,11.82,148.85,76.58,160.66],[15,11.82,23.64,149.64,79.81,173.27],[16,11.82,35.45,152.13,78.18,187.58],[17,11.82,47.27,154.55,76.94,201.82],[18,11.82,59.09,157.21,75.44,216.31],[19,11.82,70.91,162.71,74.38,233.62],[20,11.82,82.73,170.9,73.5,253.62],[21,11.82,94.55,171.43,69.56,265.98],[22,11.82,106.36,172.91,65.87,279.27],[23,11.82,118.18,174.72,62.57,292.9],[24,11.82,130.0,176.8,59.34,306.8],[25,11.82,141.82,179.21,56.39,321.03],[26,11.82,153.64,182.12,53.64,335.75],[27,11.82,165.45,188.74,51.07,354.19],[28,11.82,177.27,189.36,48.69,366.63],[29,11.82,189.09,190.0,46.38,379.09],[30,11.82,200.91,190.68,44.18,391.59],[31,11.82,212.73,191.43,42.19,404.15],[32,11.82,224.55,192.2,40.26,416.75],[33,11.82,236.36,193.04,38.46,429.4],[34,11.82,248.18,193.91,36.71,442.09],[35,11.82,260.0,194.85,35.1,454.85],[36,11.82,271.82,195.83,33.52,467.64],[37,11.82,283.64,196.87,32.06,480.51],[38,11.82,295.45,197.98,30.63,493.43],[39,11.82,307.27,199.15,29.28,506.42],[40,11.82,319.09,200.39,28.03,519.49]]},"5Y_w173":{"id":"5Y_w173","when":"19년차~","what":"연 17.3% 인출","start":19,"rate":17.27,"desc":"5년 납 · 19년차부터 매년 총 납입원금의 17.27% 인출 · 만기 84년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,0.0,0.0,160.66,76.58,160.66],[15,0.0,0.0,173.99,79.96,173.99],[16,0.0,0.0,190.0,83.46,190.0],[17,0.0,0.0,207.06,87.45,207.06],[18,0.0,0.0,225.76,91.19,225.76],[19,17.27,17.27,232.51,95.42,249.78],[20,17.27,34.55,243.3,99.77,277.85],[21,17.27,51.82,243.63,98.86,295.45],[22,17.27,69.09,245.25,93.43,314.34],[23,17.27,86.36,247.31,88.57,333.67],[24,17.27,103.64,249.71,83.81,353.35],[25,17.27,120.91,252.54,79.46,373.45],[26,17.27,138.18,256.01,75.41,394.19],[27,17.27,155.45,264.65,71.62,420.11],[28,17.27,172.73,264.82,68.1,437.55],[29,17.27,190.0,264.98,64.68,454.98],[30,17.27,207.27,265.14,61.43,472.41],[31,17.27,224.55,265.33,58.48,489.88],[32,17.27,241.82,265.52,55.61,507.34],[33,17.27,259.09,265.73,52.95,524.82],[34,17.27,276.36,265.92,50.35,542.29],[35,17.27,293.64,266.14,47.94,559.77],[36,17.27,310.91,266.35,45.59,577.26],[37,17.27,328.18,266.57,43.4,594.75],[38,17.27,345.45,266.8,41.28,612.25],[39,17.27,362.73,267.02,39.26,629.75],[40,17.27,380.0,267.27,37.38,647.27]]},"5Y_w212":{"id":"5Y_w212","when":"22년차~","what":"연 21.2% 인출","start":22,"rate":21.21,"desc":"5년 납 · 22년차부터 매년 총 납입원금의 21.21% 인출 · 만기 87년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,0.0,0.0,160.66,76.58,160.66],[15,0.0,0.0,173.99,79.96,173.99],[16,0.0,0.0,190.0,83.46,190.0],[17,0.0,0.0,207.06,87.45,207.06],[18,0.0,0.0,225.76,91.19,225.76],[19,0.0,0.0,249.78,95.42,249.78],[20,0.0,0.0,279.6,99.77,279.6],[21,0.0,0.0,299.84,99.89,299.84],[22,21.21,21.21,301.92,100.01,323.13],[23,21.21,42.42,304.5,100.37,346.93],[24,21.21,63.64,307.54,100.5,371.18],[25,21.21,84.85,311.09,97.89,395.94],[26,21.21,106.06,315.44,92.91,421.5],[27,21.21,127.27,326.16,88.26,453.43],[28,21.21,148.48,326.44,83.95,474.93],[29,21.21,169.7,326.71,79.75,496.41],[30,21.21,190.91,326.99,75.76,517.9],[31,21.21,212.12,327.33,72.15,539.45],[32,21.21,233.33,327.65,68.63,560.98],[33,21.21,254.55,328.01,65.36,582.56],[34,21.21,275.76,328.36,62.17,604.12],[35,21.21,296.97,328.74,59.21,625.71],[36,21.21,318.18,329.13,56.33,647.31],[37,21.21,339.39,329.54,53.66,668.93],[38,21.21,360.61,329.95,51.05,690.56],[39,21.21,381.82,330.39,48.57,712.2],[40,21.21,403.03,330.85,46.27,733.88]]},"5Y_w236":{"id":"5Y_w236","when":"24년차~","what":"연 23.6% 인출","start":24,"rate":23.64,"desc":"5년 납 · 24년차부터 매년 총 납입원금의 23.64% 인출 · 만기 89년차까지 지속(비소진).","pts":[[10,0.0,0.0,126.89,65.1,126.89],[11,0.0,0.0,134.02,68.0,134.02],[12,0.0,0.0,140.91,70.54,140.91],[13,0.0,0.0,148.46,73.56,148.46],[14,0.0,0.0,160.66,76.58,160.66],[15,0.0,0.0,173.99,79.96,173.99],[16,0.0,0.0,190.0,83.46,190.0],[17,0.0,0.0,207.05,87.45,207.05],[18,0.0,0.0,225.76,91.19,225.76],[19,0.0,0.0,249.78,95.42,249.78],[20,0.0,0.0,279.6,99.77,279.6],[21,0.0,0.0,299.84,99.89,299.84],[22,0.0,0.0,323.13,100.01,323.13],[23,0.0,0.0,348.6,100.37,348.6],[24,23.64,23.64,352.75,100.49,376.39],[25,23.64,47.27,357.61,100.74,404.88],[26,23.64,70.91,363.51,100.98,434.42],[27,23.64,94.55,376.56,101.1,471.1],[28,23.64,118.18,377.73,97.13,495.91],[29,23.64,141.82,378.95,92.5,520.77],[30,23.64,165.45,380.24,88.1,545.7],[31,23.64,189.09,381.66,84.12,570.75],[32,23.64,212.73,383.13,80.25,595.86],[33,23.64,236.36,384.72,76.66,621.08],[34,23.64,260.0,386.38,73.16,646.38],[35,23.64,283.64,388.15,69.91,671.79],[36,23.64,307.27,390.01,66.75,697.28],[37,23.64,330.91,392.0,63.83,722.91],[38,23.64,354.55,394.09,60.97,748.63],[39,23.64,378.18,396.3,58.27,774.48],[40,23.64,401.82,398.67,55.76,800.49]]}},order:{"2":["2Y_5y8","2Y_w115"],"5":["5Y_w118","5Y_w173","5Y_w212","5Y_w236"]}};
+  var pctSel = { '2': '2Y_5y8', '5': '5Y_w118' };
+  var pctView = { sig: null, hoverYear: null, geo: null, pts: null, isWithdraw: false, curCase: null, fitKey: null };
+  var pctLastW = 0;
+
+  function fmtPct2(v){
+    return (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+  }
+  function fmtPctAxis(v){
+    if (v === 0) return '0%';
+    return Math.round(v).toLocaleString('en-US') + '%';
+  }
+  function pctStatHTML(label, value, sub, hero){
+    return '<div class="pct-stat' + (hero ? ' pct-stat--hero' : '') + '">'
+      + '<p class="pct-stat-label">' + label + '</p>'
+      + '<div class="pct-stat-value">' + value + '</div>'
+      + '<p class="pct-stat-sub">' + sub + '</p>'
+      + '</div>';
+  }
+
+  function renderPct(){
+    var fitKey = String(state.fit);
+    var isW = state.mode === 'withdraw';
+    var deferPts = PCT.defer[fitKey];
+    var order = PCT.order[fitKey];
+    var caseId = pctSel[fitKey];
+    if (order.indexOf(caseId) < 0){ caseId = order[0]; pctSel[fitKey] = caseId; }
+    var curCase = isW ? PCT.cases[caseId] : null;
+    var pts = isW ? curCase.pts : deferPts;
+    var sig = fitKey + '|' + state.mode + '|' + caseId;
+    if (pctView.sig !== sig){ pctView.sig = sig; pctView.hoverYear = null; els.pctTip.hidden = true; }
+
+    els.pctNow.textContent = state.fit + '년 납 · ' + (isW ? '인출 플랜' : '거치 플랜');
+
+    var lead = '위에서 고른 <strong>' + state.fit + '년 납 · ' + (isW ? '인출 플랜' : '거치 플랜') + '</strong> 기준입니다. ';
+    var common = ' 위 계산기의 복리율·환율과 별개인 실제 비율 기준이며, 1~9년차 초기 구간은 생략하고 <strong>10년차부터</strong> 표시합니다.';
+    if (isW){
+      els.pctSub.innerHTML = lead + '실제 설계서 인출표에서 확인된 대표 인출 케이스를 골라 10년차부터의 해약환급률을 보여드립니다.' + common;
+    } else {
+      var srcTxt = fitKey === '2'
+        ? '업계 대표 설계 예시 중 <strong>2년 납 설계서 4건</strong>이 모두 같은 % 곡선(최대 편차 0.000%p)이어서 한 곡선으로 정리했습니다.'
+        : '업계 대표 설계 예시 중 <strong>5년 납 설계서 6건</strong>의 평균 곡선(최대 편차 0.004%p)으로 정리했습니다.';
+      els.pctSub.innerHTML = lead + srcTxt + common;
+    }
+
+    /* 대표 인출 케이스 버튼 (인출 플랜일 때만 노출) */
+    els.pctCaseWrap.hidden = !isW;
+    if (isW){
+      if (els.pctCaseGroup.getAttribute('data-fit') !== fitKey){
+        var bh = '';
+        order.forEach(function(id){
+          var c = PCT.cases[id];
+          bh += '<button type="button" class="pct-case" data-pct-case="' + id + '">'
+            + '<span class="pct-case-when">' + c.when + '</span>'
+            + '<span class="pct-case-what">' + c.what + '</span></button>';
+        });
+        els.pctCaseGroup.innerHTML = bh;
+        els.pctCaseGroup.setAttribute('data-fit', fitKey);
+      }
+      var btns = els.pctCaseGroup.querySelectorAll('.pct-case');
+      for (var bi = 0; bi < btns.length; bi++){
+        btns[bi].setAttribute('aria-pressed', String(btns[bi].getAttribute('data-pct-case') === caseId));
+      }
+      els.pctCaseNote.textContent = curCase.desc;
+    }
+
+    /* 핵심 수치 카드 */
+    var p10 = pts[0], p40 = pts[pts.length - 1];
+    var stats = '';
+    if (isW){
+      var n40 = Math.max(0, PCT_Y1 - curCase.start + 1);
+      stats += pctStatHTML('10년차 잔여 해약환급금', fmtPct2(p10[3]), curCase.start > PCT_Y0 ? '인출 시작 전' : '인출 반영', false);
+      stats += pctStatHTML('40년차 잔여 해약환급금', fmtPct2(p40[3]), '확정 ' + fmtPct2(p40[4]), false);
+      stats += pctStatHTML('40년차 누적 인출', fmtPct2(p40[2]), curCase.what + ' · ' + n40 + '회', false);
+      stats += pctStatHTML('40년차 총수령', fmtPct2(p40[5]), '누적 인출 + 잔여', true);
+    } else {
+      stats += pctStatHTML('10년차 총 해약환급금', fmtPct2(p10[1]), '확정 ' + fmtPct2(p10[2]), false);
+      stats += pctStatHTML('10년차 확정', fmtPct2(p10[2]), '보증된 해약환급금', false);
+      stats += pctStatHTML('40년차 총 해약환급금', fmtPct2(p40[1]), '확정 ' + fmtPct2(p40[2]), true);
+      stats += pctStatHTML('40년차 확정', fmtPct2(p40[2]), '보증된 해약환급금', false);
+    }
+    els.pctStats.innerHTML = stats;
+
+    /* 범례 */
+    if (isW){
+      els.pctLegend.innerHTML = '<span class="lg lg--total-pct"><i></i>잔여 해약환급금 %</span>'
+        + '<span class="lg lg--recv"><i></i>총수령 % (누적 인출 + 잔여)</span>'
+        + '<span class="lg lg--guar"><i></i>확정 %</span>'
+        + '<span class="lg lg--base100"><i></i>납입원금 100% 기준선</span>';
+    } else {
+      els.pctLegend.innerHTML = '<span class="lg lg--total-pct"><i></i>총 해약환급금 %</span>'
+        + '<span class="lg lg--guar"><i></i>확정 %</span>'
+        + '<span class="lg lg--base100"><i></i>납입원금 100% 기준선</span>';
+    }
+
+    /* 기준표 (10년차~40년차, 5년 단위) */
+    var th = '', tb = '';
+    if (isW){
+      th = '<tr>'
+        + '<th scope="col">연차</th>'
+        + '<th scope="col" class="pct-th-sub">연 인출<br>%</th>'
+        + '<th scope="col" class="pct-th-sub">누적 인출<br>%</th>'
+        + '<th scope="col" class="pct-th-sub">잔여<br>해약환급금 %</th>'
+        + '<th scope="col" class="pct-th-sub">확정<br>%</th>'
+        + '<th scope="col" class="pct-th-sub">총수령<br>(인출+잔여) %</th>'
+        + '</tr>';
+      PCT_YEARS.forEach(function(y){
+        var p = pts[y - PCT_Y0];
+        tb += '<tr>'
+          + '<th scope="row">' + y + '년차</th>'
+          + '<td class="pct-val">' + fmtPct2(p[1]) + '</td>'
+          + '<td class="pct-val">' + fmtPct2(p[2]) + '</td>'
+          + '<td class="pct-val pct-val-main">' + fmtPct2(p[3]) + '</td>'
+          + '<td class="pct-val">' + fmtPct2(p[4]) + '</td>'
+          + '<td class="pct-val pct-val-total">' + fmtPct2(p[5]) + '</td>'
+          + '</tr>';
+      });
+    } else {
+      th = '<tr>'
+        + '<th scope="col">연차</th>'
+        + '<th scope="col" class="pct-th-sub">총 해약환급금<br>%</th>'
+        + '<th scope="col" class="pct-th-sub">확정<br>%</th>'
+        + '<th scope="col" class="pct-th-sub">비보증<br>%</th>'
+        + '</tr>';
+      PCT_YEARS.forEach(function(y){
+        var p = pts[y - PCT_Y0];
+        tb += '<tr>'
+          + '<th scope="row">' + y + '년차' + (p[3] ? '' : '<span class="pct-star" title="설계서 인쇄 연차 사이 선형 보간">*</span>') + '</th>'
+          + '<td class="pct-val pct-val-main">' + fmtPct2(p[1]) + '</td>'
+          + '<td class="pct-val">' + fmtPct2(p[2]) + '</td>'
+          + '<td class="pct-sub-val">' + fmtPct2(p[1] - p[2]) + '</td>'
+          + '</tr>';
+      });
+    }
+    els.pctThead.innerHTML = th;
+    els.pctTbody.innerHTML = tb;
+
+    var note;
+    if (isW){
+      note = '표·그래프는 10년차부터 표시합니다(1~9년차 생략). 실제 설계서 인출표의 연차별 인쇄값 그대로이며, <strong>총수령 % = 누적 인출 % + 잔여 해약환급금 %</strong>입니다. '
+        + (curCase.start > PCT_Y0 ? '인출 시작 전 연차는 인출이 반영되지 않은 값입니다. '
+          : (curCase.start < PCT_Y0 ? curCase.start + '년차부터 인출이 시작되어 표시 구간(10년차~)에는 이미 인출이 반영되어 있습니다. ' : ''))
+        + '확정 %는 보증된 해약환급금, 잔여 해약환급금 %는 비보장 예시를 포함한 총액 기준입니다.';
+    } else {
+      note = '표·그래프는 10년차부터 표시합니다(1~9년차 생략). 총 해약환급금 % = 확정 % + 비보증 %(누적 리버전너리·터미널)이며, 총 납입원금을 100%로 둔 비율입니다. '
+        + (fitKey === '5'
+          ? '* 표시한 35·40년차는 설계서에 인쇄된 기준 연차 사이를 선형 보간한 표시용 값입니다.'
+          : '2년 납 설계서 4건에 인쇄된 값을 그대로 사용했습니다.');
+    }
+    els.pctNote.innerHTML = note;
+
+    pctView.pts = pts;
+    pctView.isWithdraw = isW;
+    pctView.curCase = curCase;
+    pctView.fitKey = fitKey;
+    renderPctChart();
+  }
+
+  function renderPctChart(){
+    var pts = pctView.pts;
+    if (!pts || !els.pctCanvas) return;
+    var W = Math.max(272, Math.round(els.pctCanvas.clientWidth));
+    var compact = W < 560;
+    var isW = pctView.isWithdraw;
+    var H = compact ? 250 : 318;
+    var m = { l: compact ? 46 : 60, r: compact ? 8 : 14, t: compact ? 28 : 34, b: compact ? 28 : 30 };
+    var plotW = W - m.l - m.r, plotH = H - m.t - m.b;
+    var maxV = 100;
+    pts.forEach(function(p){
+      if (isW) maxV = Math.max(maxV, p[3], p[5], p[4]);
+      else maxV = Math.max(maxV, p[1], p[2]);
+    });
+    var ticks = niceTicks(maxV, 5);
+    var yMax = ticks[ticks.length - 1];
+    function X(y){ return m.l + plotW * (y - PCT_Y0) / (PCT_Y1 - PCT_Y0); }
+    function Y(v){ return m.t + plotH * (1 - v / yMax); }
+
+    var s = '';
+    s += '<defs>';
+    s += '<linearGradient id="pcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5A059" stop-opacity=".34"/><stop offset=".62" stop-color="#C9A96E" stop-opacity=".10"/><stop offset="1" stop-color="#C9A96E" stop-opacity="0"/></linearGradient>';
+    s += '</defs>';
+
+    ticks.forEach(function(t){
+      var ty = Y(t);
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + ty.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="' + (t === 0 ? '#CFC8B8' : '#E7E2D7') + '" stroke-width="1"/>';
+      s += '<text class="pct-ax-y" x="' + (m.l - 8) + '" y="' + (ty + 4).toFixed(1) + '" text-anchor="end">' + fmtPctAxis(t) + '</text>';
+    });
+
+    var xTicks = compact ? [10, 20, 30, 40] : [10, 15, 20, 25, 30, 35, 40];
+    xTicks.forEach(function(yr){
+      var tx = X(yr);
+      var anchor = 'middle';
+      if (yr === PCT_Y0) anchor = 'start';
+      else if (yr === PCT_Y1) anchor = 'end';
+      s += '<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="' + (m.t + plotH) + '" y2="' + (m.t + plotH + 4) + '" stroke="#CFC8B8" stroke-width="1"/>';
+      s += '<text class="pct-ax-x" x="' + tx.toFixed(1) + '" y="' + (m.t + plotH + (compact ? 19 : 20)) + '" text-anchor="' + anchor + '">' + yr + '년차</text>';
+    });
+
+    /* 납입원금 100% 기준선 */
+    var by = Y(100);
+    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + by.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="#B9B2A2" stroke-width="1" stroke-dasharray="2 4"/>';
+
+    /* 인출 시작 연차 표시 */
+    if (isW){
+      var cs = pctView.curCase.start;
+      if (cs >= PCT_Y0 && cs <= PCT_Y1){
+        var sx = X(cs);
+        s += '<line x1="' + sx.toFixed(1) + '" x2="' + sx.toFixed(1) + '" y1="' + (m.t + 2) + '" y2="' + (m.t + plotH) + '" stroke="#3E5C76" stroke-width="1.2" stroke-dasharray="3 4" opacity=".55"/>';
+        var sAnc = sx > W * 0.66 ? 'end' : 'start';
+        s += '<text class="pct-mk pct-mk--start" x="' + (sx + (sAnc === 'end' ? -6 : 6)).toFixed(1) + '" y="' + (m.t + 12) + '" text-anchor="' + sAnc + '">' + (compact ? '인출 시작 ' + cs + '년' : '인출 시작 (' + cs + '년차)') + '</text>';
+      }
+    }
+
+    function vTotal(p){ return isW ? p[3] : p[1]; }
+    function vGuar(p){ return isW ? p[4] : p[2]; }
+    function pathOf(fn){
+      return pts.map(function(p, i){ return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(fn(p)).toFixed(1); }).join(' ');
+    }
+    var dTotal = pathOf(vTotal), dGuar = pathOf(vGuar);
+    var baseY = Y(0).toFixed(1), x0 = X(PCT_Y0).toFixed(1), xN = X(PCT_Y1).toFixed(1);
+
+    s += '<path d="' + dTotal + ' L ' + xN + ' ' + baseY + ' L ' + x0 + ' ' + baseY + ' Z" fill="url(#pcArea)"/>';
+    if (isW) s += '<path d="' + pathOf(function(p){ return p[5]; }) + '" fill="none" stroke="#D4B475" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="' + dGuar + '" fill="none" stroke="#3E5C76" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="' + dTotal + '" fill="none" stroke="#C5A059" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+
+    var last = pts[pts.length - 1];
+    var lx = X(last[0]);
+    var ends = [];
+    if (isW){
+      s += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(last[5]).toFixed(1) + '" r="4.2" fill="#FFF8E7" stroke="#A9873F" stroke-width="2"/>';
+      ends.push({ y: Y(last[5]) - 9, cls: 'pct-mk pct-mk--recv', txt: '총수령 ' + fmtPct2(last[5]) });
+    }
+    s += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(vTotal(last)).toFixed(1) + '" r="4.5" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.6"/>';
+    s += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(vGuar(last)).toFixed(1) + '" r="3.6" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2"/>';
+    ends.push({ y: Y(vTotal(last)) - 10, cls: 'pct-mk', txt: fmtPct2(vTotal(last)) });
+    ends.push({ y: Y(vGuar(last)) - 9, cls: 'pct-mk pct-mk--guar', txt: '확정 ' + fmtPct2(vGuar(last)) });
+    ends.sort(function(a, b){ return a.y - b.y; });
+    for (var ei = 0; ei < ends.length; ei++){
+      if (ei > 0 && ends[ei].y < ends[ei - 1].y + 13) ends[ei].y = ends[ei - 1].y + 13;
+      ends[ei].y = Math.max(14, Math.min(m.t + plotH - 2, ends[ei].y));
+      s += '<text class="' + ends[ei].cls + '" x="' + (lx - 4).toFixed(1) + '" y="' + ends[ei].y.toFixed(1) + '" text-anchor="end">' + ends[ei].txt + '</text>';
+    }
+
+    s += '<g class="hover-layer" opacity="0" pointer-events="none">'
+      + '<line class="hv-line" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + plotH) + '" stroke="#16263A" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>'
+      + '<circle class="hv-pct-guar" r="4.2" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2"/>'
+      + '<circle class="hv-pct-recv" r="4.2" fill="#FFFFFF" stroke="#A9873F" stroke-width="2"/>'
+      + '<circle class="hv-pct-main" r="5.2" fill="#FFFFFF" stroke="#C5A059" stroke-width="2.4"/>'
+      + '</g>';
+
+    var svg = els.pctChart;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.innerHTML = s;
+
+    pctView.geo = { W: W, H: H, m: m, plotW: plotW, plotH: plotH, X: X, Y: Y, isWithdraw: isW, curCase: pctView.curCase };
+
+    var aria;
+    if (isW){
+      aria = '실제 해약환급률 기준표 그래프. ' + pctView.fitKey + '년 납 인출 플랜, ' + pctView.curCase.desc +
+        ' 10년차 잔여 해약환급금 ' + fmtPct2(pts[0][3]) + ', 40년차 잔여 해약환급금 ' + fmtPct2(last[3]) +
+        ', 40년차 누적 인출 ' + fmtPct2(last[2]) + ', 40년차 총수령 ' + fmtPct2(last[5]) +
+        '. 연차별 값은 아래 기준표에서도 확인할 수 있습니다.';
+    } else {
+      aria = '실제 해약환급률 기준표 그래프. ' + pctView.fitKey + '년 납 거치 플랜, 10년차 총 해약환급금 ' + fmtPct2(pts[0][1]) +
+        ', 40년차 총 해약환급금 ' + fmtPct2(last[1]) + ', 40년차 확정 ' + fmtPct2(last[2]) +
+        '. 연차별 값은 아래 기준표에서도 확인할 수 있습니다.';
+    }
+    svg.setAttribute('aria-label', aria);
+    pctLastW = Math.round(els.pctCanvas.clientWidth);
+    if (pctView.hoverYear !== null) showPctHover(pctView.hoverYear);
+  }
+
+  function showPctHover(year){
+    var g = pctView.geo;
+    if (!g) return;
+    var y = Math.max(PCT_Y0, Math.min(PCT_Y1, Math.round(year)));
+    pctView.hoverYear = y;
+    var p = pctView.pts[y - PCT_Y0];
+    var isW = g.isWithdraw;
+    var px = g.X(y);
+    var layer = els.pctChart.querySelector('.hover-layer');
+    if (layer){
+      layer.setAttribute('opacity', '1');
+      var ln = layer.querySelector('.hv-line');
+      ln.setAttribute('x1', px.toFixed(1)); ln.setAttribute('x2', px.toFixed(1));
+      var cM = layer.querySelector('.hv-pct-main');
+      cM.setAttribute('cx', px.toFixed(1)); cM.setAttribute('cy', g.Y(isW ? p[3] : p[1]).toFixed(1));
+      var cG = layer.querySelector('.hv-pct-guar');
+      cG.setAttribute('cx', px.toFixed(1)); cG.setAttribute('cy', g.Y(isW ? p[4] : p[2]).toFixed(1));
+      var cR = layer.querySelector('.hv-pct-recv');
+      if (isW){
+        cR.style.display = '';
+        cR.setAttribute('cx', px.toFixed(1)); cR.setAttribute('cy', g.Y(p[5]).toFixed(1));
+      } else {
+        cR.style.display = 'none';
+      }
+    }
+    var tip = els.pctTip;
+    if (isW){
+      var cs = g.curCase.start;
+      var head = y + '년차' + (y < cs ? ' · 인출 전' : ' · 인출 ' + (y - cs + 1) + '회차');
+      tip.innerHTML = '<div class="tip-head">' + head + '</div>'
+        + '<div class="tip-row"><i class="tip-sw sw-asset"></i><span>잔여 해약환급금</span><strong>' + fmtPct2(p[3]) + '</strong></div>'
+        + '<div class="tip-row"><i class="tip-sw sw-principal"></i><span>확정</span><strong>' + fmtPct2(p[4]) + '</strong></div>'
+        + '<div class="tip-row"><i class="tip-sw sw-cum"></i><span>연 인출</span><strong>' + fmtPct2(p[1]) + '</strong></div>'
+        + '<div class="tip-row"><i class="tip-sw sw-cum"></i><span>누적 인출</span><strong>' + fmtPct2(p[2]) + '</strong></div>'
+        + '<div class="tip-row tip-row--gain"><span>총수령</span><strong>' + fmtPct2(p[5]) + '</strong></div>';
+    } else {
+      tip.innerHTML = '<div class="tip-head">' + y + '년차' + (p[3] ? '' : ' <span class="tip-interp">보간</span>') + '</div>'
+        + '<div class="tip-row"><i class="tip-sw sw-asset"></i><span>총 해약환급금</span><strong>' + fmtPct2(p[1]) + '</strong></div>'
+        + '<div class="tip-row"><i class="tip-sw sw-principal"></i><span>확정</span><strong>' + fmtPct2(p[2]) + '</strong></div>'
+        + '<div class="tip-row tip-row--gain"><span>비보증</span><strong>' + fmtPct2(p[1] - p[2]) + '</strong></div>';
+    }
+    tip.hidden = false;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = px + 14;
+    if (left + tw > g.W - 4) left = px - tw - 14;
+    left = Math.max(4, Math.min(g.W - tw - 4, left));
+    var topV = isW ? Math.min(g.Y(p[3]), g.Y(p[4]), g.Y(p[5])) : Math.min(g.Y(p[1]), g.Y(p[2]));
+    var top = topV - th - 12;
+    if (top < 2) top = topV + 12;
+    top = Math.max(2, Math.min(g.H - th - 2, top));
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+  }
+
+  function hidePctHover(){
+    pctView.hoverYear = null;
+    var layer = els.pctChart.querySelector('.hover-layer');
+    if (layer) layer.setAttribute('opacity', '0');
+    els.pctTip.hidden = true;
+  }
+
+  function pctYearFromEvent(e){
+    var g = pctView.geo;
+    if (!g) return null;
+    var rect = els.pctChart.getBoundingClientRect();
+    if (!rect.width) return null;
+    var x = (e.clientX - rect.left) * (g.W / rect.width);
+    var frac = (x - g.m.l) / g.plotW;
+    return Math.max(PCT_Y0, Math.min(PCT_Y1, Math.round(PCT_Y0 + frac * (PCT_Y1 - PCT_Y0))));
+  }
+
+  var pctTouchHold = false, pctKeepHoverOnBlur = false;
+  els.pctChart.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse') pctTouchHold = true;
+    var y = pctYearFromEvent(e);
+    if (y !== null) showPctHover(y);
+  });
+  els.pctChart.addEventListener('pointermove', function(e){
+    if (e.pointerType === 'touch' && !pctTouchHold) return;
+    var y = pctYearFromEvent(e);
+    if (y !== null) showPctHover(y);
+  });
+  window.addEventListener('pointerup', function(e){
+    if (e.pointerType !== 'mouse'){
+      pctTouchHold = false;
+      if (document.activeElement === els.pctChart){
+        pctKeepHoverOnBlur = true;
+        els.pctChart.blur();
+        pctKeepHoverOnBlur = false;
+      }
+    }
+  });
+  els.pctChart.addEventListener('pointercancel', function(){ pctTouchHold = false; });
+  els.pctChart.addEventListener('pointerleave', function(e){
+    if (e.pointerType === 'mouse' && document.activeElement !== els.pctChart) hidePctHover();
+  });
+  document.addEventListener('pointerdown', function(e){
+    if (!els.pctCanvas.contains(e.target)) hidePctHover();
+  });
+  els.pctChart.addEventListener('keydown', function(e){
+    if (!pctView.geo) return;
+    var cur = pctView.hoverYear === null ? PCT_Y1 : pctView.hoverYear;
+    var next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = Math.min(PCT_Y1, cur + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = Math.max(PCT_Y0, cur - 1);
+    else if (e.key === 'Home') next = PCT_Y0;
+    else if (e.key === 'End') next = PCT_Y1;
+    else if (e.key === 'Escape'){ hidePctHover(); return; }
+    if (next !== null){ e.preventDefault(); showPctHover(next); }
+  });
+  els.pctChart.addEventListener('focus', function(){
+    if (pctView.geo && pctView.hoverYear === null) showPctHover(PCT_Y0);
+  });
+  els.pctChart.addEventListener('blur', function(){
+    if (!pctTouchHold && !pctKeepHoverOnBlur) hidePctHover();
+  });
+
+  els.pctCaseGroup.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== this && !(t.classList && t.classList.contains('pct-case'))) t = t.parentNode;
+    if (!t || t === this) return;
+    var id = t.getAttribute('data-pct-case');
+    if (!id) return;
+    pctSel[String(state.fit)] = id;
+    renderPct();
+  });
+
+  var pctResizeRaf = null;
+  function onPctResize(){
+    var w = Math.round(els.pctCanvas.clientWidth);
+    if (Math.abs(w - pctLastW) <= 2) return;
+    if (pctResizeRaf) cancelAnimationFrame(pctResizeRaf);
+    pctResizeRaf = requestAnimationFrame(function(){
+      pctResizeRaf = null;
+      if (pctView.pts) renderPctChart();
+    });
+  }
+  if (typeof ResizeObserver !== 'undefined'){
+    new ResizeObserver(onPctResize).observe(els.pctCanvas);
+  }
+  window.addEventListener('resize', onPctResize);
 
   /* ================= FORMATTERS ================= */
   function fmtUSD(v){
@@ -1845,6 +2426,7 @@
     renderFx(r);
     renderTable(r);
     renderChart(r);
+    renderPct();
     lastChartW = Math.round(els.chartCanvas.clientWidth);
   }
 
