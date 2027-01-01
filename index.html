@@ -497,30 +497,100 @@
   }
   .foot-install:hover{color:var(--gold-light);}
   .tip-modal{
-    position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:20px;
-    background:rgba(8,16,26,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+    position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:12px;
+    background:rgba(8,16,26,.8);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
   }
   .tip-modal.open{display:flex;}
   .tip-card{
-    position:relative;width:100%;max-width:410px;padding:28px 24px 22px;border-radius:18px;color:var(--ivory);
+    position:relative;width:100%;max-width:640px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+    display:flex;flex-direction:column;overflow:hidden;border-radius:20px;color:var(--ivory);text-align:left;
     background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy-1) 100%);
-    border:1px solid rgba(197,160,89,.55);box-shadow:0 26px 70px rgba(0,0,0,.5);text-align:center;
+    border:1px solid rgba(197,160,89,.55);box-shadow:0 26px 70px rgba(0,0,0,.55);
   }
-  .tip-card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .tip-card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;z-index:3;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .tip-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
   .tip-close{
-    position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;cursor:pointer;
-    border:1px solid rgba(197,160,89,.45);background:rgba(13,27,42,.55);color:var(--gold-light);font-size:20px;line-height:1;
+    position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(197,160,89,.5);background:rgba(13,27,42,.82);color:var(--gold-light);font-size:22px;line-height:1;
     display:flex;align-items:center;justify-content:center;
   }
   .tip-close:hover{background:var(--gold);color:var(--navy-1);}
-  .tip-icon{width:58px;height:58px;border-radius:13px;margin:0 auto 12px;box-shadow:0 8px 20px rgba(0,0,0,.35);border:1px solid rgba(197,160,89,.45);}
-  .tip-title{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.36;color:#fff;margin:0 0 6px;letter-spacing:-.01em;}
-  .tip-lead{font-size:12.5px;color:rgba(248,246,241,.78);margin:0 0 16px;line-height:1.6;}
-  .tip-step{text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(197,160,89,.28);border-radius:11px;padding:11px 14px;margin-bottom:8px;}
-  .tip-os{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--gold-light);margin-bottom:3px;}
-  .tip-step p{margin:0;font-size:12.8px;line-height:1.6;color:rgba(248,246,241,.9);}
-  .tip-step b{color:var(--gold-light);font-weight:700;}
-  .tip-fine{font-size:11px;color:rgba(248,246,241,.5);margin:10px 0 0;}
+  .tip-close:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .tip-head{position:relative;flex:none;padding:20px 20px 10px;background:linear-gradient(180deg,rgba(13,27,42,.65),rgba(13,27,42,0));}
+  .tip-head-row{display:flex;align-items:center;gap:12px;padding-right:48px;}
+  .tip-icon{width:46px;height:46px;border-radius:11px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.35);border:1px solid rgba(197,160,89,.45);}
+  .tip-kicker{margin:0 0 2px;font-size:9.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-light);line-height:1.3;}
+  .tip-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3;color:#fff;margin:0;letter-spacing:-.01em;word-break:keep-all;}
+  .tip-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding:4px;border-radius:12px;background:rgba(8,16,26,.55);border:1px solid rgba(197,160,89,.28);}
+  .tip-tab{
+    appearance:none;-webkit-appearance:none;cursor:pointer;border:0;border-radius:9px;padding:7px 4px;min-height:44px;min-width:0;
+    background:transparent;color:rgba(248,246,241,.72);font-family:var(--sans);line-height:1.22;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  }
+  .tip-tab-main{font-size:12.5px;font-weight:700;letter-spacing:-.01em;}
+  .tip-tab small{font-size:10px;font-weight:500;opacity:.82;}
+  .tip-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:var(--navy-1);box-shadow:0 4px 14px rgba(0,0,0,.3);}
+  .tip-tab[aria-selected="true"] small{opacity:.85;}
+  .tip-tab:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .tip-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 20px 20px;}
+  .guide-panel[hidden]{display:none;}
+  .tip-notice{
+    margin:0 0 12px;padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.62;text-align:left;word-break:keep-all;
+    background:rgba(197,160,89,.14);border:1px solid rgba(197,160,89,.5);color:#FBEBC8;
+  }
+  .tip-notice b{color:#fff;font-weight:700;}
+  .guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .gstep{background:rgba(255,255,255,.055);border:1px solid rgba(197,160,89,.3);border-radius:14px;padding:10px 10px 12px;min-width:0;}
+  .gstep-visual{border-radius:10px;background:radial-gradient(circle at 30% 18%,#1F3956 0%,#0D1F33 72%);border:1px solid rgba(197,160,89,.22);overflow:hidden;}
+  .gstep-visual svg{display:block;width:100%;height:auto;}
+  .gstep-visual svg text{font-family:var(--sans);}
+  .gstep-visual .hl-ping{animation:tipPing 1.7s ease-in-out infinite;}
+  @keyframes tipPing{0%,100%{opacity:1;}50%{opacity:.22;}}
+  @media (prefers-reduced-motion:reduce){.gstep-visual .hl-ping{animation:none;}}
+  .gstep-copy{padding:10px 4px 0;}
+  .gstep-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+  .gstep-no{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--gold);color:var(--navy-1);font-size:10px;font-weight:700;letter-spacing:.1em;line-height:1.4;}
+  .gstep-tag{font-size:10.5px;font-weight:700;color:var(--gold-light);letter-spacing:.04em;}
+  .gstep-title{margin:0 0 3px;font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.42;color:#fff;letter-spacing:-.01em;word-break:keep-all;}
+  .gstep-title b{color:var(--gold-light);font-weight:700;}
+  .gstep-desc{margin:0;font-size:12.5px;line-height:1.66;color:rgba(248,246,241,.82);word-break:keep-all;}
+  .gstep-desc b{color:var(--gold-light);font-weight:700;}
+  .tip-fine{font-size:11px;color:rgba(248,246,241,.52);margin:12px 0 0;text-align:center;line-height:1.5;}
+  @media (min-width:640px){
+    .tip-head{padding:24px 24px 12px;}
+    .tip-title{font-size:22px;}
+    .tip-body{padding:4px 24px 24px;}
+    .gstep{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:center;padding:12px;}
+    .gstep-copy{padding:0 6px 0 0;}
+    .gstep-title{font-size:18px;}
+    .gstep-desc{font-size:13px;}
+  }
+  @media (max-width:400px){
+    .tip-head{padding:16px 14px 10px;}
+    .tip-body{padding:2px 12px 16px;}
+    .tip-title{font-size:18px;}
+    .tip-tabs{margin-top:10px;}
+    .gstep{padding:8px 8px 11px;}
+    .gstep-title{font-size:16px;}
+  }
+
+  /* ---------- Back to top (section end) ---------- */
+  .back-top-row{display:flex;justify-content:flex-end;margin-top:24px;padding-top:16px;border-top:1px solid rgba(197,160,89,.28);}
+  .back-top{
+    display:inline-block;min-height:36px;padding:8px 16px;border-radius:999px;text-align:center;
+    font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;line-height:1.45;text-decoration:none;cursor:pointer;
+    color:var(--navy-1);background:rgba(255,255,255,.55);border:1px solid rgba(197,160,89,.6);
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .back-top .bt-arrow{display:inline-block;margin-right:5px;font-size:14px;line-height:1;color:var(--gold-deep);vertical-align:-1px;transition:transform .18s ease,color .15s ease;}
+  .back-top:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
+  .back-top:hover .bt-arrow{color:var(--navy-1);transform:translateY(-2px);}
+  .back-top:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
+  #top:focus{outline:none;}
+  @media (max-width:620px){
+    .back-top-row{justify-content:center;margin-top:20px;padding-top:14px;}
+    .back-top{min-height:40px;padding:10px 18px;font-size:13px;}
+  }
 
   /* ---------- 1-MIN BRIEF & BOOK ---------- */
   .brief-panel{
@@ -1134,6 +1204,7 @@
       </div>
       <a class="lv-extra" data-lv="extra" href="https://youtube.com/shorts/vntCnMdXFgI" target="_blank" rel="noopener noreferrer"><span class="lv-extra-tag" data-lv="extraTag">번외</span><span class="lv-extra-title" data-lv="extraTitle">2027년 정미년 새해 복 많이 받으십시오! 🐑</span><span class="lv-extra-go" aria-hidden="true">↗</span></a>
     </article>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1178,6 +1249,7 @@
         </a>
       </div>
     </article>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1235,6 +1307,7 @@
         </div>
       </div>
     </article>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1320,6 +1393,7 @@
         <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
       </a>
     </div>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1564,6 +1638,7 @@
         <figcaption class="chart-foot">기준: 2026년 한 해 · 금은 1월 고점(온스당 5,595달러) 이후 연간 −17%이며, 원/달러 하락(−)은 원화 강세를 뜻합니다. 출처: 연합뉴스 · 뉴스핌 · ChainCatcher</figcaption>
       </figure>
     </div>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1760,6 +1835,7 @@
         <p class="insight-fine">※ 배당금 포함 예시 수치 · 정보 제공 목적 · 투자 권유 아님</p>
       </div>
     </article>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1776,6 +1852,7 @@
       <article class="desk-card desk-card--wide"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><div><span class="desk-cat-en" lang="en">REAL ESTATE</span><h3 class="desk-cat">아파트 실거래·시세</h3></div></div><div class="desk-links"><a class="desk-link" href="https://kbland.kr" target="_blank" rel="noopener"><span><span class="dl-name">KB부동산</span><span class="dl-desc">KB시세·매물·시세지도</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><span><span class="dl-name">국토교통부 실거래가 공개시스템</span><span class="dl-desc">아파트·토지 등 실제 거래가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://hogangnono.com" target="_blank" rel="noopener"><span><span class="dl-name">호갱노노</span><span class="dl-desc">실거래가·학군·생활권 분석</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14"/><path d="M14 3l4 4-4 4"/><path d="M20 17H6"/><path d="M10 13l-4 4 4 4"/></svg></span><div><span class="desk-cat-en" lang="en">FX · EXCHANGE</span><h3 class="desk-cat">환율</h3></div></div><div class="desk-links"><a class="desk-link" href="https://finance.naver.com/marketindex/" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 환율</span><span class="dl-desc">원/달러·유로·엔화 시장지표</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://www.kebhana.com/cont/mall/mall15/mall1501/index.jsp" target="_blank" rel="noopener"><span><span class="dl-name">하나은행 환율</span><span class="dl-desc">고시 환율·환전 우대 조회</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span><div><span class="desk-cat-en" lang="en">RATES</span><h3 class="desk-cat">금리</h3></div></div><div class="desk-links"><a class="desk-link" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200761" target="_blank" rel="noopener"><span><span class="dl-name">한국은행 기준금리</span><span class="dl-desc">기준금리 결정·추이 공식 공시</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener"><span><span class="dl-name">미국 재무부 일별 국채금리</span><span class="dl-desc">미국 10년물 포함 공식 수익률 곡선</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-2-5H6l-2 5z"/><path d="M7 12l2-4h6l2 4"/></svg></span><div><span class="desk-cat-en" lang="en">GOLD</span><h3 class="desk-cat">금값</h3></div></div><div class="desk-links"><a class="desk-link" href="https://www.koreagoldx.co.kr/" target="_blank" rel="noopener"><span><span class="dl-name">한국금거래소</span><span class="dl-desc">국내 금·은 시세와 국제 금값</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://stock.naver.com/marketindex/metals/M04020000/price" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 금시세</span><span class="dl-desc">국내 금 시세 바로보기</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article><article class="desk-card"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></span><div><span class="desk-cat-en" lang="en">OIL · ENERGY</span><h3 class="desk-cat">국제 유가</h3></div></div><div class="desk-links"><a class="desk-link" href="https://stock.naver.com/market/marketindex/energy" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 유가</span><span class="dl-desc">WTI·브렌트유·국내 유가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article>
     </div>
     <p class="desk-note">모든 링크는 2027년 1월 1일(한국시간) 접속을 확인한 공식 주소입니다. 미국 10년물은 미 재무부 공식 일별 국채금리 페이지로 연결하며, 시세는 조회 시점에 따라 달라집니다.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1796,6 +1873,7 @@
       <div class="also-item"><span class="also-date">1월 25일(월)</span><h3 class="also-title">2026년 제2기 부가가치세 확정신고·납부</h3><p class="also-text">부가가치세 과세 매출(미용 목적 시술·임대·판매 등)이 있는 의원은 2026년 7~12월분을 1월 25일(월)까지 신고·납부합니다. 10월 예정고지 납부액은 기납부세액으로 차감하며, 1월 25일은 월요일이라 기한이 늘어나지 않습니다. 순수 면세 진료만 하는 의원은 부가세 신고 대상이 아닙니다.</p><div class="also-links"><a class="tl-link" href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&amp;taxMonth=01&amp;taxYear=2027" target="_blank" rel="noopener">국세청 1월 세무일정</a><a class="tl-link" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238927&amp;mi=2402" target="_blank" rel="noopener">부가세 신고납부기한</a><a class="tl-link" href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a></div></div><div class="also-item"><span class="also-date">1월 11일(월)</span><h3 class="also-title">2026년 12월분 원천세(근로소득) 신고·납부</h3><p class="also-text">매월 10일이 기한이나 2027년 1월 10일이 일요일이어서 1월 11일(월)이 기한입니다. 직원 급여에서 원천징수한 소득세를 신고·납부합니다.</p><div class="also-links"><a class="tl-link" href="https://www.nts.go.kr/nts/ad/taxSchdul/selectList.do?mi=135747&amp;taxMonth=01&amp;taxYear=2027" target="_blank" rel="noopener">국세청 1월 세무일정</a></div></div>
     </div>
     <p class="sec-fine">세무 일정은 기한일이 토요일·공휴일이면 순연되며, 정부의 추가 세정지원·임시공휴일 지정에 따라 달라질 수 있습니다. 신고 직전 국세청 공지로 최종 확인하세요.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1812,6 +1890,7 @@
       <article class="med-card"><div class="med-top"><span class="med-cat">K-뷰티 수출</span><span class="med-no">01</span></div><h3 class="med-title">[2026 유통 결산] 올해도 'K뷰티'…제조사·유통사 모두 웃었다</h3><p class="med-sum">2026년 1~11월 화장품 수출은 138억 9,500만 달러(전년 대비 +34.2%)로 지난해 연간 실적(114억 1,800만 달러)을 한 달 남기고 넘어섰고, 연간 150억 달러 돌파가 확실시됩니다. 미국 비중 21.1%, 영국 수출 +179.3%로 시장이 다변화됐습니다.</p><div class="med-angle"><b>원장님 관점</b>K-뷰티의 글로벌 확장은 국내 피부과·성형외과를 찾는 외국인 환자 유입과 같은 방향입니다. 홈케어·시술 후 관리(애프터케어) 제품 수요까지 함께 커지는 흐름입니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>2026년 1~11월 화장품 수출 138억 9,500만 달러(전년 동기 대비 +34.2%)</li><li>2025년 연간 수출액 114억 1,800만 달러를 이미 20% 이상 상회</li><li>9~11월 3개월 연속 월 14억 달러 이상 수출</li><li>1~3분기 대미 수출 23억 5,000만 달러(+40.6%), 전체 수출 비중 21.1%</li><li>1~3분기 영국 수출 4억 4,300만 달러(+179.3%) — 수출 대상국 상위 5위권 진입</li><li>중소기업 1~3분기 화장품 수출 76억 5,000만 달러(+26.4%)</li></ul></details><div class="med-foot"><span class="med-src">비즈워치 · 2026-12-30</span><a class="med-go" href="https://news.bizwatch.co.kr/article/consumer/2026/12/29/0017" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">미용의료기기·피부과 투자</span><span class="med-no">02</span></div><h3 class="med-title">"화장품 다음은 피부과"…돈 냄새 맡은 사모펀드들 몰려간다</h3><p class="med-sum">국내 사모펀드 UCK가 메디컬 에스테틱 기업 에이치투메디의 경영권 지분 51%를 약 350억 원에 인수했습니다. 10월 쎄라덤(지분 100%) 인수에 이은 볼트온으로, 화장품 브랜드에 쏠렸던 투자금이 피부과 시술용 필러·미용의료기기·병의원용 스킨케어로 옮겨가는 흐름입니다.</p><div class="med-angle"><b>원장님 관점</b>병·의원용 시술 제품은 거래처 신뢰와 반복 시술 수요가 진입장벽이라 사모펀드가 눈독을 들입니다. 장비·필러·필링제의 유통 주인이 바뀌면 도입 조건과 가격 협상력에도 영향이 생길 수 있습니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>UCK, 에이치투메디 경영권 지분 51%를 약 350억 원에 인수</li><li>에이치투메디는 필링 제품 '라라필' 운영사 — 50여 개국 진출, 해외 매출 비중 70%</li><li>2026년 10월 쎄라덤 지분 100% 인수(200억 원 중후반)에 이은 두 번째 거래</li><li>쎄라덤: 국내 병·의원 3,000여 곳 거래, 해외 매출 비중 50% 이상</li><li>MBK가 스킨이데아 인수, 케이스톤이 필러 제조사 제이원글로벌 경영권 인수 계약</li><li>베인캐피탈(클래시스·이루다), 한앤컴퍼니(루트로닉·사이노슈어) 등 미용의료기기 볼트온 투자 이어져</li></ul></details><div class="med-foot"><span class="med-src">이데일리 · 2026-12-26</span><a class="med-go" href="https://www.edaily.co.kr/news/read?newsid=01207046645682456" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">바이오·헬스케어 투자</span><span class="med-no">03</span></div><h3 class="med-title">K바이오, 새해 벽두 샌프란시스코행… JP모건서 '빅딜' 타진</h3><p class="med-sum">세계 최대 제약·바이오 투자 행사인 JP모건 헬스케어 콘퍼런스가 1월 11~14일(현지) 샌프란시스코에서 열립니다. 삼성바이오로직스·셀트리온이 12일 메인 무대에, 한미약품·SK바이오팜·롯데바이오로직스가 14일 공식 발표에 나서며, 차세대 비만약과 AI 신약이 최대 화두로 꼽힙니다.</p><div class="med-angle"><b>원장님 관점</b>미용·웰니스의 다음 축은 비만 치료입니다. 비만약 대중화 이후 리프팅·보톡스 수요가 새로 창출된다는 분석이 나오는 만큼, 1월 JP모건 발표 내용은 원내 비만·체형 관리 프로그램의 방향을 잡는 참고가 됩니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>제45회 JP모건 헬스케어 콘퍼런스: 2027.1.11.~14.(현지), 미국 샌프란시스코</li><li>공식 발표 5곳: 삼성바이오로직스·셀트리온(1.12. 메인 무대), 한미약품·SK바이오팜·롯데바이오로직스(1.14.)</li><li>삼성바이오로직스, 2026년 말 누적 수주액 223억 달러(약 30조 원)</li><li>셀트리온, 4중 작용 비만약 후보 'CT-G32(SCO-940)' 임상 1상을 1월 FDA에 신청 예정</li><li>세계 비만 치료제 시장: 2025년 74억 8,000만 달러 → 2034년 671억 6,000만 달러 전망(포춘 비즈니스 인사이트)</li></ul></details><div class="med-foot"><span class="med-src">조선비즈 · 2027-01-01</span><a class="med-go" href="https://biz.chosun.com/science-chosun/bio/2027/01/01/HDMF3FQHLRFW3DGGORGFKHA7FE/" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article>
     </div>
     <p class="sec-fine">기사 제목·수치는 보도 시점 기준이며 발행일은 한국시간입니다. 원문은 각 카드의 ‘원문 기사’에서 확인하실 수 있습니다.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1829,6 +1908,7 @@
     <p class="sub-label" lang="en">STAGE · 공연 3선</p>
     <div class="culture-grid"><article class="cul-card"><div class="cul-top"><span class="cul-badge is-perf">공연</span><span class="cul-genre">클래식 · 교향악</span><span class="cul-no">04</span></div><h3 class="cul-title">KBS교향악단 제834회 정기연주회</h3><div class="cul-meta"><span><b>장소</b>예술의전당 콘서트홀</span><span><b>일시</b>2027. 1. 15.(금) 19:30 (1회)</span><span><b>요금</b>R 150,000원 · S 120,000원 · A 80,000원 · B 50,000원 · C 10,000원 · 관람연령 초등학생 이상</span></div><p class="cul-point">정명훈과 정경화, 한 시대를 이끈 두 거장이 같은 무대에. 브루흐 협주곡 1번과 말러 교향곡 1번 &lt;거인&gt;으로 채우는 1월의 밤.</p><p class="cul-jan">1월 관람 · 1월 15일 금요일 저녁 7시 30분, 1회 공연.</p><details class="cul-more"><summary>출연 · 프로그램 보기</summary><ul><li><b>출연</b> 지휘 정명훈 · 바이올린 정경화 · KBS교향악단</li><li>베토벤 — 코리올란 서곡, Op. 62</li><li>브루흐 — 바이올린 협주곡 제1번 g단조, Op. 26</li><li>말러 — 교향곡 제1번 D장조 &lt;거인&gt;</li></ul><p>2027년은 베토벤이 세상을 떠난 지 200년이 되는 해입니다. KBS교향악단 제834회 정기연주회는 베토벤 &lt;코리올란 서곡&gt;으로 문을 열어, 정경화의 브루흐 바이올린 협주곡 제1번, 정명훈의 말러 교향곡 제1번 &lt;거인&gt;으로 이어집니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="http://kbssymphony.org/ko/concerts/concerts_view.php?number=29617" target="_blank" rel="noopener">공식 예매·안내 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="http://kbssymphony.org/eng/m/concerts/concerts_view.php?number=29635" target="_blank" rel="noopener">영문 공연 페이지 <span aria-hidden="true">↗</span></a></div></article><article class="cul-card"><div class="cul-top"><span class="cul-badge is-perf">공연</span><span class="cul-genre">클래식 · 성악(신년음악회)</span><span class="cul-no">05</span></div><h3 class="cul-title">조수미 &amp; 빈 요한 슈트라우스 오케스트라 &lt;신년음악회&gt;</h3><div class="cul-meta"><span><b>장소</b>롯데콘서트홀</span><span><b>일시</b>2027. 1. 18.(월) 19:30 (1회)</span><span><b>요금</b>R 220,000원 · S 160,000원 · A 120,000원 · B 90,000원 (시야방해석 별도) · 관람연령 초등학생 이상</span></div><p class="cul-point">조수미와 빈 요한 슈트라우스 오케스트라가 전하는 새해의 왈츠. &lt;박쥐&gt;와 &lt;유쾌한 미망인&gt;의 아리아로 롯데콘서트홀을 빈으로 바꿉니다.</p><p class="cul-jan">1월 관람 · 1월 18일 월요일 저녁 7시 30분, 1회 공연.</p><details class="cul-more"><summary>출연 · 프로그램 보기</summary><ul><li><b>출연</b> 소프라노 조수미 · 지휘 요하네스 빌트너 · 빈 요한 슈트라우스 오케스트라</li><li>요한 슈트라우스 2세 — 오페레타 &lt;집시 남작&gt; 서곡</li><li>요한 슈트라우스 2세 — 왈츠 &lt;빈 기질&gt;, 폴카 등</li><li>2부: 조수미 — 왈츠 &lt;레몬꽃이 피는 곳&gt;, &lt;박쥐&gt; 중 ‘나는 시골 처녀인 척해요’, &lt;유쾌한 미망인&gt; 중 ‘빌야의 노래’ 등</li></ul><p>롯데콘서트홀이 새 10년을 여는 2027 시즌의 첫 기획공연입니다. 요하네스 빌트너의 지휘로 슈트라우스 왕조의 왈츠와 폴카를 연주하고, 2부에는 소프라노 조수미가 왈츠 ‘레몬꽃이 피는 곳’, &lt;박쥐&gt;의 ‘나는 시골 처녀인 척해요’, &lt;유쾌한 미망인&gt;의 ‘빌야의 노래’ 등을 들려줍니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="https://www.lotteconcerthall.com/product/ko/performance/261252" target="_blank" rel="noopener">공식 예매·안내 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.yna.co.kr/view/AKR20261215081400005" target="_blank" rel="noopener">연합뉴스 보도 <span aria-hidden="true">↗</span></a></div></article><article class="cul-card"><div class="cul-top"><span class="cul-badge is-perf">공연</span><span class="cul-genre">뮤지컬</span><span class="cul-no">06</span></div><h3 class="cul-title">뮤지컬 &lt;해밀턴&gt; 내한공연 — 서울 (Musical HAMILTON)</h3><div class="cul-meta"><span><b>장소</b>세종문화회관 대극장</span><span><b>일시</b>2027. 1. 21.(목) ~ 3. 20.(토)</span><span><b>요금</b>VIP 220,000원 · R 180,000원 · S 140,000원 · A 100,000원 · B 70,000원 · 관람연령 중학생 이상 (2027년 기준 2014년 포함 이전 출생자)</span></div><p class="cul-point">브로드웨이 원작의 내한 무대. 랩과 재즈로 미국 건국의 서사를 풀어낸 시대의 뮤지컬을 세종문화회관 대극장에서.</p><p class="cul-jan">1월 관람 · 1월 21일 개막. 1월 21~31일 회차 운영, 월요일 공연 없음(1월 25일). 1월 29일(금) 14:30 마티네 추가, 1월 31일(일) 15:00 1회.</p><details class="cul-more"><summary>출연 · 프로그램 보기</summary><ul><li><b>출연</b> 브로드웨이 프로덕션 내한 캐스트</li></ul><p>미국 건국사상가 알렉산더 해밀턴의 삶을 랩과 재즈, R&amp;B로 풀어낸 브로드웨이 뮤지컬의 내한공연입니다. 2027년 1월 21일 세종문화회관 대극장에서 개막해 3월 20일까지 이어집니다.</p></details><div class="cul-foot"><a class="cul-btn primary" href="https://ticket.clipservice.co.kr/Clipservice/Ticket/ShowDetail?playNum=79530" target="_blank" rel="noopener">공식 예매·안내 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://hamiltonmusical.clipservice.co.kr/" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a></div></article></div>
     <p class="sec-fine">일정·요금·출연진은 주최 측 사정에 따라 변경될 수 있으니 방문·예매 전 각 기관 공식 페이지에서 최종 확인하시기 바랍니다. 정보 제공 목적의 큐레이션이며, 특정 단체·상품의 광고가 아닙니다.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1844,6 +1924,7 @@
     <div class="dine-grid"><article class="dine-card"><header class="dine-head"><p class="dine-cat">프라이빗 파인다이닝 · 프렌치 · 서울 강남구 청담동</p><h3 class="dine-name">르루아</h3><p class="dine-en">Leroy</p></header><div class="dine-body"><dl class="dine-rows"><div class="dine-row"><dt>주소</dt><dd>서울특별시 강남구 도산대로57길 8, 1F (청담동 91)</dd></div><div class="dine-row"><dt>프라이빗 룸</dt><dd>2층 프라이빗 룸 3실(룸 I 6인 · 룸 II 8인 · 룸 III 8인) + 2층 라운지(8인). 1층 메인 다이닝 최대 16인. 룸 단독 또는 전관 대관 시 최대 46인.</dd></div><div class="dine-row"><dt>가격</dt><dd>디너 코스 220,000원 · 라 그랑 플래터 560,000원(4인 기준) · 콜키지 와인 50,000원/병, 위스키 100,000원/병</dd></div><div class="dine-row"><dt>영업시간</dt><dd>디너 18:00~02:00(라스트오더 23:00) · 점심 미운영 · 매주 일요일 정기 휴무</dd></div><div class="dine-row"><dt>예약</dt><dd>캐치테이블 · 네이버 예약 · 전화 010-4544-6078 (대관 문의 contact@leroy.wine)</dd></div></dl><p class="dine-point">한국 제철 식재료를 장작과 숯불로 다루는 프렌치 코스. 부르고뉴 그랑크뤼 중심의 와인 셀러(435종)로 와인스펙테이터 2026 'Best of Award of Excellence(2글라스)'를 받았습니다.</p><div class="dine-why"><b>원장님께 맞는 이유</b>6~8인 룸 3실과 전관 46인 대관이 가능해 원장님 소규모 만찬·임원 접대에 맞고, 룸 단독 대관으로 옆 테이블의 시선과 소음을 차단할 수 있습니다.</div><ul class="dine-notes"><li>주류 필수 업장 — 1인 1글라스 또는 테이블당 1병 이상 와인 주문(논알코올 와인 판매)</li><li>룸은 코스 또는 라 그랑 플래터로 운영</li><li>발렛 2시간 5,000원(이후 10분당 1,000원)</li><li>2027년 1월 1일(금)은 정기 휴무일(일요일)이 아니어서 정상 영업</li></ul><div class="dine-links"><a class="cul-btn" href="https://leroy.wine/" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn primary" href="https://app.catchtable.co.kr/ct/shop/leroy" target="_blank" rel="noopener">캐치테이블 예약 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://map.naver.com/p/entry/place/2146022697" target="_blank" rel="noopener">네이버 지도 <span aria-hidden="true">↗</span></a></div></div></article><article class="dine-card"><header class="dine-head"><p class="dine-cat">한우 1++ 숙성 갈비 다이닝 · 서울 강남구 청담동(압구정로데오역 4번 출구 도보 6분)</p><h3 class="dine-name">설야갈비 청담</h3><p class="dine-en">Seolya Galbi Cheongdam</p></header><div class="dine-body"><dl class="dine-rows"><div class="dine-row"><dt>주소</dt><dd>서울특별시 강남구 선릉로152길 18, 1~2층</dd></div><div class="dine-row"><dt>프라이빗 룸</dt><dd>프라이빗 룸 3실 — 4인실 1실 · 6인실 2실(매장 총 88석)</dd></div><div class="dine-row"><dt>가격</dt><dd>저녁 1인 90,000~150,000원 · 룸차지: 4인실 3인 이상 무료(2인 40,000원·400,000원 이상 결제 시 면제), 6인실 4~6인 무료(2~3인 40,000원·500,000원 이상 결제 시 면제)</dd></div><div class="dine-row"><dt>영업시간</dt><dd>저녁 17:30~22:00(라스트오더 21:00) · 점심 임시 중단 · 연중무휴</dd></div><div class="dine-row"><dt>예약</dt><dd>캐치테이블 온라인 예약(2~6인) · 7인 이상 전화 02-6941-1179</dd></div></dl><p class="dine-point">세 번 숙성한 한우 1++ 갈비를 전담 서버가 룸 안 테이블 화로에서 처음부터 끝까지 직접 구워 주는 갈비 다이닝. 설야 양념갈비·특상 생갈비 100g 59,000원.</p><div class="dine-why"><b>원장님께 맞는 이유</b>룸 문을 닫으면 옆 자리 소리가 들리지 않고 서버가 굽기와 커팅을 맡아 호스트가 대화에 집중할 수 있어 거래처 접대·상견례 자리에 알맞습니다.</div><ul class="dine-notes"><li>와인 콜키지 1병 무료(2병째부터 30,000원), 위스키 50,000원/병</li><li>발렛 주차 운영 · 실내 전 구역 금연</li><li>금·토요일 저녁은 2~3주 전 예약 권장</li><li>2025년 12월 오픈 · 2027년 1월 1일(금) 정상 영업</li></ul><div class="dine-links"><a class="cul-btn" href="https://www.seolya.com/ko" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.seolya.com/ko/private-dining" target="_blank" rel="noopener">프라이빗 룸 안내 <span aria-hidden="true">↗</span></a><a class="cul-btn primary" href="https://www.catchtable.net/shop/seolyagalbi" target="_blank" rel="noopener">캐치테이블 예약 <span aria-hidden="true">↗</span></a></div></div></article></div>
     <article class="stay-card"><header class="stay-head"><p class="dine-cat">5성급 호텔 · 제주 중문관광단지 · 제주특별자치도 서귀포시 중문관광로72번길 100</p><h3 class="dine-name">파르나스 호텔 제주</h3><p class="dine-en">Parnas Hotel Jeju</p></header><div class="stay-body"><div class="stay-rows"><div class="dine-row"><dt>주소</dt><dd>제주특별자치도 서귀포시 중문관광로72번길 100</dd></div><div class="dine-row"><dt>문의</dt><dd>객실 예약·문의 064-801-5555 · parnashoteljeju@parnas.co.kr</dd></div></div><p class="stay-point">제주 바다를 마주한 야외 인피니티 풀과 실내 수영장 '에스추어리', 프리미엄 웰니스 시설 '본에스티스 스파'를 갖춘 5성급 호텔. 겨울 1월 주말 호캉스에 어울리는 오션뷰 객실과 스파·가족 패키지가 운영 중입니다.</p><p class="sub-label" lang="en">WINTER OFFERS · 겨울 패키지</p><div class="offer-grid"><div class="offer"><p class="offer-name">Family Delight in Jeju</p><p class="offer-period">예약·투숙 2026.11.23.~2027.02.14.</p><p class="offer-price">1박당 KRW 338,800~</p><p class="offer-inc">객실 1박 + 파더스가든 체험 2인(감귤 수확 1인당 1.5kg·동물 먹이주기) + 폰드메르 감귤 착즙주스 2잔 + 미니바 1일 1회 + 에스추어리 실내·인피니티 풀</p><a class="offer-go" href="https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=231487" target="_blank" rel="noopener">패키지 자세히 보기 <span aria-hidden="true">↗</span></a></div><div class="offer"><p class="offer-name">Parnas Spa Sanctuary</p><p class="offer-period">예약 2026.02.12.~2027.12.31. · 투숙 2026.03.01.~2027.12.31.</p><p class="offer-price">요금은 예약 시점·객실에 따라 변동</p><p class="offer-inc">객실 2박 + 본에스티스 테라피 60분 2인(투숙당 1회) + 셀룰러 라인 기프트(16만 원 상당)</p><a class="offer-go" href="https://www.parnashoteljeju.com/ko/special-offer/stay/get.do?pkgSn=196929" target="_blank" rel="noopener">패키지 자세히 보기 <span aria-hidden="true">↗</span></a></div></div><div class="stay-fac"><span>에스추어리 풀 — 야외 인피니티 풀 09:00~22:00, 실내 수영장 07:00~22:00</span><span>본에스티스 스파 — WEST동 3층, 오션뷰 커플 스위트룸 운영</span><span>올데이 다이닝 '콘페티' · 폰드메르 라운지</span></div><ul class="dine-notes"><li>2027년 1월 1일 확인 시 그룹 멤버십·예약 시스템 점검 안내가 게시되어 있어, 공식 예약실(064-801-5555)로 문의하는 편이 빠릅니다</li><li>요금·패키지 구성은 투숙일과 잔여 객실에 따라 달라지므로 예약 전 공식 페이지에서 최종 확인</li></ul><div class="dine-why"><b>원장님께 맞는 이유</b>서울에서 비행기로 1시간 남짓, 중문 해변 앞 오션뷰 객실과 사계절 온수 인피니티 풀·스파를 한 자리에서 누릴 수 있어 1월 주말 휴식형 호캉스에 맞습니다.</div><div class="dine-links"><a class="cul-btn primary" href="https://www.parnashoteljeju.com/ko/main.do" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.gqkorea.co.kr/2026/12/30/%ec%83%88%ed%95%b4%eb%a7%9e%ec%9d%b4-%ea%b2%a8%ec%9a%b8-%ec%97%ac%ed%96%89-%eb%b0%94%eb%8b%a4%ea%b0%80-%eb%b3%b4%ec%9d%b4%eb%8a%94-5%ec%84%b1%ea%b8%89-%ec%9b%b0%eb%8b%88%ec%8a%a4-%ed%98%b8%ed%85%94-5/" target="_blank" rel="noopener">소개 보도 <span aria-hidden="true">↗</span></a></div></div></article>
     <p class="sec-fine">요금·운영시간·패키지 구성은 예약 시점과 현장 상황에 따라 달라질 수 있습니다. 방문·예약 전 각 공식 페이지나 예약실에서 최종 확인하세요.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1859,6 +1940,7 @@
     <div class="golf-filter" role="group" aria-label="골프장 권역 필터"><button type="button" class="gf-btn is-active" data-filter="all" aria-pressed="true">전체<span class="cnt">18</span></button><button type="button" class="gf-btn" data-filter="통합 부킹" aria-pressed="false">통합 부킹<span class="cnt">6</span></button><button type="button" class="gf-btn" data-filter="수도권" aria-pressed="false">수도권<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="강원" aria-pressed="false">강원<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="충청" aria-pressed="false">충청<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="경상" aria-pressed="false">경상<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="전라" aria-pressed="false">전라<span class="cnt">2</span></button><button type="button" class="gf-btn" data-filter="제주" aria-pressed="false">제주<span class="cnt">2</span></button></div>
     <div class="golf-grid"><a class="golf-card" href="https://www.kakao.golf/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">카카오골프예약</h3><p class="golf-desc">카카오VX가 운영하는 전국 골프장 티타임 예약 플랫폼, 카카오 계정으로 검색·예약·조인까지.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">kakao.golf</span></div></a><a class="golf-card" href="https://www.teescanner.com/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">골프존 티스캐너</h3><p class="golf-desc">골프존카운티가 운영하는 전국 370여 개 골프장 예약 플랫폼, 티타임 매칭·특가 알림·1/N 분할결제.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">teescanner.com</span></div></a><a class="golf-card" href="https://www.xgolf.com/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">XGOLF (엑스골프)</h3><p class="golf-desc">2003년부터 이어온 전국 360여 개 골프장 실시간 부킹, 당일 예약·조인·골프투어까지.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">xgolf.com</span></div></a><a class="golf-card" href="https://www.smartscore.global/kr/" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">스마트스코어</h3><p class="golf-desc">스코어 기록과 골프장 예약을 한곳에서, 전국 골프장 티타임 검색과 조인·투어.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">smartscore.global</span></div></a><a class="golf-card" href="https://www.golfzoncounty.com/reserve/main" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">골프존카운티</h3><p class="golf-desc">골프존카운티 직영 골프장(이글몬트·진천·무주 등) 공식 예약, 매주 월요일 오전 9시 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">golfzoncounty.com</span></div></a><a class="golf-card" href="https://www.golfpang.com/web/index.do" target="_blank" rel="noopener" data-cat="통합 부킹"><div class="golf-top"><span class="golf-region is-hub">통합 부킹</span></div><h3 class="golf-name">골팡</h3><p class="golf-desc">수도권 중심 할인부킹·조인 플랫폼, 1박 2일 패키지와 해외 골프투어까지.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">golfpang.com</span></div></a><a class="golf-card" href="https://www.onetheclub.com/reservation/golf" target="_blank" rel="noopener" data-cat="수도권"><div class="golf-top"><span class="golf-region">수도권</span></div><h3 class="golf-name">클럽72CC (인천 영종도)</h3><p class="golf-desc">수도권 최대 규모 대중제 골프장, 바다코스 선착순·하늘코스 추첨으로 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">onetheclub.com</span></div></a><a class="golf-card" href="https://golf.pineresort.com/Reservation/Reservation.aspx" target="_blank" rel="noopener" data-cat="수도권"><div class="golf-top"><span class="golf-region">수도권</span></div><h3 class="golf-name">양지파인CC (경기 용인)</h3><p class="golf-desc">용인 처인구 27홀(서·남·동 코스), 공식 홈페이지 실시간 예약 시 예약자 본인 1만원 할인.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">golf.pineresort.com</span></div></a><a class="golf-card" href="https://www.sunvalley.co.kr/reservation/golf" target="_blank" rel="noopener" data-cat="강원"><div class="golf-top"><span class="golf-region">강원</span></div><h3 class="golf-name">설악썬밸리CC (강원 고성)</h3><p class="golf-desc">설악산과 동해를 품은 27홀, 2주 전 월요일 오전 9시부터 인터넷 실시간 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">sunvalley.co.kr</span></div></a><a class="golf-card" href="https://reservation.oakvalley.co.kr/frontoffice/p_entrance.jsp" target="_blank" rel="noopener" data-cat="강원"><div class="golf-top"><span class="golf-region">강원</span></div><h3 class="golf-name">오크밸리 (강원 원주)</h3><p class="golf-desc">오크밸리·오크힐스·성문안·월송리 4개 코스 총 90홀, 통합 온라인 예약 시스템 운영.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">reservation.oakvalley.co.kr</span></div></a><a class="golf-card" href="https://www.sollago.co.kr/GolfRes/onepage/real_reservation.asp" target="_blank" rel="noopener" data-cat="충청"><div class="golf-top"><span class="golf-region">충청</span></div><h3 class="golf-name">솔라고CC (충남 태안)</h3><p class="golf-desc">충남 태안 기업도시의 리조트형 골프장, 매주 4주 전 같은 요일 오전 1시 예약 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">sollago.co.kr</span></div></a><a class="golf-card" href="https://bsbf.belleforetresort.com/content/golf_blackstone" target="_blank" rel="noopener" data-cat="충청"><div class="golf-top"><span class="golf-region">충청</span></div><h3 class="golf-name">블랙스톤 벨포레 CC (충북 증평)</h3><p class="golf-desc">충북 증평 벨포레 리조트 안 18홀(레이크·마운틴 코스), 리조트 공식 사이트에서 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">bsbf.belleforetresort.com</span></div></a><a class="golf-card" href="https://www.gayacc.com/reservation" target="_blank" rel="noopener" data-cat="경상"><div class="golf-top"><span class="golf-region">경상</span></div><h3 class="golf-name">가야CC (경남 김해)</h3><p class="golf-desc">KLPGA 대회가 열린 신어·낙동 코스를 포함한 골프장, 공식 홈페이지에서 잔여 티타임 실시간 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">gayacc.com</span></div></a><a class="golf-card" href="https://www.mauna.co.kr/field/main" target="_blank" rel="noopener" data-cat="경상"><div class="golf-top"><span class="golf-region">경상</span></div><h3 class="golf-name">마우나오션CC (경북 경주)</h3><p class="golf-desc">경주 동해 바다를 바라보는 코스, 회원·온라인 회원·비회원 모두 온라인 예약 가능.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">mauna.co.kr</span></div></a><a class="golf-card" href="https://www.theoceanresort.co.kr/country" target="_blank" rel="noopener" data-cat="전라"><div class="golf-top"><span class="golf-region">전라</span></div><h3 class="golf-name">디오션CC (전남 여수)</h3><p class="golf-desc">전 홀에서 바다를 조망하는 여수 리조트형 골프장, 18·36홀 골프패키지 운영.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">theoceanresort.co.kr</span></div></a><a class="golf-card" href="https://www.gochangcc.co.kr/" target="_blank" rel="noopener" data-cat="전라"><div class="golf-top"><span class="golf-region">전라</span></div><h3 class="golf-name">고창CC (전북 고창)</h3><p class="golf-desc">전북 고창 서해안권 골프장, 매월 1일 오전 9시 다음 달 티타임 선착순 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">gochangcc.co.kr</span></div></a><a class="golf-card" href="https://www.raon.co.kr/html/reservation/reservation01.asp" target="_blank" rel="noopener" data-cat="제주"><div class="golf-top"><span class="golf-region">제주</span></div><h3 class="golf-name">라온골프클럽 (제주시 한경면)</h3><p class="golf-desc">제주시 한경면 골프장, 매달 첫 번째 평일 2개월 전 티타임 선착순 오픈.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">raon.co.kr</span></div></a><a class="golf-card" href="https://www.haevichi.com/ccjeju/ko/" target="_blank" rel="noopener" data-cat="제주"><div class="golf-top"><span class="golf-region">제주</span></div><h3 class="golf-name">해비치 컨트리클럽 제주 (서귀포 남원)</h3><p class="golf-desc">서귀포 남원 해비치 리조트의 골프장, 공식 홈페이지에서 캐디·셀프·드라이빙 캐디를 골라 예약.</p><div class="golf-foot"><span class="golf-go">예약 페이지 열기 <span aria-hidden="true">↗</span></span><span class="golf-host">haevichi.com</span></div></a></div>
     <p class="sec-fine">그린피·잔여 티타임·예약 오픈 일정은 수시로 바뀌므로 예약 전 각 공식 페이지에서 확인하세요. 일부 골프장은 회원가입·로그인 후 예약할 수 있습니다.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1912,6 +1994,7 @@
         <a class="btn btn-outline btn-sm" href="2027-01/dsk_letter_2027_01.pdf" target="_blank" rel="noopener">PDF 새 창에서 보기</a>
       </div>
     </div>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -1949,6 +2032,7 @@
         <span class="desc">다음 호가 이 자리에 쌓입니다.</span>
       </div>
     </div>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 </main>
@@ -2031,16 +2115,428 @@
 })();
 </script>
 
-<!-- ================= INSTALL TIP MODAL ================= -->
+<!-- ================= INSTALL TIP MODAL (KakaoTalk → 4-step visual guide) ================= -->
 <div class="tip-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
   <div class="tip-card">
+    <svg class="tip-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="tipArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFC857"/></marker>
+      </defs>
+    </svg>
     <button type="button" class="tip-close" id="installClose" aria-label="닫기">×</button>
-    <img class="tip-icon" src="./assets/apple-touch-icon.png" width="58" height="58" alt="">
-    <h2 class="tip-title" id="installTitle">DSK PARTNERS를<br>홈 화면 앱으로</h2>
-    <p class="tip-lead">아이콘 한 번으로 매달 새 호를 바로 열 수 있습니다.</p>
-    <div class="tip-step"><span class="tip-os">iPhone · Safari</span><p>하단 <b>공유(↑)</b> 버튼 → <b>홈 화면에 추가</b> → <b>추가</b></p></div>
-    <div class="tip-step"><span class="tip-os">Galaxy · Chrome</span><p>오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b> → <b>추가</b></p></div>
-    <p class="tip-fine">이미 앱으로 보고 계시면 이 안내는 닫으셔도 됩니다.</p>
+    <div class="tip-head">
+      <div class="tip-head-row">
+        <img class="tip-icon" src="./assets/apple-touch-icon.png" width="46" height="46" alt="">
+        <div>
+          <p class="tip-kicker">HOME SCREEN APP</p>
+          <h2 class="tip-title" id="installTitle">카카오톡에서 앱 설치하기</h2>
+        </div>
+      </div>
+      <div class="tip-tabs" role="tablist" aria-label="기기 선택">
+        <button type="button" class="tip-tab" role="tab" id="tipTabIos" data-tip-os="ios" aria-controls="tipPanelIos" aria-selected="true"><span class="tip-tab-main">아이폰</span><small>(카카오톡)</small></button>
+        <button type="button" class="tip-tab" role="tab" id="tipTabAnd" data-tip-os="android" aria-controls="tipPanelAnd" aria-selected="false"><span class="tip-tab-main">갤럭시 · 안드로이드</span><small>(카카오톡)</small></button>
+      </div>
+    </div>
+    <div class="tip-body" id="tipBody">
+      <!-- ===== iPhone (KakaoTalk → Safari) ===== -->
+      <div class="guide-panel" id="tipPanelIos" role="tabpanel" aria-labelledby="tipTabIos" data-tip-panel="ios">
+        <p class="tip-notice">※ 카톡 안에서 바로 누르면 '홈 화면에 추가'가 안 보입니다. 꼭 <b>Safari</b>로 먼저 열어 주세요!</p>
+        <ol class="guide-steps">
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="카카오톡 인앱 브라우저 오른쪽 아래 점 세 개(⋯) 버튼 위치">
+                <rect x="18" y="8" width="132" height="174" rx="24" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="24" y="14" width="120" height="162" rx="18" fill="#F8F6F1"/>
+                <clipPath id="pwaClipI1"><rect x="24" y="14" width="120" height="162" rx="18"/></clipPath>
+                <g clip-path="url(#pwaClipI1)">
+                  <rect x="24" y="14" width="120" height="42" fill="#0D1B2A"/>
+                  <rect x="34" y="32" width="22" height="16" rx="3" fill="#C9A44C"/>
+                  <text x="45" y="43" text-anchor="middle" font-size="7" font-weight="700" fill="#0D1B2A">DSK</text>
+                  <rect x="62" y="33" width="52" height="5" rx="2.5" fill="#F8F6F1" opacity=".92"/>
+                  <rect x="62" y="42" width="32" height="3.5" rx="1.75" fill="#C9A44C"/>
+                  <rect x="34" y="68" width="64" height="7" rx="3.5" fill="#16263A"/>
+                  <rect x="34" y="82" width="98" height="4" rx="2" fill="#C3CBD3"/>
+                  <rect x="34" y="91" width="86" height="4" rx="2" fill="#C3CBD3"/>
+                  <rect x="34" y="104" width="100" height="30" rx="6" fill="#16263A"/>
+                  <rect x="41" y="111" width="38" height="4" rx="2" fill="#C9A44C"/>
+                  <rect x="41" y="120" width="66" height="3" rx="1.5" fill="#F8F6F1" opacity=".6"/>
+                  <rect x="24" y="140" width="120" height="36" fill="#1B1F26"/>
+                  <rect x="24" y="140" width="120" height="1" fill="#3B4354"/>
+                  <path d="M47 151 L40 158 L47 165" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M61 151 L68 158 L61 165" fill="none" stroke="#737B88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M84 159 L92 152 L100 159 M86.5 158.5 V165 H97.5 V158.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="110.5" cy="158" r="2" fill="#FFFFFF"/><circle cx="117" cy="158" r="2" fill="#FFFFFF"/><circle cx="123.5" cy="158" r="2" fill="#FFFFFF"/>
+                </g>
+                <rect x="64" y="16" width="40" height="9" rx="4.5" fill="#0A1522"/>
+                <circle class="hl-ping" cx="117" cy="158" r="18.5" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <circle cx="117" cy="158" r="13.5" fill="rgba(255,106,92,.16)" stroke="#FF6A5C" stroke-width="3"/>
+                <rect x="164" y="26" width="146" height="30" rx="15" fill="#C9A44C"/>
+                <text x="237" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">여기를 눌러요!</text>
+                <text x="237" y="74" text-anchor="middle" font-size="11" fill="#F8F6F1" opacity=".86">오른쪽 아래 ⋯ (점 세 개)</text>
+                <path d="M172 82 C166 106 148 130 128 151" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <circle cx="240" cy="128" r="30" fill="#1B1F26" stroke="#C9A44C" stroke-width="1.8"/>
+                <circle cx="229" cy="128" r="3.6" fill="#FFFFFF"/><circle cx="240" cy="128" r="3.6" fill="#FFFFFF"/><circle cx="251" cy="128" r="3.6" fill="#FFFFFF"/>
+                <text x="240" y="176" text-anchor="middle" font-size="10.5" fill="#D4B475">⋯ = 더보기 메뉴</text>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 1</span><span class="gstep-tag">카톡에서 연 화면</span></div>
+              <h3 class="gstep-title">오른쪽 아래 <b>⋯</b> 누르기</h3>
+              <p class="gstep-desc">카카오톡에서 링크를 열면 화면 아래에 검은 바가 생깁니다. 그 바의 <b>오른쪽 끝 점 세 개(⋯)</b>를 누르세요.</p>
+            </div>
+          </li>
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="메뉴에서 Safari로 열기 항목을 강조한 그림">
+                <rect x="18" y="8" width="132" height="174" rx="24" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="24" y="14" width="120" height="162" rx="18" fill="#DDE0E5"/>
+                <clipPath id="pwaClipI2"><rect x="24" y="14" width="120" height="162" rx="18"/></clipPath>
+                <g clip-path="url(#pwaClipI2)">
+                  <rect x="24" y="14" width="120" height="30" fill="#0D1B2A" opacity=".55"/>
+                  <rect x="34" y="24" width="52" height="5" rx="2.5" fill="#FFFFFF" opacity=".5"/>
+                  <rect x="34" y="34" width="84" height="4" rx="2" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="24" y="48" width="120" height="30" fill="#16263A" opacity=".45"/>
+                  <path d="M24 84 Q24 68 40 68 H128 Q144 68 144 84 V176 H24 Z" fill="#FFFFFF"/>
+                  <rect x="74" y="76" width="20" height="3.5" rx="1.75" fill="#C5CBD2"/>
+                  <rect x="36" y="91" width="9" height="11" rx="2" fill="none" stroke="#6B7684" stroke-width="1.6"/>
+                  <text x="54" y="101" font-size="10" fill="#3A4A5A">링크 복사</text>
+                  <rect x="34" y="110" width="100" height="1" fill="#EAECEF"/>
+                  <rect x="28" y="114" width="112" height="30" rx="9" fill="#FFF4D9" stroke="#FF6A5C" stroke-width="2.2"/>
+                  <circle cx="43" cy="129" r="6.2" fill="none" stroke="#0A84FF" stroke-width="1.6"/>
+                  <path d="M39 133 L43 129 L47 125" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round"/>
+                  <text x="56" y="133" font-size="10.5" font-weight="700" fill="#0D1B2A">Safari로 열기</text>
+                  <rect x="34" y="150" width="100" height="1" fill="#EAECEF"/>
+                  <text x="84" y="167" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3A4A5A">취소</text>
+                </g>
+                <rect x="64" y="16" width="40" height="9" rx="4.5" fill="#0A1522"/>
+                <rect class="hl-ping" x="25" y="111" width="118" height="36" rx="12" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <rect x="160" y="26" width="150" height="30" rx="15" fill="#C9A44C"/>
+                <text x="235" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0D1B2A">Safari로 열기 선택</text>
+                <text x="235" y="73" text-anchor="middle" font-size="10.5" fill="#F8F6F1" opacity=".86">없으면 ‘다른 브라우저로 열기’</text>
+                <path d="M161 52 C155 80 152 104 146 124" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <circle cx="235" cy="126" r="30" fill="#FFFFFF" stroke="#C9A44C" stroke-width="1.8"/>
+                <circle cx="235" cy="126" r="16" fill="none" stroke="#0A84FF" stroke-width="2.6"/>
+                <path d="M228 141 L241 113" stroke="#FF5A4E" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M242 137 L233 129" stroke="#9AA7B5" stroke-width="2.6" stroke-linecap="round"/>
+                <text x="235" y="174" text-anchor="middle" font-size="10.5" fill="#D4B475">Safari 앱</text>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 2</span><span class="gstep-tag">메뉴 선택</span></div>
+              <h3 class="gstep-title"><b>Safari로 열기</b> 선택</h3>
+              <p class="gstep-desc">메뉴가 올라오면 <b>Safari로 열기</b>를 누릅니다. 이 항목이 안 보이면 <b>다른 브라우저로 열기</b>를 눌러도 좋습니다.</p>
+            </div>
+          </li>
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="Safari 하단 가운데 공유 버튼을 강조한 그림">
+                <rect x="18" y="8" width="132" height="174" rx="24" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="24" y="14" width="120" height="162" rx="18" fill="#FFFFFF"/>
+                <clipPath id="pwaClipI3"><rect x="24" y="14" width="120" height="162" rx="18"/></clipPath>
+                <g clip-path="url(#pwaClipI3)">
+                  <rect x="24" y="14" width="120" height="30" fill="#F4F5F7"/>
+                  <rect x="24" y="44" width="120" height="1" fill="#DCE0E5"/>
+                  <rect x="36" y="23" width="96" height="16" rx="8" fill="#E6E9ED"/>
+                  <path d="M42 29 V27.6 A2 2 0 0 1 46 27.6 V29" fill="none" stroke="#6B7684" stroke-width="1.3"/>
+                  <rect x="42" y="29" width="4" height="3.4" rx="1" fill="#6B7684"/>
+                  <text x="50" y="33.6" font-size="6.8" fill="#44515F">dskpartners.github.io</text>
+                  <rect x="24" y="45" width="120" height="34" fill="#0D1B2A"/>
+                  <rect x="32" y="53" width="24" height="3" rx="1.5" fill="#C9A44C"/>
+                  <rect x="32" y="61" width="70" height="5" rx="2.5" fill="#F8F6F1" opacity=".9"/>
+                  <rect x="32" y="69" width="44" height="3.5" rx="1.75" fill="#D4B475"/>
+                  <rect x="24" y="79" width="120" height="68" fill="#F8F6F1"/>
+                  <rect x="32" y="88" width="66" height="5" rx="2.5" fill="#16263A"/>
+                  <rect x="32" y="99" width="100" height="3.5" rx="1.75" fill="#C3CBD3"/>
+                  <rect x="32" y="107" width="92" height="3.5" rx="1.75" fill="#C3CBD3"/>
+                  <rect x="32" y="117" width="100" height="20" rx="5" fill="#16263A"/>
+                  <rect x="38" y="123" width="34" height="3.5" rx="1.75" fill="#C9A44C"/>
+                  <rect x="38" y="130" width="56" height="2.6" rx="1.3" fill="#F8F6F1" opacity=".55"/>
+                  <rect x="24" y="146" width="120" height="30" fill="#F4F5F7"/>
+                  <rect x="24" y="146" width="120" height="1" fill="#D5D9DE"/>
+                  <path d="M41 155 L35 161 L41 167" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M57 155 L63 161 L57 167" fill="none" stroke="#AEB6C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M75 160.5 V166.5 H93 V160.5" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M84 164 V152.5 M78.5 158 L84 152.5 L89.5 158" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M100 155.5 C103 153.8 106 153.8 108 155.3 V166 C106 164.5 103 164.5 100 166.2 Z M108 155.3 C110 153.8 113 153.8 116 155.5 V166.2 C113 164.5 110 164.5 108 166 Z" fill="none" stroke="#0A84FF" stroke-width="1.6" stroke-linejoin="round"/>
+                  <rect x="124" y="155" width="9" height="9" rx="2" fill="none" stroke="#0A84FF" stroke-width="1.6"/>
+                  <rect x="127" y="158" width="9" height="9" rx="2" fill="#F4F5F7" stroke="#0A84FF" stroke-width="1.6"/>
+                </g>
+                <rect x="64" y="16" width="40" height="9" rx="4.5" fill="#0A1522"/>
+                <circle class="hl-ping" cx="84" cy="160" r="19" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <circle cx="84" cy="160" r="14" fill="rgba(255,106,92,.14)" stroke="#FF6A5C" stroke-width="3"/>
+                <rect x="160" y="26" width="150" height="30" rx="15" fill="#C9A44C"/>
+                <text x="235" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0D1B2A">맨 아래 가운데 버튼</text>
+                <text x="235" y="73" text-anchor="middle" font-size="11" fill="#F8F6F1" opacity=".86">공유 버튼 (□ 안에 ↑)</text>
+                <path d="M166 58 C164 96 136 128 100 148" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <circle cx="236" cy="126" r="30" fill="#EAF1FA" stroke="#C9A44C" stroke-width="1.8"/>
+                <path d="M220 128 V146 H252 V128" fill="none" stroke="#0A84FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M236 140 V112 M225 122 L236 111 L247 122" fill="none" stroke="#0A84FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="236" y="174" text-anchor="middle" font-size="10.5" fill="#D4B475">공유 버튼 (□↑)</text>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 3</span><span class="gstep-tag">Safari 화면</span></div>
+              <h3 class="gstep-title">맨 아래 가운데 <b>공유(□↑)</b> 누르기</h3>
+              <p class="gstep-desc">Safari가 열리면 화면 맨 아래 <b>가운데 버튼</b>(네모에서 화살표가 올라오는 모양)을 누르세요.</p>
+            </div>
+          </li>
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="공유 메뉴에서 홈 화면에 추가를 눌러 홈 화면에 DSK 아이콘이 생긴 완성 그림">
+                <rect x="6" y="8" width="112" height="174" rx="20" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="11" y="13" width="102" height="164" rx="15" fill="#DDE0E5"/>
+                <clipPath id="pwaClipI4a"><rect x="11" y="13" width="102" height="164" rx="15"/></clipPath>
+                <g clip-path="url(#pwaClipI4a)">
+                  <rect x="11" y="13" width="102" height="30" fill="#0D1B2A" opacity=".55"/>
+                  <rect x="19" y="22" width="46" height="4.5" rx="2.25" fill="#FFFFFF" opacity=".5"/>
+                  <rect x="19" y="31" width="72" height="3.5" rx="1.75" fill="#FFFFFF" opacity=".3"/>
+                  <path d="M11 56 Q11 40 27 40 H97 Q113 40 113 56 V178 H11 Z" fill="#FFFFFF"/>
+                  <rect x="54" y="46" width="16" height="3" rx="1.5" fill="#C5CBD2"/>
+                  <circle cx="24" cy="66" r="4" fill="none" stroke="#6B7684" stroke-width="1.5"/>
+                  <text x="34" y="70" font-size="9" fill="#3A4A5A">링크 복사</text>
+                  <circle cx="24" cy="86" r="4" fill="none" stroke="#6B7684" stroke-width="1.5"/>
+                  <text x="34" y="90" font-size="9" fill="#3A4A5A">즐겨찾기에 추가</text>
+                  <rect x="15" y="99" width="94" height="30" rx="8" fill="#FFF4D9" stroke="#FF6A5C" stroke-width="2.2"/>
+                  <rect x="20" y="110" width="9" height="9" rx="2" fill="none" stroke="#0A84FF" stroke-width="1.5"/>
+                  <path d="M24.5 111.5 V117.5 M21.5 114.5 H27.5" stroke="#0A84FF" stroke-width="1.5" stroke-linecap="round"/>
+                  <text x="34" y="117" font-size="9.5" font-weight="700" fill="#0D1B2A">홈 화면에 추가</text>
+                  <rect x="20" y="140" width="8" height="7" rx="1" fill="none" stroke="#6B7684" stroke-width="1.3"/>
+                  <text x="34" y="147" font-size="9" fill="#3A4A5A">인쇄</text>
+                </g>
+                <rect x="44" y="15" width="34" height="8" rx="4" fill="#0A1522"/>
+                <rect class="hl-ping" x="12" y="95" width="100" height="37" rx="11" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <rect x="121" y="56" width="78" height="26" rx="13" fill="#C9A44C"/>
+                <text x="160" y="73.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D1B2A">추가 → 완성!</text>
+                <path d="M118 113 C158 118 188 106 222 94" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <rect x="202" y="8" width="112" height="174" rx="20" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="207" y="13" width="102" height="164" rx="15" fill="#0F2238"/>
+                <clipPath id="pwaClipI4b"><rect x="207" y="13" width="102" height="164" rx="15"/></clipPath>
+                <g clip-path="url(#pwaClipI4b)">
+                  <circle cx="258" cy="160" r="86" fill="#1B3A5C" opacity=".55"/>
+                  <text x="216" y="25" font-size="6" fill="#FFFFFF" opacity=".85">9:41</text>
+                  <rect x="294" y="19.5" width="10" height="5" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".8"/>
+                  <rect x="220" y="33" width="18" height="18" rx="5" fill="#FFFFFF" opacity=".14"/>
+                  <rect x="248" y="33" width="18" height="18" rx="5" fill="#FFFFFF" opacity=".14"/>
+                  <rect x="276" y="33" width="18" height="18" rx="5" fill="#FFFFFF" opacity=".14"/>
+                  <rect x="234" y="68" width="48" height="48" rx="11" fill="#0D1B2A" stroke="#C9A44C" stroke-width="1.8"/>
+                  <rect x="238" y="72" width="40" height="40" rx="7" fill="none" stroke="#C9A44C" stroke-width="1" opacity=".55"/>
+                  <text x="258" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#C9A44C">DSK</text>
+                  <text x="258" y="128" text-anchor="middle" font-size="7.5" fill="#FFFFFF">DSK PARTNERS</text>
+                  <rect x="216" y="146" width="84" height="24" rx="9" fill="#FFFFFF" opacity=".12"/>
+                  <rect x="224" y="151" width="14" height="14" rx="4" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="244" y="151" width="14" height="14" rx="4" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="264" y="151" width="14" height="14" rx="4" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="240" y="172" width="36" height="3" rx="1.5" fill="#FFFFFF" opacity=".55"/>
+                </g>
+                <rect x="232" y="62" width="56" height="56" rx="14" fill="none" stroke="#FFC857" stroke-width="2"/>
+                <rect class="hl-ping" x="227" y="57" width="66" height="66" rx="19" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <circle cx="282" cy="68" r="9" fill="#C9A44C" stroke="#0D1B2A" stroke-width="1.6"/>
+                <path d="M278 68 L281 71 L286.5 65" fill="none" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 4</span><span class="gstep-tag">마지막 단계</span></div>
+              <h3 class="gstep-title">아래로 내려 <b>홈 화면에 추가</b> → <b>추가</b></h3>
+              <p class="gstep-desc">메뉴를 아래로 내리면 <b>홈 화면에 추가</b>가 있습니다. 누른 뒤 오른쪽 위 <b>추가</b>를 누르면 홈 화면에 <b>DSK</b> 아이콘이 생깁니다.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="tip-fine">이미 홈 화면 앱으로 보고 계시면 이 안내는 닫으셔도 됩니다.</p>
+      </div>
+      <!-- ===== Galaxy / Android (KakaoTalk → Chrome · Samsung Internet) ===== -->
+      <div class="guide-panel" id="tipPanelAnd" role="tabpanel" aria-labelledby="tipTabAnd" data-tip-panel="android" hidden>
+        <p class="tip-notice">※ 카톡 안에서 바로 누르면 '홈 화면에 추가'가 안 보입니다. 꼭 <b>Chrome</b>이나 <b>삼성 인터넷</b>으로 먼저 열어 주세요!</p>
+        <ol class="guide-steps">
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="카카오톡 안드로이드 인앱 브라우저 오른쪽 아래 세로 점 세 개(⋮) 버튼 위치">
+                <rect x="18" y="8" width="132" height="174" rx="20" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="24" y="14" width="120" height="162" rx="12" fill="#F8F6F1"/>
+                <clipPath id="pwaClipA1"><rect x="24" y="14" width="120" height="162" rx="12"/></clipPath>
+                <g clip-path="url(#pwaClipA1)">
+                  <rect x="24" y="14" width="120" height="42" fill="#0D1B2A"/>
+                  <rect x="34" y="32" width="22" height="16" rx="3" fill="#C9A44C"/>
+                  <text x="45" y="43" text-anchor="middle" font-size="7" font-weight="700" fill="#0D1B2A">DSK</text>
+                  <rect x="62" y="33" width="52" height="5" rx="2.5" fill="#F8F6F1" opacity=".92"/>
+                  <rect x="62" y="42" width="32" height="3.5" rx="1.75" fill="#C9A44C"/>
+                  <rect x="34" y="68" width="64" height="7" rx="3.5" fill="#16263A"/>
+                  <rect x="34" y="82" width="98" height="4" rx="2" fill="#C3CBD3"/>
+                  <rect x="34" y="91" width="86" height="4" rx="2" fill="#C3CBD3"/>
+                  <rect x="34" y="104" width="100" height="30" rx="6" fill="#16263A"/>
+                  <rect x="41" y="111" width="38" height="4" rx="2" fill="#C9A44C"/>
+                  <rect x="41" y="120" width="66" height="3" rx="1.5" fill="#F8F6F1" opacity=".6"/>
+                  <rect x="24" y="140" width="120" height="36" fill="#1B1F26"/>
+                  <rect x="24" y="140" width="120" height="1" fill="#3B4354"/>
+                  <path d="M50 158 H38 M44 152 L38 158 L44 164" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M58 158 H70 M64 152 L70 158 L64 164" fill="none" stroke="#737B88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M84 159 L92 152 L100 159 M86.5 158.5 V165 H97.5 V158.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="121" cy="151" r="2" fill="#FFFFFF"/><circle cx="121" cy="158" r="2" fill="#FFFFFF"/><circle cx="121" cy="165" r="2" fill="#FFFFFF"/>
+                </g>
+                <circle cx="84" cy="20" r="2.6" fill="#050B14"/><circle cx="84" cy="20" r="1" fill="#22364F"/>
+                <circle class="hl-ping" cx="121" cy="158" r="17.5" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <circle cx="121" cy="158" r="13" fill="rgba(255,106,92,.16)" stroke="#FF6A5C" stroke-width="3"/>
+                <rect x="164" y="26" width="146" height="30" rx="15" fill="#C9A44C"/>
+                <text x="237" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#0D1B2A">여기를 눌러요!</text>
+                <text x="237" y="74" text-anchor="middle" font-size="11" fill="#F8F6F1" opacity=".86">오른쪽 아래 ⋮ (점 세 개)</text>
+                <path d="M172 82 C168 108 152 132 134 151" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <circle cx="240" cy="128" r="30" fill="#1B1F26" stroke="#C9A44C" stroke-width="1.8"/>
+                <circle cx="240" cy="113" r="3.6" fill="#FFFFFF"/><circle cx="240" cy="128" r="3.6" fill="#FFFFFF"/><circle cx="240" cy="141" r="3.6" fill="#FFFFFF"/>
+                <text x="240" y="176" text-anchor="middle" font-size="10.5" fill="#D4B475">⋮ = 더보기 메뉴</text>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 1</span><span class="gstep-tag">카톡에서 연 화면</span></div>
+              <h3 class="gstep-title">오른쪽 아래 <b>⋮</b> 누르기</h3>
+              <p class="gstep-desc">카카오톡에서 링크를 열면 화면 아래에 검은 바가 생깁니다. 그 바의 <b>오른쪽 끝 점 세 개(⋮)</b>를 누르세요.</p>
+            </div>
+          </li>
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="메뉴에서 다른 브라우저로 열기 항목을 강조한 그림">
+                <rect x="18" y="8" width="132" height="174" rx="20" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="24" y="14" width="120" height="162" rx="12" fill="#DDE0E5"/>
+                <clipPath id="pwaClipA2"><rect x="24" y="14" width="120" height="162" rx="12"/></clipPath>
+                <g clip-path="url(#pwaClipA2)">
+                  <rect x="24" y="14" width="120" height="28" fill="#0D1B2A" opacity=".55"/>
+                  <rect x="34" y="23" width="52" height="5" rx="2.5" fill="#FFFFFF" opacity=".5"/>
+                  <rect x="34" y="33" width="84" height="4" rx="2" fill="#FFFFFF" opacity=".3"/>
+                  <path d="M24 74 Q24 58 40 58 H128 Q144 58 144 74 V176 H24 Z" fill="#FFFFFF"/>
+                  <rect x="72" y="66" width="24" height="3.5" rx="1.75" fill="#C5CBD2"/>
+                  <text x="40" y="91" font-size="10" fill="#3A4A5A">링크 복사</text>
+                  <rect x="29" y="104" width="110" height="34" rx="10" fill="#FFF4D9" stroke="#FF6A5C" stroke-width="2.2"/>
+                  <text x="84" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#0D1B2A">다른 브라우저로 열기</text>
+                  <rect x="32" y="148" width="104" height="1" fill="#EAECEF"/>
+                  <text x="40" y="166" font-size="10" fill="#3A4A5A">공유</text>
+                </g>
+                <circle cx="84" cy="20" r="2.6" fill="#050B14"/><circle cx="84" cy="20" r="1" fill="#22364F"/>
+                <rect class="hl-ping" x="26" y="101" width="116" height="40" rx="13" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <rect x="158" y="26" width="154" height="30" rx="15" fill="#C9A44C"/>
+                <text x="235" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0D1B2A">다른 브라우저로 열기</text>
+                <text x="235" y="73" text-anchor="middle" font-size="10.5" fill="#F8F6F1" opacity=".86">Chrome 또는 삼성 인터넷 선택</text>
+                <path d="M160 52 C154 84 150 108 143 121" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <circle cx="210" cy="124" r="26" fill="#FFFFFF" stroke="#C9A44C" stroke-width="1.6"/>
+                <path d="M194 124 A16 16 0 0 1 226 124 Z" fill="#EA4335"/>
+                <path d="M210 124 L226 124 A16 16 0 0 1 202 137.9 Z" fill="#FBBC05"/>
+                <path d="M210 124 L202 137.9 A16 16 0 0 1 194 124 Z" fill="#2DA44E"/>
+                <circle cx="210" cy="124" r="7" fill="#4285F4" stroke="#FFFFFF" stroke-width="1.6"/>
+                <circle cx="266" cy="124" r="26" fill="#FFFFFF" stroke="#C9A44C" stroke-width="1.6"/>
+                <circle cx="266" cy="124" r="17" fill="#5B4BD6"/>
+                <ellipse cx="266" cy="124" rx="10" ry="7.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" transform="rotate(-28 266 124)"/>
+                <circle cx="262" cy="128" r="2" fill="#FFFFFF"/>
+                <text x="210" y="167" text-anchor="middle" font-size="10" fill="#D4B475">Chrome</text>
+                <text x="266" y="167" text-anchor="middle" font-size="10" fill="#D4B475">삼성 인터넷</text>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 2</span><span class="gstep-tag">메뉴 선택</span></div>
+              <h3 class="gstep-title"><b>다른 브라우저로 열기</b> 선택</h3>
+              <p class="gstep-desc">메뉴에서 <b>다른 브라우저로 열기</b>를 누르고 <b>Chrome</b> 또는 <b>삼성 인터넷</b>을 고릅니다.</p>
+            </div>
+          </li>
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="Chrome 오른쪽 위 점 세 개 메뉴 버튼을 강조한 그림">
+                <rect x="18" y="8" width="132" height="174" rx="20" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="24" y="14" width="120" height="162" rx="12" fill="#FFFFFF"/>
+                <clipPath id="pwaClipA3"><rect x="24" y="14" width="120" height="162" rx="12"/></clipPath>
+                <g clip-path="url(#pwaClipA3)">
+                  <rect x="24" y="14" width="120" height="34" fill="#FFFFFF"/>
+                  <rect x="24" y="48" width="120" height="1" fill="#DCE0E5"/>
+                  <rect x="32" y="24" width="78" height="17" rx="8.5" fill="#F1F3F4"/>
+                  <path d="M38 31 V29.8 A2 2 0 0 1 42 29.8 V31" fill="none" stroke="#6B7684" stroke-width="1.3"/>
+                  <rect x="38" y="31" width="4" height="3.2" rx="1" fill="#6B7684"/>
+                  <text x="45" y="35" font-size="6.4" fill="#5F6368">dskpartners.github.io</text>
+                  <circle cx="128" cy="26.5" r="1.9" fill="#5F6368"/><circle cx="128" cy="32.5" r="1.9" fill="#5F6368"/><circle cx="128" cy="38.5" r="1.9" fill="#5F6368"/>
+                  <rect x="24" y="49" width="120" height="32" fill="#0D1B2A"/>
+                  <rect x="32" y="57" width="24" height="3" rx="1.5" fill="#C9A44C"/>
+                  <rect x="32" y="64" width="70" height="5" rx="2.5" fill="#F8F6F1" opacity=".9"/>
+                  <rect x="32" y="72" width="44" height="3.5" rx="1.75" fill="#D4B475"/>
+                  <rect x="24" y="81" width="120" height="95" fill="#F8F6F1"/>
+                  <rect x="32" y="90" width="66" height="5" rx="2.5" fill="#16263A"/>
+                  <rect x="32" y="101" width="100" height="3.5" rx="1.75" fill="#C3CBD3"/>
+                  <rect x="32" y="109" width="92" height="3.5" rx="1.75" fill="#C3CBD3"/>
+                  <rect x="32" y="119" width="100" height="26" rx="6" fill="#16263A"/>
+                  <rect x="38" y="125" width="34" height="3.5" rx="1.75" fill="#C9A44C"/>
+                  <rect x="38" y="132" width="56" height="2.6" rx="1.3" fill="#F8F6F1" opacity=".55"/>
+                  <rect x="32" y="153" width="100" height="3.5" rx="1.75" fill="#C3CBD3"/>
+                  <rect x="32" y="161" width="76" height="3.5" rx="1.75" fill="#C3CBD3"/>
+                </g>
+                <circle class="hl-ping" cx="128" cy="32.5" r="16.5" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <circle cx="128" cy="32.5" r="12" fill="rgba(255,106,92,.18)" stroke="#FF6A5C" stroke-width="2.8"/>
+                <rect x="160" y="26" width="148" height="30" rx="15" fill="#C9A44C"/>
+                <text x="234" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0D1B2A">오른쪽 위 ⋮ 누르기</text>
+                <text x="234" y="73" text-anchor="middle" font-size="10.5" fill="#F8F6F1" opacity=".86">삼성 인터넷은 맨 아래 ≡</text>
+                <path d="M164 54 C158 42 152 32 140 26" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <circle cx="236" cy="124" r="30" fill="#FFFFFF" stroke="#C9A44C" stroke-width="1.8"/>
+                <circle cx="236" cy="110" r="3.8" fill="#5F6368"/><circle cx="236" cy="124" r="3.8" fill="#5F6368"/><circle cx="236" cy="138" r="3.8" fill="#5F6368"/>
+                <text x="236" y="172" text-anchor="middle" font-size="10.5" fill="#D4B475">Chrome의 ⋮ 메뉴</text>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 3</span><span class="gstep-tag">브라우저 화면</span></div>
+              <h3 class="gstep-title">오른쪽 위 <b>⋮</b> 메뉴 누르기</h3>
+              <p class="gstep-desc">Chrome은 오른쪽 위 <b>⋮</b>, 삼성 인터넷은 화면 맨 아래 <b>≡</b>를 누르세요.</p>
+            </div>
+          </li>
+          <li class="gstep">
+            <div class="gstep-visual">
+              <svg viewBox="0 0 320 190" role="img" aria-label="브라우저 메뉴에서 홈 화면에 추가를 눌러 홈 화면에 DSK 아이콘이 생긴 완성 그림">
+                <rect x="6" y="8" width="112" height="174" rx="18" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="11" y="13" width="102" height="164" rx="12" fill="#DDE0E5"/>
+                <clipPath id="pwaClipA4a"><rect x="11" y="13" width="102" height="164" rx="12"/></clipPath>
+                <g clip-path="url(#pwaClipA4a)">
+                  <rect x="11" y="13" width="102" height="26" fill="#0D1B2A" opacity=".55"/>
+                  <rect x="19" y="21" width="46" height="4.5" rx="2.25" fill="#FFFFFF" opacity=".5"/>
+                  <rect x="19" y="29" width="66" height="3.5" rx="1.75" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="15" y="38" width="94" height="136" rx="6" fill="#FFFFFF"/>
+                  <text x="24" y="56" font-size="9" fill="#3A4A5A">새 탭</text>
+                  <text x="24" y="76" font-size="9" fill="#3A4A5A">북마크</text>
+                  <text x="24" y="96" font-size="9" fill="#3A4A5A">공유</text>
+                  <rect x="19" y="103" width="86" height="30" rx="7" fill="#FFF4D9" stroke="#FF6A5C" stroke-width="2.2"/>
+                  <text x="62" y="121.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D1B2A">홈 화면에 추가</text>
+                  <text x="24" y="152" font-size="9" fill="#3A4A5A">설정</text>
+                </g>
+                <circle cx="62" cy="19" r="2.4" fill="#050B14"/>
+                <rect class="hl-ping" x="16" y="100" width="92" height="36" rx="10" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <rect x="121" y="56" width="78" height="26" rx="13" fill="#C9A44C"/>
+                <text x="160" y="73.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D1B2A">누르면 완성!</text>
+                <path d="M118 117 C158 120 190 106 222 92" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" marker-end="url(#tipArrow)"/>
+                <rect x="202" y="8" width="112" height="174" rx="18" fill="#0A1522" stroke="#C9A44C" stroke-width="1.6"/>
+                <rect x="207" y="13" width="102" height="164" rx="12" fill="#0F2238"/>
+                <clipPath id="pwaClipA4b"><rect x="207" y="13" width="102" height="164" rx="12"/></clipPath>
+                <g clip-path="url(#pwaClipA4b)">
+                  <circle cx="258" cy="160" r="86" fill="#1B3A5C" opacity=".55"/>
+                  <text x="216" y="25" font-size="6" fill="#FFFFFF" opacity=".85">8:30</text>
+                  <rect x="294" y="19.5" width="10" height="5" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".8"/>
+                  <rect x="220" y="33" width="18" height="18" rx="5" fill="#FFFFFF" opacity=".14"/>
+                  <rect x="248" y="33" width="18" height="18" rx="5" fill="#FFFFFF" opacity=".14"/>
+                  <rect x="276" y="33" width="18" height="18" rx="5" fill="#FFFFFF" opacity=".14"/>
+                  <rect x="234" y="68" width="48" height="48" rx="12" fill="#0D1B2A" stroke="#C9A44C" stroke-width="1.8"/>
+                  <rect x="238" y="72" width="40" height="40" rx="8" fill="none" stroke="#C9A44C" stroke-width="1" opacity=".55"/>
+                  <text x="258" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#C9A44C">DSK</text>
+                  <text x="258" y="128" text-anchor="middle" font-size="7.5" fill="#FFFFFF">DSK PARTNERS</text>
+                  <rect x="216" y="146" width="84" height="24" rx="9" fill="#FFFFFF" opacity=".12"/>
+                  <rect x="224" y="151" width="14" height="14" rx="4" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="244" y="151" width="14" height="14" rx="4" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="264" y="151" width="14" height="14" rx="4" fill="#FFFFFF" opacity=".3"/>
+                  <rect x="240" y="172" width="36" height="3" rx="1.5" fill="#FFFFFF" opacity=".55"/>
+                </g>
+                <rect x="232" y="62" width="56" height="56" rx="15" fill="none" stroke="#FFC857" stroke-width="2"/>
+                <rect class="hl-ping" x="227" y="57" width="66" height="66" rx="20" fill="none" stroke="#FFC857" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <circle cx="282" cy="68" r="9" fill="#C9A44C" stroke="#0D1B2A" stroke-width="1.6"/>
+                <path d="M278 68 L281 71 L286.5 65" fill="none" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="gstep-copy">
+              <div class="gstep-head"><span class="gstep-no">STEP 4</span><span class="gstep-tag">마지막 단계</span></div>
+              <h3 class="gstep-title"><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)</h3>
+              <p class="gstep-desc">메뉴에서 <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르면 홈 화면에 <b>DSK</b> 아이콘이 생깁니다.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="tip-fine">이미 홈 화면 앱으로 보고 계시면 이 안내는 닫으셔도 됩니다.</p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2107,16 +2603,48 @@
     });
   }
 
-  /* 3) Home-screen install tip modal */
+  /* 3) Home-screen install guide modal — KakaoTalk → 4-step visual guide (iOS / Android tabs) */
   var modal = document.getElementById('installModal');
   var installClose = document.getElementById('installClose');
+  var tipBody = document.getElementById('tipBody');
+  var tipTabs = modal ? Array.prototype.slice.call(modal.querySelectorAll('[data-tip-os]')) : [];
+  var tipPanels = modal ? Array.prototype.slice.call(modal.querySelectorAll('[data-tip-panel]')) : [];
   var lastFocus = null;
+  function selectTipOs(os, focusTab){
+    tipTabs.forEach(function(t){
+      var on = t.getAttribute('data-tip-os') === os;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if(on && focusTab) t.focus();
+    });
+    tipPanels.forEach(function(p){
+      p.hidden = p.getAttribute('data-tip-panel') !== os;
+    });
+    if(tipBody) tipBody.scrollTop = 0;
+  }
+  function detectTipOs(){
+    var ua = navigator.userAgent || '';
+    if(/Android/i.test(ua)) return 'android';
+    return 'ios';
+  }
+  tipTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectTipOs(t.getAttribute('data-tip-os'), false); });
+    t.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var next = tipTabs[(i + (e.key === 'ArrowRight' ? 1 : tipTabs.length - 1)) % tipTabs.length];
+        selectTipOs(next.getAttribute('data-tip-os'), true);
+      }
+    });
+  });
+  selectTipOs(detectTipOs(), false);
   function openInstall(){
     if(!modal) return;
     lastFocus = document.activeElement;
     modal.hidden = false;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if(tipBody) tipBody.scrollTop = 0;
     if(installClose) installClose.focus();
   }
   function closeInstall(){
@@ -2133,6 +2661,20 @@
   if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) closeInstall(); });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && modal && modal.classList.contains('open')) closeInstall();
+  });
+
+  /* 3b) Back to top — every section ends with a quiet '↑ 처음 화면으로' link */
+  document.querySelectorAll('[data-back-top]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch(err){ window.scrollTo(0, 0); }
+      var topEl = document.getElementById('top');
+      if(topEl){
+        if(!topEl.hasAttribute('tabindex')) topEl.setAttribute('tabindex', '-1');
+        try{ topEl.focus({ preventScroll: true }); }catch(err2){}
+      }
+    });
   });
 
   /* 4) PWA service worker */
