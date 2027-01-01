@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>달러 자산 시뮬레이터 — DSK PARTNERS MONTHLY BRIEF</title>
-<meta name="description" content="매달 쌓는 달러가 복리와 환율에 따라 어떻게 불어나는지 직접 조절해 보는 비보장 가정 예시 시뮬레이터. 월 적립액·적립 기간·거치 기간·예시 복리율·환율을 움직이면 최종 예상 자산과 원화 환산액이 실시간으로 바뀝니다.">
+<meta name="description" content="매년 초 납입하는 달러가 연 복리와 환율에 따라 어떻게 불어나는지 직접 조절해 보는 비보장 가정 예시 시뮬레이터. 연 납입액·납입 기간(2년 납·5년 납)·거치 플랜·인출 플랜·예시 복리율·환율을 움직이면 최종 예상 자산과 원화 환산액이 실시간으로 바뀝니다.">
 <meta name="theme-color" content="#0D1B2A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="달러 자산 시뮬레이터 · DSK PARTNERS MONTHLY BRIEF">
-<meta property="og:description" content="월 적립액·적립 기간·거치 기간·예시 복리율·환율을 움직여 보는 달러 자산 성장 시뮬레이터. 연도별 성장 곡선과 환율 민감도까지 한 화면에서 (비보장 가정 예시 · 정보 제공 목적 · 투자 권유 아님).">
+<meta property="og:description" content="연 납입액·납입 기간(2년 납·5년 납)과 거치 플랜·인출 플랜을 움직여 보는 달러 자산 성장 시뮬레이터. 매년 초 납입·연 복리 기준의 연도별 흐름과 환율 민감도까지 한 화면에서 (비보장 가정 예시 · 정보 제공 목적 · 투자 권유 아님).">
 <meta property="og:url" content="https://dskpartners.github.io/monthly-brief/simulator.html">
 <meta property="og:image" content="https://dskpartners.github.io/monthly-brief/assets/og-cover-2027-01.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="달러 자산 시뮬레이터 · DSK PARTNERS MONTHLY BRIEF">
-<meta name="twitter:description" content="월 적립액·기간·복리율·환율을 움직여 보는 달러 자산 성장 시뮬레이터 (비보장 가정 예시).">
+<meta name="twitter:description" content="연 납입액·납입 기간(2년·5년 납)·복리율·환율을 움직여 보는 달러 자산 성장 시뮬레이터 (비보장 가정 예시).">
 <meta name="twitter:image" content="https://dskpartners.github.io/monthly-brief/assets/og-cover-2027-01.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +38,7 @@
     --sans:'Noto Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
   }
   *{box-sizing:border-box;}
+  [hidden]{display:none!important;}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
   body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;}
   img{max-width:100%;height:auto;display:block;}
@@ -132,7 +133,7 @@
   .preset-cap{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);}
   .preset-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
   .preset{
-    display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;padding:9px 13px 8px;border-radius:12px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:46px;padding:10px 12px 9px;border-radius:12px;
     border:1.5px solid var(--line);background:#FBFAF5;cursor:pointer;font-family:var(--sans);text-align:left;
     transition:border-color .14s ease,background .14s ease,box-shadow .14s ease,transform .12s ease;
   }
@@ -140,7 +141,7 @@
   .preset:active{transform:translateY(1px);}
   .preset:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
   .preset-name{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--gold-deep);white-space:nowrap;line-height:1.4;}
-  .preset-val{font-family:var(--serif);font-weight:700;font-size:16.5px;color:var(--navy-1);white-space:nowrap;line-height:1.25;letter-spacing:-.01em;}
+  .preset-val{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--navy-1);white-space:nowrap;line-height:1.25;letter-spacing:-.01em;}
   .preset-val small{font-family:var(--sans);font-weight:500;font-size:10.5px;color:var(--muted);margin-left:1px;letter-spacing:0;}
   .preset[aria-pressed="true"]{background:var(--navy-1);border-color:var(--navy-1);box-shadow:0 6px 16px rgba(13,27,42,.20);}
   .preset[aria-pressed="true"] .preset-name{color:var(--gold-light);}
@@ -169,7 +170,7 @@
   }
   .val-input:focus{outline:none;border-bottom:2px solid var(--gold);background:rgba(197,160,89,.08);}
   .val-input::-webkit-outer-spin-button,.val-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-  .val-input--monthly{width:86px;}
+  .val-input--annual{width:100px;}
   .val-input--rate{width:54px;}
   .val-input--fx{width:92px;}
   .val-out{font-family:var(--serif);font-weight:700;font-size:clamp(19px,4.6vw,22px);color:var(--navy-1);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;}
@@ -205,6 +206,79 @@
   .chip:hover{border-color:var(--gold);color:var(--navy-1);}
   .chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
   .chip.is-active{background:var(--navy-1);border-color:var(--navy-1);color:var(--gold-light);font-weight:700;}
+  .term-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px;}
+  .term{
+    display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 10px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;color:var(--navy-1);cursor:pointer;
+    font-family:var(--serif);font-weight:700;font-size:clamp(17px,4.4vw,19px);letter-spacing:-.01em;line-height:1.2;white-space:nowrap;
+    transition:background .13s ease,border-color .13s ease,color .13s ease,box-shadow .12s ease,transform .12s ease;
+  }
+  .term:hover{border-color:var(--gold);}
+  .term:active{transform:translateY(1px);}
+  .term:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .term[aria-pressed="true"]{background:var(--navy-1);border-color:var(--navy-1);color:var(--gold-light);box-shadow:0 6px 16px rgba(13,27,42,.18);}
+
+  /* ================= PLAN MODE TABS ================= */
+  .plan-tabs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;margin:0 0 14px;
+    background:linear-gradient(155deg,var(--navy-1) 0%,var(--navy-2) 100%);
+    border:1px solid rgba(197,160,89,.55);border-radius:16px;
+    box-shadow:0 14px 30px rgba(13,27,42,.22);
+  }
+  .plan-tab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:60px;
+    padding:9px 10px;border-radius:11px;border:1px solid transparent;background:transparent;color:rgba(248,246,241,.76);
+    cursor:pointer;font-family:var(--sans);text-align:center;
+    transition:background .16s ease,color .16s ease,box-shadow .16s ease,border-color .16s ease,transform .12s ease;
+  }
+  .plan-tab:hover{color:#fff;background:rgba(197,160,89,.14);border-color:rgba(197,160,89,.35);}
+  .plan-tab:active{transform:translateY(1px);}
+  .plan-tab:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .plan-tab-main{display:inline-flex;align-items:center;gap:7px;font-family:var(--serif);font-weight:700;font-size:clamp(17px,4.2vw,20px);letter-spacing:-.01em;line-height:1.25;white-space:nowrap;}
+  .plan-tab-main::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(197,160,89,.7);flex:none;}
+  .plan-tab-sub{font-size:10.5px;font-weight:500;letter-spacing:.01em;line-height:1.35;color:rgba(248,246,241,.6);}
+  .plan-tab[aria-selected="true"]{
+    background:linear-gradient(150deg,#E2C88C 0%,var(--gold) 52%,var(--gold-deep) 100%);
+    color:var(--navy-1);border-color:rgba(248,246,241,.35);box-shadow:0 7px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .plan-tab[aria-selected="true"] .plan-tab-main::before{background:var(--navy-1);}
+  .plan-tab[aria-selected="true"] .plan-tab-sub{color:rgba(13,27,42,.78);font-weight:600;}
+
+  /* ================= WITHDRAW PRESETS ================= */
+  .wpreset-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:2px;}
+  .wpreset{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:58px;
+    padding:8px 8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--navy-1);cursor:pointer;
+    font-family:var(--sans);transition:background .14s ease,border-color .14s ease,box-shadow .14s ease,transform .12s ease;
+  }
+  .wpreset:hover{border-color:var(--gold);}
+  .wpreset:active{transform:translateY(1px);}
+  .wpreset:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .wpreset-when{font-family:var(--serif);font-weight:700;font-size:clamp(16px,4vw,18px);line-height:1.25;letter-spacing:-.01em;white-space:nowrap;}
+  .wpreset-what{font-size:11.5px;font-weight:600;color:var(--gold-deep);line-height:1.35;white-space:nowrap;letter-spacing:.01em;}
+  .wpreset[aria-pressed="true"]{background:var(--navy-1);border-color:var(--navy-1);box-shadow:0 6px 16px rgba(13,27,42,.2);}
+  .wpreset[aria-pressed="true"] .wpreset-when{color:var(--gold-light);}
+  .wpreset[aria-pressed="true"] .wpreset-what{color:rgba(248,246,241,.82);}
+
+  /* ================= WITHDRAW BASIS ================= */
+  .basis-card{
+    margin-top:16px;padding:22px 24px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(13,27,42,.07);position:relative;min-width:0;
+  }
+  .basis-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:18px 0 0 18px;background:linear-gradient(180deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .basis-title{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.4vw,22px);color:var(--navy-1);margin:2px 0 8px;line-height:1.35;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+  .basis-now{margin:0 0 10px;padding:10px 14px;border-radius:10px;background:rgba(197,160,89,.12);border:1px solid rgba(197,160,89,.4);font-size:13px;font-weight:600;line-height:1.6;color:var(--navy-1);}
+  .basis-list{margin:0;padding-left:18px;font-size:12.5px;line-height:1.75;color:#33485c;}
+  .basis-list li{margin:5px 0;}
+  .basis-list strong{color:var(--navy-1);font-weight:700;}
+
+  /* legend + tooltip swatches + table tags */
+  .chart-legend-set{display:flex;flex-wrap:wrap;gap:5px 16px;}
+  .lg--total i{background:repeating-linear-gradient(90deg,var(--gold-light) 0 5px,transparent 5px 9px);height:3px;}
+  .sw-cum{background:transparent;border:1px solid rgba(248,246,241,.55);}
+  .tb-tag--warn{color:#A6442F;border-color:rgba(166,68,47,.55);background:rgba(166,68,47,.07);}
+  .kpi--hero .kpi-sub{color:rgba(248,246,241,.7);}
+  .kpi-label > span{white-space:nowrap;}
   .ctrl-hint{font-size:11px;line-height:1.55;color:var(--muted);margin:8px 0 0;}
   .ctrl-foot-row{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;}
   .link-btn{
@@ -278,6 +352,8 @@
   .ax-y{font-size:11.5px;fill:#6A7A89;}
   .ax-x{font-size:11.5px;font-weight:500;fill:#5D6E7E;}
   .mk-label{font-size:10.5px;font-weight:500;fill:#5D6E7E;}
+  .mk-label--total{fill:var(--gold-deep);font-weight:700;font-size:11px;}
+  .mk-label--warn{fill:#A6442F;font-weight:700;}
 
   .chart-tip{
     position:absolute;z-index:6;pointer-events:none;min-width:186px;max-width:256px;
@@ -405,6 +481,7 @@
   @media (max-width:720px){
     .ctrl-grid{grid-template-columns:1fr;}
     .preset-wrap{width:100%;}
+    .wpreset-group{grid-template-columns:repeat(2,minmax(0,1fr));}
     .controls{padding:22px 16px 18px;}
     .chart-card{padding:20px 15px 14px;margin-left:-2px;margin-right:-2px;}
     .fx-card{padding:20px 16px 16px;}
@@ -421,8 +498,9 @@
     section{padding:38px 0 6px;}
     .hero-body{padding-top:30px;}
     .hero-nav a{min-height:32px;padding:5px 12px;font-size:12px;}
-    .preset{padding:8px 9px 7px;}
+    .preset{padding:9px 4px 8px;}
     .preset-val{font-size:15px;}
+    .preset-val small{font-size:10px;}
     .preset-name{font-size:10px;letter-spacing:.06em;}
     .ctrl{padding:13px 13px 12px;}
     .ctrl-label{font-size:12.5px;}
@@ -441,6 +519,11 @@
     .kpi-note .nb{display:block;}
     .kpi-note .nb-sep{display:none;}
     .foot-inner{padding:42px 16px 36px;}
+    .plan-tab-main{font-size:16px;}
+    .plan-tab-sub{font-size:9.5px;}
+    .plan-tab{min-height:56px;padding:8px 6px;}
+    .basis-card{padding:18px 15px 16px 17px;}
+    .wpreset{padding:7px 6px;min-height:54px;}
   }
   @media (max-width:350px){
     .topbar-back{padding:5px 9px;}
@@ -517,17 +600,18 @@
     <div class="hero-body">
       <p class="eyebrow">DOLLAR ASSET SIMULATOR<span class="dot">·</span>2027.01</p>
       <h1>달러 자산<br><span class="accent">시뮬레이터</span></h1>
-      <p class="hero-sub">매달 쌓는 달러, 복리와 환율로 얼마가 될까</p>
+      <p class="hero-sub">매년 넣는 달러, 연 복리와 환율로 얼마가 될까</p>
       <div class="rule-gold"></div>
-      <p class="hero-lead">월 적립액·적립 기간·거치 기간·예시 복리율·환율을 직접 움직여 보세요. 최종 예상 자산과 연도별 성장 곡선, 원화 환산액이 그 자리에서 함께 바뀝니다.</p>
+      <p class="hero-lead">연 납입액·납입 기간(2년 납·5년 납)과 거치 플랜·인출 플랜을 직접 움직여 보세요. 매년 초 1회 납입·연 복리 기준으로 최종 예상 자산과 연도별 흐름, 원화 환산액이 그 자리에서 함께 바뀝니다.</p>
       <div class="hero-meta">
+        <span>매년 초 납입 · 연 복리</span>
         <span>기준 환율 1,325.9원 · 2026.12.31</span>
         <span>비보장 가정 예시</span>
         <span>정보 제공 목적 · 투자 권유 아님</span>
       </div>
       <nav class="hero-nav" aria-label="주요 섹션 바로가기">
-        <a href="#sim">가정 입력</a>
-        <a href="#growth">연도별 성장 곡선</a>
+        <a href="#sim">저축 조건 입력</a>
+        <a href="#growth">연도별 흐름</a>
         <a href="#fx">환율 민감도</a>
         <a href="#cta">맞춤 설계 문의</a>
       </nav>
@@ -539,82 +623,133 @@
 <section id="sim">
   <div class="wrap wrap-wide">
     <div class="sec-head">
-      <p class="sec-kicker" lang="en">SIMULATOR · ASSUMPTIONS</p>
-      <h2 class="sec-title">가정을 움직이면, <span class="accent">숫자</span>가 바로 바뀝니다</h2>
+      <p class="sec-kicker" lang="en">SIMULATOR · SAVINGS PLAN</p>
+      <h2 class="sec-title">저축 금액을 움직이면, <span class="accent">숫자</span>가 바로 바뀝니다</h2>
       <p class="sec-desc">모든 계산은 이 브라우저 안에서만 이뤄지며, 입력하신 값은 어디에도 저장·전송되지 않습니다.</p>
     </div>
 
+    <!-- ============ PLAN MODE TABS ============ -->
+    <div class="plan-tabs" role="tablist" aria-label="플랜 모드 선택">
+      <button type="button" class="plan-tab" role="tab" id="tabDefer" data-mode="defer" aria-selected="true" aria-controls="planPanel" tabindex="0">
+        <span class="plan-tab-main">거치 플랜</span>
+        <span class="plan-tab-sub">납입 후 거치 운용</span>
+      </button>
+      <button type="button" class="plan-tab" role="tab" id="tabWithdraw" data-mode="withdraw" aria-selected="false" aria-controls="planPanel" tabindex="-1">
+        <span class="plan-tab-main">인출 플랜</span>
+        <span class="plan-tab-sub">매년 말 인출 · 잔여 자산</span>
+      </button>
+    </div>
+
     <!-- ============ CONTROLS ============ -->
-    <article class="panel controls" aria-labelledby="ctrlTitle">
+    <article class="panel controls" id="planPanel" role="tabpanel" aria-labelledby="tabDefer">
       <div class="controls-head">
         <div>
-          <p class="panel-kicker" lang="en">ASSUMPTIONS</p>
-          <h3 class="panel-title" id="ctrlTitle">가정 입력</h3>
+          <p class="panel-kicker" lang="en">SAVINGS PLAN</p>
+          <h3 class="panel-title" id="ctrlTitle">저축 조건 입력</h3>
         </div>
         <div class="preset-wrap">
-          <span class="preset-cap" id="presetCap">빠른 프리셋 · 월 적립액</span>
+          <span class="preset-cap" id="presetCap">빠른 프리셋 · 연 납입액</span>
           <div class="preset-group" role="group" aria-labelledby="presetCap">
-            <button type="button" class="preset" data-monthly="1000" aria-pressed="true">
-              <span class="preset-name">스타터</span><span class="preset-val">$1,000<small>/월</small></span>
+            <button type="button" class="preset" data-annual="30000" aria-pressed="false" aria-label="연 납입액 $30,000">
+              <span class="preset-val">$30,000<small>/년</small></span>
             </button>
-            <button type="button" class="preset" data-monthly="3000" aria-pressed="false">
-              <span class="preset-name">원장님</span><span class="preset-val">$3,000<small>/월</small></span>
+            <button type="button" class="preset" data-annual="50000" aria-pressed="true" aria-label="연 납입액 $50,000">
+              <span class="preset-val">$50,000<small>/년</small></span>
             </button>
-            <button type="button" class="preset" data-monthly="10000" aria-pressed="false">
-              <span class="preset-name">자산가</span><span class="preset-val">$10,000<small>/월</small></span>
+            <button type="button" class="preset" data-annual="70000" aria-pressed="false" aria-label="연 납입액 $70,000">
+              <span class="preset-val">$70,000<small>/년</small></span>
             </button>
           </div>
         </div>
       </div>
 
       <div class="ctrl-grid">
-        <!-- 월 적립액 -->
+        <!-- 연 납입액 -->
         <div class="ctrl">
           <div class="ctrl-head">
-            <label class="ctrl-label" for="monthlyRange">월 적립액</label>
+            <label class="ctrl-label" for="annualRange">연 납입액</label>
             <div class="val-edit">
               <span class="val-prefix" aria-hidden="true">$</span>
-              <input type="number" id="monthlyNum" class="val-input val-input--monthly" min="300" max="30000" step="100" value="1000" inputmode="numeric" autocomplete="off" aria-label="월 적립액 직접 입력 (달러, 100달러 단위)">
-              <span class="val-unit">/월</span>
+              <input type="number" id="annualNum" class="val-input val-input--annual" min="10000" max="500000" step="1000" value="50000" inputmode="numeric" autocomplete="off" aria-label="연 납입액 직접 입력 (달러, 1,000달러 단위 · 최소 10,000달러)">
+              <span class="val-unit">/년</span>
             </div>
           </div>
-          <input type="range" id="monthlyRange" class="range" min="300" max="30000" step="100" value="1000" aria-label="월 적립액 슬라이더 (달러)">
-          <div class="ctrl-scale"><span>$300</span><span>$30,000</span></div>
-          <p class="ctrl-hint">슬라이더 또는 숫자 칸에 직접 입력하세요. $100 단위로 맞춰집니다.</p>
+          <input type="range" id="annualRange" class="range" min="10000" max="500000" step="5000" value="50000" aria-label="연 납입액 슬라이더 (달러)">
+          <div class="ctrl-scale"><span>$10,000</span><span>$500,000</span></div>
+          <p class="ctrl-hint">매년 초 1회 납입합니다. 슬라이더는 $5,000 단위, 숫자 칸 직접 입력은 $1,000 단위로 맞춰지며 최소 $10,000부터 시작합니다.</p>
         </div>
 
-        <!-- 적립 기간 -->
+        <!-- 납입 기간 -->
         <div class="ctrl">
           <div class="ctrl-head">
-            <label class="ctrl-label" for="fitRange">적립 기간</label>
-            <output class="val-out" id="fitOut" for="fitRange">10년</output>
+            <span class="ctrl-label" id="fitLabel">납입 기간</span>
+            <output class="val-out" id="fitOut" aria-live="polite">총 2회 납입</output>
           </div>
-          <input type="range" id="fitRange" class="range" min="3" max="30" step="1" value="10" aria-label="적립 기간 슬라이더 (년)">
-          <div class="ctrl-scale"><span>3년</span><span>30년</span></div>
-          <div class="chip-row" role="group" aria-label="적립 기간 빠른 선택">
-            <button type="button" class="chip" data-fit="5" aria-pressed="false">5년</button>
-            <button type="button" class="chip is-active" data-fit="10" aria-pressed="true">10년</button>
-            <button type="button" class="chip" data-fit="15" aria-pressed="false">15년</button>
-            <button type="button" class="chip" data-fit="20" aria-pressed="false">20년</button>
-            <button type="button" class="chip" data-fit="30" aria-pressed="false">30년</button>
+          <div class="term-group" role="group" aria-labelledby="fitLabel">
+            <button type="button" class="term" data-fit="2" aria-pressed="true">2년 납</button>
+            <button type="button" class="term" data-fit="5" aria-pressed="false">5년 납</button>
           </div>
+          <p class="ctrl-hint">2년 납·5년 납 중에서 고릅니다. 매년 초 같은 금액을 납입하고, 납입 직후부터 연 복리가 적용됩니다.</p>
         </div>
 
         <!-- 거치 기간 -->
-        <div class="ctrl">
+        <div class="ctrl" id="deferCtrl">
           <div class="ctrl-head">
             <label class="ctrl-label" for="deferRange">거치 기간 <span class="kpi-sub">추가 운용</span></label>
-            <output class="val-out" id="deferOut" for="deferRange">10년</output>
+            <output class="val-out" id="deferOut" for="deferRange">18년</output>
           </div>
-          <input type="range" id="deferRange" class="range" min="0" max="30" step="1" value="10" aria-label="거치(추가 운용) 기간 슬라이더 (년)">
+          <input type="range" id="deferRange" class="range" min="0" max="30" step="1" value="18" aria-label="거치(추가 운용) 기간 슬라이더 (년)">
           <div class="ctrl-scale"><span>0년</span><span>30년</span></div>
           <div class="chip-row" role="group" aria-label="거치 기간 빠른 선택">
             <button type="button" class="chip" data-defer="0" aria-pressed="false">0년</button>
             <button type="button" class="chip" data-defer="5" aria-pressed="false">5년</button>
-            <button type="button" class="chip is-active" data-defer="10" aria-pressed="true">10년</button>
+            <button type="button" class="chip" data-defer="10" aria-pressed="false">10년</button>
+            <button type="button" class="chip" data-defer="15" aria-pressed="false">15년</button>
             <button type="button" class="chip" data-defer="20" aria-pressed="false">20년</button>
             <button type="button" class="chip" data-defer="30" aria-pressed="false">30년</button>
           </div>
+          <p class="ctrl-hint" id="deferHint">납입 2년 + 거치 18년 = 총 20년차 운용. 거치 기간에는 추가 납입이 없습니다.</p>
+        </div>
+
+        <!-- 인출 시작 시점 · 연 인출률 (인출 플랜) -->
+        <div class="ctrl ctrl--wide" id="withdrawCtrl" hidden>
+          <div class="ctrl-head">
+            <span class="ctrl-label" id="wLabel">인출 시점 · 연 인출률</span>
+            <output class="val-out" id="wOut" aria-live="polite">10년 시점 · 11%</output>
+          </div>
+          <div class="wpreset-group" role="group" aria-labelledby="wLabel">
+            <button type="button" class="wpreset" data-wstart="5" data-wrate="8" aria-pressed="false">
+              <span class="wpreset-when">5년 시점</span>
+              <span class="wpreset-what">연 8% 인출</span>
+            </button>
+            <button type="button" class="wpreset" data-wstart="10" data-wrate="11" aria-pressed="true">
+              <span class="wpreset-when">10년 시점</span>
+              <span class="wpreset-what">연 11% 인출</span>
+            </button>
+            <button type="button" class="wpreset" data-wstart="15" data-wrate="18" aria-pressed="false">
+              <span class="wpreset-when">15년 시점</span>
+              <span class="wpreset-what">연 18% 인출</span>
+            </button>
+            <button type="button" class="wpreset" data-wstart="20" data-wrate="24" aria-pressed="false">
+              <span class="wpreset-when">20년 시점</span>
+              <span class="wpreset-what">연 24% 인출</span>
+            </button>
+          </div>
+          <p class="ctrl-hint" id="withdrawHint">매년 인출액 = 총 납입 원금 × 인출률. 지금 설정은 총 납입 원금 $100,000 × 11% = 매년 $11,000이며, 10년차 말부터 매년 말에 인출합니다.</p>
+        </div>
+
+        <!-- 목표 연차 (인출 플랜) -->
+        <div class="ctrl" id="horizonCtrl" hidden>
+          <div class="ctrl-head">
+            <span class="ctrl-label" id="horizonLabel">목표 연차 <span class="kpi-sub">운용 기간</span></span>
+            <output class="val-out" id="horizonOut" aria-live="polite">총 40년차</output>
+          </div>
+          <div class="chip-row" role="group" aria-labelledby="horizonLabel">
+            <button type="button" class="chip" data-horizon="30" aria-pressed="false">30년차</button>
+            <button type="button" class="chip is-active" data-horizon="40" aria-pressed="true">40년차</button>
+            <button type="button" class="chip" data-horizon="50" aria-pressed="false">50년차</button>
+          </div>
+          <p class="ctrl-hint">인출을 시작한 뒤 몇 년차까지 유지되는지 확인할 기간입니다. 이 연차의 누적 인출·잔여 자산·총 가치를 KPI와 표에 표시합니다.</p>
         </div>
 
         <!-- 예시 연평균 복리율 -->
@@ -653,28 +788,28 @@
     <!-- ============ KPI CARDS ============ -->
     <div class="kpis" id="results" aria-label="실시간 계산 결과">
       <div class="kpi">
-        <div class="kpi-label">총 적립 원금</div>
-        <div class="kpi-value" id="kpiPrincipal">$120,000</div>
-        <div class="kpi-note" id="kpiPrincipalNote"><span class="nb">₩159,108,000</span><span class="nb-sep"> · </span><span class="nb">약 1억 5,911만 원</span></div>
+        <div class="kpi-label"><span id="kpi1Label">총 납입 원금</span> <span class="kpi-sub" id="kpiPrincipalSub">연 $50,000 × 2년</span></div>
+        <div class="kpi-value" id="kpiPrincipal">$100,000</div>
+        <div class="kpi-note" id="kpiPrincipalNote"><span class="nb">₩132,590,000</span><span class="nb-sep"> · </span><span class="nb">약 1억 3,259만 원</span></div>
       </div>
       <div class="kpi kpi--hero">
-        <div class="kpi-label">최종 예상 자산 <span class="kpi-badge kpi-badge--navy">비보장 예시</span></div>
-        <div class="kpi-value" id="kpiFinal">$298,162</div>
-        <div class="kpi-note" id="kpiFinalNote"><span class="nb">₩395,332,397</span><span class="nb-sep"> · </span><span class="nb">약 3억 9,533만 원</span></div>
+        <div class="kpi-label"><span id="kpi2Label">최종 예상 자산</span> <span class="kpi-sub" id="kpi2Sub" hidden></span> <span class="kpi-badge kpi-badge--navy" id="kpi2Badge">비보장 예시</span></div>
+        <div class="kpi-value" id="kpiFinal">$311,637</div>
+        <div class="kpi-note" id="kpiFinalNote"><span class="nb">₩413,199,165</span><span class="nb-sep"> · </span><span class="nb">약 4억 1,320만 원</span></div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">복리 수익금 <span class="kpi-badge kpi-badge--gold" id="kpiGainBadge">2.48배</span></div>
-        <div class="kpi-value" id="kpiGain">$178,162</div>
-        <div class="kpi-note" id="kpiGainNote"><span class="nb">원금 대비 2.48배</span><span class="nb-sep"> · </span><span class="nb">₩236,224,397</span></div>
+        <div class="kpi-label"><span id="kpi3Label">복리 수익금</span> <span class="kpi-sub" id="kpi3Sub" hidden></span> <span class="kpi-badge kpi-badge--gold" id="kpiGainBadge">3.12배</span></div>
+        <div class="kpi-value" id="kpiGain">$211,637</div>
+        <div class="kpi-note" id="kpiGainNote"><span class="nb">원금 대비 3.12배</span><span class="nb-sep"> · </span><span class="nb">₩280,609,165</span></div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">72의 법칙 <span class="kpi-sub">원금 2배 소요 기간</span></div>
+        <div class="kpi-label"><span id="kpi4Label">72의 법칙</span> <span class="kpi-sub" id="kpi4Sub">원금 2배 소요 기간</span> <span class="kpi-badge kpi-badge--gold" id="kpi4Badge" hidden></span></div>
         <div class="kpi-value" id="kpi72">약 12.0년</div>
         <div class="kpi-note" id="kpi72Note"><span class="nb">연 6.0% 복리 가정</span><span class="nb-sep"> · </span><span class="nb">정밀 계산 약 11.9년</span></div>
       </div>
     </div>
 
-    <p class="result-sentence" id="resultSentence">월 <strong>$1,000</strong>을 10년 적립하고 10년 더 운용했을 때, 총 원금 <strong>$120,000</strong> 대비 최종 예상 자산은 <strong>$298,162</strong>(약 3억 9,533만 원)입니다.</p>
+    <p class="result-sentence" id="resultSentence">매년 초 <strong>$50,000</strong>씩 2년 납입하고 18년 더 운용했을 때, 총 납입 원금 <strong>$100,000</strong> 대비 최종 예상 자산은 <strong>$311,637</strong>(약 4억 1,320만 원)입니다.</p>
 
     <!-- ============ LEGAL NOTICE (ALWAYS VISIBLE) ============ -->
     <div class="legal-note" role="note" aria-label="법적 고지">
@@ -686,12 +821,19 @@
     <article class="panel chart-card" id="growth" aria-labelledby="chartTitle">
       <header class="chart-head">
         <div>
-          <p class="panel-kicker" lang="en">YEAR-BY-YEAR GROWTH</p>
+          <p class="panel-kicker" lang="en" id="chartKicker">YEAR-BY-YEAR GROWTH</p>
           <h3 class="panel-title" id="chartTitle">연도별 성장 곡선</h3>
         </div>
         <div class="chart-legend" aria-hidden="true">
-          <span class="lg lg--asset"><i></i>복리 예상 자산</span>
-          <span class="lg lg--principal"><i></i>누적 원금</span>
+          <span class="chart-legend-set" id="legendDefer">
+            <span class="lg lg--asset"><i></i>복리 예상 자산</span>
+            <span class="lg lg--principal"><i></i>누적 원금</span>
+          </span>
+          <span class="chart-legend-set" id="legendWithdraw" hidden>
+            <span class="lg lg--asset"><i></i>잔여 자산</span>
+            <span class="lg lg--total"><i></i>총 가치 (누적 인출 포함)</span>
+            <span class="lg lg--principal"><i></i>누적 원금</span>
+          </span>
         </div>
       </header>
       <p class="chart-sub">그래프를 누르거나 마우스를 올리면 연차별 금액이 표시됩니다. (키보드 ←·→ 키로도 이동)</p>
@@ -703,7 +845,7 @@
         <summary>연차별 요약표 펼쳐 보기 <span class="yt-meta" id="yearMeta">1년차 ~ 20년차 · 20개 연차</span></summary>
         <div class="table-scroll">
           <table class="ytable">
-            <thead>
+            <thead id="yearThead">
               <tr>
                 <th scope="col">연차</th>
                 <th scope="col">누적 원금</th>
@@ -716,7 +858,7 @@
           </table>
         </div>
       </details>
-      <p class="chart-foot">계산 가정 — 매월 말 적립 · 월 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영. 그래프와 표의 금액은 모두 비보장 가정 예시입니다.</p>
+      <p class="chart-foot" id="chartFoot">계산 가정 — 매년 초 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영. 그래프와 표의 금액은 모두 비보장 가정 예시입니다.</p>
     </article>
 
     <!-- ============ FX SENSITIVITY + CTA ============ -->
@@ -724,7 +866,7 @@
       <article class="panel fx-card" id="fx" aria-labelledby="fxTitle">
         <p class="panel-kicker" lang="en">FX SENSITIVITY</p>
         <h3 class="panel-title" id="fxTitle">환율 민감도</h3>
-        <p class="fx-sub">세 가지 환율 기준, 최종 예상 자산 <strong id="fxSubUsd">$298,162</strong>의 원화 환산 참고치입니다.</p>
+        <p class="fx-sub">세 가지 환율 기준, <span id="fxSubLabel">최종 예상 자산</span> <strong id="fxSubUsd">$311,637</strong>의 원화 환산 참고치입니다.</p>
         <table class="fx-table">
           <thead>
             <tr>
@@ -736,17 +878,17 @@
           <tbody id="fxBody">
             <tr>
               <td><div class="fx-rate"><span class="fx-rate-num">1,200원</span></div></td>
-              <td><span class="fx-krw-num">₩357,793,858</span><span class="fx-krw-ko">약 3억 5,779만 원</span></td>
+              <td><span class="fx-krw-num">₩373,964,098</span><span class="fx-krw-ko">약 3억 7,396만 원</span></td>
               <td class="fx-diff is-down">−9.5%</td>
             </tr>
             <tr class="is-reference">
               <td><div class="fx-rate"><span class="fx-rate-num">1,325.9원</span><span class="fx-tag fx-tag--base">기준</span><span class="fx-tag fx-tag--on">적용 중</span></div></td>
-              <td><span class="fx-krw-num">₩395,332,397</span><span class="fx-krw-ko">약 3억 9,533만 원</span></td>
+              <td><span class="fx-krw-num">₩413,199,165</span><span class="fx-krw-ko">약 4억 1,320만 원</span></td>
               <td class="fx-diff is-base">—</td>
             </tr>
             <tr>
               <td><div class="fx-rate"><span class="fx-rate-num">1,450원</span></div></td>
-              <td><span class="fx-krw-num">₩432,334,245</span><span class="fx-krw-ko">약 4억 3,233만 원</span></td>
+              <td><span class="fx-krw-num">₩451,873,286</span><span class="fx-krw-ko">약 4억 5,187만 원</span></td>
               <td class="fx-diff is-up">+9.4%</td>
             </tr>
           </tbody>
@@ -757,7 +899,7 @@
       <aside class="cta-panel" id="cta" aria-labelledby="ctaTitle">
         <p class="panel-kicker" lang="en" style="color:var(--gold-light)">NEXT STEP · 1:1 DESIGN</p>
         <h3 class="cta-title" id="ctaTitle">이 숫자를 <span class="accent">내 계획</span>으로 바꿔 드립니다</h3>
-        <p class="cta-text">적립 기간·환율·복리 가정은 저마다 다릅니다. 지금 화면의 가정을 바탕으로 내 상황에 맞는 달러 자산 설계를 1:1로 함께 정리해 드립니다.</p>
+        <p class="cta-text">납입 기간·환율·복리 가정은 저마다 다릅니다. 지금 화면의 조건을 바탕으로 내 상황에 맞는 달러 자산 설계를 1:1로 함께 정리해 드립니다.</p>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://open.kakao.com/o/sFzBxMHi" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -772,6 +914,21 @@
         <p class="cta-fine">문의하기 버튼을 누르면 카카오톡 오픈채팅이 새 창으로 열립니다.</p>
       </aside>
     </div>
+
+    <!-- ============ WITHDRAW PLAN BASIS (인출 플랜 전용) ============ -->
+    <section class="basis-card" id="withdrawBasis" aria-labelledby="basisTitle" hidden>
+      <p class="panel-kicker" lang="en">WITHDRAWAL BASIS</p>
+      <h3 class="basis-title" id="basisTitle">인출 플랜 계산 기준 <span class="mini-badge">비보장 예시 가정</span></h3>
+      <p class="basis-now" id="withdrawBasisNow">지금 설정 — 총 납입 원금 $100,000 × 11% = 매년 $11,000 · 10년차 말부터 매년 말 인출 · 목표 40년차</p>
+      <ul class="basis-list">
+        <li>매년 초 1회 납입(연납)하고, 납입 기간 동안 매년 같은 금액을 납입합니다. 납입이 끝난 뒤에도 예시 연평균 복리율로 계속 운용합니다.</li>
+        <li><strong>매년 인출액 = 총 납입 원금 × 선택한 인출률(%)</strong> — 예: 총 납입 원금 $100,000 기준 5년 시점 연 8% → 매년 $8,000, 10년 시점 연 11% → 매년 $11,000, 15년 시점 연 18% → 매년 $18,000, 20년 시점 연 24% → 매년 $24,000. 모두 비보장 예시 가정입니다.</li>
+        <li><strong>매년 말 인출</strong> — 선택한 시점(N년차) 말부터 목표 연차까지 매년 말에 인출합니다.</li>
+        <li><strong>매년 잔액 = 직전 잔액 × (1 + 예시 연평균 복리율) − 연 인출액.</strong> 잔액이 부족하면 0원으로 바닥 처리하고 그 해부터 인출을 멈추며, 잔액이 소진된 연차를 표와 결과 문장에 표시합니다.</li>
+        <li>누적 인출액은 실제로 인출된 금액의 합이고, 총 가치는 누적 인출액 + 목표 연차의 잔여 자산입니다. 환율 민감도는 목표 연차의 총 가치를 기준으로 환산합니다.</li>
+        <li>예시 복리율·인출률은 미래 수익을 보장하지 않는 가정치이며, 세금·수수료·물가상승률은 반영하지 않았습니다. 정보 제공 목적 · 투자 권유 아님.</li>
+      </ul>
+    </section>
   </div>
 </section>
 </main>
@@ -793,7 +950,7 @@
     <p class="foot-org">DOLLAR ASSET SIMULATOR</p>
     <div class="foot-rule"></div>
     <p class="foot-notice">※ 본 시뮬레이터는 복리·환율 이해를 돕기 위한 비보장 가정 예시이며, 특정 금융상품의 수익률이나 원금을 보장하지 않습니다. 정보 제공 목적 · 투자 권유 아님.</p>
-    <p class="foot-fine">계산 가정 — 매월 말 적립 · 월 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영.<br>적용 환율 1,325.9원은 2026년 12월 31일 기준값이며, 예시 복리율은 시장 상황에 따라 달라질 수 있는 가정치입니다.</p>
+    <p class="foot-fine"><span id="footBasis">계산 가정 — 매년 초 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영.</span><br>적용 환율 1,325.9원은 2026년 12월 31일 기준값이며, 예시 복리율은 시장 상황에 따라 달라질 수 있는 가정치입니다.</p>
     <div class="foot-links">
       <a href="./">월간 매거진</a>
       <a href="https://www.youtube.com/channel/UCNdd6FWiL2hc_2L81ikqZUw" target="_blank" rel="noopener noreferrer">유튜브 · 해외금융 코치 김쌤</a>
@@ -810,41 +967,77 @@
   /* ================= STATE & CONSTANTS ================= */
   var DEFAULT_FX = 1325.9;
   var FX_ROWS = [1200, DEFAULT_FX, 1450];
-  var state = { monthly: 1000, fit: 10, defer: 10, rate: 6.0, fx: DEFAULT_FX };
+  var ANNUAL_MIN = 10000, ANNUAL_MAX = 500000;
+  var state = {
+    mode: 'defer',
+    annual: 50000, fit: 2, defer: 18,
+    rate: 6.0, fx: DEFAULT_FX,
+    wStart: 10, wRate: 11, horizon: 40
+  };
   var lastResult = null;
 
   var els = {
-    monthlyRange: document.getElementById('monthlyRange'),
-    monthlyNum: document.getElementById('monthlyNum'),
-    fitRange: document.getElementById('fitRange'),
+    tabs: Array.prototype.slice.call(document.querySelectorAll('.plan-tab')),
+    planPanel: document.getElementById('planPanel'),
+    annualRange: document.getElementById('annualRange'),
+    annualNum: document.getElementById('annualNum'),
     fitOut: document.getElementById('fitOut'),
+    deferCtrl: document.getElementById('deferCtrl'),
+    withdrawCtrl: document.getElementById('withdrawCtrl'),
+    horizonCtrl: document.getElementById('horizonCtrl'),
     deferRange: document.getElementById('deferRange'),
     deferOut: document.getElementById('deferOut'),
+    deferHint: document.getElementById('deferHint'),
+    wOut: document.getElementById('wOut'),
+    wpresets: Array.prototype.slice.call(document.querySelectorAll('.wpreset')),
+    withdrawHint: document.getElementById('withdrawHint'),
+    horizonChips: Array.prototype.slice.call(document.querySelectorAll('.chip[data-horizon]')),
+    horizonOut: document.getElementById('horizonOut'),
     rateRange: document.getElementById('rateRange'),
     rateNum: document.getElementById('rateNum'),
     fxRange: document.getElementById('fxRange'),
     fxNum: document.getElementById('fxNum'),
     fxReset: document.getElementById('fxReset'),
     presets: Array.prototype.slice.call(document.querySelectorAll('.preset')),
-    fitChips: Array.prototype.slice.call(document.querySelectorAll('.chip[data-fit]')),
+    fitTerms: Array.prototype.slice.call(document.querySelectorAll('.term[data-fit]')),
     deferChips: Array.prototype.slice.call(document.querySelectorAll('.chip[data-defer]')),
+    kpi1Label: document.getElementById('kpi1Label'),
+    kpiPrincipalSub: document.getElementById('kpiPrincipalSub'),
     kpiPrincipal: document.getElementById('kpiPrincipal'),
     kpiPrincipalNote: document.getElementById('kpiPrincipalNote'),
+    kpi2Label: document.getElementById('kpi2Label'),
+    kpi2Sub: document.getElementById('kpi2Sub'),
+    kpi2Badge: document.getElementById('kpi2Badge'),
     kpiFinal: document.getElementById('kpiFinal'),
     kpiFinalNote: document.getElementById('kpiFinalNote'),
+    kpi3Label: document.getElementById('kpi3Label'),
+    kpi3Sub: document.getElementById('kpi3Sub'),
     kpiGain: document.getElementById('kpiGain'),
     kpiGainBadge: document.getElementById('kpiGainBadge'),
     kpiGainNote: document.getElementById('kpiGainNote'),
+    kpi4Label: document.getElementById('kpi4Label'),
+    kpi4Sub: document.getElementById('kpi4Sub'),
+    kpi4Badge: document.getElementById('kpi4Badge'),
     kpi72: document.getElementById('kpi72'),
     kpi72Note: document.getElementById('kpi72Note'),
     resultSentence: document.getElementById('resultSentence'),
+    chartKicker: document.getElementById('chartKicker'),
+    chartTitle: document.getElementById('chartTitle'),
+    legendDefer: document.getElementById('legendDefer'),
+    legendWithdraw: document.getElementById('legendWithdraw'),
     chartCanvas: document.getElementById('chartCanvas'),
     growthChart: document.getElementById('growthChart'),
     chartTip: document.getElementById('chartTip'),
+    yearThead: document.getElementById('yearThead'),
     yearTbody: document.getElementById('yearTbody'),
     yearMeta: document.getElementById('yearMeta'),
+    chartFoot: document.getElementById('chartFoot'),
+    fxSubLabel: document.getElementById('fxSubLabel'),
     fxSubUsd: document.getElementById('fxSubUsd'),
-    fxBody: document.getElementById('fxBody')
+    fxBody: document.getElementById('fxBody'),
+    withdrawBasis: document.getElementById('withdrawBasis'),
+    withdrawBasisNow: document.getElementById('withdrawBasisNow'),
+    footBasis: document.getElementById('footBasis')
   };
 
   /* ================= FORMATTERS ================= */
@@ -891,25 +1084,28 @@
   function rateStr(v){ return (Math.round(v * 2) / 2).toFixed(1); }
 
   /* ================= CALCULATION ================= */
-  /* 매월 말 적립 · 월 복리(i = 연 복리율 / 12) · 거치 기간 추가 납입 없음 */
-  function compute(){
-    var i = state.rate / 100 / 12;
-    var nFit = state.fit * 12;
-    var principal = state.monthly * nFit;
-    var fvFit = i > 0 ? state.monthly * (Math.pow(1 + i, nFit) - 1) / i : principal;
-    var totalYears = state.fit + state.defer;
+  /* 거치 플랜: 매년 초 1회 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음
+     y년차 말 예상 자산 = 연납입액 × (1+r) × ((1+r)^y − 1) / r  (y ≤ 납입연수)
+     납입 완료 후에는 그 시점 자산이 매년 (1+r)씩 복리로 불어남 */
+  function computeDefer(){
+    var rf = state.rate / 100;
+    var fit = state.fit;
+    var totalYears = fit + state.defer;
+    var principal = state.annual * fit;
+    function assetAt(y){
+      if (y <= fit){
+        if (rf === 0) return state.annual * y;
+        return state.annual * (1 + rf) * (Math.pow(1 + rf, y) - 1) / rf;
+      }
+      return assetAt(fit) * Math.pow(1 + rf, y - fit);
+    }
     var series = [];
     for (var y = 0; y <= totalYears; y++){
-      if (y <= state.fit){
-        var p1 = state.monthly * 12 * y;
-        var a1 = i > 0 ? state.monthly * (Math.pow(1 + i, 12 * y) - 1) / i : p1;
-        series.push({ year: y, principal: p1, asset: a1 });
-      } else {
-        series.push({ year: y, principal: principal, asset: fvFit * Math.pow(1 + i, 12 * (y - state.fit)) });
-      }
+      series.push({ year: y, principal: state.annual * Math.min(y, fit), asset: assetAt(y) });
     }
     var fvFinal = series[totalYears].asset;
     return {
+      mode: 'defer',
       principal: principal,
       fvFinal: fvFinal,
       gain: fvFinal - principal,
@@ -919,6 +1115,54 @@
     };
   }
 
+  /* 인출 플랜: 매년 초 납입 · 연 복리 · 선택 시점(N년차) 말부터 매년 말 인출
+     연 인출액 = 총 납입 원금 × 인출률(%)
+     매년 잔액 = 직전 잔액(납입·성장 후) − 연 인출액, 부족하면 0원으로 바닥 처리 */
+  function computeWithdraw(){
+    var rf = state.rate / 100;
+    var fit = state.fit;
+    var horizon = state.horizon;
+    var principal = state.annual * fit;
+    var annualW = principal * (state.wRate / 100);
+    var bal = 0, cumW = 0, cumPaid = 0;
+    var depletedYear = null, withdrawCount = 0;
+    var series = [{ year: 0, principal: 0, payment: 0, withdraw: 0, cumWithdraw: 0, balance: 0, totalValue: 0 }];
+    for (var y = 1; y <= horizon; y++){
+      var pay = y <= fit ? state.annual : 0;
+      cumPaid += pay;
+      bal = (bal + pay) * (1 + rf);
+      var planned = y >= state.wStart ? annualW : 0;
+      var actual = planned > 0 ? Math.min(planned, bal) : 0;
+      bal = bal - actual;
+      if (bal < 0.005) bal = 0;
+      cumW += actual;
+      if (actual > 0) withdrawCount++;
+      if (planned > 0 && bal === 0 && depletedYear === null) depletedYear = y;
+      series.push({ year: y, principal: cumPaid, payment: pay, withdraw: actual, cumWithdraw: cumW, balance: bal, totalValue: bal + cumW });
+    }
+    var tv = series[horizon].totalValue;
+    return {
+      mode: 'withdraw',
+      principal: principal,
+      annualW: annualW,
+      wStart: state.wStart,
+      wRate: state.wRate,
+      horizon: horizon,
+      series: series,
+      totalYears: horizon,
+      finalBalance: series[horizon].balance,
+      cumWithdraw: cumW,
+      totalValue: tv,
+      multiple: tv / principal,
+      depletedYear: depletedYear,
+      withdrawCount: withdrawCount
+    };
+  }
+
+  function compute(){
+    return state.mode === 'withdraw' ? computeWithdraw() : computeDefer();
+  }
+
   /* ================= CONTROLS SYNC ================= */
   function setFill(el){
     var min = parseFloat(el.min), max = parseFloat(el.max), v = parseFloat(el.value);
@@ -926,25 +1170,55 @@
     el.style.setProperty('--p', Math.max(0, Math.min(100, p)).toFixed(2) + '%');
   }
   function syncControls(skipEl){
-    els.monthlyRange.value = state.monthly;
-    els.fitRange.value = state.fit;
+    els.annualRange.value = state.annual;
     els.deferRange.value = state.defer;
     els.rateRange.value = state.rate;
     els.fxRange.value = state.fx;
-    setFill(els.monthlyRange); setFill(els.fitRange); setFill(els.deferRange);
+    setFill(els.annualRange); setFill(els.deferRange);
     setFill(els.rateRange); setFill(els.fxRange);
 
-    if (skipEl !== els.monthlyNum) els.monthlyNum.value = String(state.monthly);
+    if (skipEl !== els.annualNum) els.annualNum.value = String(state.annual);
     if (skipEl !== els.rateNum) els.rateNum.value = rateStr(state.rate);
     if (skipEl !== els.fxNum) els.fxNum.value = fxStr(state.fx);
-    els.fitOut.textContent = state.fit + '년';
+    els.fitOut.textContent = '총 ' + state.fit + '회 납입';
     els.deferOut.textContent = state.defer + '년';
+    els.deferHint.textContent = state.defer > 0
+      ? '납입 ' + state.fit + '년 + 거치 ' + state.defer + '년 = 총 ' + (state.fit + state.defer) + '년차 운용. 거치 기간에는 추가 납입이 없습니다.'
+      : '납입 ' + state.fit + '년 = 총 ' + state.fit + '년차 운용. 거치 기간 없이 납입 후 바로 최종 금액을 보여드립니다.';
 
-    els.presets.forEach(function(b){
-      b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-monthly')) === state.monthly));
+    var principal = state.annual * state.fit;
+    var annualW = principal * state.wRate / 100;
+    els.wOut.textContent = state.wStart + '년 시점 · ' + trimNum(state.wRate) + '%';
+    els.withdrawHint.textContent = '매년 인출액 = 총 납입 원금 × 인출률. 지금 설정은 총 납입 원금 ' + fmtUSD(principal) + ' × ' + trimNum(state.wRate) + '% = 매년 ' + fmtUSD(annualW) + '이며, ' + state.wStart + '년차 말부터 매년 말에 인출합니다.';
+    els.horizonOut.textContent = '총 ' + state.horizon + '년차';
+
+    var isW = state.mode === 'withdraw';
+    els.deferCtrl.hidden = isW;
+    els.withdrawCtrl.hidden = !isW;
+    els.horizonCtrl.hidden = !isW;
+    els.withdrawBasis.hidden = !isW;
+
+    els.tabs.forEach(function(b){
+      var on = b.getAttribute('data-mode') === state.mode;
+      b.setAttribute('aria-selected', String(on));
+      b.setAttribute('tabindex', on ? '0' : '-1');
+      if (on) els.planPanel.setAttribute('aria-labelledby', b.id);
     });
-    els.fitChips.forEach(function(b){
+    els.presets.forEach(function(b){
+      b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-annual')) === state.annual));
+    });
+    els.fitTerms.forEach(function(b){
       var on = parseInt(b.getAttribute('data-fit'), 10) === state.fit;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    els.wpresets.forEach(function(b){
+      var on = parseInt(b.getAttribute('data-wstart'), 10) === state.wStart && parseFloat(b.getAttribute('data-wrate')) === state.wRate;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    els.horizonChips.forEach(function(b){
+      var on = parseInt(b.getAttribute('data-horizon'), 10) === state.horizon;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', String(on));
     });
@@ -985,26 +1259,57 @@
     });
   }
 
-  els.monthlyRange.addEventListener('input', function(){ state.monthly = parseFloat(this.value); syncControls(null); update(); });
-  els.fitRange.addEventListener('input', function(){ state.fit = parseInt(this.value, 10); syncControls(null); update(); });
+  els.annualRange.addEventListener('input', function(){ state.annual = parseFloat(this.value); syncControls(null); update(); });
   els.deferRange.addEventListener('input', function(){ state.defer = parseInt(this.value, 10); syncControls(null); update(); });
   els.rateRange.addEventListener('input', function(){ state.rate = parseFloat(this.value); syncControls(null); update(); });
   els.fxRange.addEventListener('input', function(){ state.fx = parseFloat(this.value); syncControls(null); update(); });
 
-  bindNumber(els.monthlyNum, 'monthly', 100, 300, 30000);
+  bindNumber(els.annualNum, 'annual', 1000, ANNUAL_MIN, ANNUAL_MAX);
   bindNumber(els.rateNum, 'rate', 0.5, 2, 8);
   bindNumber(els.fxNum, 'fx', 0.1, 1100, 1600);
 
+  function setMode(mode){
+    if (state.mode === mode) return;
+    state.mode = mode;
+    syncControls();
+    update();
+  }
+  els.tabs.forEach(function(b, idx){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+    b.addEventListener('keydown', function(e){
+      var k = e.key;
+      if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'Home' && k !== 'End') return;
+      e.preventDefault();
+      var next = k === 'Home' ? 0 : k === 'End' ? els.tabs.length - 1 : (idx + (k === 'ArrowRight' ? 1 : els.tabs.length - 1)) % els.tabs.length;
+      els.tabs[next].focus();
+      setMode(els.tabs[next].getAttribute('data-mode'));
+    });
+  });
   els.presets.forEach(function(b){
     b.addEventListener('click', function(){
-      state.monthly = parseFloat(b.getAttribute('data-monthly'));
+      state.annual = parseFloat(b.getAttribute('data-annual'));
       syncControls();
       update();
     });
   });
-  els.fitChips.forEach(function(b){
+  els.fitTerms.forEach(function(b){
     b.addEventListener('click', function(){
       state.fit = parseInt(b.getAttribute('data-fit'), 10);
+      syncControls();
+      update();
+    });
+  });
+  els.wpresets.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.wStart = parseInt(b.getAttribute('data-wstart'), 10);
+      state.wRate = parseFloat(b.getAttribute('data-wrate'));
+      syncControls();
+      update();
+    });
+  });
+  els.horizonChips.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.horizon = parseInt(b.getAttribute('data-horizon'), 10);
       syncControls();
       update();
     });
@@ -1031,41 +1336,117 @@
   }
 
   function updateKpis(r){
-    var pr = r.principal * state.fx;
-    var fr = r.fvFinal * state.fx;
-    var gr = r.gain * state.fx;
+    var fx = state.fx;
+    var pr = r.principal * fx;
 
     els.kpiPrincipal.textContent = fmtUSD(r.principal);
     els.kpiPrincipalNote.innerHTML = noteHTML([fmtKRW(pr), fmtKRWKo(pr)]);
+    els.kpiPrincipalSub.textContent = '연 ' + fmtUSD(state.annual) + ' × ' + state.fit + '년';
 
-    els.kpiFinal.textContent = fmtUSD(r.fvFinal);
-    els.kpiFinalNote.innerHTML = noteHTML([fmtKRW(fr), fmtKRWKo(fr)]);
+    if (r.mode === 'withdraw'){
+      var aw = r.annualW, cum = r.cumWithdraw, tv = r.totalValue;
+      var awKr = aw * fx, cumKr = cum * fx, tvKr = tv * fx;
 
-    els.kpiGain.textContent = fmtUSD(r.gain);
-    els.kpiGainBadge.textContent = r.multiple.toFixed(2) + '배';
-    els.kpiGainNote.innerHTML = noteHTML(['원금 대비 ' + r.multiple.toFixed(2) + '배', fmtKRW(gr)]);
+      els.kpi2Label.textContent = '매년 예상 인출액';
+      els.kpi2Sub.hidden = false;
+      els.kpi2Sub.textContent = state.wStart + '년 시점 · 연 ' + trimNum(state.wRate) + '%';
+      els.kpi2Badge.hidden = false;
+      els.kpi2Badge.textContent = '비보장 예시';
+      els.kpiFinal.textContent = fmtUSD(aw);
+      els.kpiFinalNote.innerHTML = noteHTML([fmtKRW(awKr), fmtKRWKo(awKr)]);
 
-    var rule72 = 72 / state.rate;
-    var exact = Math.log(2) / Math.log(1 + state.rate / 100);
-    els.kpi72.textContent = '약 ' + rule72.toFixed(1) + '년';
-    els.kpi72Note.innerHTML = noteHTML(['연 ' + state.rate.toFixed(1) + '% 복리 가정', '정밀 계산 약 ' + exact.toFixed(1) + '년']);
+      els.kpi3Label.textContent = '누적 인출액';
+      els.kpi3Sub.hidden = false;
+      els.kpi3Sub.textContent = '목표 ' + r.horizon + '년차 기준';
+      els.kpiGainBadge.hidden = false;
+      els.kpiGainBadge.textContent = r.withdrawCount + '회 인출';
+      els.kpiGain.textContent = fmtUSD(cum);
+      els.kpiGainNote.innerHTML = noteHTML([fmtKRW(cumKr), fmtKRWKo(cumKr)]);
+
+      els.kpi4Label.textContent = '총 가치';
+      els.kpi4Sub.textContent = '누적 인출 + 잔여 자산';
+      els.kpi4Badge.hidden = false;
+      els.kpi4Badge.textContent = '원금 대비 ' + r.multiple.toFixed(2) + '배';
+      els.kpi72.textContent = fmtUSD(tv);
+      els.kpi72Note.innerHTML = noteHTML([fmtKRW(tvKr), fmtKRWKo(tvKr)]);
+
+      var sentence = '매년 초 <strong>' + fmtUSD(state.annual) + '</strong>씩 ' + state.fit + '년 납입(총 납입 원금 <strong>' + fmtUSD(r.principal) + '</strong>) 후 ' +
+        state.wStart + '년 시점(' + state.wStart + '년차 말)부터 매년 말에 총 납입 원금의 ' + trimNum(state.wRate) + '%인 <strong>' + fmtUSD(r.annualW) + '</strong>을 인출하면, ' +
+        r.horizon + '년차까지 누적 인출 <strong>' + fmtUSD(cum) + '</strong>, 잔여 자산 <strong>' + fmtUSD(r.finalBalance) + '</strong>, 총 가치 <strong>' + fmtUSD(tv) + '</strong>(' + fmtKRWKo(tvKr) + ')입니다.';
+      if (r.depletedYear){
+        sentence += ' 잔액은 <strong>' + r.depletedYear + '년차</strong>에 소진되어 그 해부터 추가 인출이 없습니다.';
+      }
+      els.resultSentence.innerHTML = sentence;
+
+      els.withdrawBasisNow.textContent = '지금 설정 — 총 납입 원금 ' + fmtUSD(r.principal) + ' × ' + trimNum(state.wRate) + '% = 매년 ' + fmtUSD(r.annualW) + ' · ' + state.wStart + '년차 말부터 매년 말 인출 · 목표 ' + r.horizon + '년차';
+      els.fxSubLabel.textContent = '목표 ' + r.horizon + '년차 총 가치';
+    } else {
+      var fr = r.fvFinal * fx;
+      var gr = r.gain * fx;
+
+      els.kpi2Label.textContent = '최종 예상 자산';
+      els.kpi2Sub.hidden = true;
+      els.kpi2Sub.textContent = '';
+      els.kpi2Badge.hidden = false;
+      els.kpi2Badge.textContent = '비보장 예시';
+      els.kpiFinal.textContent = fmtUSD(r.fvFinal);
+      els.kpiFinalNote.innerHTML = noteHTML([fmtKRW(fr), fmtKRWKo(fr)]);
+
+      els.kpi3Label.textContent = '복리 수익금';
+      els.kpi3Sub.hidden = true;
+      els.kpi3Sub.textContent = '';
+      els.kpiGainBadge.hidden = false;
+      els.kpiGainBadge.textContent = r.multiple.toFixed(2) + '배';
+      els.kpiGain.textContent = fmtUSD(r.gain);
+      els.kpiGainNote.innerHTML = noteHTML(['원금 대비 ' + r.multiple.toFixed(2) + '배', fmtKRW(gr)]);
+
+      els.kpi4Label.textContent = '72의 법칙';
+      els.kpi4Sub.textContent = '원금 2배 소요 기간';
+      els.kpi4Badge.hidden = true;
+      els.kpi4Badge.textContent = '';
+      var rule72 = 72 / state.rate;
+      var exact = Math.log(2) / Math.log(1 + state.rate / 100);
+      els.kpi72.textContent = '약 ' + rule72.toFixed(1) + '년';
+      els.kpi72Note.innerHTML = noteHTML(['연 ' + state.rate.toFixed(1) + '% 복리 가정', '정밀 계산 약 ' + exact.toFixed(1) + '년']);
+
+      var sentenceD = '매년 초 <strong>' + fmtUSD(state.annual) + '</strong>씩 ' + state.fit + '년 납입' +
+        (state.defer > 0 ? '하고 ' + state.defer + '년 더 운용' : '') + '했을 때, 총 납입 원금 <strong>' +
+        fmtUSD(r.principal) + '</strong> 대비 최종 예상 자산은 <strong>' + fmtUSD(r.fvFinal) + '</strong>(' +
+        fmtKRWKo(fr) + ')입니다.';
+      els.resultSentence.innerHTML = sentenceD;
+
+      els.fxSubLabel.textContent = '최종 예상 자산';
+    }
 
     setLongClass(els.kpiPrincipal);
     setLongClass(els.kpiFinal);
     setLongClass(els.kpiGain);
+    setLongClass(els.kpi72);
 
-    var sentence = '월 <strong>' + fmtUSD(state.monthly) + '</strong>을 ' + state.fit + '년 ' +
-      (state.defer > 0 ? '적립하고 ' + state.defer + '년 더 운용' : '적립') + '했을 때, 총 원금 <strong>' +
-      fmtUSD(r.principal) + '</strong> 대비 최종 예상 자산은 <strong>' + fmtUSD(r.fvFinal) + '</strong>(' +
-      fmtKRWKo(fr) + ')입니다.';
-    els.resultSentence.innerHTML = sentence;
+    /* mode-specific labels */
+    if (r.mode === 'withdraw'){
+      els.chartKicker.textContent = 'YEAR-BY-YEAR WITHDRAWAL';
+      els.chartTitle.textContent = '연도별 잔여 자산 흐름';
+      els.legendDefer.hidden = true;
+      els.legendWithdraw.hidden = false;
+      els.chartFoot.textContent = '계산 가정 — 매년 초 납입(연납) · 연 복리 · ' + state.wStart + '년차 말부터 매년 말 총 납입 원금의 ' + trimNum(state.wRate) + '% 인출 · 잔액 부족 시 0원 처리(소진 후 추가 인출 없음) · 세금·수수료·물가상승 미반영. 그래프와 표의 금액은 모두 비보장 가정 예시입니다.';
+      els.footBasis.textContent = '계산 가정 — 매년 초 납입(연납) · 연 복리 · 매년 말 인출 · 세금·수수료·물가상승 미반영.';
+    } else {
+      els.chartKicker.textContent = 'YEAR-BY-YEAR GROWTH';
+      els.chartTitle.textContent = '연도별 성장 곡선';
+      els.legendDefer.hidden = false;
+      els.legendWithdraw.hidden = true;
+      els.chartFoot.textContent = '계산 가정 — 매년 초 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영. 그래프와 표의 금액은 모두 비보장 가정 예시입니다.';
+      els.footBasis.textContent = '계산 가정 — 매년 초 납입(연납) · 연 복리 · 거치 기간 추가 납입 없음 · 세금·수수료 미반영.';
+    }
   }
 
   function renderFx(r){
     var base = DEFAULT_FX;
+    var baseValue = r.mode === 'withdraw' ? r.totalValue : r.fvFinal;
     var rows = '';
     FX_ROWS.forEach(function(rate){
-      var krw = r.fvFinal * rate;
+      var krw = baseValue * rate;
       var isBase = rate === base;
       var isApplied = Math.abs(rate - state.fx) < 0.049;
       var pct = (rate - base) / base * 100;
@@ -1081,21 +1462,58 @@
         + '</tr>';
     });
     els.fxBody.innerHTML = rows;
-    els.fxSubUsd.textContent = fmtUSD(r.fvFinal);
+    els.fxSubUsd.textContent = fmtUSD(baseValue);
   }
 
   /* ================= YEARLY TABLE ================= */
   function renderTable(r){
     var rows = '';
-    for (var y = 1; y <= r.totalYears; y++){
-      var p = r.series[y];
-      var isEnd = (y === state.fit);
+    if (r.mode === 'withdraw'){
+      els.yearThead.innerHTML = '<tr>'
+        + '<th scope="col">연차</th>'
+        + '<th scope="col">누적 납입</th>'
+        + '<th scope="col">연 인출</th>'
+        + '<th scope="col">누적 인출</th>'
+        + '<th scope="col">잔여 자산</th>'
+        + '<th scope="col">총 가치</th>'
+        + '<th scope="col" class="col-krw">총 가치 (원)</th>'
+        + '</tr>';
+      for (var y = 1; y <= r.horizon; y++){
+        var p = r.series[y];
+        var tags = '';
+        if (y === state.fit) tags += '<span class="tb-tag">납입 완료</span>';
+        if (y === state.wStart) tags += '<span class="tb-tag">인출 시작</span>';
+        if (y === r.depletedYear) tags += '<span class="tb-tag tb-tag--warn">잔액 소진</span>';
+        rows += '<tr' + (y === state.wStart ? ' class="is-fit-end"' : '') + '>'
+          + '<th scope="row">' + y + '년차' + tags + '</th>'
+          + '<td>' + fmtUSD(p.principal) + '</td>'
+          + '<td>' + fmtUSD(p.withdraw) + '</td>'
+          + '<td>' + fmtUSD(p.cumWithdraw) + '</td>'
+          + '<td class="tb-asset">' + fmtUSD(p.balance) + '</td>'
+          + '<td>' + fmtUSD(p.totalValue) + '</td>'
+          + '<td class="col-krw">' + fmtKRW(p.totalValue * state.fx) + '</td>'
+          + '</tr>';
+      }
+      els.yearMeta.textContent = '1년차 ~ ' + r.horizon + '년차 · ' + r.horizon + '개 연차';
+      els.yearTbody.innerHTML = rows;
+      return;
+    }
+    els.yearThead.innerHTML = '<tr>'
+      + '<th scope="col">연차</th>'
+      + '<th scope="col">누적 원금</th>'
+      + '<th scope="col">복리 예상 자산</th>'
+      + '<th scope="col">평가 수익</th>'
+      + '<th scope="col" class="col-krw">예상 자산 (원)</th>'
+      + '</tr>';
+    for (var y2 = 1; y2 <= r.totalYears; y2++){
+      var p2 = r.series[y2];
+      var isEnd = (y2 === state.fit);
       rows += '<tr' + (isEnd ? ' class="is-fit-end"' : '') + '>'
-        + '<th scope="row">' + y + '년차' + (isEnd ? '<span class="tb-tag">적립 완료</span>' : '') + '</th>'
-        + '<td>' + fmtUSD(p.principal) + '</td>'
-        + '<td class="tb-asset">' + fmtUSD(p.asset) + '</td>'
-        + '<td>' + fmtUSD(p.asset - p.principal) + '</td>'
-        + '<td class="col-krw">' + fmtKRW(p.asset * state.fx) + '</td>'
+        + '<th scope="row">' + y2 + '년차' + (isEnd ? '<span class="tb-tag">납입 완료</span>' : '') + '</th>'
+        + '<td>' + fmtUSD(p2.principal) + '</td>'
+        + '<td class="tb-asset">' + fmtUSD(p2.asset) + '</td>'
+        + '<td>' + fmtUSD(p2.asset - p2.principal) + '</td>'
+        + '<td class="col-krw">' + fmtKRW(p2.asset * state.fx) + '</td>'
         + '</tr>';
     }
     els.yearTbody.innerHTML = rows;
@@ -1136,9 +1554,18 @@
   }
 
   function updateChartAria(r){
-    var parts = [state.fit + '년 적립'];
+    if (r.mode === 'withdraw'){
+      var lw = '연도별 잔여 자산 흐름. 연 ' + fmtUSD(state.annual) + ' ' + state.fit + '년 납입(총 납입 원금 ' + fmtUSD(r.principal) + '), ' +
+        state.wStart + '년차 말부터 매년 말 총 납입 원금의 ' + trimNum(state.wRate) + '%(' + fmtUSD(r.annualW) + ') 인출, 목표 ' + r.horizon + '년차. ' +
+        '누적 인출 ' + fmtUSD(r.cumWithdraw) + ', 잔여 자산 ' + fmtUSD(r.finalBalance) + ', 총 가치 ' + fmtUSD(r.totalValue) + '.' +
+        (r.depletedYear ? ' 잔액은 ' + r.depletedYear + '년차에 소진됩니다.' : '') +
+        ' 연차별 금액은 아래 연차별 요약표에서도 확인할 수 있습니다.';
+      els.growthChart.setAttribute('aria-label', lw);
+      return;
+    }
+    var parts = [state.fit + '년 납입'];
     if (state.defer > 0) parts.push(state.defer + '년 거치');
-    var label = '연도별 성장 곡선. ' + parts.join(' 후 ') + ', 예시 연 ' + state.rate.toFixed(1) + '%. 총 적립 원금 ' +
+    var label = '연도별 성장 곡선. ' + parts.join(' 후 ') + ', 예시 연 ' + state.rate.toFixed(1) + '%. 총 납입 원금 ' +
       fmtUSD(r.principal) + ', 최종 예상 자산 ' + fmtUSD(r.fvFinal) + '. 연차별 금액은 아래 연차별 요약표에서도 확인할 수 있습니다.';
     els.growthChart.setAttribute('aria-label', label);
   }
@@ -1147,19 +1574,26 @@
     var host = els.chartCanvas;
     var W = Math.max(272, Math.round(host.clientWidth));
     var compact = W < 560;
+    var isW = r.mode === 'withdraw';
     var H = compact ? 250 : 318;
-    var m = { l: compact ? 42 : 58, r: compact ? 8 : 14, t: 22, b: compact ? 28 : 30 };
+    var m = { l: compact ? 42 : 58, r: compact ? 8 : 14, t: isW ? (compact ? 30 : 34) : 22, b: compact ? 28 : 30 };
     var plotW = W - m.l - m.r;
     var plotH = H - m.t - m.b;
     var total = r.totalYears;
-    var ticks = niceTicks(r.fvFinal, compact ? 4 : 5);
+    var topValue = isW ? Math.max(r.totalValue, r.finalBalance, r.principal) : r.fvFinal;
+    var ticks = niceTicks(topValue, compact ? 4 : 5);
     var yMax = ticks[ticks.length - 1];
 
     function X(y){ return m.l + plotW * (y / total); }
     function Y(v){ return m.t + plotH * (1 - v / yMax); }
 
     var pts = r.series.map(function(p){
-      return { year: p.year, principal: p.principal, asset: p.asset, x: X(p.year), yp: Y(p.principal), ya: Y(p.asset) };
+      if (isW){
+        return { year: p.year, principal: p.principal, balance: p.balance, totalValue: p.totalValue, cumWithdraw: p.cumWithdraw, withdraw: p.withdraw,
+          x: X(p.year), yp: Y(p.principal), ya: Y(p.balance), yv: Y(p.totalValue) };
+      }
+      return { year: p.year, principal: p.principal, balance: p.asset, totalValue: p.asset, cumWithdraw: 0, withdraw: 0,
+        x: X(p.year), yp: Y(p.principal), ya: Y(p.asset), yv: null };
     });
 
     var s = '';
@@ -1183,30 +1617,55 @@
       s += '<text class="ax-x" x="' + x.toFixed(1) + '" y="' + (m.t + plotH + (compact ? 19 : 20)) + '" text-anchor="' + anchor + '">' + yr + '년</text>';
     });
 
-    if (state.defer > 0){
+    if (isW){
+      var wx = X(state.wStart);
+      s += '<line x1="' + wx.toFixed(1) + '" x2="' + wx.toFixed(1) + '" y1="' + (m.t + 2) + '" y2="' + (m.t + plotH) + '" stroke="#3E5C76" stroke-width="1.2" stroke-dasharray="3 4" opacity=".55"/>';
+      var anchorW = wx > W * 0.62 ? 'end' : 'start';
+      var dxW = anchorW === 'end' ? -6 : 6;
+      s += '<text class="mk-label" x="' + (wx + dxW).toFixed(1) + '" y="' + (m.t + 12) + '" text-anchor="' + anchorW + '">' + (compact ? '인출 시작 ' + state.wStart + '년' : '인출 시작 (' + state.wStart + '년차 말)') + '</text>';
+      if (r.depletedYear){
+        var dx2 = X(r.depletedYear);
+        s += '<line x1="' + dx2.toFixed(1) + '" x2="' + dx2.toFixed(1) + '" y1="' + (m.t + 2) + '" y2="' + (m.t + plotH) + '" stroke="#A6442F" stroke-width="1.1" stroke-dasharray="2 4" opacity=".55"/>';
+        var anchorD = dx2 > W * 0.7 ? 'end' : 'start';
+        s += '<text class="mk-label mk-label--warn" x="' + (dx2 + (anchorD === 'end' ? -6 : 6)).toFixed(1) + '" y="' + (m.t + 25) + '" text-anchor="' + anchorD + '">' + (compact ? '소진 ' + r.depletedYear + '년' : '잔액 소진 (' + r.depletedYear + '년차)') + '</text>';
+      }
+    } else if (state.defer > 0){
       var mx = X(state.fit);
       s += '<line x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="' + (m.t + 2) + '" y2="' + (m.t + plotH) + '" stroke="#3E5C76" stroke-width="1.2" stroke-dasharray="3 4" opacity=".55"/>';
       var anchorM = mx > W * 0.62 ? 'end' : 'start';
       var dx = anchorM === 'end' ? -6 : 6;
-      s += '<text class="mk-label" x="' + (mx + dx).toFixed(1) + '" y="' + (m.t + 11) + '" text-anchor="' + anchorM + '">' + (compact ? '거치 시작 ' + state.fit + '년' : '적립 완료 · 거치 시작 (' + state.fit + '년차)') + '</text>';
+      s += '<text class="mk-label" x="' + (mx + dx).toFixed(1) + '" y="' + (m.t + 11) + '" text-anchor="' + anchorM + '">' + (compact ? '거치 시작 ' + state.fit + '년' : '납입 완료 · 거치 시작 (' + state.fit + '년차)') + '</text>';
     }
 
     var prinD = pts.map(function(p, idx){ return (idx ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.yp.toFixed(1); }).join(' ');
-    var assetD = pts.map(function(p, idx){ return (idx ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.ya.toFixed(1); }).join(' ');
+    var balD = pts.map(function(p, idx){ return (idx ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.ya.toFixed(1); }).join(' ');
+    var totalD = isW ? pts.map(function(p, idx){ return (idx ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.yv.toFixed(1); }).join(' ') : null;
     var baseY = Y(0).toFixed(1);
     var x0 = pts[0].x.toFixed(1), xN = pts[pts.length - 1].x.toFixed(1);
 
     s += '<path d="' + prinD + ' L ' + xN + ' ' + baseY + ' L ' + x0 + ' ' + baseY + ' Z" fill="url(#gcPrin)"/>';
-    s += '<path d="' + assetD + ' L ' + xN + ' ' + baseY + ' L ' + x0 + ' ' + baseY + ' Z" fill="url(#gcArea)"/>';
+    s += '<path d="' + balD + ' L ' + xN + ' ' + baseY + ' L ' + x0 + ' ' + baseY + ' Z" fill="url(#gcArea)"/>';
     s += '<path d="' + prinD + '" fill="none" stroke="#3E5C76" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<path d="' + assetD + '" fill="none" stroke="#C5A059" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (isW){
+      s += '<path d="' + totalD + '" fill="none" stroke="#D4B475" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    s += '<path d="' + balD + '" fill="none" stroke="#C5A059" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
 
     var last = pts[pts.length - 1];
+    if (isW){
+      s += '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.yv.toFixed(1) + '" r="4.2" fill="#FFF8E7" stroke="#A9873F" stroke-width="2"/>';
+    }
     s += '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.ya.toFixed(1) + '" r="4.5" fill="#C5A059" stroke="#FFFFFF" stroke-width="1.6"/>';
+    if (isW){
+      var lblY = last.yv - 9;
+      if (lblY < 12) lblY = last.yv + 16;
+      s += '<text class="mk-label mk-label--total" x="' + (last.x - 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="end">총 가치 ' + fmtUSD(r.totalValue) + '</text>';
+    }
 
     s += '<g class="hover-layer" opacity="0" pointer-events="none">'
       + '<line class="hv-line" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + plotH) + '" stroke="#16263A" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>'
       + '<circle class="hv-pt-prin" r="4.2" fill="#FFFFFF" stroke="#3E5C76" stroke-width="2"/>'
+      + '<circle class="hv-pt-total" r="4.2" fill="#FFFFFF" stroke="#A9873F" stroke-width="2"/>'
       + '<circle class="hv-pt-asset" r="5.2" fill="#FFFFFF" stroke="#C5A059" stroke-width="2.4"/>'
       + '</g>';
 
@@ -1216,15 +1675,27 @@
     svg.setAttribute('height', H);
     svg.innerHTML = s;
 
-    chartRef.geo = { W: W, H: H, m: m, plotW: plotW, plotH: plotH, total: total, pts: pts };
+    chartRef.geo = { W: W, H: H, m: m, plotW: plotW, plotH: plotH, total: total, pts: pts, isWithdraw: isW, depletedYear: r.depletedYear || null };
     updateChartAria(r);
     if (chartRef.hoverYear !== null) showHover(chartRef.hoverYear);
   }
 
   function tipLabel(y){
+    var g = chartRef.geo;
+    if (g && g.isWithdraw){
+      if (y === 0) return '출발 · 0년차';
+      if (y < state.fit) return '납입 ' + y + '년차';
+      if (y === state.fit) return '납입 완료 · ' + y + '년차';
+      if (y < state.wStart) return '인출 전 · ' + y + '년차';
+      if (y === state.wStart) return '인출 시작 · ' + y + '년차';
+      if (g.depletedYear && y >= g.depletedYear){
+        return y === g.depletedYear ? '잔액 소진 · ' + y + '년차' : '잔액 소진 후 · ' + y + '년차';
+      }
+      return '인출 ' + (y - state.wStart + 1) + '회차 · ' + y + '년차';
+    }
     if (y === 0) return '출발 · 0년차';
-    if (y < state.fit) return '적립 ' + y + '년차';
-    if (y === state.fit) return state.defer > 0 ? '적립 완료 · ' + y + '년차' : '적립 완료 · ' + y + '년차 (최종)';
+    if (y < state.fit) return '납입 ' + y + '년차';
+    if (y === state.fit) return state.defer > 0 ? '납입 완료 · ' + y + '년차' : '납입 완료 · ' + y + '년차 (최종)';
     return '거치 ' + (y - state.fit) + '년차 · 총 ' + y + '년차';
   }
 
@@ -1243,22 +1714,41 @@
       c1.setAttribute('cx', p.x.toFixed(1)); c1.setAttribute('cy', p.yp.toFixed(1));
       var c2 = layer.querySelector('.hv-pt-asset');
       c2.setAttribute('cx', p.x.toFixed(1)); c2.setAttribute('cy', p.ya.toFixed(1));
+      var c3 = layer.querySelector('.hv-pt-total');
+      if (g.isWithdraw){
+        c3.style.display = '';
+        c3.setAttribute('cx', p.x.toFixed(1)); c3.setAttribute('cy', p.yv.toFixed(1));
+      } else {
+        c3.style.display = 'none';
+      }
     }
     var tip = els.chartTip;
-    var gain = p.asset - p.principal;
-    var krw = p.asset * state.fx;
-    tip.innerHTML =
-      '<div class="tip-head">' + tipLabel(y) + '</div>' +
-      '<div class="tip-row"><i class="tip-sw sw-asset"></i><span>복리 예상 자산</span><strong>' + fmtUSD(p.asset) + '</strong></div>' +
-      '<div class="tip-row"><i class="tip-sw sw-principal"></i><span>누적 원금</span><strong>' + fmtUSD(p.principal) + '</strong></div>' +
-      '<div class="tip-row tip-row--gain"><span>평가 수익</span><strong>' + fmtUSD(gain) + '</strong></div>' +
-      '<div class="tip-krw">' + fmtKRW(krw) + ' · ' + fmtKRWKo(krw) + '</div>';
+    if (g.isWithdraw){
+      var tvKr = p.totalValue * state.fx;
+      tip.innerHTML =
+        '<div class="tip-head">' + tipLabel(y) + '</div>' +
+        '<div class="tip-row"><i class="tip-sw sw-asset"></i><span>잔여 자산</span><strong>' + fmtUSD(p.balance) + '</strong></div>' +
+        '<div class="tip-row"><i class="tip-sw sw-principal"></i><span>연 인출</span><strong>' + fmtUSD(p.withdraw) + '</strong></div>' +
+        '<div class="tip-row"><i class="tip-sw sw-cum"></i><span>누적 인출</span><strong>' + fmtUSD(p.cumWithdraw) + '</strong></div>' +
+        '<div class="tip-row tip-row--gain"><span>총 가치</span><strong>' + fmtUSD(p.totalValue) + '</strong></div>' +
+        '<div class="tip-krw">' + fmtKRW(tvKr) + ' · ' + fmtKRWKo(tvKr) + '</div>';
+    } else {
+      var gain = p.balance - p.principal;
+      var krw = p.balance * state.fx;
+      tip.innerHTML =
+        '<div class="tip-head">' + tipLabel(y) + '</div>' +
+        '<div class="tip-row"><i class="tip-sw sw-asset"></i><span>복리 예상 자산</span><strong>' + fmtUSD(p.balance) + '</strong></div>' +
+        '<div class="tip-row"><i class="tip-sw sw-principal"></i><span>누적 원금</span><strong>' + fmtUSD(p.principal) + '</strong></div>' +
+        '<div class="tip-row tip-row--gain"><span>평가 수익</span><strong>' + fmtUSD(gain) + '</strong></div>' +
+        '<div class="tip-krw">' + fmtKRW(krw) + ' · ' + fmtKRWKo(krw) + '</div>';
+    }
     tip.hidden = false;
     var tw = tip.offsetWidth, th = tip.offsetHeight;
     var left = p.x + 14;
     if (left + tw > g.W - 4) left = p.x - tw - 14;
     left = Math.max(4, Math.min(g.W - tw - 4, left));
-    var top = Math.min(p.ya, p.yp) - th - 12;
+    var topPoint = Math.min(p.ya, p.yp, g.isWithdraw ? p.yv : p.ya);
+    var top = topPoint - th - 12;
     if (top < 2) top = Math.max(p.ya, p.yp) + 12;
     top = Math.max(2, Math.min(g.H - th - 2, top));
     tip.style.left = Math.round(left) + 'px';
@@ -1327,7 +1817,7 @@
   });
   els.growthChart.addEventListener('focus', function(){
     var g = chartRef.geo;
-    if (g && chartRef.hoverYear === null) showHover(Math.min(g.total, state.fit));
+    if (g && chartRef.hoverYear === null) showHover(Math.min(g.total, state.mode === 'withdraw' ? state.wStart : state.fit));
   });
   els.growthChart.addEventListener('blur', function(){ if (!touchHold && !keepHoverOnBlur) hideHover(); });
 
