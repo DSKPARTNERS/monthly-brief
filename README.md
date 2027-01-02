@@ -44,6 +44,18 @@
 
 > 다음 호(Vol. 02 · 2027년 2월호)부터 이 표와 [index.html](index.html)의 아카이브 그리드에 차례로 쌓입니다.
 
+## 신규 VIP 5대 카테고리 (v10 · 2027-01-02 추가)
+
+`index.html`의 `GOLF & LEISURE` 뒤에 아래 5개 섹션이 추가됐고, 히어로 `QUICK MENU`와 상단 미니 목차에 바로가기 버튼이 들어갔습니다. 서비스워커 캐시는 `dsk-brief-v10-2027-01`입니다.
+
+| 섹션 | 내용 | 검증 데이터 |
+|---|---|---|
+| `#art` · ART & AUCTION | 서울옥션·케이옥션 1월 경매 일정, Bank of America Private Bank 2026 가을 아트 리포트 | [`2027-01/vip_new_categories_jan2027.json`](2027-01/vip_new_categories_jan2027.json) |
+| `#edu` · NEXT-GEN & EDU | 브랭섬홀 아시아·NLCS Jeju·SJA 제주 입학 일정, 글로벌 PB 자녀 교육 어드바이저리 | 동일 JSON |
+| `#wellness` · LONGEVITY & WELLNESS | HSBC 2026 고액자산가 조사, WE호텔 제주·파크로쉬·힐리언스 선마을 | 동일 JSON |
+| `#realestate` · REAL ESTATE BRIEF | 규제지역 40곳·토지거래허가구역 현황, 주간 아파트가격 동향, 공식 실거래 창구 | 동일 JSON |
+| `#qna` · DIRECTORS' Q&A | 원장님 이달의 질문 3선(달러 분할 매입·장기 배분 구조·1분기 체크리스트) | 동일 JSON |
+
 ## 저장소 구조
 
 ```
@@ -58,6 +70,7 @@ monthly-brief/
     │   ├── hero-visual.png        #   히어로 우측 아트워크 (1344×756)
     │   ├── visual-us-rates.png    #   KEY HEADLINES 배너 (1493×640)
     │   └── visual-global-markets.png # 2026 AT A GLANCE 섹션 (1344×756)
+    ├── vip_new_categories_jan2027.json # 신규 VIP 5대 카테고리 검증 출처·내용(다음 달 루틴 재사용)
     └── README.md                  # 1월호 요약 · 출처 · 검증 메모
 ```
 

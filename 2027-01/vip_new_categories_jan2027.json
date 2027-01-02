@@ -1,0 +1,641 @@
+{
+  "schema": "dsk-vip-new-categories/v1",
+  "issue": "2027-01",
+  "vol": "01",
+  "title": "DSK PARTNERS MONTHLY BRIEF 2027년 1월호 · 신규 VIP 5대 카테고리",
+  "generated_at": "2027-01-02",
+  "verified_at": "2027-01-02 (Asia/Seoul)",
+  "site": "https://dskpartners.github.io/monthly-brief/",
+  "cache_version": "dsk-brief-v10-2027-01",
+  "note": "2027-01-02 대표님이 다중 선택 카드에서 5개 전부를 채택한 신규 VIP 카테고리의 검증된 출처·내용. 다음 달 자동 루틴에서 재사용한다. 모든 URL은 2027-01-02에 HTTP 200(또는 정상 리다이렉트)을 확인했다. method 'browser'는 Cloudflare 봇 차단으로 curl에는 403이었으나 실제 Chromium(Playwright)에서 200으로 열려 내용을 확인한 링크다.",
+  "categories": [
+    {
+      "key": "art",
+      "en": "ART & AUCTION",
+      "ko": "이달의 아트·경매 캘린더",
+      "anchor": "#art",
+      "section_title": "1월의 미술품 경매, 두 하우스의 새해 첫 달력",
+      "kicker": "ART & AUCTION · JANUARY 2027",
+      "verified_at": "2027-01-02",
+      "editorial": "서울옥션은 1월 13일·20일·27일 온라인 경매와 23일 콜라보 기획, 26일 제197회 라이브 경매를 연다. 케이옥션은 15일 온라인 프리뷰로 문을 열고 27일 1월 메이저 라이브 경매로 이어진다.",
+      "items": [
+        {
+          "house": "서울옥션",
+          "name": "온라인 1/13 (Online Viewing)",
+          "type": "Online",
+          "date": "2027-01-13",
+          "time": "14:00 KST",
+          "open": "2027-01-07",
+          "preview": "Online Viewing Only 2027-01-07~2027-01-13",
+          "venue": "온라인",
+          "source_url": "https://www.seoulauction.com/auction-list/upcoming"
+        },
+        {
+          "house": "서울옥션",
+          "name": "온라인 1/20",
+          "type": "Online",
+          "date": "2027-01-20",
+          "time": "14:00 KST",
+          "open": "2027-01-14",
+          "preview": "강남센터 B4 2027-01-15~2027-01-19",
+          "venue": "강남센터 B4 (서울 강남구 언주로 864)",
+          "source_url": "https://www.seoulauction.com/auction-list/upcoming"
+        },
+        {
+          "house": "서울옥션",
+          "name": "Santa Maria Novella × Seoul Auction",
+          "type": "Online",
+          "date": "2027-01-23",
+          "time": "14:00 KST",
+          "open": "2027-01-14",
+          "preview": "강남센터 1F·3F 2027-01-14~2027-01-23",
+          "venue": "강남센터 1F·3F",
+          "source_url": "https://www.seoulauction.com/auction-list/upcoming"
+        },
+        {
+          "house": "서울옥션",
+          "name": "제197회 미술품 경매",
+          "type": "Live",
+          "date": "2027-01-26",
+          "time": "16:00 KST",
+          "open": "2027-01-15",
+          "preview": "강남센터 5·6F 2027-01-15~2027-01-26",
+          "venue": "강남센터 5·6F",
+          "source_url": "https://www.seoulauction.com/auction-list/upcoming"
+        },
+        {
+          "house": "서울옥션",
+          "name": "프리미엄 온라인 1/27",
+          "type": "Online",
+          "date": "2027-01-27",
+          "time": "14:00 KST",
+          "open": "2027-01-21",
+          "preview": "강남센터 B4 2027-01-22~2027-01-26",
+          "venue": "강남센터 B4",
+          "source_url": "https://www.seoulauction.com/auction-list/upcoming"
+        },
+        {
+          "house": "케이옥션",
+          "name": "January Auction (MAJOR)",
+          "type": "Major Live",
+          "online_preview_start": "2027-01-15 17:00",
+          "exhibition_preview_start": "2027-01-16 10:30",
+          "auction_date": "2027-01-27",
+          "venue": "케이옥션 전시장 · 아트타워 (서울 강남구 언주로 172길 23)",
+          "note": "온라인 프리뷰 2027-01-15~2027-01-27, 쇼룸 16일간 운영",
+          "source_url": "https://www.k-auction.com/"
+        },
+        {
+          "house": "케이옥션",
+          "name": "Premium Online Auction January",
+          "type": "Premium Online",
+          "online_preview_start": "2027-01-15 10:00",
+          "online_preview_end": "2027-01-28",
+          "exhibition_preview_start": "2027-01-16 10:30",
+          "venue": "케이옥션 전시장 · 아트타워",
+          "note": "온라인 프리뷰 2027-01-15~2027-01-28, 쇼룸 16일간 운영",
+          "source_url": "https://www.k-auction.com/"
+        }
+      ],
+      "market_note": {
+        "source": "Bank of America Private Bank, Art Market Update – Fall 2026 (2026-09-25)",
+        "url": "https://www.privatebank.bankofamerica.com/articles/art-market-fall-update.html",
+        "facts": [
+          "2026 상반기 크리스티·소더비·필립스 합산 경매 매출 68억 달러, 전년 대비 +70%, 2022년 이후 최고 상반기",
+          "투자 가능 자산 2,500만 달러 초과 자산가의 42%가 아트 컬렉션 보유(전체 부유층 18%)",
+          "100만 달러 이상 아트 컬렉터의 64%가 아트 어드바이저와 함께 일하고, 13%는 향후 이용 희망",
+          "Gen Z·밀레니얼의 아트 컬렉션 보유율 42% vs 베이비붐·침묵 세대 13%",
+          "아트를 투자 목적으로 꼽는 비율 36% (2년 전 50%에서 하락)"
+        ]
+      }
+    },
+    {
+      "key": "edu",
+      "en": "NEXT-GEN & EDU",
+      "ko": "자녀 교육·국제학교 브리프",
+      "anchor": "#edu",
+      "section_title": "자녀 교육의 갈림길, 1월의 국제학교 입학 안내",
+      "kicker": "NEXT-GEN & EDU · JANUARY 2027",
+      "verified_at": "2027-01-02",
+      "editorial": "2027-28학년도(2027년 8월 입학) 원서가 이미 열려 있다. 1월에는 브랭섬홀 아시아가 판교·인천 송도에서 입학설명회를 열고, SJA 제주는 캠퍼스 오픈하우스를 연다.",
+      "items": [
+        {
+          "school": "브랭섬홀 아시아 (Branksome Hall Asia)",
+          "category": "입학설명회 · 2027-28",
+          "location": "제주특별자치도 서귀포시 대정읍 글로벌에듀로 234",
+          "events": [
+            {
+              "date": "2027-01-12",
+              "day": "화",
+              "time": "11:00",
+              "name": "판교 입학설명회",
+              "venue": "그래비티 조선 서울판교",
+              "target": "전학년 · 2027-28학년도 입학 관심 학부모"
+            },
+            {
+              "date": "2027-01-13",
+              "day": "수",
+              "time": "11:00",
+              "name": "인천 송도 입학설명회",
+              "venue": "오크우드 프리미어 인천",
+              "target": "전학년 · 2027-28학년도 입학 관심 학부모"
+            }
+          ],
+          "notes": [
+            "설명회 후 현장 개별 입학 상담 가능",
+            "공식 페이지 달력에서 캠퍼스 스쿨투어 별도 예약",
+            "문의 admissions@branksome.asia · +82 64 902 5077"
+          ],
+          "source_url": "https://www.branksome.asia/admissions/events-tours/kr"
+        },
+        {
+          "school": "NLCS Jeju (North London Collegiate School Jeju)",
+          "category": "원서 접수 중 · 2027-28",
+          "location": "제주특별자치도 서귀포시 대정읍 글로벌에듀로 145번길 33",
+          "facts": [
+            "2027년 8월 입학(2027-28학년도) 지원서 접수 중 — Reception~Year 12 연중 수시 모집",
+            "Year 11·Year 13은 일반적으로 학기 중 입학 불가(경우에 따라 예외 허용)",
+            "전형료 400,000원",
+            "평가: CAT4 또는 MAP Growth · PTM 수학 · Pearson 영어 레벨 테스트 + 온라인 1:1 영어 면접(학년별 상이)",
+            "한국 국적 학생도 해외 거주 경험 없이 지원 가능, 국적별 선발 인원 제한 없음"
+          ],
+          "source_url": "https://www.nlcsjeju.co.kr/ko/admissions/apply/",
+          "extra_urls": [
+            "https://www.nlcsjeju.co.kr/theme/basic/files/2027-28-Year-Group-Entry.pdf"
+          ]
+        },
+        {
+          "school": "세인트존스베리아카데미 제주 (SJA Jeju)",
+          "category": "오픈하우스",
+          "location": "제주특별자치도 서귀포시 대정읍 글로벌에듀로 304번길 10",
+          "events": [
+            {
+              "date": "2027-01-22",
+              "day": "금",
+              "time": "09:00~13:00",
+              "name": "(EC/ES) Open House",
+              "venue": "Mini PAC"
+            },
+            {
+              "date": "2027-01-25",
+              "day": "월",
+              "time": "09:30~13:00",
+              "name": "(EC) Open House · Young Learners Discovery Day",
+              "venue": "EC Learning Pod"
+            }
+          ],
+          "notes": [
+            "유치·초등부(EC/ES)와 중·고등부(6~12학년) 설명회를 별도 일정으로 운영",
+            "참석자 Q&A 세션",
+            "문의 064-801-1200 · contact@sjajeju.kr"
+          ],
+          "source_url": "https://www.sjajeju.kr/admissions/info-sessions"
+        },
+        {
+          "school": "글로벌 PB의 자녀 교육 어드바이저리",
+          "category": "GLOBAL PB NOTE",
+          "facts": [
+            "씨티: 2026-03-04~2027-12-31 크림슨 에듀케이션·온워드 에듀케이션 컨설턴시와 제휴, Citigold Private Client에 국제학교·해외 대학 진학 컨설팅 연결(선정 고객 무료 1시간 상담 + 프로그램 할인)",
+            "The Business Times(2026-06-08): 싱가포르 프라이빗뱅크가 헬스케어·웰니스·교육 자문으로 차별화",
+            "HSBC 싱가포르: 2026-05-11 프리미어(S$20만)·프리미어 엘리트(S$120만) 고객용 헬스·웰니스·롱제비티 서비스 시작",
+            "OCBC: 2026년 3월 그레이트이스턴과 함께 Great Eastern Private 출시"
+          ],
+          "source_url": "https://www.citibank.com.sg/content/dam/cgcpc/sg/prelogin/www-citibank-com-sg/pdf/newsroom-page/2026/education-planning-partnerships.pdf",
+          "extra_urls": [
+            "https://www.businesstimes.com.sg/wealth/private-banks-turn-health-wellness-and-education-offerings-stand-out-wealth-management"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wellness",
+      "en": "LONGEVITY & WELLNESS",
+      "ko": "프라이빗 웰니스·장수 리트릿",
+      "anchor": "#wellness",
+      "section_title": "Health is the new wealth, 1~2월의 프라이빗 웰니스 리트릿",
+      "kicker": "LONGEVITY & WELLNESS · JANUARY 2027",
+      "verified_at": "2027-01-02",
+      "editorial": "HSBC 라이프 조사에서 아시아·태평양 9개 시장 고액자산가 908명 가운데 싱가포르 응답자 100명 중 43명이 헬스케어 서비스를 우선 항목으로 꼽았다. 1~2월 실제로 문을 여는 국내 웰니스 리조트 세 곳을 공식 페이지에서 확인해 골랐다.",
+      "hsbc_survey": {
+        "headline": "Health is the new wealth",
+        "facts": [
+          "HSBC Life 설문: 아·태 9개 시장 고액자산가 908명 중 싱가포르 응답자 100명 가운데 43명이 헬스케어 서비스를 우선 항목으로 선택",
+          "HSBC Life 'HNW Legacy Planning' 조사: 응답자의 43%가 가장 받고 싶은 혜택으로 헬스케어를 꼽음(출처 PDF: https://www.life.hsbc.com/-/media/life/pdfs/260316-hnw-legacy-planning.pdf)",
+          "HSBC 싱가포르 2026-05-11: 프리미어·프리미어 엘리트용 헬스·웰니스·롱제비티 서비스(최소 S$20만 / S$120만)",
+          "HSBC Life 2026-05-21: HSBC Life Prestige Circle — 장수·웰니스·자문(교육 포함)"
+        ],
+        "sources": [
+          "https://www.businesstimes.com.sg/wealth/private-banks-turn-health-wellness-and-education-offerings-stand-out-wealth-management",
+          "https://www.hubbis.com/news/hsbc-life-launches-wealth-planning-and-wellness-proposition-for-high-net-worth-clients-in-singapore",
+          "https://www.about.hsbc.com.sg/news-and-media/hsbc-life-singapore-launches-hsbc-life-prestige-circle"
+        ]
+      },
+      "items": [
+        {
+          "name": "WE호텔 제주 (WE Hotel Jeju)",
+          "location": "제주특별자치도 서귀포시 1100로 453-95",
+          "contact": "웰니스센터 1F 064-730-1462 (08:00~21:00)",
+          "programs": [
+            "WE, Healing with you 웰니스 프로그램 — 숲에서 · 아쿠아 무브먼트 · 아쿠아 카밍 · 크리스탈 싱잉볼 · 숲 이야기 (사전 예약제, 투숙일 기준 14일 전부터)",
+            "메디컬 스파 센터 · 아쿠아 메디테이션 풀 '해암 하이드로'(연중 34~37℃)",
+            "1:1 맞춤 상담"
+          ],
+          "january_offers": [
+            "WINTER GLOW — 투숙기간 2027-01-31까지 (자롤로 뮤지엄 2인 입장권 · 천연화산암반수 사우나 · WE, Healing with you 웰니스 프로그램 박당)",
+            "ALL INCLUSIVE · RECOVERY BALANCE — 투숙기간 2027-12-31까지"
+          ],
+          "source_url": "https://wehotel.co.kr/wellness/we-healing-with-you/",
+          "extra_urls": [
+            "https://wehotel.co.kr/manual_offer/winter-glow/",
+            "https://wehotel.co.kr/wellness"
+          ]
+        },
+        {
+          "name": "파크로쉬 리조트앤웰니스 (Park Roche Resort & Wellness)",
+          "location": "강원 정선군 북평면 중봉길 9-12",
+          "contact": "033-560-1111",
+          "programs": [
+            "웰니스 코치와 함께하는 요가·명상·피트니스 프로그램, 아쿠아 클럽, 스파 트리트먼트, 정선 협력 농장 식재료의 FARM TO TABLE",
+            "THE BREATH : Mindful Sauna & Skin Wellness Ritual — 예약·투숙 2026-10-19~2027-01-31, 객실 1박 + 총 464,000원 상당 혜택(아쿠아 클럽 2인 · 웰니스 클럽 2인)",
+            "Signature Wellness Package — 2026-06-29~2027-06-30",
+            "Bed & Breakslow — 2027-06-30까지",
+            "2027 Re:Self (시그니처 연말 프로그램) — 2026-12-31~2027-01-02, 7회차, 공·싱잉볼·요가·차 명상·펜 앤 플로우"
+          ],
+          "source_url": "https://park-roche.com/special-offer/detail/3453655",
+          "extra_urls": [
+            "https://park-roche.com/special-offer/detail/3342976",
+            "https://park-roche.com/",
+            "https://www.pressian.com/pages/articles/2026122413443918517"
+          ]
+        },
+        {
+          "name": "힐리언스 선마을 (Healience Seonmaeul)",
+          "location": "강원 홍천군 서면 종자산길 122",
+          "contact": "1588-9983",
+          "programs": [
+            "2027 힐리언스 겨울 웰니스선데이 — 2027-01-03~2027-03-29 (일요일 출발·월요일 귀가 1박 2일). 1월 회차: 1/3·1/10·1/17·1/24·1/31, 회차별 주제 상이(소매틱 요가·춤명상·아트테라피·수묵명상·바디맵핑 — VANARO 웰니스 캘린더)",
+            "힐리언스X굿비잉 웰니스 리트릿 — 2027-01-09~2027-01-10 (14명의 웰니스 전문가와 함께하는 새해 회복 프로그램)",
+            "뉴이어 바디 어웨이크 패키지 — 2027-01-02~2027-01-03",
+            "일월 한정 특가 패키지 등 스페셜 오퍼 운영"
+          ],
+          "source_url": "https://www.healience.co.kr/event/view?eventNbr=861",
+          "extra_urls": [
+            "https://www.healience.co.kr/event/view?eventNbr=857",
+            "https://www.healience.co.kr/event/view?eventNbr=856",
+            "https://www.healience.co.kr/",
+            "https://www.vanarocalendar.kr/events/healience-wellness-sunday-2027-01.html"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "realestate",
+      "en": "REAL ESTATE BRIEF",
+      "ko": "부동산·실거래·권역 동향",
+      "anchor": "#realestate",
+      "section_title": "규제지역 40곳 그대로, 새해 첫 주 부동산 공식 창구",
+      "kicker": "REAL ESTATE BRIEF · JANUARY 2027",
+      "verified_at": "2027-01-02",
+      "editorial": "국토교통부는 2026-12-17 주거정책심의위원회·중앙도시계획위원회를 거쳐 수도권 규제지역을 유지하고 토지거래허가구역을 6개월 연장했다. 12월 마지막 주 서울 아파트 가격은 5주 연속 내렸다.",
+      "points": [
+        {
+          "no": "01",
+          "title": "규제지역 40곳 유지 — 서울 25개 자치구 + 경기 15곳",
+          "detail": "조정대상지역·투기과열지구 모두 같은 40곳 유지: 서울 25개 자치구 전역 + 경기 과천·광명·의왕·하남, 성남 분당·수정·중원, 수원 장안·팔달·영통, 안양 동안, 용인 수지·기흥, 화성 동탄, 구리. 성남 분당구에는 판교, 화성 동탄구에는 동탄신도시가 포함.",
+          "sources": [
+            "국토교통부 2026-12-18 보도참고",
+            "국토교통부공고 제2026-882호(조정대상지역, 2026-07-01)",
+            "국토교통부공고 제2026-883호(투기과열지구, 2026-07-01)"
+          ]
+        },
+        {
+          "no": "02",
+          "title": "토지거래허가구역 — 서울·경기 12곳 6개월 연장, 동탄·기흥·구리는 2027년 말까지",
+          "detail": "서울 25개 자치구 + 경기 12곳(수원 장안·팔달·영통, 성남 분당·수정·중원, 용인 수지, 안양 동안, 광명, 과천, 의왕, 하남): 2027-01-01~2027-06-30 연장. 화성 동탄구·용인 기흥구·구리시(2026-07-05 지정): 2027-12-31까지 유지. 허가 대상 아파트는 지자체 허가 후 원칙상 2년 실거주.",
+          "sources": [
+            "국토교통부 보도참고 「수도권 내 규제지역 유지 및 토지거래허가구역 6개월 연장」(2026-12-18)"
+          ]
+        },
+        {
+          "no": "03",
+          "title": "서울 매매가 5주 연속 하락 — 강남3구 내림, 노원·도봉은 올림",
+          "detail": "2026년 12월 넷째 주(12-28 기준) 서울 아파트 매매가격 -0.08% (전주 -0.11%, 5주 연속 하락, 낙폭 축소). 송파 -0.58% · 강남 -0.28% · 서초 -0.18%, 노원·도봉 각 +0.11%. 경기 +0.07% (용인 기흥 +0.38%, 의왕 +0.22%, 구리 +0.20%, 화성 동탄 +0.18%). 전국 보합 0.00%.",
+          "sources": [
+            "한국부동산원 「주간 아파트가격 동향」(2026-12-31 발표, 12-28 기준)"
+          ]
+        },
+        {
+          "no": "04",
+          "title": "2026년 누계 — 서울 +8.55%, 전국 +3.46% · 강남3구는 연중 마이너스",
+          "detail": "서울 +8.55%(전년 같은 기간 8.71%), 전국 +3.46%(전년 1.02%). 강남 -4.75%, 서초 -2.36%, 송파 -0.40%. 성북 +18.62%, 서대문 +15.82%, 노원 +14.31%.",
+          "sources": [
+            "한국부동산원 「주간 아파트가격 동향」(2026-12-31 발표, 12-28 기준)"
+          ]
+        }
+      ],
+      "official_links": [
+        {
+          "name": "국토교통부 실거래가 공개시스템",
+          "url": "https://rt.molit.go.kr"
+        },
+        {
+          "name": "실거래가 GIS 지도",
+          "url": "https://rt.molit.go.kr/pt/gis/gis.do?mobileAt=&srhThingSecd=A"
+        },
+        {
+          "name": "모바일 실거래가",
+          "url": "https://rtmobile.molit.go.kr/"
+        },
+        {
+          "name": "한국부동산원 R-ONE",
+          "url": "https://www.reb.or.kr/r-one/"
+        },
+        {
+          "name": "주간 아파트가격 동향 (2026-12-31)",
+          "url": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?bbsId=1154&mi=9565&nttSn=119146"
+        },
+        {
+          "name": "국토부 보도참고 (2026-12-18)",
+          "url": "https://www.korea.kr/common/download.do?fileId=198614037&tblKey=GMN"
+        }
+      ],
+      "disclaimer": "정보 제공 목적, 투자 권유 아님. 지정·해제는 수시로 변경."
+    },
+    {
+      "key": "qna",
+      "en": "DIRECTORS' Q&A",
+      "ko": "원장님 이달의 질문 3선",
+      "anchor": "#qna",
+      "section_title": "원장님이 이달 가장 많이 물으신 세 가지",
+      "kicker": "DIRECTORS' Q&A · JANUARY 2027",
+      "verified_at": "2027-01-02",
+      "editorial": "현장에서 반복해서 듣는 질문 세 개를 익명으로 추렸다. 답은 짧게, 근거는 각 섹션으로 이어진다. 특정 상품의 권유가 아니다.",
+      "items": [
+        {
+          "no": "Q1",
+          "q": "달러 자산, 한 번에 환전할까요 나눠서 모을까요?",
+          "a": "환율은 누구도 맞히지 못한다. 한 시점에 전부를 바꾸면 그날의 환율이 앞으로의 평균 단가가 된다. 기간을 나눠 담으면 고점과 저점이 서로 상쇄되며 평균 단가가 시장 평균에 가까워진다. 조건은 하나 — 정해진 날, 정해진 금액을, 정해진 기간만큼, 중간에 멈추지 않는 것.",
+          "link": {
+            "label": "달러 자산 시뮬레이터에서 계산해 보기",
+            "href": "./simulator.html"
+          }
+        },
+        {
+          "no": "Q2",
+          "q": "국내와 해외 장기 저축·자산 배분은 무엇이 가장 다른가요?",
+          "a": "처음 10년은 비슷해 보이고, 그 뒤가 갈린다. 국내 무배당 구조는 예정이율 중심으로 원화를 안정적으로 운용해 예측이 쉬운 대신 시장의 초과 성과는 나누지 않는다. 해외 유배당 구조는 기본 보증 위에 글로벌 운용사의 초과 성과를 배당으로 공유하고 달러 등 다통화로 운용돼 장기 복리와 통화 분산이 함께 붙는다. 10년마다 약 두 배씩 커지는 복리 리듬이 20·30·40년을 지나며 격차를 만든다.",
+          "link": {
+            "label": "국내 무배당 vs 해외 유배당 비교표·그래프 보기",
+            "href": "#insight"
+          }
+        },
+        {
+          "no": "Q3",
+          "q": "2027년 1분기, 개인·병원 자금을 점검할 때 가장 먼저 볼 체크리스트는?",
+          "a": "1월 15일 연말정산 간소화 서비스 개통(의원 직원 명단 등록 1/14, 직원 일괄제공 동의 1/19, 국세청 자료 제공 1/20~22). 2026년 12월분 원천세 1월 11일(10일이 일요일이라 순연), 과세 매출이 있는 의원의 부가가치세 확정신고 1월 25일. 면세 진료만 하는 의원도 2026년 귀속 면세사업장 현황신고 1월 1일~2월 10일(5월 종합소득세의 기초). 개인 자금은 1분기 세금·인건비·이자 지출을 먼저 달력에 올린 뒤 남는 현금의 원화·달러 비중을 정하는 순서가 안전.",
+          "link": {
+            "label": "1월 세무·노무 캘린더 전체 보기",
+            "href": "#clinic"
+          }
+        }
+      ],
+      "cta": {
+        "label": "카카오톡 1:1 문의하기",
+        "url": "https://open.kakao.com/o/sFzBxMHi",
+        "note": "기존 index.html에 있던 URL 그대로 사용"
+      }
+    }
+  ],
+  "url_checks": [
+    {
+      "url": "https://www.seoulauction.com/auction-list/upcoming",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "art",
+      "label": "서울옥션 예정 경매 일정"
+    },
+    {
+      "url": "https://www.k-auction.com/",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "art",
+      "label": "케이옥션 홈 · Upcoming Auctions / Auction Calendar"
+    },
+    {
+      "url": "https://www.privatebank.bankofamerica.com/articles/art-market-fall-update.html",
+      "status": 200,
+      "method": "curl",
+      "section": "art",
+      "label": "Bank of America Private Bank · Art Market Update – Fall 2026 (2026-09-25)"
+    },
+    {
+      "url": "https://www.branksome.asia/admissions/events-tours/kr",
+      "status": 200,
+      "method": "browser",
+      "section": "edu",
+      "note": "Cloudflare 봇 차단으로 curl 403, 실제 Chromium(Playwright)에서 200·내용 확인",
+      "label": "브랭섬홀 아시아 입학 이벤트·투어(국문)"
+    },
+    {
+      "url": "https://www.nlcsjeju.co.kr/ko/admissions/apply/",
+      "status": 200,
+      "method": "curl",
+      "section": "edu",
+      "note": "https://www.nlcsjeju.co.kr/ko/sub/how_to_apply 로 정상 리다이렉트(200)",
+      "label": "NLCS Jeju 지원하기"
+    },
+    {
+      "url": "https://www.nlcsjeju.co.kr/theme/basic/files/2027-28-Year-Group-Entry.pdf",
+      "status": 200,
+      "method": "curl",
+      "section": "edu",
+      "label": "NLCS Jeju 2027-28 지원 학년 안내 PDF"
+    },
+    {
+      "url": "https://www.sjajeju.kr/admissions/info-sessions",
+      "status": 200,
+      "method": "browser",
+      "section": "edu",
+      "note": "Cloudflare 봇 차단으로 curl 403, 실제 Chromium(Playwright)에서 200·내용 확인",
+      "label": "SJA Jeju Information Sessions"
+    },
+    {
+      "url": "https://www.citibank.com.sg/content/dam/cgcpc/sg/prelogin/www-citibank-com-sg/pdf/newsroom-page/2026/education-planning-partnerships.pdf",
+      "status": 200,
+      "method": "curl",
+      "section": "edu",
+      "label": "Citi 보도자료 · Education Planning Partnerships (2026-04-22)"
+    },
+    {
+      "url": "https://www.businesstimes.com.sg/wealth/private-banks-turn-health-wellness-and-education-offerings-stand-out-wealth-management",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness|edu",
+      "label": "The Business Times · Private banks turn to health, wellness and education offerings (2026-06-08)"
+    },
+    {
+      "url": "https://www.hubbis.com/news/hsbc-life-launches-wealth-planning-and-wellness-proposition-for-high-net-worth-clients-in-singapore",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness",
+      "label": "Hubbis · HSBC Life launches wealth planning and wellness proposition (2026-05-26)"
+    },
+    {
+      "url": "https://www.about.hsbc.com.sg/news-and-media/hsbc-life-singapore-launches-hsbc-life-prestige-circle",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness",
+      "label": "HSBC Singapore · HSBC Life Prestige Circle (2026-05-21)"
+    },
+    {
+      "url": "https://wehotel.co.kr/wellness/we-healing-with-you/",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness",
+      "label": "WE호텔 제주 · WE, Healing with you 웰니스 프로그램"
+    },
+    {
+      "url": "https://wehotel.co.kr/manual_offer/winter-glow/",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness",
+      "label": "WE호텔 제주 · WINTER GLOW 패키지(투숙기간 2027-01-31까지)"
+    },
+    {
+      "url": "https://park-roche.com/special-offer/detail/3453655",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "wellness",
+      "label": "파크로쉬 · THE BREATH : Mindful Sauna & Skin Wellness Ritual (2026-10-19~2027-01-31)"
+    },
+    {
+      "url": "https://park-roche.com/special-offer/detail/3342976",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "wellness",
+      "label": "파크로쉬 · Signature Wellness Package (2026-06-29~2027-06-30)"
+    },
+    {
+      "url": "https://park-roche.com/",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "wellness",
+      "label": "파크로쉬 리조트앤웰니스 공식 홈페이지"
+    },
+    {
+      "url": "https://www.healience.co.kr/event/view?eventNbr=861",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "wellness",
+      "label": "힐리언스 선마을 · 2027 힐리언스 겨울 웰니스선데이 (2027-01-03~2027-03-29)"
+    },
+    {
+      "url": "https://www.healience.co.kr/event/view?eventNbr=857",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "wellness",
+      "label": "힐리언스 선마을 · 힐리언스X굿비잉 웰니스 리트릿 (2027-01-09~2027-01-10)"
+    },
+    {
+      "url": "https://www.healience.co.kr/event/view?eventNbr=856",
+      "status": 200,
+      "method": "curl+playwright",
+      "section": "wellness",
+      "label": "힐리언스 선마을 · 뉴이어 바디 어웨이크 패키지 (2027-01-02~2027-01-03)"
+    },
+    {
+      "url": "https://www.healience.co.kr/",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness",
+      "label": "힐리언스 선마을 공식 홈페이지"
+    },
+    {
+      "url": "https://www.vanarocalendar.kr/events/healience-wellness-sunday-2027-01.html",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness",
+      "label": "VANARO 웰니스 캘린더 · 힐리언스 선마을 2027 웰니스 선데이 1월 회차(1/3·1/10·1/17·1/24·1/31) 주제"
+    },
+    {
+      "url": "https://www.pressian.com/pages/articles/2026122413443918517",
+      "status": 200,
+      "method": "curl",
+      "section": "wellness",
+      "label": "프레시안 · 파크로쉬 2027 Re:Self (2026-12-31~2027-01-02)"
+    },
+    {
+      "url": "https://rt.molit.go.kr",
+      "status": 200,
+      "method": "curl",
+      "section": "realestate",
+      "label": "국토교통부 실거래가 공개시스템"
+    },
+    {
+      "url": "https://rt.molit.go.kr/pt/gis/gis.do?mobileAt=&srhThingSecd=A",
+      "status": 200,
+      "method": "curl",
+      "section": "realestate",
+      "label": "국토교통부 실거래가 GIS"
+    },
+    {
+      "url": "https://rtmobile.molit.go.kr/",
+      "status": 200,
+      "method": "curl",
+      "section": "realestate",
+      "note": "https://rt.molit.go.kr/ 로 정상 리다이렉트(200)",
+      "label": "국토교통부 모바일 실거래가"
+    },
+    {
+      "url": "https://www.reb.or.kr/r-one/",
+      "status": 200,
+      "method": "curl",
+      "section": "realestate",
+      "note": "https://www.reb.or.kr/r-one/portal/main/indexPage.do 로 정상 리다이렉트(200)",
+      "label": "한국부동산원 R-ONE 부동산통계정보시스템"
+    },
+    {
+      "url": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?bbsId=1154&mi=9565&nttSn=119146",
+      "status": 200,
+      "method": "curl",
+      "section": "realestate",
+      "label": "한국부동산원 보도자료 · 주간아파트가격동향(20261228기준), 2026-12-31 등록"
+    },
+    {
+      "url": "https://www.korea.kr/common/download.do?fileId=198614037&tblKey=GMN",
+      "status": 200,
+      "method": "curl",
+      "section": "realestate",
+      "label": "국토교통부 보도참고 · 수도권 내 규제지역 유지 및 토지거래허가구역 6개월 연장 (2026-12-18)"
+    },
+    {
+      "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092762",
+      "status": 200,
+      "method": "browser",
+      "section": "realestate",
+      "note": "쿠키 없는 curl은 307 리다이렉트 루프, 쿠키 자바(브라우저 동일 동작)로 200",
+      "label": "국토교통부 보도자료 원문 페이지"
+    },
+    {
+      "url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000281588",
+      "status": 200,
+      "method": "curl",
+      "section": "realestate",
+      "label": "국토교통부공고 제2026-882호 (2026-07-01 조정대상지역 지정)"
+    },
+    {
+      "url": "https://open.kakao.com/o/sFzBxMHi",
+      "status": 200,
+      "method": "curl",
+      "section": "qna",
+      "label": "카카오톡 오픈채팅 1:1 문의 (기존 index.html과 동일 URL)"
+    },
+    {
+      "url": "./simulator.html",
+      "status": 200,
+      "method": "local+live",
+      "section": "qna",
+      "label": "달러 자산 시뮬레이터 (사이트 내부)"
+    }
+  ]
+}
