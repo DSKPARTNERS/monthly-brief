@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=14">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=14">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=14">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=14">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=15">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=15">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=15">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=15">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1527,6 +1527,7 @@
   }
   body.mag.view-mag .mag-folio .mf-l{display:flex;align-items:center;gap:9px;min-width:0;font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.22em;color:var(--gold-deep);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   body.mag.view-mag .mag-folio .mf-l b{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border:1px solid rgba(169,135,63,.6);border-radius:50%;font-size:12px;letter-spacing:.02em;color:var(--gold-deep);font-weight:600;line-height:1;}
+  body.mag.view-mag .mag-folio .mf-l b.mf-b-sub{width:auto;min-width:26px;padding:0 7px;border-radius:13px;font-size:10.5px;letter-spacing:.01em;}
   body.mag.view-mag .mag-folio .mf-r{flex:none;font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--muted);}
   body.mag.view-mag .mag-foot{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -1610,7 +1611,8 @@
   }
   .tr:hover{background:rgba(197,160,89,.1);}
   .tr:focus-visible{outline:2px solid var(--gold-deep);outline-offset:-2px;}
-  .tr-no{flex:none;width:32px;font-family:var(--display);font-size:23px;font-weight:600;line-height:.9;color:var(--gold-deep);font-variant-numeric:tabular-nums;}
+  .tr-no{flex:none;width:32px;font-family:var(--display);font-size:23px;font-weight:600;line-height:.9;color:var(--gold-deep);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .tr-no.tr-no-sub{width:48px;font-size:20px;letter-spacing:-.02em;}
   .tr-main{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
   .tr-en{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--gold-deep);text-transform:uppercase;line-height:1.35;white-space:nowrap;}
   .tr-new{font-family:var(--sans);font-size:8px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--gold-deep);border-radius:3px;padding:1px 4px;line-height:1.4;}
@@ -1820,7 +1822,7 @@
 <nav class="mini-toc" id="miniToc" aria-label="빠른 목차">
   <div class="mini-toc-inner">
     <a class="mini-toc-brand" href="#top" aria-label="맨 위로"><span class="mk">DSK</span>BRIEF</a>
-    <div class="mini-toc-track"><a class="toc-link" href="#headlines">핵심뉴스</a><a class="toc-link" href="#glance">2026 한눈에</a><a class="toc-link" href="#brief">1분 요약</a><a class="toc-link" href="#insight">자산 인사이트</a><a class="toc-link" href="#market">실시간 시세</a><a class="toc-link" href="#clinic">세무 캘린더</a><a class="toc-link" href="#med">미용·헬스</a><a class="toc-link" href="#culture">전시·공연</a><a class="toc-link" href="#dining">다이닝·호텔</a><a class="toc-link" href="#golf">골프 부킹</a><a class="toc-link" href="#art">아트·경매</a><a class="toc-link" href="#edu">자녀 교육</a><a class="toc-link" href="#wellness">롱제비티</a><a class="toc-link" href="#realestate">부동산 브리프</a><a class="toc-link" href="#qna">원장님 Q&amp;A</a><a class="toc-link" href="#viewer">웹 뷰어</a><a class="toc-link" href="#archive">아카이브</a><a class="toc-link toc-sim" href="./simulator.html">시뮬레이터</a></div>
+    <div class="mini-toc-track"><a class="toc-link" href="#market">실시간 시세</a><a class="toc-link" href="#glance">2026 한눈에</a><a class="toc-link" href="#headlines">핵심뉴스</a><a class="toc-link" href="#brief">1분 요약</a><a class="toc-link" href="#insight">자산 인사이트</a><a class="toc-link" href="#clinic">세무 캘린더</a><a class="toc-link" href="#med">미용·헬스</a><a class="toc-link" href="#culture">전시·공연</a><a class="toc-link" href="#dining">다이닝·호텔</a><a class="toc-link" href="#golf">골프 부킹</a><a class="toc-link" href="#art">아트·경매</a><a class="toc-link" href="#edu">자녀 교육</a><a class="toc-link" href="#wellness">롱제비티</a><a class="toc-link" href="#realestate">부동산 브리프</a><a class="toc-link" href="#qna">원장님 Q&amp;A</a><a class="toc-link" href="#viewer">웹 뷰어</a><a class="toc-link" href="#archive">아카이브</a><a class="toc-link toc-sim" href="./simulator.html">시뮬레이터</a></div>
   </div>
 </nav>
 
@@ -1973,7 +1975,7 @@
     <div class="sec-head">
       <p class="sec-kicker" lang="en">DAILY BRIEF<span class="dot">·</span><span data-dl="date">2027. 01. 02 (토)</span></p>
       <h2 class="sec-title" id="daily-title">오늘의 뉴스 10선, <span class="accent">아침 1분</span></h2>
-      <p class="sec-desc">매일 아침 전해드리는 오늘의 핵심 뉴스 10개와 날씨, 그리고 오늘의 컬러 팔레트입니다. 새 호는 매일 자동으로 갱신됩니다.</p>
+      <p class="sec-desc">매일 아침 전해드리는 오늘의 핵심 뉴스 10개와 날씨, 그리고 오늘의 컬러 팔레트입니다. 바로 다음 장에서는 오늘의 시세(환율·금리·유가)를 이어서 보실 수 있으며, 새 호는 매일 자동으로 갱신됩니다.</p>
     </div>
 
     <p class="dl-updated-line"><span class="dl-live-dot" aria-hidden="true"></span><span id="dlUpdated">업데이트 2027-01-02 11:55 KST</span> · <span id="dlDate">2027. 01. 02 (토)</span></p>
@@ -1987,6 +1989,153 @@
 
     <p class="dl-foot">※ 기사 제목과 요약은 해당 언론사 보도를 바탕으로 정리했으며, 원문과 저작권은 각 언론사에 있습니다. 날씨는 Apple Weather·AirKorea, 컬러 팔레트는 패션위크 컬러 리포트를 근거로 했습니다. 투자 권유가 아닙니다.</p>
     <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
+  </div>
+</section>
+
+<!-- ================= LIVE MARKET DESK · v12 (hourly rates) ================= -->
+<section id="market" class="alt" aria-labelledby="market-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">DAILY BRIEF · LIVE MARKET DESK · HOURLY UPDATE · JANUARY 2027</p>
+      <h2 class="sec-title" id="market-title">오늘의 시세, <span class="accent">한 시간마다 새로</span></h2>
+      <p class="sec-desc">환율·금리·미국 국채·금값·국제 유가를 이 페이지에서 바로 보시고, 더 깊은 차트와 원문이 필요하실 때는 카드 아래 공식 창구를 눌러 들어가시면 됩니다.</p>
+    </div>
+
+    <div class="mkt-status" role="status" aria-live="polite">
+      <span class="mkt-status-pill"><span class="mkt-dot" aria-hidden="true"></span>1시간마다 자동 업데이트</span>
+      <span class="mkt-status-last">마지막 갱신 <b id="mktUpdated">2027-01-02 12:27 KST</b></span>
+      <span class="mkt-status-live" id="mktLive" hidden></span>
+    </div>
+    <p class="mkt-guide">환율·미국 10년물 국채금리·금값·국제 유가는 <b>1시간 단위로 자동 갱신</b>됩니다(환율은 접속 시 실시간 보정, 한국·미국 기준금리는 중앙은행 공시 기준).</p>
+
+    <div class="desk-grid mkt-grid">
+
+      <!-- 01 · 환율 -->
+      <article class="desk-card mkt-card" data-mkt-card="fx">
+        <div class="desk-head">
+          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14"/><path d="M14 3l4 4-4 4"/><path d="M20 17H6"/><path d="M10 13l-4 4 4 4"/></svg></span>
+          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">FX · EXCHANGE</span><h3 class="desk-cat">환율</h3></div>
+          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
+        </div>
+        <div class="mkt-quote" data-mkt-id="usdkrw">
+          <div class="mkt-q-top"><span class="mkt-name">원/달러 <span class="mkt-code" lang="en">USD/KRW</span></span><span class="mkt-asof" data-f="asof">2027-01-01 19:30 KST</span></div>
+          <div class="mkt-figure"><span class="mkt-num" data-f="display">1,326.80</span><span class="mkt-unit" data-f="unit">원</span></div>
+          <div class="mkt-chg-row"><span class="mkt-chg is-down" data-f="change">▼ 3.50 (−0.26%)</span><span class="mkt-chg-note">전일 대비</span></div>
+        </div>
+        <div class="mkt-subs">
+          <div class="mkt-sub" data-mkt-id="jpy100">
+            <div class="mkt-sub-l"><span class="mkt-sub-name">원/100엔 <span class="mkt-code" lang="en">JPY/100</span></span><span class="mkt-sub-asof" data-f="asof">2027-01-02 06:59 KST</span></div>
+            <div class="mkt-sub-r"><span class="mkt-sub-amt"><b data-f="display">816.24</b><i data-f="unit">원</i></span><span class="mkt-sub-chg is-down" data-f="change">▼ 1.15 (−0.14%)</span></div>
+          </div>
+          <div class="mkt-sub" data-mkt-id="eurkrw">
+            <div class="mkt-sub-l"><span class="mkt-sub-name">원/유로 <span class="mkt-code" lang="en">EUR/KRW</span></span><span class="mkt-sub-asof" data-f="asof">2027-01-01 13:30 KST</span></div>
+            <div class="mkt-sub-r"><span class="mkt-sub-amt"><b data-f="display">1,398.00</b><i data-f="unit">원</i></span><span class="mkt-sub-chg is-down" data-f="change">▼ 3.70 (−0.26%)</span></div>
+          </div>
+        </div>
+        <div class="desk-links">
+          <a class="desk-link" href="https://finance.naver.com/marketindex/" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 환율</span><span class="dl-desc">원/달러·유로·엔화 시장지표</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+          <a class="desk-link" href="https://www.kebhana.com/cont/mall/mall15/mall1501/index.jsp" target="_blank" rel="noopener"><span><span class="dl-name">하나은행 환율</span><span class="dl-desc">고시 환율·환전 우대 조회</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </article>
+
+      <!-- 02 · 금리 -->
+      <article class="desk-card mkt-card" data-mkt-card="rates">
+        <div class="desk-head">
+          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
+          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">RATES · CENTRAL BANK</span><h3 class="desk-cat">금리</h3></div>
+          <span class="mkt-badge" data-mkt-badge data-kind="official"><i aria-hidden="true"></i><span data-mkt-badge-text>공시 기준</span></span>
+        </div>
+        <div class="mkt-quote" data-mkt-id="bok">
+          <div class="mkt-q-top"><span class="mkt-name">한국은행 기준금리 <span class="mkt-code" lang="en">BOK</span></span><span class="mkt-asof" data-f="asof">2026-11-26 기준</span></div>
+          <div class="mkt-figure"><span class="mkt-num" data-f="display">3.25</span><span class="mkt-unit" data-f="unit">%</span></div>
+          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 0.25%p (2026-11-26 인상)</span><span class="mkt-chg-note">전일 대비</span></div>
+        </div>
+        <div class="mkt-quote mkt-quote--soft" data-mkt-id="fed">
+          <div class="mkt-q-top"><span class="mkt-name">미국 Fed 기준금리 <span class="mkt-code" lang="en">FOMC 목표범위</span></span><span class="mkt-asof" data-f="asof">2026-12-09 FOMC 결정</span></div>
+          <div class="mkt-figure"><span class="mkt-num" data-f="display">4.00 ~ 4.25</span><span class="mkt-unit" data-f="unit">%</span></div>
+          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 0.25%p (2026-12-09 인상)</span><span class="mkt-chg-note">전일 대비</span></div>
+        </div>
+        <p class="mkt-hint">기준금리는 중앙은행이 공시한 결정 값 그대로이며, 결정이 있을 때만 바뀝니다.</p>
+        <div class="desk-links">
+          <a class="desk-link" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200761" target="_blank" rel="noopener"><span><span class="dl-name">한국은행 기준금리</span><span class="dl-desc">기준금리 결정·추이 공식 공시</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+          <a class="desk-link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener"><span><span class="dl-name">미국 연준 FOMC 일정·성명</span><span class="dl-desc">연방공개시장위원회 결정문 원문</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </article>
+
+      <!-- 03 · 미국 국채 10년물 -->
+      <article class="desk-card mkt-card" data-mkt-card="bond">
+        <div class="desk-head">
+          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></span>
+          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">US TREASURY · 10Y</span><h3 class="desk-cat">미국 국채 10년물</h3></div>
+          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
+        </div>
+        <div class="mkt-quote" data-mkt-id="ust10y">
+          <div class="mkt-q-top"><span class="mkt-name">미국 10년물 국채금리 <span class="mkt-code" lang="en">US 10Y</span></span><span class="mkt-asof" data-f="asof">2026-12-31 기준</span></div>
+          <div class="mkt-figure"><span class="mkt-num" data-f="display">5.21</span><span class="mkt-unit" data-f="unit">%</span></div>
+          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 0.15%p (+2.96%)</span><span class="mkt-chg-note">전일 대비</span></div>
+        </div>
+        <p class="mkt-hint">미국 재무부가 매 영업일 공시하는 일별 국채금리 곡선의 10년물 수익률(액면 수익률)입니다. 전 세계 장기금리와 할인율의 기준이 되는 숫자입니다.</p>
+        <div class="desk-links">
+          <a class="desk-link" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener"><span><span class="dl-name">미국 재무부 일별 국채금리</span><span class="dl-desc">미국 10년물 포함 공식 수익률 곡선</span></span><span class="dl-go">자세히 보기 <span aria-hidden="true">↗</span></span></a>
+          <a class="desk-link" href="https://finance.yahoo.com/quote/%5ETNX/" target="_blank" rel="noopener"><span><span class="dl-name">Cboe 10년물 금리 (^TNX)</span><span class="dl-desc">실시간 10년물 수익률 차트</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </article>
+
+      <!-- 04 · 금값 -->
+      <article class="desk-card mkt-card" data-mkt-card="gold">
+        <div class="desk-head">
+          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-2-5H6l-2 5z"/><path d="M7 12l2-4h6l2 4"/></svg></span>
+          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">GOLD · PRECIOUS METAL</span><h3 class="desk-cat">금값</h3></div>
+          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
+        </div>
+        <div class="mkt-quote" data-mkt-id="gold_usd">
+          <div class="mkt-q-top"><span class="mkt-name">국제 금 선물 <span class="mkt-code" lang="en">GOLD · USD/oz</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
+          <div class="mkt-figure"><span class="mkt-num" data-f="display">3,588.90</span><span class="mkt-unit" data-f="unit">USD/oz</span></div>
+          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 55.30 (+1.56%)</span><span class="mkt-chg-note">전일 대비</span></div>
+        </div>
+        <div class="mkt-subs">
+          <div class="mkt-sub" data-mkt-id="gold_krw_g">
+            <div class="mkt-sub-l"><span class="mkt-sub-name">국내 금 1g <span class="mkt-code" lang="en">KRX GOLD · 원/g</span></span><span class="mkt-sub-asof" data-f="asof">2026-12-30 기준</span></div>
+            <div class="mkt-sub-r"><span class="mkt-sub-amt"><b data-f="display">153,790</b><i data-f="unit">원/g</i></span><span class="mkt-sub-chg is-down" data-f="change">▼ 1,590 (−1.02%)</span></div>
+          </div>
+        </div>
+        <div class="desk-links">
+          <a class="desk-link" href="https://www.koreagoldx.co.kr/" target="_blank" rel="noopener"><span><span class="dl-name">한국금거래소</span><span class="dl-desc">국내 금·은 시세와 국제 금값</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+          <a class="desk-link" href="https://stock.naver.com/marketindex/metals/M04020000/price" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 금시세</span><span class="dl-desc">국내 금 시세 바로보기</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </article>
+
+      <!-- 05 · 국제 유가 (2종 나란히·와이드) -->
+      <article class="desk-card mkt-card mkt-card--wide" data-mkt-card="oil">
+        <div class="desk-head">
+          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></span>
+          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">OIL · ENERGY</span><h3 class="desk-cat">국제 유가</h3></div>
+          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
+        </div>
+        <div class="mkt-pair">
+          <div class="mkt-quote" data-mkt-id="wti">
+            <div class="mkt-q-top"><span class="mkt-name">WTI 원유 <span class="mkt-code" lang="en">WTI · USD/bbl</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
+            <div class="mkt-figure"><span class="mkt-num" data-f="display">80.64</span><span class="mkt-unit" data-f="unit">USD/bbl</span></div>
+            <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 4.28 (+5.61%)</span><span class="mkt-chg-note">전일 대비</span></div>
+          </div>
+          <div class="mkt-quote" data-mkt-id="brent">
+          <div class="mkt-q-top"><span class="mkt-name">브렌트유 <span class="mkt-code" lang="en">BRENT · USD/bbl</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
+          <div class="mkt-figure"><span class="mkt-num" data-f="display">90.26</span><span class="mkt-unit" data-f="unit">USD/bbl</span></div>
+          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 3.23 (+3.71%)</span><span class="mkt-chg-note">전일 대비</span></div>
+        </div>
+        </div>
+        <p class="mkt-hint">WTI는 미국산 원유, 브렌트유는 북해산 원유의 선물 가격입니다. 국제 원유는 달러로 거래되며 국내 휘발유·경유 가격과 물가에 시차를 두고 반영됩니다.</p>
+        <div class="desk-links">
+          <a class="desk-link" href="https://stock.naver.com/market/marketindex/energy" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 유가</span><span class="dl-desc">WTI·브렌트유·국내 유가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+          <a class="desk-link" href="https://finance.yahoo.com/quote/CL=F/" target="_blank" rel="noopener"><span><span class="dl-name">WTI·브렌트 선물 차트</span><span class="dl-desc">Yahoo Finance 원유 선물 시세</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
+        </div>
+      </article>
+
+      <!-- 06 · 아파트 실거래·시세 (공식 창구) -->
+      <article class="desk-card desk-card--wide"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><div><span class="desk-cat-en" lang="en">REAL ESTATE</span><h3 class="desk-cat">아파트 실거래·시세</h3></div></div><div class="desk-links"><a class="desk-link" href="https://kbland.kr" target="_blank" rel="noopener"><span><span class="dl-name">KB부동산</span><span class="dl-desc">KB시세·매물·시세지도</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><span><span class="dl-name">국토교통부 실거래가 공개시스템</span><span class="dl-desc">아파트·토지 등 실제 거래가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://hogangnono.com" target="_blank" rel="noopener"><span><span class="dl-name">호갱노노</span><span class="dl-desc">실거래가·학군·생활권 분석</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article>
+    </div>
+    <p class="desk-note">시세는 각 출처의 최근 거래·고시 시점 기준이며 조회 시점에 따라 달라집니다. 이 페이지의 수치는 1시간 단위로 자동 갱신되고, 환율은 접속 시 실시간으로 한 번 더 보정됩니다. 카드의 공식 창구를 누르면 해당 사이트가 새 창으로 열립니다. 투자 권유가 아닌 정보 제공 목적의 요약입니다.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
 
@@ -2064,149 +2213,6 @@
   </div>
 </section>
 
-
-<!-- ================= 1-MIN BRIEF & BOOK ================= -->
-<section id="brief" aria-labelledby="brief-title">
-  <div class="wrap wrap-wide">
-    <div class="sec-head">
-      <p class="sec-kicker" lang="en">1-MIN BRIEF &amp; BOOK · 2027.01</p>
-      <h2 class="sec-title" id="brief-title">1분이면 충분한 <span class="accent">새해 첫 판단</span></h2>
-      <p class="sec-desc">한 해 결산의 핵심은 세 문장으로 압축됩니다. 그리고 그 판을 2027년 한 해로 넓혀 볼 책 한 권을 골랐습니다.</p>
-    </div>
-
-    <div class="brief-panel">
-      <p class="bp-kicker" lang="en">THE 1-MINUTE BRIEF · AS OF 2026.12.31</p>
-      <h3 class="bp-theme">「2027년, 돈의 판이 새로 짜인다」</h3>
-      <p class="bp-sub">2026년 결산에서 읽는 2027년 금리·환율·자산의 새 기준</p>
-      <ol class="brief-lines">
-        <li class="brief-line"><span class="bl-no">01</span><div><p class="bl-key">금리 — 방향을 틀었다</p><p class="bl-text">연준과 한국은행이 3년 만에 긴축으로 돌아섰다. 미국 기준금리는 4.00~4.25%, 한국은 2.50%에서 3.25%로 올랐고, 12월 점도표에서는 18명 중 17명이 2027년 추가 인상을 내다봤다.</p></div></li><li class="brief-line"><span class="bl-no">02</span><div><p class="bl-key">환율 — 반대로 움직였다</p><p class="bl-text">원/달러는 6월 1,561.5원까지 갔다가 12월 31일 1,325.9원(-7.9%)으로 마감했고, 달러인덱스는 +7.9% 올랐다. '달러 강세'와 '원화가 달러보다 더 강세'가 같은 해에 참이었다.</p></div></li><li class="brief-line"><span class="bl-no">03</span><div><p class="bl-key">그래서 2027년은 예측이 아니라 비중</p><p class="bl-text">미 10년물 5.06%, 한국 기준금리 3.25%, 주담대 4.49~6.61%를 같은 표에 놓고, 통화별 쏠림과 '견딜 수 있는 비중'부터 점검한다.</p></div></li>
-      </ol>
-      <div class="brief-sub">
-        <div class="brief-col">
-          <h4 lang="en">CHECKPOINT · 실전 체크포인트 3</h4>
-          <ul class="brief-check"><li><strong>통화를 나눠서 본다</strong> — 개인 해외주식형 ETF 환헤지 비중 2.5%(2026년 2월 말, 한국은행)</li><li><strong>금리로 기준선을 다시 세운다</strong> — 수익률이 국채 금리·대출 금리보다 높은지 같은 표에서 비교</li><li><strong>변동성은 예측이 아니라 비중의 문제다</strong> — 코스피 상반기 +101.1%·하반기 -38.9%</li></ul>
-        </div>
-        <div class="brief-col">
-          <h4 lang="en">JANUARY 2027 · 1월 주요 경제 일정</h4>
-          <div class="brief-dates"><div class="bd-chip"><span class="bd-date">1/8<small>(금)</small></span><span class="bd-label">미국 12월 고용보고서</span></div><div class="bd-chip"><span class="bd-date">1/13<small>(수)</small></span><span class="bd-label">미국 12월 소비자물가(CPI)</span></div><div class="bd-chip"><span class="bd-date">1/14<small>(목)</small></span><span class="bd-label">한국은행 금통위 · 2027년 첫 기준금리 결정</span></div><div class="bd-chip"><span class="bd-date">1/28<small>(목)</small></span><span class="bd-label">새벽 美 FOMC 결과(1/26~27 회의) · 4분기 GDP 속보 · 12월 PCE</span></div></div>
-        </div>
-      </div>
-    </div>
-
-    <article class="book-card" aria-labelledby="book-title">
-      <div class="book-head">
-        <span class="badge">이달의 추천 도서</span>
-        <span class="issue-vol">The World Ahead 2027 · 2026.12.12 출간 · 444쪽</span>
-      </div>
-      <div class="book-body">
-        <div class="book-left">
-          <h3 class="book-title" id="book-title">이코노미스트 2027 세계대전망</h3>
-          <p class="book-en">The World Ahead 2027</p>
-          <p class="book-meta"><strong>영국 이코노미스트 (The Economist)</strong> 지음 · 한국경제신문</p>
-          <p class="book-meta">정가 23,000원 · 교보문고·알라딘 10% 할인 20,700원 · 교보 eBook 16,560원</p>
-          <p class="book-meta">ISBN 9788947503556</p>
-          <div class="book-actions actions"><a class="btn btn-primary btn-sm" href="https://product.kyobobook.co.kr/detail/S000222083410" target="_blank" rel="noopener">교보문고 <span aria-hidden="true">↗</span></a><a class="btn btn-outline btn-sm" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408052172" target="_blank" rel="noopener">알라딘 <span aria-hidden="true">↗</span></a><a class="btn btn-outline btn-sm" href="https://ebook-product.kyobobook.co.kr/ebook/E000013972001" target="_blank" rel="noopener">교보 eBook <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="book-right">
-          <p class="book-quote">“금리·관세·지정학이 뒤엉킨 2027년, 41번째 글로벌 전망서로 '돈의 방향'을 남보다 먼저 읽는 한 권.”</p>
-          <p class="book-why">2026년 말 연준의 긴축 전환과 301조 관세 체제, 중동전쟁의 여파가 2027년 자산 시장을 흔드는 지금, 한 해의 판을 국가·산업별로 미리 그려 보기에 가장 맞는 책입니다. 교보문고 '이달의 책'(2027년 1월) 이벤트에 올라 있고, 2027년 1월 1일 기준 주간베스트 국내도서 24위·경제/경영 2위입니다.</p>
-          <details class="cul-more book-more">
-            <summary>이 책의 구성 미리보기</summary>
-            <ul><li>PART 1 — 리더스·국제·비즈니스·금융&amp;경제·과학&amp;기술·문화: 'AI가 지정학과 충돌할 때', '트럼프 드라마의 마지막 장', '다음번 대폭락', '오젬픽 효과' 등</li><li>PART 2 — 미국·유럽·영국·미주·중동&amp;아프리카·아시아·중국: 트럼프 이후의 미국, 이란 전쟁의 후폭풍, 중국의 2027년 대만 시한 등</li><li>부록 — 2027년 세계 주요 지표(81개국·16개 산업별 전망), 2027년 세계 주요 일정, 특별 섹션 '지금 인류는 어디에 있는가'</li></ul>
-            <p>전체를 앞에서부터 읽기보다, 1월호 브리프의 세 축(금리·환율·통화 분산)과 겹치는 '금융&amp;경제'·'미국'·'아시아' 파트부터 펼쳐 읽고, '2027년 세계 주요 지표'로 숫자를 확인하는 순서가 효율적입니다.</p>
-          </details>
-        </div>
-      </div>
-    </article>
-      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
-  </div>
-</section>
-
-<!-- ================= KEY HEADLINES ================= -->
-<section id="headlines" aria-labelledby="headlines-title">
-  <div class="wrap wrap-wide">
-    <div class="sec-head">
-      <p class="sec-kicker" lang="en">KEY HEADLINES</p>
-      <h2 class="sec-title" id="headlines-title">이달의 핵심 뉴스, <span class="accent">카드로 먼저</span></h2>
-      <p class="sec-desc">PDF를 열지 않아도 됩니다. 카드를 누르면 원문 기사가 새 창으로 바로 열립니다.</p>
-    </div>
-
-    <figure class="news-banner">
-      <img src="2027-01/assets/visual-us-rates.png" width="1493" height="640" loading="lazy" alt="고전 기둥의 중앙은행 건물과 상승하는 금리 곡선, 지구본을 그린 미드나잇 네이비·골드 에디토리얼 일러스트">
-      <figcaption class="news-banner-cap">
-        <span class="nb-kicker" lang="en">RESEARCH DESK · 2027. 01</span>
-        <span class="nb-line">금리·환율·자산, 2026년의 숫자 8개를 한 화면에.</span>
-      </figcaption>
-    </figure>
-
-    <div class="news-grid">
-      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261210008700072" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">US RATES</span><span class="nc-no">01</span></div>
-        <div class="nc-figure">4.00~4.25%</div>
-        <h3 class="nc-title">연준, 3년 만에 긴축으로 선회</h3>
-        <p class="nc-sum">1~7월 다섯 차례 동결 뒤 9월·12월 두 차례 인상. 점도표는 2027년 두 차례 추가 인상을 시사.</p>
-        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-
-      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261231126600002" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">FX</span><span class="nc-no">02</span></div>
-        <div class="nc-figure">1,325.9원</div>
-        <h3 class="nc-title">상고하저 ‘출렁’… 연말 1,325.9원</h3>
-        <p class="nc-sum">6월 6일 장중 1,561.5원(2009년 3월 이후 최고)까지 갔다가 연말 1,325.9원. 연간 −113.1원(−7.9%).</p>
-        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-
-      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261119094200003" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">KOREA</span><span class="nc-no">03</span></div>
-        <div class="nc-figure">1조 달러</div>
-        <h3 class="nc-title">수출, 사상 첫 1조 달러 돌파</h3>
-        <p class="nc-sum">11월 19일 돌파. 미국·독일·중국에 이어 세계 4번째 수출 강국에 올랐습니다.</p>
-        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-
-      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261230133751008" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">MARKETS</span><span class="nc-no">04</span></div>
-        <div class="nc-figure">+22.9%</div>
-        <h3 class="nc-title">코스피, 9,114 찍고 5,177 마감</h3>
-        <p class="nc-sum">연간 +22.9%로 G20 1위. 하지만 6월 고점 대비 −43.2%, 하반기에만 −38.9%.</p>
-        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-
-      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261230025600009" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">US RATES</span><span class="nc-no">05</span></div>
-        <div class="nc-figure">5.06%</div>
-        <h3 class="nc-title">美 10년물 5%대 마감… 2001년 이후 처음</h3>
-        <p class="nc-sum">10월 5.31% 고점 뒤 12월 30일 5.06% 마감. 국채 입찰 부진이 배경입니다.</p>
-        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-
-      <a class="news-card" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200761" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">KOREA</span><span class="nc-no">06</span></div>
-        <div class="nc-figure">3.25%</div>
-        <h3 class="nc-title">한국은행 기준금리, 연 3.25%</h3>
-        <p class="nc-sum">7월 2.75% → 8월 3.00% → 11월 3.25%로 세 차례 인상. 10월은 3.00% 동결.</p>
-        <div class="nc-foot"><span class="nc-src">한국은행</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-
-      <a class="news-card" href="https://www.newspim.com/news/view/20270101000040" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">COMMODITIES</span><span class="nc-no">07</span></div>
-        <div class="nc-figure is-down">−17%</div>
-        <h3 class="nc-title">금값, 13년 만에 최악의 한 해</h3>
-        <p class="nc-sum">1월 고점(온스당 5,595달러) 뒤 연간 −17%. 같은 해 WTI 유가는 +40%.</p>
-        <div class="nc-foot"><span class="nc-src">뉴스핌</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-
-      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261231082051003" target="_blank" rel="noopener">
-        <div class="nc-top"><span class="nc-badge" lang="en">REAL ESTATE</span><span class="nc-no">08</span></div>
-        <div class="nc-figure">+8.55%</div>
-        <h3 class="nc-title">서울 아파트, 연간 8.55% 올랐지만</h3>
-        <p class="nc-sum">11월 말부터 5주 연속 하락. 서울 전세는 +9.89%, 99주 만에 상승 행진 종료.</p>
-        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
-      </a>
-    </div>
-      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
-  </div>
-</section>
 
 <!-- ================= 2026 AT A GLANCE ================= -->
 <section id="glance" aria-labelledby="glance-title">
@@ -2453,6 +2459,149 @@
   </div>
 </section>
 
+<!-- ================= KEY HEADLINES ================= -->
+<section id="headlines" aria-labelledby="headlines-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">KEY HEADLINES</p>
+      <h2 class="sec-title" id="headlines-title">이달의 핵심 뉴스, <span class="accent">카드로 먼저</span></h2>
+      <p class="sec-desc">PDF를 열지 않아도 됩니다. 카드를 누르면 원문 기사가 새 창으로 바로 열립니다.</p>
+    </div>
+
+    <figure class="news-banner">
+      <img src="2027-01/assets/visual-us-rates.png" width="1493" height="640" loading="lazy" alt="고전 기둥의 중앙은행 건물과 상승하는 금리 곡선, 지구본을 그린 미드나잇 네이비·골드 에디토리얼 일러스트">
+      <figcaption class="news-banner-cap">
+        <span class="nb-kicker" lang="en">RESEARCH DESK · 2027. 01</span>
+        <span class="nb-line">금리·환율·자산, 2026년의 숫자 8개를 한 화면에.</span>
+      </figcaption>
+    </figure>
+
+    <div class="news-grid">
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261210008700072" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">US RATES</span><span class="nc-no">01</span></div>
+        <div class="nc-figure">4.00~4.25%</div>
+        <h3 class="nc-title">연준, 3년 만에 긴축으로 선회</h3>
+        <p class="nc-sum">1~7월 다섯 차례 동결 뒤 9월·12월 두 차례 인상. 점도표는 2027년 두 차례 추가 인상을 시사.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261231126600002" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">FX</span><span class="nc-no">02</span></div>
+        <div class="nc-figure">1,325.9원</div>
+        <h3 class="nc-title">상고하저 ‘출렁’… 연말 1,325.9원</h3>
+        <p class="nc-sum">6월 6일 장중 1,561.5원(2009년 3월 이후 최고)까지 갔다가 연말 1,325.9원. 연간 −113.1원(−7.9%).</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261119094200003" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">KOREA</span><span class="nc-no">03</span></div>
+        <div class="nc-figure">1조 달러</div>
+        <h3 class="nc-title">수출, 사상 첫 1조 달러 돌파</h3>
+        <p class="nc-sum">11월 19일 돌파. 미국·독일·중국에 이어 세계 4번째 수출 강국에 올랐습니다.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261230133751008" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">MARKETS</span><span class="nc-no">04</span></div>
+        <div class="nc-figure">+22.9%</div>
+        <h3 class="nc-title">코스피, 9,114 찍고 5,177 마감</h3>
+        <p class="nc-sum">연간 +22.9%로 G20 1위. 하지만 6월 고점 대비 −43.2%, 하반기에만 −38.9%.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261230025600009" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">US RATES</span><span class="nc-no">05</span></div>
+        <div class="nc-figure">5.06%</div>
+        <h3 class="nc-title">美 10년물 5%대 마감… 2001년 이후 처음</h3>
+        <p class="nc-sum">10월 5.31% 고점 뒤 12월 30일 5.06% 마감. 국채 입찰 부진이 배경입니다.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200761" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">KOREA</span><span class="nc-no">06</span></div>
+        <div class="nc-figure">3.25%</div>
+        <h3 class="nc-title">한국은행 기준금리, 연 3.25%</h3>
+        <p class="nc-sum">7월 2.75% → 8월 3.00% → 11월 3.25%로 세 차례 인상. 10월은 3.00% 동결.</p>
+        <div class="nc-foot"><span class="nc-src">한국은행</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.newspim.com/news/view/20270101000040" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">COMMODITIES</span><span class="nc-no">07</span></div>
+        <div class="nc-figure is-down">−17%</div>
+        <h3 class="nc-title">금값, 13년 만에 최악의 한 해</h3>
+        <p class="nc-sum">1월 고점(온스당 5,595달러) 뒤 연간 −17%. 같은 해 WTI 유가는 +40%.</p>
+        <div class="nc-foot"><span class="nc-src">뉴스핌</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+
+      <a class="news-card" href="https://www.yna.co.kr/view/AKR20261231082051003" target="_blank" rel="noopener">
+        <div class="nc-top"><span class="nc-badge" lang="en">REAL ESTATE</span><span class="nc-no">08</span></div>
+        <div class="nc-figure">+8.55%</div>
+        <h3 class="nc-title">서울 아파트, 연간 8.55% 올랐지만</h3>
+        <p class="nc-sum">11월 말부터 5주 연속 하락. 서울 전세는 +9.89%, 99주 만에 상승 행진 종료.</p>
+        <div class="nc-foot"><span class="nc-src">연합뉴스</span><span class="nc-go">원문 기사 <span class="arr" aria-hidden="true">↗</span></span></div>
+      </a>
+    </div>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
+  </div>
+</section>
+
+<!-- ================= 1-MIN BRIEF & BOOK ================= -->
+<section id="brief" aria-labelledby="brief-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">1-MIN BRIEF &amp; BOOK · 2027.01</p>
+      <h2 class="sec-title" id="brief-title">1분이면 충분한 <span class="accent">새해 첫 판단</span></h2>
+      <p class="sec-desc">한 해 결산의 핵심은 세 문장으로 압축됩니다. 그리고 그 판을 2027년 한 해로 넓혀 볼 책 한 권을 골랐습니다.</p>
+    </div>
+
+    <div class="brief-panel">
+      <p class="bp-kicker" lang="en">THE 1-MINUTE BRIEF · AS OF 2026.12.31</p>
+      <h3 class="bp-theme">「2027년, 돈의 판이 새로 짜인다」</h3>
+      <p class="bp-sub">2026년 결산에서 읽는 2027년 금리·환율·자산의 새 기준</p>
+      <ol class="brief-lines">
+        <li class="brief-line"><span class="bl-no">01</span><div><p class="bl-key">금리 — 방향을 틀었다</p><p class="bl-text">연준과 한국은행이 3년 만에 긴축으로 돌아섰다. 미국 기준금리는 4.00~4.25%, 한국은 2.50%에서 3.25%로 올랐고, 12월 점도표에서는 18명 중 17명이 2027년 추가 인상을 내다봤다.</p></div></li><li class="brief-line"><span class="bl-no">02</span><div><p class="bl-key">환율 — 반대로 움직였다</p><p class="bl-text">원/달러는 6월 1,561.5원까지 갔다가 12월 31일 1,325.9원(-7.9%)으로 마감했고, 달러인덱스는 +7.9% 올랐다. '달러 강세'와 '원화가 달러보다 더 강세'가 같은 해에 참이었다.</p></div></li><li class="brief-line"><span class="bl-no">03</span><div><p class="bl-key">그래서 2027년은 예측이 아니라 비중</p><p class="bl-text">미 10년물 5.06%, 한국 기준금리 3.25%, 주담대 4.49~6.61%를 같은 표에 놓고, 통화별 쏠림과 '견딜 수 있는 비중'부터 점검한다.</p></div></li>
+      </ol>
+      <div class="brief-sub">
+        <div class="brief-col">
+          <h4 lang="en">CHECKPOINT · 실전 체크포인트 3</h4>
+          <ul class="brief-check"><li><strong>통화를 나눠서 본다</strong> — 개인 해외주식형 ETF 환헤지 비중 2.5%(2026년 2월 말, 한국은행)</li><li><strong>금리로 기준선을 다시 세운다</strong> — 수익률이 국채 금리·대출 금리보다 높은지 같은 표에서 비교</li><li><strong>변동성은 예측이 아니라 비중의 문제다</strong> — 코스피 상반기 +101.1%·하반기 -38.9%</li></ul>
+        </div>
+        <div class="brief-col">
+          <h4 lang="en">JANUARY 2027 · 1월 주요 경제 일정</h4>
+          <div class="brief-dates"><div class="bd-chip"><span class="bd-date">1/8<small>(금)</small></span><span class="bd-label">미국 12월 고용보고서</span></div><div class="bd-chip"><span class="bd-date">1/13<small>(수)</small></span><span class="bd-label">미국 12월 소비자물가(CPI)</span></div><div class="bd-chip"><span class="bd-date">1/14<small>(목)</small></span><span class="bd-label">한국은행 금통위 · 2027년 첫 기준금리 결정</span></div><div class="bd-chip"><span class="bd-date">1/28<small>(목)</small></span><span class="bd-label">새벽 美 FOMC 결과(1/26~27 회의) · 4분기 GDP 속보 · 12월 PCE</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <article class="book-card" aria-labelledby="book-title">
+      <div class="book-head">
+        <span class="badge">이달의 추천 도서</span>
+        <span class="issue-vol">The World Ahead 2027 · 2026.12.12 출간 · 444쪽</span>
+      </div>
+      <div class="book-body">
+        <div class="book-left">
+          <h3 class="book-title" id="book-title">이코노미스트 2027 세계대전망</h3>
+          <p class="book-en">The World Ahead 2027</p>
+          <p class="book-meta"><strong>영국 이코노미스트 (The Economist)</strong> 지음 · 한국경제신문</p>
+          <p class="book-meta">정가 23,000원 · 교보문고·알라딘 10% 할인 20,700원 · 교보 eBook 16,560원</p>
+          <p class="book-meta">ISBN 9788947503556</p>
+          <div class="book-actions actions"><a class="btn btn-primary btn-sm" href="https://product.kyobobook.co.kr/detail/S000222083410" target="_blank" rel="noopener">교보문고 <span aria-hidden="true">↗</span></a><a class="btn btn-outline btn-sm" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408052172" target="_blank" rel="noopener">알라딘 <span aria-hidden="true">↗</span></a><a class="btn btn-outline btn-sm" href="https://ebook-product.kyobobook.co.kr/ebook/E000013972001" target="_blank" rel="noopener">교보 eBook <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="book-right">
+          <p class="book-quote">“금리·관세·지정학이 뒤엉킨 2027년, 41번째 글로벌 전망서로 '돈의 방향'을 남보다 먼저 읽는 한 권.”</p>
+          <p class="book-why">2026년 말 연준의 긴축 전환과 301조 관세 체제, 중동전쟁의 여파가 2027년 자산 시장을 흔드는 지금, 한 해의 판을 국가·산업별로 미리 그려 보기에 가장 맞는 책입니다. 교보문고 '이달의 책'(2027년 1월) 이벤트에 올라 있고, 2027년 1월 1일 기준 주간베스트 국내도서 24위·경제/경영 2위입니다.</p>
+          <details class="cul-more book-more">
+            <summary>이 책의 구성 미리보기</summary>
+            <ul><li>PART 1 — 리더스·국제·비즈니스·금융&amp;경제·과학&amp;기술·문화: 'AI가 지정학과 충돌할 때', '트럼프 드라마의 마지막 장', '다음번 대폭락', '오젬픽 효과' 등</li><li>PART 2 — 미국·유럽·영국·미주·중동&amp;아프리카·아시아·중국: 트럼프 이후의 미국, 이란 전쟁의 후폭풍, 중국의 2027년 대만 시한 등</li><li>부록 — 2027년 세계 주요 지표(81개국·16개 산업별 전망), 2027년 세계 주요 일정, 특별 섹션 '지금 인류는 어디에 있는가'</li></ul>
+            <p>전체를 앞에서부터 읽기보다, 1월호 브리프의 세 축(금리·환율·통화 분산)과 겹치는 '금융&amp;경제'·'미국'·'아시아' 파트부터 펼쳐 읽고, '2027년 세계 주요 지표'로 숫자를 확인하는 순서가 효율적입니다.</p>
+          </details>
+        </div>
+      </div>
+    </article>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
+  </div>
+</section>
+
 <!-- ================= GLOBAL ASSET INSIGHT · 2027.01 ================= -->
 <section id="insight" aria-labelledby="insight-title">
   <div class="wrap wrap-wide">
@@ -2650,153 +2799,6 @@
   </div>
 </section>
 
-
-<!-- ================= LIVE MARKET DESK · v12 (hourly rates) ================= -->
-<section id="market" class="alt" aria-labelledby="market-title">
-  <div class="wrap wrap-wide">
-    <div class="sec-head">
-      <p class="sec-kicker" lang="en">LIVE MARKET DESK · HOURLY UPDATE · JANUARY 2027</p>
-      <h2 class="sec-title" id="market-title">오늘의 시세, <span class="accent">한 시간마다 새로</span></h2>
-      <p class="sec-desc">환율·금리·미국 국채·금값·국제 유가를 이 페이지에서 바로 보시고, 더 깊은 차트와 원문이 필요하실 때는 카드 아래 공식 창구를 눌러 들어가시면 됩니다.</p>
-    </div>
-
-    <div class="mkt-status" role="status" aria-live="polite">
-      <span class="mkt-status-pill"><span class="mkt-dot" aria-hidden="true"></span>1시간마다 자동 업데이트</span>
-      <span class="mkt-status-last">마지막 갱신 <b id="mktUpdated">2027-01-02 12:27 KST</b></span>
-      <span class="mkt-status-live" id="mktLive" hidden></span>
-    </div>
-    <p class="mkt-guide">환율·미국 10년물 국채금리·금값·국제 유가는 <b>1시간 단위로 자동 갱신</b>됩니다(환율은 접속 시 실시간 보정, 한국·미국 기준금리는 중앙은행 공시 기준).</p>
-
-    <div class="desk-grid mkt-grid">
-
-      <!-- 01 · 환율 -->
-      <article class="desk-card mkt-card" data-mkt-card="fx">
-        <div class="desk-head">
-          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14"/><path d="M14 3l4 4-4 4"/><path d="M20 17H6"/><path d="M10 13l-4 4 4 4"/></svg></span>
-          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">FX · EXCHANGE</span><h3 class="desk-cat">환율</h3></div>
-          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
-        </div>
-        <div class="mkt-quote" data-mkt-id="usdkrw">
-          <div class="mkt-q-top"><span class="mkt-name">원/달러 <span class="mkt-code" lang="en">USD/KRW</span></span><span class="mkt-asof" data-f="asof">2027-01-01 19:30 KST</span></div>
-          <div class="mkt-figure"><span class="mkt-num" data-f="display">1,326.80</span><span class="mkt-unit" data-f="unit">원</span></div>
-          <div class="mkt-chg-row"><span class="mkt-chg is-down" data-f="change">▼ 3.50 (−0.26%)</span><span class="mkt-chg-note">전일 대비</span></div>
-        </div>
-        <div class="mkt-subs">
-          <div class="mkt-sub" data-mkt-id="jpy100">
-            <div class="mkt-sub-l"><span class="mkt-sub-name">원/100엔 <span class="mkt-code" lang="en">JPY/100</span></span><span class="mkt-sub-asof" data-f="asof">2027-01-02 06:59 KST</span></div>
-            <div class="mkt-sub-r"><span class="mkt-sub-amt"><b data-f="display">816.24</b><i data-f="unit">원</i></span><span class="mkt-sub-chg is-down" data-f="change">▼ 1.15 (−0.14%)</span></div>
-          </div>
-          <div class="mkt-sub" data-mkt-id="eurkrw">
-            <div class="mkt-sub-l"><span class="mkt-sub-name">원/유로 <span class="mkt-code" lang="en">EUR/KRW</span></span><span class="mkt-sub-asof" data-f="asof">2027-01-01 13:30 KST</span></div>
-            <div class="mkt-sub-r"><span class="mkt-sub-amt"><b data-f="display">1,398.00</b><i data-f="unit">원</i></span><span class="mkt-sub-chg is-down" data-f="change">▼ 3.70 (−0.26%)</span></div>
-          </div>
-        </div>
-        <div class="desk-links">
-          <a class="desk-link" href="https://finance.naver.com/marketindex/" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 환율</span><span class="dl-desc">원/달러·유로·엔화 시장지표</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
-          <a class="desk-link" href="https://www.kebhana.com/cont/mall/mall15/mall1501/index.jsp" target="_blank" rel="noopener"><span><span class="dl-name">하나은행 환율</span><span class="dl-desc">고시 환율·환전 우대 조회</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
-        </div>
-      </article>
-
-      <!-- 02 · 금리 -->
-      <article class="desk-card mkt-card" data-mkt-card="rates">
-        <div class="desk-head">
-          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>
-          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">RATES · CENTRAL BANK</span><h3 class="desk-cat">금리</h3></div>
-          <span class="mkt-badge" data-mkt-badge data-kind="official"><i aria-hidden="true"></i><span data-mkt-badge-text>공시 기준</span></span>
-        </div>
-        <div class="mkt-quote" data-mkt-id="bok">
-          <div class="mkt-q-top"><span class="mkt-name">한국은행 기준금리 <span class="mkt-code" lang="en">BOK</span></span><span class="mkt-asof" data-f="asof">2026-11-26 기준</span></div>
-          <div class="mkt-figure"><span class="mkt-num" data-f="display">3.25</span><span class="mkt-unit" data-f="unit">%</span></div>
-          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 0.25%p (2026-11-26 인상)</span><span class="mkt-chg-note">전일 대비</span></div>
-        </div>
-        <div class="mkt-quote mkt-quote--soft" data-mkt-id="fed">
-          <div class="mkt-q-top"><span class="mkt-name">미국 Fed 기준금리 <span class="mkt-code" lang="en">FOMC 목표범위</span></span><span class="mkt-asof" data-f="asof">2026-12-09 FOMC 결정</span></div>
-          <div class="mkt-figure"><span class="mkt-num" data-f="display">4.00 ~ 4.25</span><span class="mkt-unit" data-f="unit">%</span></div>
-          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 0.25%p (2026-12-09 인상)</span><span class="mkt-chg-note">전일 대비</span></div>
-        </div>
-        <p class="mkt-hint">기준금리는 중앙은행이 공시한 결정 값 그대로이며, 결정이 있을 때만 바뀝니다.</p>
-        <div class="desk-links">
-          <a class="desk-link" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200761" target="_blank" rel="noopener"><span><span class="dl-name">한국은행 기준금리</span><span class="dl-desc">기준금리 결정·추이 공식 공시</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
-          <a class="desk-link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener"><span><span class="dl-name">미국 연준 FOMC 일정·성명</span><span class="dl-desc">연방공개시장위원회 결정문 원문</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
-        </div>
-      </article>
-
-      <!-- 03 · 미국 국채 10년물 -->
-      <article class="desk-card mkt-card" data-mkt-card="bond">
-        <div class="desk-head">
-          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></span>
-          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">US TREASURY · 10Y</span><h3 class="desk-cat">미국 국채 10년물</h3></div>
-          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
-        </div>
-        <div class="mkt-quote" data-mkt-id="ust10y">
-          <div class="mkt-q-top"><span class="mkt-name">미국 10년물 국채금리 <span class="mkt-code" lang="en">US 10Y</span></span><span class="mkt-asof" data-f="asof">2026-12-31 기준</span></div>
-          <div class="mkt-figure"><span class="mkt-num" data-f="display">5.21</span><span class="mkt-unit" data-f="unit">%</span></div>
-          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 0.15%p (+2.96%)</span><span class="mkt-chg-note">전일 대비</span></div>
-        </div>
-        <p class="mkt-hint">미국 재무부가 매 영업일 공시하는 일별 국채금리 곡선의 10년물 수익률(액면 수익률)입니다. 전 세계 장기금리와 할인율의 기준이 되는 숫자입니다.</p>
-        <div class="desk-links">
-          <a class="desk-link" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener"><span><span class="dl-name">미국 재무부 일별 국채금리</span><span class="dl-desc">미국 10년물 포함 공식 수익률 곡선</span></span><span class="dl-go">자세히 보기 <span aria-hidden="true">↗</span></span></a>
-          <a class="desk-link" href="https://finance.yahoo.com/quote/%5ETNX/" target="_blank" rel="noopener"><span><span class="dl-name">Cboe 10년물 금리 (^TNX)</span><span class="dl-desc">실시간 10년물 수익률 차트</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
-        </div>
-      </article>
-
-      <!-- 04 · 금값 -->
-      <article class="desk-card mkt-card" data-mkt-card="gold">
-        <div class="desk-head">
-          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-2-5H6l-2 5z"/><path d="M7 12l2-4h6l2 4"/></svg></span>
-          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">GOLD · PRECIOUS METAL</span><h3 class="desk-cat">금값</h3></div>
-          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
-        </div>
-        <div class="mkt-quote" data-mkt-id="gold_usd">
-          <div class="mkt-q-top"><span class="mkt-name">국제 금 선물 <span class="mkt-code" lang="en">GOLD · USD/oz</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
-          <div class="mkt-figure"><span class="mkt-num" data-f="display">3,588.90</span><span class="mkt-unit" data-f="unit">USD/oz</span></div>
-          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 55.30 (+1.56%)</span><span class="mkt-chg-note">전일 대비</span></div>
-        </div>
-        <div class="mkt-subs">
-          <div class="mkt-sub" data-mkt-id="gold_krw_g">
-            <div class="mkt-sub-l"><span class="mkt-sub-name">국내 금 1g <span class="mkt-code" lang="en">KRX GOLD · 원/g</span></span><span class="mkt-sub-asof" data-f="asof">2026-12-30 기준</span></div>
-            <div class="mkt-sub-r"><span class="mkt-sub-amt"><b data-f="display">153,790</b><i data-f="unit">원/g</i></span><span class="mkt-sub-chg is-down" data-f="change">▼ 1,590 (−1.02%)</span></div>
-          </div>
-        </div>
-        <div class="desk-links">
-          <a class="desk-link" href="https://www.koreagoldx.co.kr/" target="_blank" rel="noopener"><span><span class="dl-name">한국금거래소</span><span class="dl-desc">국내 금·은 시세와 국제 금값</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
-          <a class="desk-link" href="https://stock.naver.com/marketindex/metals/M04020000/price" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 금시세</span><span class="dl-desc">국내 금 시세 바로보기</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
-        </div>
-      </article>
-
-      <!-- 05 · 국제 유가 (2종 나란히·와이드) -->
-      <article class="desk-card mkt-card mkt-card--wide" data-mkt-card="oil">
-        <div class="desk-head">
-          <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></span>
-          <div class="mkt-head-t"><span class="desk-cat-en" lang="en">OIL · ENERGY</span><h3 class="desk-cat">국제 유가</h3></div>
-          <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
-        </div>
-        <div class="mkt-pair">
-          <div class="mkt-quote" data-mkt-id="wti">
-            <div class="mkt-q-top"><span class="mkt-name">WTI 원유 <span class="mkt-code" lang="en">WTI · USD/bbl</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
-            <div class="mkt-figure"><span class="mkt-num" data-f="display">80.64</span><span class="mkt-unit" data-f="unit">USD/bbl</span></div>
-            <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 4.28 (+5.61%)</span><span class="mkt-chg-note">전일 대비</span></div>
-          </div>
-          <div class="mkt-quote" data-mkt-id="brent">
-          <div class="mkt-q-top"><span class="mkt-name">브렌트유 <span class="mkt-code" lang="en">BRENT · USD/bbl</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
-          <div class="mkt-figure"><span class="mkt-num" data-f="display">90.26</span><span class="mkt-unit" data-f="unit">USD/bbl</span></div>
-          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 3.23 (+3.71%)</span><span class="mkt-chg-note">전일 대비</span></div>
-        </div>
-        </div>
-        <p class="mkt-hint">WTI는 미국산 원유, 브렌트유는 북해산 원유의 선물 가격입니다. 국제 원유는 달러로 거래되며 국내 휘발유·경유 가격과 물가에 시차를 두고 반영됩니다.</p>
-        <div class="desk-links">
-          <a class="desk-link" href="https://stock.naver.com/market/marketindex/energy" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 유가</span><span class="dl-desc">WTI·브렌트유·국내 유가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
-          <a class="desk-link" href="https://finance.yahoo.com/quote/CL=F/" target="_blank" rel="noopener"><span><span class="dl-name">WTI·브렌트 선물 차트</span><span class="dl-desc">Yahoo Finance 원유 선물 시세</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
-        </div>
-      </article>
-
-      <!-- 06 · 아파트 실거래·시세 (공식 창구) -->
-      <article class="desk-card desk-card--wide"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><div><span class="desk-cat-en" lang="en">REAL ESTATE</span><h3 class="desk-cat">아파트 실거래·시세</h3></div></div><div class="desk-links"><a class="desk-link" href="https://kbland.kr" target="_blank" rel="noopener"><span><span class="dl-name">KB부동산</span><span class="dl-desc">KB시세·매물·시세지도</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><span><span class="dl-name">국토교통부 실거래가 공개시스템</span><span class="dl-desc">아파트·토지 등 실제 거래가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://hogangnono.com" target="_blank" rel="noopener"><span><span class="dl-name">호갱노노</span><span class="dl-desc">실거래가·학군·생활권 분석</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article>
-    </div>
-    <p class="desk-note">시세는 각 출처의 최근 거래·고시 시점 기준이며 조회 시점에 따라 달라집니다. 이 페이지의 수치는 1시간 단위로 자동 갱신되고, 환율은 접속 시 실시간으로 한 번 더 보정됩니다. 카드의 공식 창구를 누르면 해당 사이트가 새 창으로 열립니다. 투자 권유가 아닌 정보 제공 목적의 요약입니다.</p>
-      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
-  </div>
-</section>
 
 <!-- ================= CLINIC & TAX CALENDAR ================= -->
 <section id="clinic" aria-labelledby="clinic-title">
@@ -4225,33 +4227,33 @@
 
   /* ---------- Table of contents (single source of truth) ---------- */
   var GROUPS = [
-    { en:'DAILY BRIEF', ko:'오늘의 뉴스 10선 · 날씨 · 컬러', items:['daily'] },
-    { en:'MARKETS & INSIGHT', ko:'시장과 인사이트', items:['video','latest','brief','headlines','glance','insight','market'] },
-    { en:'DIRECTORS & VIP', ko:'원장님을 위한 섹션', items:['clinic','med','culture','dining','golf'] },
+    { en:'DAILY BRIEF', ko:'오늘의 뉴스 · 시세 · 날씨 · 컬러 · 최신 영상', items:['daily','market','video'] },
+    { en:'MARKETS & INSIGHT', ko:'시장과 인사이트', items:['latest','glance','headlines','brief','insight'] },
+    { en:'VIP LOUNGE', ko:'VIP를 위한 섹션', items:['clinic','med','culture','dining','golf'] },
     { en:'NEW · JANUARY 2027', ko:'1월 신설 VIP 5대 카테고리', items:['art','edu','wellness','realestate','qna'] },
     { en:'ARCHIVE & TOOLS', ko:'다시 보기와 도구', items:['viewer','archive'] }
   ];
   var META = {
-    daily:{ en:'TODAY\u2019S BRIEFING', ko:'오늘의 핵심 뉴스 10선 · 날씨 · 컬러 팔레트' },
-    video:{ en:'LATEST VIDEO', ko:'최신 영상 · 해외금융 코치 김쌤' },
-    latest:{ en:'EDITOR\u2019S LETTER', ko:'Clarity Beyond the Noise — 발행의 말' },
-    brief:{ en:'1-MIN BRIEF & BOOK', ko:'1분 요약 · 이달의 추천도서' },
-    headlines:{ en:'KEY HEADLINES', ko:'이달의 핵심 뉴스 8장' },
-    glance:{ en:'2026 AT A GLANCE', ko:'한눈에 보는 2026 — 금리와 자산의 방향' },
-    insight:{ en:'GLOBAL ASSET INSIGHT', ko:'국내 무배당 vs 해외 유배당' },
-    market:{ en:'LIVE MARKET DESK', ko:'오늘의 시세 — 1시간 자동 갱신 · 공식 창구' },
-    clinic:{ en:'CLINIC & TAX CALENDAR', ko:'1월의 세무·노무, 이 세 줄만' },
-    med:{ en:'GLOBAL MED & BEAUTY', ko:'글로벌 미용·헬스케어' },
-    culture:{ en:'CULTURE & ARTS', ko:'전시·공연 — 새해의 첫 무대' },
-    dining:{ en:'PRIVATE DINING & STAY', ko:'프라이빗 다이닝 · 제주 5성급 호텔' },
-    golf:{ en:'GOLF & LEISURE', ko:'전국 골프장 부킹 허브 18곳' },
-    art:{ en:'ART & AUCTION', ko:'1월의 미술품 경매 — 두 하우스의 달력', isNew:true },
-    edu:{ en:'NEXT-GEN & EDU', ko:'자녀 교육 — 국제학교 입학 안내', isNew:true },
-    wellness:{ en:'LONGEVITY & WELLNESS', ko:'롱제비티 · 프라이빗 웰니스 리트릿', isNew:true },
-    realestate:{ en:'REAL ESTATE BRIEF', ko:'새해 첫 주 부동산 브리프', isNew:true },
-    qna:{ en:'DIRECTORS\u2019 Q&A', ko:'원장님이 가장 많이 물으신 세 가지', isNew:true },
-    viewer:{ en:'4-PAGE WEB VIEWER', ko:'4페이지 웹 뷰어 — 스크롤로 바로 읽기' },
-    archive:{ en:'ARCHIVE', ko:'과월호 아카이브' }
+    daily:{ en:'TODAY\u2019S BRIEFING', ko:'오늘의 핵심 뉴스 10선 · 날씨 · 컬러 팔레트', no:'01' },
+    video:{ en:'LATEST VIDEO', ko:'최신 영상 · 해외금융 코치 김쌤', no:'01-C' },
+    latest:{ en:'EDITOR\u2019S LETTER', ko:'Clarity Beyond the Noise — 발행의 말', no:'02' },
+    brief:{ en:'1-MIN BRIEF & BOOK', ko:'1분 요약 · 이달의 추천도서', no:'05' },
+    headlines:{ en:'KEY HEADLINES', ko:'이달의 핵심 뉴스 8장', no:'04' },
+    glance:{ en:'2026 AT A GLANCE', ko:'한눈에 보는 2026 — 금리와 자산의 방향', no:'03' },
+    insight:{ en:'GLOBAL ASSET INSIGHT', ko:'국내 무배당 vs 해외 유배당', no:'06' },
+    market:{ en:'LIVE MARKET DESK', ko:'오늘의 시세 — 1시간 자동 갱신 · 공식 창구', no:'01-B' },
+    clinic:{ en:'CLINIC & TAX CALENDAR', ko:'1월의 세무·노무, 이 세 줄만', no:'07' },
+    med:{ en:'GLOBAL MED & BEAUTY', ko:'글로벌 미용·헬스케어', no:'08' },
+    culture:{ en:'CULTURE & ARTS', ko:'전시·공연 — 새해의 첫 무대', no:'09' },
+    dining:{ en:'PRIVATE DINING & STAY', ko:'프라이빗 다이닝 · 제주 5성급 호텔', no:'10' },
+    golf:{ en:'GOLF & LEISURE', ko:'전국 골프장 부킹 허브 18곳', no:'11' },
+    art:{ en:'ART & AUCTION', ko:'1월의 미술품 경매 — 두 하우스의 달력', isNew:true, no:'12' },
+    edu:{ en:'NEXT-GEN & EDU', ko:'자녀 교육 — 국제학교 입학 안내', isNew:true, no:'13' },
+    wellness:{ en:'LONGEVITY & WELLNESS', ko:'롱제비티 · 프라이빗 웰니스 리트릿', isNew:true, no:'14' },
+    realestate:{ en:'REAL ESTATE BRIEF', ko:'새해 첫 주 부동산 브리프', isNew:true, no:'15' },
+    qna:{ en:'DIRECTORS\u2019 Q&A', ko:'원장님이 가장 많이 물으신 세 가지', isNew:true, no:'16' },
+    viewer:{ en:'4-PAGE WEB VIEWER', ko:'4페이지 웹 뷰어 — 스크롤로 바로 읽기', no:'17' },
+    archive:{ en:'ARCHIVE', ko:'과월호 아카이브', no:'18' }
   };
   var ORDER = [];
   GROUPS.forEach(function(g){ g.items.forEach(function(id){ ORDER.push(id); }); });
@@ -4273,7 +4275,7 @@
     var m = META[id] || { en:id, ko:id };
     var folio = document.createElement('div');
     folio.className = 'mag-folio'; folio.setAttribute('aria-hidden','true');
-    folio.innerHTML = '<span class="mf-l"><b>' + p2(no) + '</b><span class="mf-en">' + esc(m.en) + '</span></span><span class="mf-r">P. ' + p2(pg) + '</span>';
+    folio.innerHTML = '<span class="mf-l"><b' + (m.no ? ' class="mf-b-sub"' : '') + '>' + (m.no || p2(no)) + '</b><span class="mf-en">' + esc(m.en) + '</span></span><span class="mf-r">P. ' + p2(pg) + '</span>';
     el.insertBefore(folio, el.firstChild);
     var foot = document.createElement('div');
     foot.className = 'mag-foot'; foot.setAttribute('aria-hidden','true');
@@ -4294,7 +4296,7 @@
         var m = META[id] || { en:id, ko:id };
         var pg = idx + 2;
         html += '<a class="tr" href="#' + id + '" data-mag-go="' + id + '">'
-          + '<span class="tr-no" aria-hidden="true">' + p2(idx) + '</span>'
+          + '<span class="tr-no' + (m.no ? ' tr-no-sub' : '') + '" aria-hidden="true">' + (m.no || p2(idx)) + '</span>'
           + '<span class="tr-main"><span class="tr-en">' + esc(m.en) + (m.isNew ? '<span class="tr-new">NEW</span>' : '') + '</span><span class="tr-ko">' + esc(m.ko) + '</span></span>'
           + '<span class="tr-lead" aria-hidden="true"></span>'
           + '<span class="tr-pg"><span class="tr-pg-n">P.' + p2(pg) + '</span></span></a>';
@@ -4384,10 +4386,14 @@
     instantScrollTo(0);
   }
 
-  /* ---------- Page turn · v14 · 정통 가로형(우→좌) 곡선 책장 넘김 (오른쪽 세로 끝→왼쪽 책등 수평 원통 접힘 · SVG 베지어 곡선 · clip-path 곡선 실루엣) ---------- */
-  var TURN_MS = 600;         // 버튼·키보드 넘김 시간(0.6초)
-  var DRAG_RATIO = 1.0;      // 지면 폭 대비 손가락 이동 1:1 — 접힘선이 손가락 x 이동을 그대로 따라온다
+  /* ---------- Page turn · v15 · 애플북스(Apple Books) 스타일 책장 넘김 — 수평 중심 + 자연스러운 상하 기울기(Tilt) + 왼쪽 책등(Spine) 음영 + 원통 질감 ---------- */
+  var TURN_MS = 580;         // 버튼·키보드 넘김 시간(0.58초)
+  var DRAG_RATIO = 1.0;      // 지면 폭 대비 손가락 이동 1:1 — 접힘선 중심이 손가락 x 이동을 그대로 따라온다
   var TURN_COMMIT = 0.19;    // 19% 넘기면 손을 떼었을 때 끝까지 넘어감
+  var TURN_GRIP = 0.65;      // 버튼·키보드 기본 손잡이 높이(우측 중하단) → 아래쪽 접힘선이 먼저 왼쪽으로
+  var GRIP_SPAN = 0.15;      // 손잡이 높이 0.5±0.15 에서 기울기 최대
+  var TILT_W = 0.15;         // 기울기 최대 가로 어긋남 = 0.15W (0.10W~0.16W 범위)
+  var FAN_W = 0.04;          // 잡은 쪽 바깥 모서리가 한 번 더 벌어지는 부채꼴(fan) 틸트
   var TURN_PI = Math.PI;
   var SVGNS = 'http://www.w3.org/2000/svg';
   var turn = null;           // 진행 중인 넘김/드래그 상태
@@ -4411,9 +4417,10 @@
       return calc(t, p1y, p2y);
     };
   }
-  var easeTurnFn = bezierEase(0.42, 0.0, 0.2, 1);
+  /* 비대칭 이징 — 처음엔 가볍게 들렸다가 50% 이후 무게감 있게 촥 넘어가 안착 */
+  var easeTurnFn = bezierEase(0.85, 0.08, 0.28, 1);
 
-  /* ---------- v14 SVG curl rig (viewport-fixed, pointer-events none) — v13 질감 그대로, 접힘 축만 세로 원통(우→좌)으로 ---------- */
+  /* ---------- v15 SVG curl rig (viewport-fixed, pointer-events none) — 기울어진 말림 뒷면·원통 2단 그라데이션·원근 flare·책등(gutter) 음영·다음 지면 그림자 ---------- */
   var rig = null, RG = {};
 
   function ensureRig(){
@@ -4422,25 +4429,43 @@
     wrap.innerHTML =
       '<svg xmlns="' + SVGNS + '" class="mag-curl-rig" aria-hidden="true" focusable="false">' +
         '<defs>' +
-          '<linearGradient id="v13FlapGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" stop-color="#C9B998"/><stop offset="0.07" stop-color="#E6DAC1"/>' +
-            '<stop offset="0.2" stop-color="#F5EFDF"/><stop offset="0.42" stop-color="#FCF9F2"/>' +
-            '<stop offset="0.68" stop-color="#FFFEF9"/><stop offset="0.86" stop-color="#F1E8D4"/>' +
-            '<stop offset="1" stop-color="#D8CBAE"/>' +
+          /* 말림 뒷면 원통 그라데이션 — x1(바깥 모서리) → x2(접힘선): 바깥 림 → 밝은 마루 → 접힘 골 */
+          '<linearGradient id="v13FlapGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#D9CDB3"/><stop offset="0.05" stop-color="#F0E7D4"/>' +
+            '<stop offset="0.14" stop-color="#FCF9EF"/><stop offset="0.28" stop-color="#FFFFFF"/>' +
+            '<stop offset="0.48" stop-color="#FDF9F1"/><stop offset="0.66" stop-color="#F8F1E2"/>' +
+            '<stop offset="0.84" stop-color="#EFE5CF"/><stop offset="1" stop-color="#DACAAA"/>' +
+          '</linearGradient>' +
+          /* 왼쪽 책등(gutter) 음영 — 책등 골에서 페이지 안쪽으로 빠르게 걷힘 */
+          '<linearGradient id="v15SpineGrad" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#02060C" stop-opacity="0.95"/>' +
+            '<stop offset="0.14" stop-color="#03070D" stop-opacity="0.68"/>' +
+            '<stop offset="0.38" stop-color="#04080E" stop-opacity="0.36"/>' +
+            '<stop offset="0.68" stop-color="#04080E" stop-opacity="0.13"/>' +
+            '<stop offset="1" stop-color="#04080E" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          /* 말림 모서리가 앞 지면에 드리우는 옅은 그림자 */
+          '<linearGradient id="v15CastGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#02060C" stop-opacity="0.58"/>' +
+            '<stop offset="0.35" stop-color="#02060C" stop-opacity="0.24"/>' +
+            '<stop offset="0.7" stop-color="#02060C" stop-opacity="0.07"/>' +
+            '<stop offset="1" stop-color="#02060C" stop-opacity="0"/>' +
           '</linearGradient>' +
           '<linearGradient id="v13HintGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">' +
             '<stop offset="0" stop-color="#FFFDF8"/><stop offset="0.35" stop-color="#F7F0DF"/>' +
             '<stop offset="0.7" stop-color="#EADFC5"/><stop offset="1" stop-color="#CBB98F"/>' +
           '</linearGradient>' +
           '<radialGradient id="v13WarmGrad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1">' +
-            '<stop offset="0" stop-color="#C5A059" stop-opacity="0.20"/><stop offset="0.55" stop-color="#C5A059" stop-opacity="0.06"/>' +
+            '<stop offset="0" stop-color="#C5A059" stop-opacity="0.13"/><stop offset="0.55" stop-color="#C5A059" stop-opacity="0.04"/>' +
             '<stop offset="1" stop-color="#C5A059" stop-opacity="0"/>' +
           '</radialGradient>' +
-          '<linearGradient id="v13ShadowGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" stop-color="#04080E" stop-opacity="0.52"/>' +
-            '<stop offset="0.16" stop-color="#04080E" stop-opacity="0.34"/>' +
-            '<stop offset="0.38" stop-color="#04080E" stop-opacity="0.17"/>' +
-            '<stop offset="0.64" stop-color="#04080E" stop-opacity="0.06"/>' +
+          /* 접힌 뒷면 아래로 다음 지면에 떨어지는 짙고 부드러운 drop shadow */
+          '<linearGradient id="v13ShadowGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#04080E" stop-opacity="0.62"/>' +
+            '<stop offset="0.12" stop-color="#04080E" stop-opacity="0.46"/>' +
+            '<stop offset="0.30" stop-color="#04080E" stop-opacity="0.28"/>' +
+            '<stop offset="0.52" stop-color="#04080E" stop-opacity="0.14"/>' +
+            '<stop offset="0.76" stop-color="#04080E" stop-opacity="0.05"/>' +
             '<stop offset="1" stop-color="#04080E" stop-opacity="0"/>' +
           '</linearGradient>' +
           '<clipPath id="v13FlapClip"><path id="v13FlapClipPath" d=""/></clipPath>' +
@@ -4452,27 +4477,32 @@
           '<path id="v13HintEdge" fill="none" stroke="rgba(169,135,63,0.62)" stroke-width="1.1" stroke-linecap="round"/>' +
         '</g>' +
         '<g id="v13TurnG" display="none">' +
+          '<path id="v15NextDark" fill="#050D18"/>' +
           '<path id="v13UnderShadow" fill="url(#v13ShadowGrad)"/>' +
+          '<path id="v15FrontDark" fill="#050D18"/>' +
+          '<path id="v15CastLeft" fill="url(#v15CastGrad)"/>' +
           '<path id="v13Flap" fill="url(#v13FlapGrad)"/>' +
           '<g clip-path="url(#v13FlapClip)">' +
             '<path id="v13FlapWarm" fill="url(#v13WarmGrad)"/>' +
-            '<path id="v13FlapCrease" fill="#3A2C16"/>' +
+            '<path id="v13FlapCrease" fill="#41321A"/>' +
             '<path id="v13FlapRidge" fill="#FFFFFA"/>' +
             '<text id="v13Wm1" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#A9873F">DSK</text>' +
-            '<text id="v13Wm2" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#967C48">DSK PARTNERS · MONTHLY BRIEF</text>' +
+            '<text id="v13Wm2" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#8E7440">DSK PARTNERS · MONTHLY BRIEF</text>' +
           '</g>' +
-          '<path id="v13FoldDark" fill="none" stroke="#261C0C" stroke-opacity="0.5" stroke-width="1.1" stroke-linejoin="round"/>' +
-          '<path id="v13FoldEdge" fill="none" stroke="#FFFBF0" stroke-opacity="0.86" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path id="v13FoldDark" fill="none" stroke="#261C0C" stroke-opacity="0.52" stroke-width="1.15" stroke-linejoin="round"/>' +
+          '<path id="v13FoldEdge" fill="none" stroke="#FFFBF0" stroke-opacity="0.88" stroke-width="1.6" stroke-linecap="round"/>' +
         '</g>' +
+        '<path id="v15Spine" fill="url(#v15SpineGrad)" opacity="0"/>' +
       '</svg>';
     rig = wrap.firstChild;
     document.body.appendChild(rig);
-    var ids = ['v13FlapGrad','v13HintGrad','v13WarmGrad','v13ShadowGrad','v13FlapClipPath','v13PeelClipPath','v13HintG','v13HintShadow','v13HintFlap','v13HintEdge','v13TurnG','v13UnderShadow','v13Flap','v13FlapWarm','v13FlapCrease','v13FlapRidge','v13Wm1','v13Wm2','v13FoldEdge','v13FoldDark'];
+    var ids = ['v13FlapGrad','v15SpineGrad','v15CastGrad','v13HintGrad','v13WarmGrad','v13ShadowGrad','v13FlapClipPath','v13PeelClipPath','v13HintG','v13HintShadow','v13HintFlap','v13HintEdge','v13TurnG','v15NextDark','v13UnderShadow','v15FrontDark','v15CastLeft','v13Flap','v13FlapWarm','v13FlapCrease','v13FlapRidge','v13Wm1','v13Wm2','v13FoldEdge','v13FoldDark','v15Spine'];
     for(var i = 0; i < ids.length; i++){ RG[ids[i]] = rig.querySelector('#' + ids[i]); }
     RG.hintGrad = RG.v13HintGrad;
     RG.flapGrad = RG.v13FlapGrad;
     RG.warmGrad = RG.v13WarmGrad;
     RG.shadowGrad = RG.v13ShadowGrad;
+    RG.castGrad = RG.v15CastGrad;
     return rig;
   }
 
@@ -4492,14 +4522,6 @@
     for(var i = 1; i < pts.length; i++) s += 'L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
     return close ? s + 'Z' : s;
   }
-  function quadPts(p0, c, p1, n){
-    var out = [];
-    for(var i = 0; i <= n; i++){
-      var t = i / n, m = 1 - t;
-      out.push([m*m*p0[0] + 2*m*t*c[0] + t*t*p1[0], m*m*p0[1] + 2*m*t*c[1] + t*t*p1[1]]);
-    }
-    return out;
-  }
 
   /* 지면에서 지금 눈에 보이는 창(상단 바 아래 ~ 하단 바 위)을 페이지 로컬 좌표로 잰다 */
   function measureWindow(leaf){
@@ -4516,14 +4538,40 @@
     return { L:L, T:T, W:W, H:H, y0:y0, y1:y1 };
   }
 
+  /* 왼쪽 책등(gutter) 음영 — strength 0(기본 읽기: 10px 은은한 책등) → 1(넘김 중: 44px·짙은 골) */
+  function applySpine(win, strength){
+    ensureRig(); sizeRig();
+    if(!win || !RG.v15Spine){ return; }
+    strength = Math.max(0, Math.min(1, strength));
+    var xL = win.L, yT = win.T + win.y0, yB = win.T + win.y1;
+    var peak = win.W <= 520 ? 44 : 54;            /* 모바일 26~44px, 데스크톱 최대 54px */
+    var w = 10 + (peak - 10) * strength;
+    var op = 0.30 + 0.62 * strength;              /* 기본 0.30 → 넘김 중 0.92 */
+    RG.v15Spine.setAttribute('d', 'M' + xL.toFixed(1) + ' ' + yT.toFixed(1) + 'L' + (xL + w).toFixed(1) + ' ' + yT.toFixed(1) + 'L' + (xL + w).toFixed(1) + ' ' + yB.toFixed(1) + 'L' + xL.toFixed(1) + ' ' + yB.toFixed(1) + 'Z');
+    RG.v15Spine.setAttribute('opacity', op.toFixed(3));
+  }
+
+  function updateSpineIdle(){
+    ensureRig();
+    if(view !== 'mag'){ if(RG.v15Spine) RG.v15Spine.setAttribute('opacity', '0'); return; }
+    var page = pages[curIdx];
+    if(!page){ if(RG.v15Spine) RG.v15Spine.setAttribute('opacity', '0'); return; }
+    var win = measureWindow(page);
+    if(!win){ if(RG.v15Spine) RG.v15Spine.setAttribute('opacity', '0'); return; }
+    applySpine(win, 0);
+  }
+
   /* q = 0(오른쪽에 펼쳐져 있음) → 1(왼쪽 책등으로 다 넘어감).
-     v14 · 정통 가로형(우→좌) 곡선 책장 넘김 — 오른쪽 세로 끝(x=W)에서 왼쪽 책등(x=0)으로
-     수평 이동하는 세로 원통 접힘선. q 하나로 접힘 곡선·말림 뒷면·그림자가 결정된다. */
+     v15 · 애플북스 스타일 — 오른쪽 가장자리를 잡아 넘기면
+       · 접힘선 위·아래가 살짝 어긋난 기울기(손잡이 높이로 실시간 결정, 기본은 아래쪽이 먼저 왼쪽으로)
+       · 말린 뒷면은 원통처럼 앞/뒤 2단 그라데이션 + 위·아래로 살짝 들리는 원근 flare
+       · 왼쪽 책등(gutter) 음영·다음 지면의 밝아짐(0.86→1.0)·접힌 뒷면의 drop shadow
+     q 하나로 접힘 곡선·원통 뒷면·그림자가 결정된다. */
   function poseTurn(t, q){
     if(!t) return;
     q = Math.max(0, Math.min(1, q));
     t.q = q;
-    window.__v14q = q; window.__v13q = q;
+    window.__v15q = q; window.__v14q = q; window.__v13q = q;
     ensureRig(); sizeRig();
     var leaf = t.leaf;
     var win = t.win || (t.win = measureWindow(leaf));
@@ -4532,107 +4580,167 @@
       return;
     }
     setHintVisible(false);
+    var vw = window.innerWidth, vh = window.innerHeight;
     var W = win.W, y0 = win.y0, y1 = win.y1;
     var xL = win.L, xR = win.L + W;
     var yT = win.T + y0, yB = win.T + y1, yH = Math.max(1, yB - yT);
+    var yM = yT + yH / 2;
 
     if(q < 0.002){
       leaf.style.clipPath = ''; leaf.style.webkitClipPath = '';
       hideTurnRig();
+      window.__v15 = null;
+      applySpine(win, 0);
       return;
     }
 
     var spq = Math.sin(TURN_PI * q);
-    var fx = xR - W * q;                         /* 접힘선 중심 x: 오른쪽 끝 W → 왼쪽 책등 1:1 수평 이동 */
-    var bow = Math.min(38, W * 0.085) * spq;     /* 세로 접힘선의 완만한 활 — 가운데가 진행 방향으로 살짝 볼록 */
-    var bowO = bow * 0.5;                        /* 말린 뒷면 바깥 세로변은 반대 방향으로 살짝 아치 */
-    var outerBase = Math.max(xL, fx - W * q);    /* W*q 만큼 말려 넘어온 종이의 바깥 변(책등 밖으로는 못 나감) */
+    var fx = xR - W * q;                               /* 접힘선 중심 x: 오른쪽 끝 W → 왼쪽 책등 1:1 수평 이동 */
 
-    /* 1) 접힘 곡선(위→아래) + 말린 종이 바깥 세로변 곡선 */
-    var NF = 28;
+    /* 1) 기울기(Tilt / Organic Lead-Lag) — 손잡이 높이(t.grip)에 따라 잡은 쪽이 먼저 왼쪽으로 끌려간다 */
+    var grip = (t.grip === undefined || t.grip === null) ? TURN_GRIP : t.grip;
+    var gSigned = Math.max(-1, Math.min(1, 0.22 + (grip - 0.5) / GRIP_SPAN));  /* +: 아래쪽 먼저, −: 위쪽 먼저 */
+    var tiltPx = W * TILT_W * spq * gSigned;           /* 접힘선 위·아래의 가로 어긋남 총량 */
+    var bow = Math.min(24, W * 0.02) * spq;            /* 손으로 누른 듯한 미세한 활 */
+    var fanPx = W * FAN_W * spq * gSigned;             /* 말림 뒷면 바깥 모서리는 잡은 쪽이 한 번 더 먼저 — 부채꼴 */
+
+    /* 2) 원근 flare — 말린 뒷면이 바깥쪽으로 살짝 커지며 위·아래로 1.5~2.5% 들림 */
+    var flareMax = Math.min(Math.max(0, yT - 3), Math.max(0, vh - 3 - yB));
+    var flare = Math.min(yH * 0.021 * spq, flareMax);
+
+    var NF = 30, NW = 8, i, j, s, u;
     var fold = [], outer = [];
-    for(var i = 0; i <= NF; i++){
-      var s = i / NF, sv = Math.sin(TURN_PI * s), yy = yT + yH * s;
-      fold.push([fx - bow * sv, yy]);
-      outer.push([Math.max(xL, Math.min(fx, outerBase + bowO * sv)), yy]);
+    for(i = 0; i <= NF; i++){
+      s = i / NF;
+      var yy = yT + yH * s;
+      var xF = fx + tiltPx * (0.5 - s) - bow * Math.sin(TURN_PI * s);
+      var xO = Math.max(xL, Math.min(xF, fx + (tiltPx + fanPx) * (0.5 - s) - W * q));
+      fold.push([xF, yy]);
+      outer.push([xO, yy]);
     }
-    var flapPts = fold.concat(outer.slice().reverse());
+    function column(u01){
+      var pts = [], uf = Math.pow(u01, 1.6);
+      for(var k = 0; k <= NF; k++){
+        var ss = k / NF, f = fold[k], o = outer[k];
+        pts.push([f[0] * (1 - u01) + o[0] * u01, f[1] + flare * uf * (2 * ss - 1)]);
+      }
+      return pts;
+    }
+    function bandD(u0, u1){
+      var a = column(u0), b = column(u1), pts = b.slice();
+      for(var k = a.length - 1; k >= 0; k--) pts.push(a[k]);
+      return polyD(pts, true);
+    }
 
-    /* 2) 말림 뒷면(클립 포함) 그리기 */
+    /* 3) 말림 뒷면 실루엣 — 위·아래 경계가 바깥쪽으로 볼록하게 들리는 원통 */
+    var topRow = [], botRow = [];
+    for(j = 0; j <= NW; j++){
+      u = j / NW;
+      var uf = Math.pow(u, 1.6);
+      topRow.push([fold[0][0] * (1 - u) + outer[0][0] * u, yT - flare * uf]);
+      botRow.push([fold[NF][0] * (1 - u) + outer[NF][0] * u, yB + flare * uf]);
+    }
+    var outerCol = column(1), foldCol = column(0);
+    var flapPts = topRow.slice();
+    for(i = 1; i <= NF; i++) flapPts.push(outerCol[i]);
+    for(j = NW - 1; j >= 0; j--) flapPts.push(botRow[j]);
+    for(i = NF - 1; i >= 0; i--) flapPts.push(foldCol[i]);
     var flapD = polyD(flapPts, true);
     RG.v13Flap.setAttribute('d', flapD);
     RG.v13FlapClipPath.setAttribute('d', flapD);
-    /* 벗겨진(다음 지면이 드러나는) 영역: 접힘선 오른쪽 */
-    var peelPts = fold.concat([[xR, yB], [xR, yT]]);
-    RG.v13PeelClipPath.setAttribute('d', polyD(peelPts, true));
 
-    var fm = fold[NF >> 1], om = outer[NF >> 1];
-    RG.flapGrad.setAttribute('x1', fm[0].toFixed(1)); RG.flapGrad.setAttribute('y1', fm[1].toFixed(1));
-    RG.flapGrad.setAttribute('x2', om[0].toFixed(1)); RG.flapGrad.setAttribute('y2', om[1].toFixed(1));
+    var fm = fold[NF >> 1], om = outerCol[NF >> 1];
+    var midW = fm[0] - om[0];
+    var ccx = (fm[0] + om[0]) / 2, ccy = yM;
 
-    /* 말림 뒷면 가운데 좌표(지금 보이는 영역 기준) — 워터마크·온기 중심 */
-    var visLeft = outerBase;
-    var ccx = (visLeft + fx) / 2, ccy = yT + yH / 2;
+    /* 말림 뒷면 원통 그라데이션 축: 바깥 모서리(om) → 접힘선(fm) */
+    RG.flapGrad.setAttribute('x1', om[0].toFixed(1)); RG.flapGrad.setAttribute('y1', om[1].toFixed(1));
+    RG.flapGrad.setAttribute('x2', fm[0].toFixed(1)); RG.flapGrad.setAttribute('y2', fm[1].toFixed(1));
+
     var warmR = Math.max(140, W * 0.85);
     if(RG.warmGrad){
       RG.warmGrad.setAttribute('cx', ccx.toFixed(1)); RG.warmGrad.setAttribute('cy', ccy.toFixed(1));
       RG.warmGrad.setAttribute('r', warmR.toFixed(1));
     }
 
-    function offsetX(pts, dx, lo, hi){
-      return pts.map(function(p){ return [Math.max(lo, Math.min(hi, p[0] + dx)), p[1]]; });
-    }
+    /* 4) 벗겨진 다음 지면 — 책등 쪽 그늘에서 서서히 밝아진다(0.86 → 1.0) + 접힘선 아래 drop shadow */
+    var peelPts = fold.concat([[xR, yB], [xR, yT]]);
+    RG.v13PeelClipPath.setAttribute('d', polyD(peelPts, true));
+    RG.v15NextDark.setAttribute('d', polyD(peelPts, true));
+    RG.v15NextDark.setAttribute('opacity', (0.14 * (1 - q)).toFixed(3));
 
-    /* 3) 벗겨진 지면(오른쪽)에 드리우는 부드러운 그림자 띠 — 접힘선에서 오른쪽으로 멀어질수록 투명 */
-    var shW = Math.max(26, Math.min(84, W * 0.2));
-    var shBand = fold.concat(offsetX(fold, shW, xL, xR).reverse());
+    var shW = Math.max(30, Math.min(96, W * 0.24));
+    var shBand = fold.concat(fold.map(function(p){ return [Math.min(xR, p[0] + shW), p[1]]; }).reverse());
     RG.v13UnderShadow.setAttribute('d', polyD(shBand, true));
     RG.shadowGrad.setAttribute('x1', fm[0].toFixed(1)); RG.shadowGrad.setAttribute('y1', fm[1].toFixed(1));
     RG.shadowGrad.setAttribute('x2', (fm[0] + shW).toFixed(1)); RG.shadowGrad.setAttribute('y2', fm[1].toFixed(1));
-    RG.v13UnderShadow.setAttribute('opacity', (0.45 + 0.55 * spq).toFixed(3));
+    RG.v13UnderShadow.setAttribute('opacity', (0.55 + 0.45 * spq).toFixed(3));
 
-    /* 4) 말린 종이 안쪽 접힘 그늘(접힘선 왼쪽) + 능선 하이라이트 띠(바깥 세로변 안쪽) — 보이는 말림 폭에 비례 */
-    var midW = Math.max(1, fm[0] - om[0]);
-    var creaseW = Math.max(5, Math.min(22, midW * 0.14));
-    var creaseBand = fold.concat(offsetX(fold, -creaseW, visLeft, fx).reverse());
-    RG.v13FlapCrease.setAttribute('d', polyD(creaseBand, true));
-    RG.v13FlapCrease.setAttribute('fill-opacity', (0.42 * spq).toFixed(3));
-    var ridgeW = Math.max(6, Math.min(30, midW * 0.18));
-    var ridgeBand = outer.concat(offsetX(outer, ridgeW, visLeft, fx).reverse());
-    RG.v13FlapRidge.setAttribute('d', polyD(ridgeBand, true));
-    RG.v13FlapRidge.setAttribute('fill-opacity', (0.62 * (0.35 + 0.65 * spq)).toFixed(3));
+    /* 5) 들린 앞 지면은 아주 살짝 가라앉고, 말림 모서리는 앞 지면에 옅은 그림자를 드리운다 */
+    var frontPts = [[xL, yT]].concat(fold).concat([[xL, yB]]);
+    RG.v15FrontDark.setAttribute('d', polyD(frontPts, true));
+    RG.v15FrontDark.setAttribute('opacity', (0.02 + 0.06 * spq).toFixed(3));
 
-    /* 5) 종이 뒷면 DSK 워터마크 — 정방향 수평(0°에 아주 미세한 ±1.2° 호흡), 말림 뒷면 가운데 폭에 맞춰 스케일 */
-    var wmx = (fm[0] + om[0]) / 2;
-    var tilt = 1.2 * Math.sin(TURN_PI * 2 * q);
-    var tiltT = 'rotate(' + tilt.toFixed(2) + ' ' + wmx.toFixed(1) + ' ' + ccy.toFixed(1) + ')';
-    var fs = Math.max(22, Math.min(112, W * 0.17, midW * 0.36));
-    RG.v13Wm1.setAttribute('x', wmx.toFixed(1)); RG.v13Wm1.setAttribute('y', (ccy - fs * 0.10).toFixed(1));
+    var castW = 4 + 11 * spq;
+    if(om[0] > xL + 1.5 && midW > 6){
+      var castPts = outerCol.concat(outerCol.map(function(p){ return [Math.max(xL, p[0] - castW), p[1] + 1.5]; }).reverse());
+      RG.v15CastLeft.setAttribute('d', polyD(castPts, true));
+      RG.castGrad.setAttribute('x1', om[0].toFixed(1)); RG.castGrad.setAttribute('y1', om[1].toFixed(1));
+      RG.castGrad.setAttribute('x2', (om[0] - castW).toFixed(1)); RG.castGrad.setAttribute('y2', om[1].toFixed(1));
+      RG.v15CastLeft.setAttribute('opacity', (0.85 * spq).toFixed(3));
+    } else {
+      RG.v15CastLeft.setAttribute('opacity', '0');
+    }
+
+    /* 6) 원통 안쪽 접힘 골(어두움) + 마루 하이라이트(밝음) — 보이는 말림 폭에 비례 */
+    if(midW > 10){
+      var cwPx = Math.max(4, Math.min(15, midW * 0.13));
+      var cwU = Math.min(0.32, cwPx / midW);
+      RG.v13FlapCrease.setAttribute('d', bandD(0, cwU));
+      RG.v13FlapCrease.setAttribute('fill-opacity', (0.34 * spq).toFixed(3));
+      RG.v13FlapRidge.setAttribute('d', bandD(0.56, 0.84));
+      RG.v13FlapRidge.setAttribute('fill-opacity', (0.55 * (0.3 + 0.7 * spq)).toFixed(3));
+    } else {
+      RG.v13FlapCrease.setAttribute('d', ''); RG.v13FlapRidge.setAttribute('d', '');
+    }
+
+    /* 7) 종이 뒷면 DSK 워터마크 — 종이 기울기 각도에 맞춰(±5° 내외) 선명하게 중앙 배치 */
+    var tiltDeg = Math.atan2(tiltPx, yH) * 180 / TURN_PI;
+    tiltDeg = Math.max(-5.5, Math.min(5.5, tiltDeg));
+    var tiltT = 'rotate(' + tiltDeg.toFixed(2) + ' ' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ')';
+    var vis = Math.max(0, Math.min(1, midW / 70));
+    var fs = Math.max(20, Math.min(112, W * 0.17, midW * 0.42));
+    RG.v13Wm1.setAttribute('x', ccx.toFixed(1)); RG.v13Wm1.setAttribute('y', (ccy - fs * 0.10).toFixed(1));
     RG.v13Wm1.setAttribute('font-size', fs.toFixed(1));
-    RG.v13Wm1.setAttribute('fill-opacity', '0.17');
+    RG.v13Wm1.setAttribute('fill-opacity', (0.21 * vis).toFixed(3));
     RG.v13Wm1.setAttribute('transform', tiltT);
-    var fs2 = Math.max(3.4, Math.min(12.5, W * 0.028, midW * 0.0425));
-    RG.v13Wm2.setAttribute('x', wmx.toFixed(1)); RG.v13Wm2.setAttribute('y', (ccy + fs * 0.56).toFixed(1));
+    var fs2 = Math.max(3.2, Math.min(12.5, W * 0.028, midW * 0.040));
+    RG.v13Wm2.setAttribute('x', ccx.toFixed(1)); RG.v13Wm2.setAttribute('y', (ccy + fs * 0.56).toFixed(1));
     RG.v13Wm2.setAttribute('font-size', fs2.toFixed(2));
     RG.v13Wm2.setAttribute('letter-spacing', (fs2 * 0.16).toFixed(2));
-    RG.v13Wm2.setAttribute('fill-opacity', '0.42');
+    RG.v13Wm2.setAttribute('fill-opacity', (0.52 * vis).toFixed(3));
     RG.v13Wm2.setAttribute('transform', tiltT);
 
     RG.v13FoldEdge.setAttribute('d', polyD(fold, false));
-    RG.v13FoldDark.setAttribute('d', polyD(offsetX(fold, 1.4, xL, xR), false));
+    RG.v13FoldDark.setAttribute('d', polyD(fold.map(function(p){ return [p[0] + 1.5, p[1]]; }), false));
 
-    /* 넘김 끝 구간에서 종이가 왼쪽으로 빠져나가며 사라짐 */
-    var gop = q > 0.88 ? Math.max(0, (1 - q) / 0.12) : 1;
+    /* 8) 왼쪽 책등(gutter) 음영 — 넘김 중 깊어졌다가 끝에서 부드럽게 기본값으로 */
+    applySpine(win, spq);
+
+    /* 9) 넘김 끝 구간에서 종이가 왼쪽 책등으로 빠져나가며 사라짐 */
+    var gop = q > 0.9 ? Math.max(0, (1 - q) / 0.1) : 1;
     RG.v13TurnG.setAttribute('display', 'inline');
     RG.v13TurnG.setAttribute('opacity', gop.toFixed(3));
 
-    /* 6) 현재 지면을 접힘 곡선으로 자른다 — 페이지 외곽선 자체가 곡선이 된다 */
+    /* 10) 현재 지면을 접힘 곡선으로 자른다 — 페이지 외곽선 자체가 기울어진 곡선이 된다 */
     var clipPts = [[0, y0]];
-    for(var fi = 0; fi < fold.length; fi++) clipPts.push([fold[fi][0] - xL, fold[fi][1] - win.T]);
+    for(i = 0; i < fold.length; i++) clipPts.push([fold[i][0] - xL, fold[i][1] - win.T]);
     clipPts.push([0, y1]);
     var cp = 'path("' + polyD(clipPts, true) + '")';
     leaf.style.clipPath = cp; leaf.style.webkitClipPath = cp;
     leaf.style.opacity = '1';
+
+    window.__v15 = { q: q, grip: grip, tiltPx: tiltPx, tiltDeg: tiltDeg, bow: bow, flare: flare, midW: midW, xTop: fold[0][0], xBot: fold[NF][0], fx: fx };
   }
 
   function clearPageInline(page){
@@ -4645,7 +4753,7 @@
   function clearTurn(){
     if(turn && turn.raf) cancelAnimationFrame(turn.raf);
     turn = null;
-    window.__v14q = null; window.__v13q = null;
+    window.__v15q = null; window.__v14q = null; window.__v13q = null; window.__v15 = null;
     for(var i = 0; i < pages.length; i++){
       pages[i].classList.remove('is-leaf','leaf-next','leaf-prev','is-under','is-back');
       clearPageInline(pages[i]);
@@ -4737,7 +4845,7 @@
 
     var dir = idx > prev ? 'next' : 'prev';
     var setup = setLeafSetup(prev, idx, dir);
-    var t = { from: prev, to: idx, dir: dir, leaf: setup.leaf, under: setup.under, q: dir === 'next' ? 0 : 1, raf: 0, committed: true, win: null };
+    var t = { from: prev, to: idx, dir: dir, leaf: setup.leaf, under: setup.under, q: dir === 'next' ? 0 : 1, raf: 0, committed: true, win: null, grip: (opts.grip === undefined ? TURN_GRIP : opts.grip) };
     animating = true;
     turn = t;
     t.win = measureWindow(setup.leaf);
@@ -4751,9 +4859,10 @@
     }
   }
 
-  /* ---------- Edge-Curl Hint · 우측 세로 중하단에 아주 얇게 들린 골드·크림 세로 엣지 힌트 (v14) ---------- */
+  /* ---------- Edge-Curl Hint · 우측 세로 중하단에 아주 얇게 들린 골드·크림 세로 엣지 힌트 ---------- */
   function updateHint(){
     ensureRig();
+    updateSpineIdle();
     var show = (view === 'mag') && !turn && !animating && curIdx >= 2 && curIdx < TOTAL - 1;
     if(!show){ setHintVisible(false); return; }
     var page = pages[curIdx];
@@ -4900,7 +5009,7 @@
   });
 
   /* ---------- Touch drag page-curl (left = next, right = prev) ---------- */
-  var drag = { active: false, locked: false, preview: true, x: 0, y: 0, ox: 0, t0: 0, W: 320, t: null, dir: null, lastDx: 0 };
+  var drag = { active: false, locked: false, preview: true, x: 0, y: 0, sy: 0, ox: 0, t0: 0, W: 320, t: null, dir: null, lastDx: 0, grip: 0.65 };
   function inNoSwipe(target){
     var el = target;
     while(el && el.nodeType === 1 && el !== body){
@@ -4933,7 +5042,7 @@
     if(inNoSwipe(e.target)) return;
     drag.active = true; drag.locked = false; drag.dir = null; drag.t = null;
     drag.preview = !reduceMotion(); /* 모션 최소화: 손가락 미리보기 없이 touchend 에서 한 번에 이동 */
-    drag.x = t.clientX; drag.y = t.clientY; drag.ox = t.clientX; drag.t0 = Date.now(); drag.lastDx = 0;
+    drag.x = t.clientX; drag.y = t.clientY; drag.sy = t.clientY; drag.ox = t.clientX; drag.t0 = Date.now(); drag.lastDx = 0; drag.grip = 0.65;
   }, { passive: true });
 
   document.addEventListener('touchmove', function(e){
@@ -4952,9 +5061,15 @@
       drag.locked = true; drag.dir = dir; drag.ox = tp.clientX;
       drag.W = Math.max(220, pages[curIdx].offsetWidth || pages[curIdx].getBoundingClientRect().width || 320);
       var setup = setLeafSetup(curIdx, to, dir);
-      drag.t = { from: curIdx, to: to, dir: dir, leaf: setup.leaf, under: setup.under, q: dir === 'next' ? 0 : 1, raf: 0, committed: false, win: null };
+      drag.t = { from: curIdx, to: to, dir: dir, leaf: setup.leaf, under: setup.under, q: dir === 'next' ? 0 : 1, raf: 0, committed: false, win: null, grip: 0.65 };
       turn = drag.t; animating = true;
       drag.t.win = measureWindow(drag.t.leaf);
+      if(drag.t.win){
+        /* 터치 드래그 실시간 기울기: touchstart 세로 위치(0=위 ~ 1=아래)를 손잡이 높이로 삼는다 */
+        var wv = drag.t.win, hH = Math.max(1, wv.y1 - wv.y0);
+        drag.grip = Math.max(0, Math.min(1, (drag.sy - (wv.T + wv.y0)) / hH));
+        drag.t.grip = drag.grip;
+      }
     }
     if(drag.locked && drag.t){
       if(e.cancelable) e.preventDefault();
