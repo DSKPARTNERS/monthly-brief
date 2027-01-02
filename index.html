@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=18">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=18">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=18">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=18">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=19">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=19">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=19">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2005,6 +2005,181 @@
   #daily .dl-updated-line{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:-8px 0 14px;padding:5px 12px;border-radius:999px;background:rgba(13,27,42,.045);border:1px solid rgba(197,160,89,.38);font-size:11px;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
   #daily .dl-live-dot{width:6px;height:6px;border-radius:50%;background:#2E9E5B;flex:none;box-shadow:0 0 0 3px rgba(46,158,91,.16);margin-right:2px;}
 
+  /* ================= V19 · PRINT EDITORIAL FINISH — CHAPTER DIVIDERS · COTTON PAPER GRAIN · BOOK PHYSICALITY · RESTRAINED INK ================= */
+  :root{
+    --ivory:#FAF6EE;--paper:#FCFAF4;--line:#E4DBC8;--ink:#1B2A3A;--muted:#5E6B77;--gold-deep:#A9853F;
+    --print-gold:#B9934C;--print-navy:#0B1624;--print-charcoal:#26313B;
+    --grain-dark:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.86'%20numOctaves='2'%20stitchTiles='stitch'%20seed='11'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%200.16%200%200%200%200%200.12%200%200%200%200%200.07%200%200%200%200.46%200'/%3E%3C/filter%3E%3Crect%20width='220'%20height='220'%20filter='url%28%23g%29'/%3E%3C/svg%3E");
+    --grain-light:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.88'%20numOctaves='2'%20stitchTiles='stitch'%20seed='5'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%200.92%200%200%200%200%200.85%200%200%200%200%200.68%200%200%200%200.5%200'/%3E%3C/filter%3E%3Crect%20width='220'%20height='220'%20filter='url%28%23g%29'/%3E%3C/svg%3E");
+    --grain-soft:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='420'%20height='420'%3E%3Cfilter%20id='m'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.012'%20numOctaves='4'%20stitchTiles='stitch'%20seed='3'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%200.35%200%200%200%200%200.26%200%200%200%200%200.12%200%200%200%200.5%200'/%3E%3C/filter%3E%3Crect%20width='420'%20height='420'%20filter='url%28%23m%29'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- 1 · Sheet: cotton paper grain · spine gutter · stacked page edge ---------- */
+  body.mag.view-mag main > .mag-page,
+  body.mag.view-mag #headlines.mag-page,
+  body.mag.view-mag #viewer.mag-page{
+    background:linear-gradient(180deg,#FDFBF6 0%,#FAF6EE 52%,#F4EEE1 100%);
+    border-radius:2px 5px 5px 2px;
+    box-shadow:inset 16px 0 24px -18px rgba(10,22,38,.36),inset 1px 0 0 rgba(255,255,255,.7),0 24px 52px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.3);
+  }
+  body.mag.view-mag main > .mag-page::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+    background-image:var(--grain-dark),var(--grain-soft);
+    background-size:220px 220px,420px 420px;background-repeat:repeat;
+    opacity:.085;
+  }
+  body.mag.view-mag main > .mag-page::after{
+    content:"";position:absolute;top:0;bottom:0;right:0;width:5px;pointer-events:none;z-index:2;border-radius:0 5px 5px 0;
+    background:linear-gradient(90deg,rgba(90,70,40,0) 0%,rgba(90,70,40,.10) 18%,#F6F0E1 26%,#EDE4CF 46%,rgba(80,60,30,.20) 50%,#FBF6EA 55%,#F1E8D5 72%,rgba(80,60,30,.24) 76%,#FAF5E8 82%,#EFE5D0 92%,#DFD1B2 100%);
+    box-shadow:1px 0 3px rgba(0,0,0,.3);
+  }
+  body.mag.view-mag main > .mag-page.mag-cover::before,
+  body.mag.view-mag main > .mag-page.mag-part::before{
+    z-index:2;opacity:.16;
+    background-image:var(--grain-light),var(--grain-dark),var(--grain-soft);
+    background-size:220px 220px,220px 220px,420px 420px;
+  }
+  body.mag.view-mag main > .mag-page.mag-cover::after,
+  body.mag.view-mag main > .mag-page.mag-part::after{
+    width:6px;
+    background:linear-gradient(90deg,rgba(0,0,0,.3) 0%,rgba(206,182,132,.38) 20%,#E2D2AE 34%,#CBB689 55%,rgba(30,20,5,.42) 58%,#DAC8A2 66%,#C2AC7E 86%,rgba(20,12,2,.45) 90%,#A8926A 100%);
+    box-shadow:2px 0 6px rgba(0,0,0,.5);
+  }
+  body.mag.view-mag .mag-cover .mc-frame{z-index:3;}
+
+  /* ---------- 2 · V19 CHAPTER DIVIDER (PART 01 ~ PART 05) — matte deep navy · champagne gold ---------- */
+  body.mag.view-mag main > .mag-page.mag-part{
+    padding-bottom:0;overflow:hidden;color:var(--ivory);
+    min-height:clamp(600px,calc(100dvh - var(--magbar-h) - 104px),820px);
+    background:
+      radial-gradient(115% 60% at 50% 0%,rgba(197,160,89,.15) 0%,rgba(197,160,89,0) 58%),
+      radial-gradient(90% 50% at 50% 100%,rgba(197,160,89,.07) 0%,rgba(197,160,89,0) 62%),
+      linear-gradient(168deg,#0E1C2E 0%,#0B1624 46%,#08111B 100%);
+    box-shadow:inset 18px 0 26px -16px rgba(0,0,0,.8),inset 1px 0 0 rgba(255,255,255,.05),inset -1px 0 0 rgba(197,160,89,.16),0 24px 52px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.3);
+  }
+  .mag-part .mp-inner{position:relative;z-index:3;display:flex;flex-direction:column;min-height:inherit;padding:28px 28px 20px;}
+  .mp-run{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:11px;border-bottom:1px solid rgba(197,160,89,.36);font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.24em;color:rgba(212,180,117,.8);text-transform:uppercase;white-space:nowrap;line-height:1.4;}
+  .mp-run-c{color:rgba(212,180,117,.66);font-size:9.5px;letter-spacing:.22em;}
+  .mp-run-r{color:rgba(250,246,238,.78);}
+  .mp-run-r b{font-weight:600;}
+  .mp-mid{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 0 16px;}
+  .mp-kicker{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(10.5px,2.7vw,13px);letter-spacing:.66em;text-indent:.66em;color:var(--gold);text-transform:uppercase;line-height:1;}
+  .mp-num{margin:4px 0 0;font-family:var(--display);font-weight:500;font-size:clamp(146px,41vw,208px);line-height:.8;letter-spacing:-.01em;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;
+    background:linear-gradient(180deg,#F7E9C6 0%,#E4CA92 28%,#C5A059 56%,#AA8742 80%,#8C6D2F 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 1px rgba(0,0,0,.45));}
+  .mp-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:min(280px,74%);margin:clamp(10px,3vw,16px) 0 clamp(10px,2.8vw,12px);}
+  .mp-rule span{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(197,160,89,0),rgba(197,160,89,.85));}
+  .mp-rule span:last-child{background:linear-gradient(90deg,rgba(197,160,89,.85),rgba(197,160,89,0));}
+  .mp-rule i{font-style:normal;font-size:7px;line-height:1;color:var(--gold);}
+  .mp-title{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(30px,8.6vw,50px);line-height:1.08;letter-spacing:.2em;padding-left:.2em;color:#F7F0DE;text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.4);}
+  #part-markets .mp-title{font-size:clamp(22px,6.3vw,46px);letter-spacing:.16em;padding-left:.16em;}
+  #part-new .mp-title{font-size:clamp(19px,5.5vw,40px);letter-spacing:.14em;padding-left:.14em;}
+  #part-archive .mp-title{font-size:clamp(24px,7vw,48px);letter-spacing:.16em;padding-left:.16em;}
+  .mp-ko{margin:clamp(10px,2.8vw,15px) 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(13px,3.7vw,17px);letter-spacing:.2em;padding-left:.2em;color:rgba(212,180,117,.92);line-height:1.5;}
+  .mp-bottom{position:relative;border-top:1px solid rgba(197,160,89,.36);padding-top:13px;}
+  .mp-list-cap{margin:0 0 3px 2px;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.32em;color:rgba(197,160,89,.72);text-transform:uppercase;line-height:1.5;}
+  .mp-list{list-style:none;margin:0;padding:0;}
+  .mp-list li + li{border-top:1px solid rgba(197,160,89,.13);}
+  .mp-list a{display:flex;align-items:center;gap:10px;padding:6px 2px;text-decoration:none;color:inherit;border-radius:2px;transition:background .15s ease;}
+  .mp-list a:hover{background:rgba(197,160,89,.09);}
+  .mp-list a:focus-visible{outline:1px solid var(--gold-light);outline-offset:2px;}
+  .mpl-no{flex:none;width:40px;font-family:var(--display);font-size:20px;font-weight:600;line-height:.9;color:#D4B475;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .mpl-main{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .mpl-en{font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.18em;color:rgba(212,180,117,.82);text-transform:uppercase;line-height:1.4;white-space:nowrap;}
+  .mpl-ko{font-family:var(--serif);font-weight:500;font-size:13px;line-height:1.45;color:rgba(250,246,238,.92);}
+  .mpl-lead{flex:1 1 auto;min-width:8px;align-self:flex-end;margin-bottom:8px;border-bottom:1px dotted rgba(197,160,89,.3);}
+  .mpl-pg{flex:none;font-family:var(--display);font-size:14.5px;font-weight:600;letter-spacing:.06em;color:#D4B475;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;}
+  .mp-sign{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(197,160,89,.2);font-family:var(--display);font-size:9px;font-weight:600;letter-spacing:.2em;color:rgba(212,180,117,.72);text-transform:uppercase;white-space:nowrap;line-height:1.4;}
+  .mp-sign .mp-dia{font-size:6px;color:var(--gold);}
+  .mp-sign-p{margin-left:auto;}
+
+  /* ---------- 3 · CONTENTS: PART labels ---------- */
+  .tc-group{gap:8px;}
+  .tc-group .tg-part{flex:none;display:inline-flex;align-items:center;padding:3px 7px;min-height:19px;border:1px solid rgba(169,135,63,.55);border-radius:2px;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.14em;line-height:1;color:var(--gold-deep);text-decoration:none;text-transform:uppercase;white-space:nowrap;background:rgba(197,160,89,.07);transition:background .15s ease,color .15s ease;}
+  .tc-group .tg-part:hover{background:var(--gold-deep);color:#FCFAF4;border-color:var(--gold-deep);}
+  .tc-group .tg-part:focus-visible{outline:2px solid var(--gold-deep);outline-offset:1px;}
+  .tc-group .tg-ko{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+
+  /* ---------- 4 · Printed running head & folio ---------- */
+  body.mag.view-mag .mag-folio{padding:19px 0 9px;border-bottom:1px solid rgba(27,42,58,.16);box-shadow:0 1px 0 rgba(197,160,89,.42);}
+  body.mag.view-mag .mag-folio .mf-l{font-size:11.5px;letter-spacing:.24em;color:#8F7338;}
+  body.mag.view-mag .mag-folio .mf-l b{width:24px;height:24px;border-radius:2px;border:1px solid rgba(169,135,63,.62);font-size:11px;color:#8F7338;background:rgba(197,160,89,.06);}
+  body.mag.view-mag .mag-folio .mf-l b.mf-b-sub{border-radius:2px;}
+  body.mag.view-mag .mag-folio .mf-r{font-size:11.5px;letter-spacing:.2em;color:#5E6B77;}
+  body.mag.view-mag .mag-foot{margin:24px 24px 0;padding-top:10px;border-top:1px solid rgba(169,135,63,.4);font-size:9.5px;letter-spacing:.22em;color:#8A7A58;}
+
+  /* ---------- 5 · Editorial restraint: hairline corners · shallow print shadows · 4-ink palette ---------- */
+  .metric{border:1px solid var(--line);border-top:2px solid var(--print-gold);border-radius:3px;box-shadow:none;}
+  .issue-card,.news-banner,.news-card,.glance-art,.glance-note,.chart-card,.book-card,.desk-card,.mkt-status,.mkt-subs,.tl-item,.also-card,.eqx,.eqx-card,.eqx-empty,.med-card,.cul-card,.dine-card,.stay-card,.offer,.golf-card,.insight-card,.ins-chart,.ins-kpi,.ab-guide,.ab-board,.ab-fact-cell,.ab-table,.vip-card,.vip-auct,.vip-edu-card,.vip-well-card,.vip-re-card,.vip-re-fig,.vip-qna,.arch-card,.arch-soon,#daily .dl-panel,#daily .dl-item,.dl-chip,.wx-cell,#daily .dl-pal-bar,#daily .dl-sw-role,#daily .dl-updated-line,.page-btn,.page-btn img{border-radius:5px;box-shadow:none;}
+  .brief-panel,.lv-card,.vip-feature,.vip-quote,.vip-qna-cta,.mkt-quote,.mkt-tile,.ab-cost-card,.ab-fx{border-radius:8px;box-shadow:none;}
+  .mkt-quote,.mkt-tile,.ab-cost-card,.ab-fx{border:1px solid rgba(197,160,89,.3);}
+  .brief-panel{border:1px solid rgba(197,160,89,.32);}
+  .insight-card{border-radius:8px;border-color:rgba(197,160,89,.5);}
+  .eqx{border-radius:8px;}
+  .eqx-card,.eqx-empty{background:#FAF6EC;}
+  #daily .dl-panel{background:linear-gradient(180deg,#0E1C2D 0%,#0B1624 100%);border:1px solid rgba(197,160,89,.28);}
+  #daily .dl-panel::before{border-radius:3px;}
+  #daily .dl-item{background:var(--paper);border:1px solid var(--line);}
+  #daily .dl-chip{border-radius:3px;box-shadow:none;}
+  #daily .dl-pal-bar{border-radius:2px;}
+  .ins-chart,.ins-kpi{background:var(--paper);}
+  .mkt-subs,.offer,.ab-board{background:#FAF6EC;}
+  .news-card::before,.chart-card::before,.desk-card::before,.med-card::before,.cul-card::before,.golf-card::before,.vip-card::before,.vip-auct::before,.vip-edu-card::before,.insight-card::before,.eqx-top::before,.ins-kpi::before{height:2px;background:var(--print-gold);}
+  .news-card:hover,.golf-card:hover,.desk-link:hover,.page-btn:hover,a.arch-card:hover,.arch-card:hover{transform:none;box-shadow:none;}
+  .news-card:hover,.golf-card:hover,.desk-link:hover{border-color:rgba(169,135,63,.8);}
+  .mkt-tile:hover{transform:none;box-shadow:none;border-color:rgba(197,160,89,.62);}
+  .btn,.btn-primary,.btn-outline,.btn-navy{border-radius:3px;}
+  .btn{box-shadow:none;}
+  .btn-primary{background:var(--print-gold);box-shadow:none;}
+  .btn-primary:hover{background:var(--gold);}
+  .mc-open{border-radius:3px;background:linear-gradient(180deg,#DCC088 0%,#C5A059 55%,#AE8941 100%);box-shadow:0 1px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.32);letter-spacing:.14em;}
+  .mc-open:hover{transform:none;box-shadow:0 1px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.36);filter:brightness(1.07);}
+  .mn-btn{border-radius:3px;}
+  .mn-btn.mn-next{background:var(--gold);}
+  .mn-btn.mn-next:hover{background:var(--gold-light);}
+  .cul-btn,.ab-btn,.lv-btn,.eqx-btn{border-radius:3px;}
+  .eqx-btn-main{background:linear-gradient(180deg,#DCC088 0%,#C5A059 58%,#AE8941 100%);box-shadow:none;}
+  .eqx-btn-line{box-shadow:none;}
+  .eqx-tabs{border-radius:3px;}
+  .eqx-tab{border-radius:2px;}
+  .eqx-chip,.eqx-exchip{border-radius:2px;}
+  .lv-thumb,.lv-extra{border-radius:3px;box-shadow:none;}
+  .eqx-dialog{border-radius:6px 6px 0 0;}
+  .eqx-input,.eqx-seg span,.eqx-msg,.eqx-kakao{border-radius:3px;}
+  .tip-card{border-radius:6px;}
+  .tip-tabs,.tip-notice{border-radius:3px;}
+  .tip-tab{border-radius:2px;}
+  .gstep{border-radius:4px;}
+  .tip-icon{border-radius:3px;}
+  .eqx-toast{border-radius:4px;}
+  .accent{color:#AE8941;}
+  section.alt{background:linear-gradient(180deg,#F5F0E5 0%,var(--ivory) 82%);}
+  #headlines{background:linear-gradient(180deg,#F3EEE3 0%,var(--ivory) 72%);}
+
+  @media (min-width:720px){
+    .eqx-dialog{border-radius:6px;}
+  }
+  @media (max-width:520px){
+    body.mag.view-mag main > .mag-page.mag-part{min-height:calc(100dvh - var(--magbar-h) - 86px);}
+    .mag-part .mp-inner{padding:20px 18px 15px;}
+    .mp-run{font-size:9.5px;letter-spacing:.18em;padding-bottom:9px;}
+    .mp-run-c{display:none;}
+    .mp-mid{padding:28px 0 22px;}
+    .mp-num{font-size:clamp(140px,44vw,200px);}
+    .mp-bottom{padding-top:11px;}
+    .mp-list a{gap:8px;padding:8px 1px;}
+    .mpl-no{width:34px;font-size:17px;}
+    .mpl-en{font-size:8.6px;letter-spacing:.14em;}
+    .mpl-ko{font-size:12.5px;}
+    .mpl-pg{font-size:13px;}
+    .mp-sign{font-size:8px;letter-spacing:.14em;}
+    .tc-group{gap:5px;}
+    .tc-group .tg-part{font-size:9px;padding:2px 4px;letter-spacing:.1em;min-height:17px;}
+    .tc-group .tg-en{letter-spacing:.1em;}
+    .tc-group .tg-line{min-width:6px;}
+  }
+
 </style>
 </head>
 <body class="mag view-mag">
@@ -2185,6 +2360,28 @@
   <div class="tc-list" id="magTocList"></div>
 </section>
 <!-- ================= V11.1 · DAILY BRIEF (#daily) — static fallback rendered from daily-brief.json ================= -->
+<!-- ================= V19 · PART 01 · CHAPTER DIVIDER (DAILY BRIEF) ================= -->
+<section id="part-daily" class="mag-page mag-only mag-part" aria-label="PART 01 — DAILY BRIEF, 오늘의 뉴스 · 시세 · 최신 영상">
+  <div class="mp-inner">
+    <div class="mp-run">
+      <span class="mp-run-l">DSK PARTNERS · MONTHLY BRIEF</span>
+      <span class="mp-run-c" lang="en">PART 01 · VOL. 01 · JANUARY 2027</span>
+      <span class="mp-run-r" lang="en">P. <b data-mp-pg>03</b></span>
+    </div>
+    <div class="mp-mid">
+      <p class="mp-kicker" lang="en">PART</p>
+      <p class="mp-num" aria-hidden="true">01</p>
+      <div class="mp-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+      <h2 class="mp-title" lang="en">DAILY BRIEF</h2>
+      <p class="mp-ko">오늘의 뉴스 · 시세 · 최신 영상</p>
+    </div>
+    <div class="mp-bottom">
+      <p class="mp-list-cap" lang="en">IN THIS CHAPTER</p>
+      <ol class="mp-list" aria-label="PART 01 차례"></ol>
+      <div class="mp-sign"><span class="mp-dia" aria-hidden="true">◆</span><span class="mp-sign-t" lang="en">DSK PARTNERS · KIMDONG SUB, Director</span><span class="mp-sign-p" lang="en">PART 01</span></div>
+    </div>
+  </div>
+</section>
 <section id="daily" aria-labelledby="daily-title">
   <div class="wrap wrap-wide">
     <div class="sec-head">
@@ -2315,7 +2512,7 @@
           </div>
         </div>
         <div class="desk-links">
-          <a class="desk-link" href="https://www.koreagoldx.co.kr/" target="_blank" rel="noopener"><span><span class="dl-name">한국금거래소</span><span class="dl-desc">국내 금·은 시세와 국제 금값</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+          <a class="desk-link" href="https://finance.naver.com/marketindex/goldDetail.naver" target="_blank" rel="noopener"><span><span class="dl-name">네이버 증권 — 국내 금 시세</span><span class="dl-desc">원/g 시세·차트와 국제 금값</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
           <a class="desk-link" href="https://stock.naver.com/marketindex/metals/M04020000/price" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 금시세</span><span class="dl-desc">국내 금 시세 바로보기</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
         </div>
       </article>
@@ -2467,6 +2664,28 @@
   </div>
 </section>
 
+<!-- ================= V19 · PART 02 · CHAPTER DIVIDER (MARKETS & INSIGHT) ================= -->
+<section id="part-markets" class="mag-page mag-only mag-part" aria-label="PART 02 — MARKETS & INSIGHT, 시장과 인사이트">
+  <div class="mp-inner">
+    <div class="mp-run">
+      <span class="mp-run-l">DSK PARTNERS · MONTHLY BRIEF</span>
+      <span class="mp-run-c" lang="en">PART 02 · VOL. 01 · JANUARY 2027</span>
+      <span class="mp-run-r" lang="en">P. <b data-mp-pg>07</b></span>
+    </div>
+    <div class="mp-mid">
+      <p class="mp-kicker" lang="en">PART</p>
+      <p class="mp-num" aria-hidden="true">02</p>
+      <div class="mp-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+      <h2 class="mp-title" lang="en">MARKETS &amp; INSIGHT</h2>
+      <p class="mp-ko">시장과 인사이트</p>
+    </div>
+    <div class="mp-bottom">
+      <p class="mp-list-cap" lang="en">IN THIS CHAPTER</p>
+      <ol class="mp-list" aria-label="PART 02 차례"></ol>
+      <div class="mp-sign"><span class="mp-dia" aria-hidden="true">◆</span><span class="mp-sign-t" lang="en">DSK PARTNERS · KIMDONG SUB, Director</span><span class="mp-sign-p" lang="en">PART 02</span></div>
+    </div>
+  </div>
+</section>
 <section id="latest">
   <div class="wrap">
     <div class="sec-head">
@@ -3100,6 +3319,28 @@
 
 
 <!-- ================= CLINIC & TAX CALENDAR ================= -->
+<!-- ================= V19 · PART 03 · CHAPTER DIVIDER (VIP LOUNGE) ================= -->
+<section id="part-vip" class="mag-page mag-only mag-part" aria-label="PART 03 — VIP LOUNGE, VIP를 위한 섹션">
+  <div class="mp-inner">
+    <div class="mp-run">
+      <span class="mp-run-l">DSK PARTNERS · MONTHLY BRIEF</span>
+      <span class="mp-run-c" lang="en">PART 03 · VOL. 01 · JANUARY 2027</span>
+      <span class="mp-run-r" lang="en">P. <b data-mp-pg>13</b></span>
+    </div>
+    <div class="mp-mid">
+      <p class="mp-kicker" lang="en">PART</p>
+      <p class="mp-num" aria-hidden="true">03</p>
+      <div class="mp-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+      <h2 class="mp-title" lang="en">VIP LOUNGE</h2>
+      <p class="mp-ko">VIP를 위한 섹션</p>
+    </div>
+    <div class="mp-bottom">
+      <p class="mp-list-cap" lang="en">IN THIS CHAPTER</p>
+      <ol class="mp-list" aria-label="PART 03 차례"></ol>
+      <div class="mp-sign"><span class="mp-dia" aria-hidden="true">◆</span><span class="mp-sign-t" lang="en">DSK PARTNERS · KIMDONG SUB, Director</span><span class="mp-sign-p" lang="en">PART 03</span></div>
+    </div>
+  </div>
+</section>
 <section id="clinic" aria-labelledby="clinic-title">
   <div class="wrap wrap-wide">
     <div class="sec-head">
@@ -3270,6 +3511,28 @@
 
 
 <!-- ================= ART & AUCTION (V10 · VIP 신규 01) ================= -->
+<!-- ================= V19 · PART 04 · CHAPTER DIVIDER (NEW · JANUARY 2027) ================= -->
+<section id="part-new" class="mag-page mag-only mag-part" aria-label="PART 04 — NEW · JANUARY 2027, 1월 신설 VIP 5대 카테고리">
+  <div class="mp-inner">
+    <div class="mp-run">
+      <span class="mp-run-l">DSK PARTNERS · MONTHLY BRIEF</span>
+      <span class="mp-run-c" lang="en">PART 04 · VOL. 01 · JANUARY 2027</span>
+      <span class="mp-run-r" lang="en">P. <b data-mp-pg>20</b></span>
+    </div>
+    <div class="mp-mid">
+      <p class="mp-kicker" lang="en">PART</p>
+      <p class="mp-num" aria-hidden="true">04</p>
+      <div class="mp-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+      <h2 class="mp-title" lang="en">NEW · JANUARY 2027</h2>
+      <p class="mp-ko">1월 신설 VIP 5대 카테고리</p>
+    </div>
+    <div class="mp-bottom">
+      <p class="mp-list-cap" lang="en">IN THIS CHAPTER</p>
+      <ol class="mp-list" aria-label="PART 04 차례"></ol>
+      <div class="mp-sign"><span class="mp-dia" aria-hidden="true">◆</span><span class="mp-sign-t" lang="en">DSK PARTNERS · KIMDONG SUB, Director</span><span class="mp-sign-p" lang="en">PART 04</span></div>
+    </div>
+  </div>
+</section>
 <section id="art" class="alt" aria-labelledby="art-title">
   <div class="wrap wrap-wide">
     <div class="sec-head">
@@ -3764,6 +4027,28 @@
 
 
 <!-- ================= WEB VIEWER ================= -->
+<!-- ================= V19 · PART 05 · CHAPTER DIVIDER (ARCHIVE & TOOLS) ================= -->
+<section id="part-archive" class="mag-page mag-only mag-part" aria-label="PART 05 — ARCHIVE & TOOLS, 다시 보기와 도구">
+  <div class="mp-inner">
+    <div class="mp-run">
+      <span class="mp-run-l">DSK PARTNERS · MONTHLY BRIEF</span>
+      <span class="mp-run-c" lang="en">PART 05 · VOL. 01 · JANUARY 2027</span>
+      <span class="mp-run-r" lang="en">P. <b data-mp-pg>26</b></span>
+    </div>
+    <div class="mp-mid">
+      <p class="mp-kicker" lang="en">PART</p>
+      <p class="mp-num" aria-hidden="true">05</p>
+      <div class="mp-rule" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+      <h2 class="mp-title" lang="en">ARCHIVE &amp; TOOLS</h2>
+      <p class="mp-ko">다시 보기와 도구</p>
+    </div>
+    <div class="mp-bottom">
+      <p class="mp-list-cap" lang="en">IN THIS CHAPTER</p>
+      <ol class="mp-list" aria-label="PART 05 차례"></ol>
+      <div class="mp-sign"><span class="mp-dia" aria-hidden="true">◆</span><span class="mp-sign-t" lang="en">DSK PARTNERS · KIMDONG SUB, Director</span><span class="mp-sign-p" lang="en">PART 05</span></div>
+    </div>
+  </div>
+</section>
 <section id="viewer">
   <div class="wrap">
     <div class="sec-head">
@@ -4607,12 +4892,13 @@
   if(!bar || !nav || !coverEl || !tocEl || !listEl) return;
 
   /* ---------- Table of contents (single source of truth) ---------- */
+  var PART_NO = { 'part-daily':'01', 'part-markets':'02', 'part-vip':'03', 'part-new':'04', 'part-archive':'05' };
   var GROUPS = [
-    { en:'DAILY BRIEF', ko:'오늘의 뉴스 · 시세 · 날씨 · 컬러 · 최신 영상', items:['daily','market','video'] },
-    { en:'MARKETS & INSIGHT', ko:'시장과 인사이트', items:['latest','glance','headlines','brief','insight'] },
-    { en:'VIP LOUNGE', ko:'VIP를 위한 섹션', items:['clinic','med','exchange','culture','dining','golf'] },
-    { en:'NEW · JANUARY 2027', ko:'1월 신설 VIP 5대 카테고리', items:['art','edu','wellness','realestate','qna'] },
-    { en:'ARCHIVE & TOOLS', ko:'다시 보기와 도구', items:['viewer','archive'] }
+    { part:'part-daily', en:'DAILY BRIEF', ko:'오늘의 뉴스 · 시세 · 최신 영상', items:['daily','market','video'] },
+    { part:'part-markets', en:'MARKETS & INSIGHT', ko:'시장과 인사이트', items:['latest','glance','headlines','brief','insight'] },
+    { part:'part-vip', en:'VIP LOUNGE', ko:'VIP를 위한 섹션', items:['clinic','med','exchange','culture','dining','golf'] },
+    { part:'part-new', en:'NEW · JANUARY 2027', ko:'1월 신설 VIP 5대 카테고리', items:['art','edu','wellness','realestate','qna'] },
+    { part:'part-archive', en:'ARCHIVE & TOOLS', ko:'다시 보기와 도구', items:['viewer','archive'] }
   ];
   var META = {
     daily:{ en:'TODAY\u2019S BRIEFING', ko:'오늘의 핵심 뉴스 10선 · 날씨 · 컬러 팔레트', no:'01' },
@@ -4637,13 +4923,35 @@
     viewer:{ en:'4-PAGE WEB VIEWER', ko:'4페이지 웹 뷰어 — 스크롤로 바로 읽기', no:'17' },
     archive:{ en:'ARCHIVE', ko:'과월호 아카이브', no:'18' }
   };
+  GROUPS.forEach(function(g){ META[g.part] = { en:g.en, ko:g.ko, no:'PART ' + PART_NO[g.part] }; });
   var ORDER = [];
-  GROUPS.forEach(function(g){ g.items.forEach(function(id){ ORDER.push(id); }); });
+  GROUPS.forEach(function(g){ ORDER.push(g.part); g.items.forEach(function(id){ ORDER.push(id); }); });
+  var PAGE_OF = {};
+  ORDER.forEach(function(id, i){ PAGE_OF[id] = i + 3; });
 
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function p2(n){ return (n < 10 ? '0' : '') + n; }
 
-  /* ---------- Assemble pages: [cover, contents, ...chapters] ---------- */
+  /* ---------- Assemble pages: [cover, contents, ← PART divider → chapters …] ---------- */
+  function buildPartPage(el, id, pg){
+    var g = null;
+    GROUPS.forEach(function(x){ if(x.part === id) g = x; });
+    if(!g) return;
+    var pgn = el.querySelector('[data-mp-pg]'); if(pgn) pgn.textContent = p2(pg);
+    var list = el.querySelector('.mp-list');
+    if(list){
+      var html = '';
+      g.items.forEach(function(item){
+        var m = META[item] || { en:item, ko:item };
+        html += '<li><a class="mpr" href="#' + item + '">'
+          + '<span class="mpl-no" aria-hidden="true">' + (m.no || p2(PAGE_OF[item])) + '</span>'
+          + '<span class="mpl-main"><span class="mpl-en" lang="en">' + esc(m.en) + '</span><span class="mpl-ko">' + esc(m.ko) + '</span></span>'
+          + '<span class="mpl-lead" aria-hidden="true"></span>'
+          + '<span class="mpl-pg">P. ' + p2(PAGE_OF[item]) + '</span></a></li>';
+      });
+      list.innerHTML = html;
+    }
+  }
   var pages = [coverEl, tocEl];
   var idIndex = { 'mag-cover':0, 'mag-toc':1 };
   ORDER.forEach(function(id, i){
@@ -4653,7 +4961,13 @@
     el.setAttribute('data-mag', id);
     pages.push(el);
     idIndex[id] = pages.length - 1;
-    var no = i + 1, pg = i + 3;
+    var pg = i + 3;
+    if(el.classList.contains('mag-part')){
+      el.__curlApplied = false;
+      buildPartPage(el, id, pg);
+      return;
+    }
+    var no = i + 1;
     var m = META[id] || { en:id, ko:id };
     var folio = document.createElement('div');
     folio.className = 'mag-folio'; folio.setAttribute('aria-hidden','true');
@@ -4670,15 +4984,15 @@
 
   /* ---------- Build CONTENTS ---------- */
   (function buildToc(){
-    var html = '', idx = 0;
+    var html = '';
     GROUPS.forEach(function(g){
-      html += '<div class="tc-group"><span class="tg-en">' + esc(g.en) + '</span><span class="tg-line" aria-hidden="true"></span><span class="tg-ko">' + esc(g.ko) + '</span></div><div class="tc-rows">';
+      var gno = PART_NO[g.part] || '';
+      html += '<div class="tc-group"><a class="tg-part" href="#' + g.part + '" aria-label="PART ' + gno + ' · ' + esc(g.en) + ' 간지로 이동">PART ' + gno + '</a><span class="tg-en">' + esc(g.en) + '</span><span class="tg-line" aria-hidden="true"></span><span class="tg-ko">' + esc(g.ko) + '</span></div><div class="tc-rows">';
       g.items.forEach(function(id){
-        idx++;
         var m = META[id] || { en:id, ko:id };
-        var pg = idx + 2;
+        var pg = PAGE_OF[id] || 0;
         html += '<a class="tr" href="#' + id + '" data-mag-go="' + id + '">'
-          + '<span class="tr-no' + (m.no ? ' tr-no-sub' : '') + '" aria-hidden="true">' + (m.no || p2(idx)) + '</span>'
+          + '<span class="tr-no' + (m.no ? ' tr-no-sub' : '') + '" aria-hidden="true">' + (m.no || p2(pg)) + '</span>'
           + '<span class="tr-main"><span class="tr-en">' + esc(m.en) + (m.isNew ? '<span class="tr-new">NEW</span>' : '') + '</span><span class="tr-ko">' + esc(m.ko) + '</span></span>'
           + '<span class="tr-lead" aria-hidden="true"></span>'
           + '<span class="tr-pg"><span class="tr-pg-n">P.' + p2(pg) + '</span></span></a>';
@@ -4927,8 +5241,8 @@
     strength = Math.max(0, Math.min(1, strength));
     var xL = win.L, yT = win.T + win.y0, yB = win.T + win.y1;
     var peak = win.W <= 520 ? 44 : 54;            /* 모바일 26~44px, 데스크톱 최대 54px */
-    var w = 10 + (peak - 10) * strength;
-    var op = 0.30 + 0.62 * strength;              /* 기본 0.30 → 넘김 중 0.92 */
+    var w = 16 + (peak - 16) * strength;
+    var op = 0.34 + 0.58 * strength;              /* 기본 0.34(16px) → 넘김 중 0.92 */
     RG.v15Spine.setAttribute('d', 'M' + xL.toFixed(1) + ' ' + yT.toFixed(1) + 'L' + (xL + w).toFixed(1) + ' ' + yT.toFixed(1) + 'L' + (xL + w).toFixed(1) + ' ' + yB.toFixed(1) + 'L' + xL.toFixed(1) + ' ' + yB.toFixed(1) + 'Z');
     RG.v15Spine.setAttribute('opacity', op.toFixed(3));
   }
@@ -5800,6 +6114,14 @@
   if(start > 0){
     setTimeout(function(){ if(view === 'mag') resetScroll(); }, 80);
     window.addEventListener('load', function(){ if(view === 'mag' && animating === false) resetScroll(); });
+    /* v19: 웹폰트 로드 등으로 지면 높이가 늦게 바뀌면 브라우저가 해시 위치로 다시 스크롤할 수 있다 — 사용자가 아직 손대지 않았을 때만 지면 맨 위로 되돌린다 */
+    var userTouched = false;
+    ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
+      window.addEventListener(ev, function(){ userTouched = true; }, { passive: true, once: true });
+    });
+    [420, 900, 1500].forEach(function(ms){
+      setTimeout(function(){ if(!userTouched && view === 'mag' && !animating && !turn) resetScroll(); }, ms);
+    });
   }
   loadDaily();
   loadMarket();
