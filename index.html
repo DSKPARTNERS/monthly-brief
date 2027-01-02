@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=19">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=19">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=19">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=19">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=20">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=20">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=20">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=20">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -899,12 +899,14 @@
   .next-ex a:hover b{color:var(--gold-deep);}
   .next-ex a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
   .next-ex-arrow{display:inline-block;margin-left:4px;font-size:14px;line-height:1;transform:translateY(1px);}
-  .mc-quick{display:flex;align-items:center;gap:10px;}
-  .mc-quick .mc-eqx{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 9px;border:1px solid rgba(197,160,89,.55);border-radius:999px;text-decoration:none;color:rgba(248,246,241,.93);font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;line-height:1.45;white-space:nowrap;background:linear-gradient(180deg,rgba(197,160,89,.14),rgba(197,160,89,.04));transition:color .15s ease,border-color .15s ease,background .15s ease,transform .15s ease;}
-  .mc-quick .mc-eqx:hover{color:var(--gold-light);border-color:var(--gold-light);background:linear-gradient(180deg,rgba(197,160,89,.24),rgba(197,160,89,.08));transform:translateY(-1px);}
-  .mc-quick .mc-eqx:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
-  .mc-eqx-no{display:inline-flex;align-items:center;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--gold-light);padding:1px 6px;border-radius:999px;border:1px solid rgba(197,160,89,.5);line-height:1.5;}
-  .mc-eqx-arrow{font-size:16px;line-height:1;color:var(--gold-light);margin-top:-2px;}
+  /* ---------- v20 · COVER 하단 2대 핵심 도구 대칭 플레이트 (달러 시뮬레이터 · 08-B 중고 의료기기) ---------- */
+  .mc-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:2px;}
+  .mc-tool{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:46px;padding:9px 12px;border:1px solid rgba(197,160,89,.55);border-radius:3px;background:#0B1624;box-shadow:none;text-decoration:none;color:rgba(248,246,241,.95);font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.35;white-space:nowrap;transition:color .15s ease,border-color .15s ease,background .15s ease;}
+  .mc-tool:hover{color:var(--gold-light);border-color:var(--gold-light);background:#102135;}
+  .mc-tool:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
+  .mc-tool-no{flex:none;font-family:var(--display);font-size:.84em;font-weight:600;letter-spacing:.08em;color:var(--gold-light);}
+  .mc-tool-sep{flex:none;color:rgba(197,160,89,.72);}
+  .mc-tool-arr{flex:none;font-size:1.08em;line-height:1;color:var(--gold-light);}
 
   /* 등록·연결 요청 모달 (DSK 네이비/골드) + 토스트 */
   .eqx-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,10,18,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
@@ -969,6 +971,19 @@
   .eqx-actions-result .eqx-btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px;}
   .eqx-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:210;max-width:calc(100vw - 28px);width:max-content;padding:12px 18px;border-radius:16px;background:#0D1B2A;border:1px solid rgba(197,160,89,.65);color:#F8F6F1;font-size:12.5px;font-weight:600;line-height:1.55;text-align:center;box-shadow:0 16px 38px rgba(0,0,0,.45);}
   .eqx-toast[hidden]{display:none!important;}
+  /* ---------- v20 · 08-B → 달러 자산 시뮬레이터 에디토리얼 브릿지 · Step 2 차분한 1줄 링크 ---------- */
+  .eqx-bridge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;margin:16px 0 0;padding:15px 18px 14px;border:1px solid rgba(185,147,76,.42);border-top:2px solid var(--print-gold);border-radius:5px;background:#FAF6EC;box-shadow:none;}
+  .eqx-bridge-copy{flex:1 1 240px;min-width:0;}
+  .eqx-bridge-kicker{margin:0;font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:.3em;color:#8F7338;text-transform:uppercase;line-height:1.5;}
+  .eqx-bridge-title{margin:5px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(17px,4.3vw,21px);line-height:1.34;letter-spacing:-.01em;color:var(--print-navy);word-break:keep-all;}
+  .eqx-bridge-sub{margin:5px 0 0;font-size:12.3px;line-height:1.68;color:var(--muted);word-break:keep-all;}
+  .eqx-bridge-cta{flex:none;display:inline-flex;align-items:center;gap:5px;padding:2px 0 3px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.01em;line-height:1.5;color:var(--gold-deep);text-decoration:none;border-bottom:1px solid rgba(169,135,63,.55);white-space:nowrap;transition:color .15s ease,border-color .15s ease;}
+  .eqx-bridge-cta:hover{color:var(--print-navy);border-color:var(--print-navy);}
+  .eqx-bridge-cta:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;}
+  .eqx-nextline{margin:9px 0 0;text-align:center;}
+  .eqx-nextline a{display:inline-block;padding:1px 0 2px;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.01em;line-height:1.5;color:rgba(248,246,241,.6);text-decoration:none;border-bottom:1px solid rgba(197,160,89,.3);transition:color .15s ease,border-color .15s ease;}
+  .eqx-nextline a:hover{color:var(--gold-light);border-color:var(--gold-light);}
+  .eqx-nextline a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
   @media (min-width:720px){
     .eqx-dialog{border-radius:20px;border-bottom:1px solid rgba(197,160,89,.45);padding-bottom:22px;margin:24px;}
     .eqx-toast{bottom:28px;font-size:13px;}
@@ -1873,8 +1888,9 @@
     .mc-sub-ko{font-size:12px;line-height:1.55;}
     .mc-open{width:100%;min-height:50px;font-size:15px;padding:11px 20px;}
     .mc-links{gap:6px 14px;font-size:11.5px;justify-content:center;}
-    .mc-quick{justify-content:center;}
-    .mc-quick .mc-eqx{font-size:11.5px;padding:5px 12px 5px 8px;gap:7px;}
+    .mc-tools{gap:8px;margin-top:0;}
+    .mc-tool{min-height:44px;padding:8px 6px;gap:5px;font-size:10.5px;letter-spacing:0;}
+    .mc-tool-no{letter-spacing:.04em;}
     .mc-signrow{font-size:8.8px;letter-spacing:.12em;padding-top:10px;}
     .mc-bottom{gap:11px;}
 
@@ -2333,11 +2349,11 @@
         <div class="mc-links">
           <a class="mc-live" href="#daily"><span class="mc-livedot" aria-hidden="true"></span>오늘의 데일리 브리프 <span aria-hidden="true">›</span></a>
           <a href="#mag-toc">목차 바로가기</a>
-          <a href="./simulator.html">달러 시뮬레이터 <span aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/channel/UCNdd6FWiL2hc_2L81ikqZUw" target="_blank" rel="noopener noreferrer">유튜브 김쌤 <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="mc-quick">
-          <a class="mc-eqx" href="#exchange"><span class="mc-eqx-no" lang="en">08-B</span><span class="mc-eqx-txt">중고 의료기기 직거래</span><span class="mc-eqx-arrow" aria-hidden="true">›</span></a>
+        <div class="mc-tools">
+          <a class="mc-tool" href="./simulator.html"><span class="mc-tool-t">달러 자산 시뮬레이터</span><span class="mc-tool-arr" aria-hidden="true">↗</span></a>
+          <a class="mc-tool" href="#exchange"><span class="mc-tool-no" lang="en">08-B</span><span class="mc-tool-sep" aria-hidden="true">·</span><span class="mc-tool-t">중고 의료기기 직거래</span><span class="mc-tool-arr" aria-hidden="true">›</span></a>
         </div>
       </div>
       <div class="mc-signrow">
@@ -3451,6 +3467,15 @@
           </div>
         </div>
         <p class="eqx-note">※ 본 보드는 수수료 0원·대금 미수령 비공개 정보 교류/연결 데스크이며, 실제 의료기기 거래 시 관련 법령(의료기기판매업 신고·검사필증·리스 잔여 여부 확인)을 준수해야 합니다.</p>
+
+        <aside class="eqx-bridge" aria-labelledby="eqxBridgeTitle">
+          <div class="eqx-bridge-copy">
+            <p class="eqx-bridge-kicker" lang="en">NEXT STEP · WEALTH BRIDGE</p>
+            <h3 class="eqx-bridge-title" id="eqxBridgeTitle">장비 매각 대금, 그냥 두실 건가요?</h3>
+            <p class="eqx-bridge-sub">달러 자산 시뮬레이터로 10·20·40년 흐름을 바로 계산해 보세요.</p>
+          </div>
+          <a class="eqx-bridge-cta" href="./simulator.html">달러 자산 시뮬레이터 열기 <span aria-hidden="true">↗</span></a>
+        </aside>
       </div>
     </div>
     <p class="sec-fine">※ 본 페이지는 원장님 간 중고 의료기기 직거래 정보 교류·연결 데스크이며, DSK PARTNERS는 거래 당사자가 아닙니다. 실제 거래 시 의료기기판매업 신고·검사필증·리스 잔여 여부 등을 확인하세요.</p>
@@ -6269,6 +6294,7 @@
         <button type="button" class="eqx-btn eqx-btn-ghost" id="eqxBack">← 내용 수정</button>
         <button type="button" class="eqx-btn eqx-btn-ghost" data-eqx-close>닫기</button>
       </div>
+      <p class="eqx-nextline"><a href="./simulator.html">장비 매각 대금, 달러 자산으로 계산해 보기 <span aria-hidden="true">↗</span></a></p>
     </div>
   </div>
 </div>
