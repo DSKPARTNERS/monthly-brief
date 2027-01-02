@@ -690,6 +690,10 @@
   .mkt-guide b{color:var(--gold-deep);font-weight:700;}
 
   .mkt-head-t{min-width:0;}
+  .mkt-card--wide{grid-column:span 2;}
+  .mkt-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .mkt-pair .mkt-quote{margin-top:0;min-width:0;}
+  .mkt-card--wide .desk-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .mkt-badge{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.35;white-space:nowrap;background:rgba(13,27,42,.06);border:1px solid rgba(13,27,42,.14);color:var(--navy-1);}
   .mkt-badge i{width:6px;height:6px;border-radius:50%;background:#2BAE7A;flex:none;}
   .mkt-badge[data-kind="official"]{background:rgba(197,160,89,.14);border-color:rgba(197,160,89,.55);color:#876828;}
@@ -909,6 +913,9 @@
     .desk-grid{grid-template-columns:1fr;}
     .desk-card--wide{grid-column:auto;}
     .desk-card--wide .desk-links{grid-template-columns:1fr;}
+    .mkt-card--wide{grid-column:auto;}
+    .mkt-pair{grid-template-columns:1fr;}
+    .mkt-card--wide .desk-links{grid-template-columns:1fr;}
     .dine-grid{grid-template-columns:1fr;}
     .offer-grid{grid-template-columns:1fr;}
     .stay-rows{grid-template-columns:1fr;}
@@ -2700,24 +2707,26 @@
         </div>
       </article>
 
-      <!-- 05 · 국제 유가 -->
-      <article class="desk-card mkt-card" data-mkt-card="oil">
+      <!-- 05 · 국제 유가 (2종 나란히·와이드) -->
+      <article class="desk-card mkt-card mkt-card--wide" data-mkt-card="oil">
         <div class="desk-head">
           <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></span>
           <div class="mkt-head-t"><span class="desk-cat-en" lang="en">OIL · ENERGY</span><h3 class="desk-cat">국제 유가</h3></div>
           <span class="mkt-badge" data-mkt-badge data-kind="live"><i aria-hidden="true"></i><span data-mkt-badge-text>1시간 자동</span></span>
         </div>
-        <div class="mkt-quote" data-mkt-id="wti">
-          <div class="mkt-q-top"><span class="mkt-name">WTI 원유 <span class="mkt-code" lang="en">WTI · USD/bbl</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
-          <div class="mkt-figure"><span class="mkt-num" data-f="display">80.64</span><span class="mkt-unit" data-f="unit">USD/bbl</span></div>
-          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 4.28 (+5.61%)</span><span class="mkt-chg-note">전일 대비</span></div>
-        </div>
-        <div class="mkt-subs">
-          <div class="mkt-sub" data-mkt-id="brent">
-            <div class="mkt-sub-l"><span class="mkt-sub-name">브렌트유 <span class="mkt-code" lang="en">BRENT · USD/bbl</span></span><span class="mkt-sub-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
-            <div class="mkt-sub-r"><span class="mkt-sub-amt"><b data-f="display">90.26</b><i data-f="unit">USD/bbl</i></span><span class="mkt-sub-chg is-up" data-f="change">▲ 3.23 (+3.71%)</span></div>
+        <div class="mkt-pair">
+          <div class="mkt-quote" data-mkt-id="wti">
+            <div class="mkt-q-top"><span class="mkt-name">WTI 원유 <span class="mkt-code" lang="en">WTI · USD/bbl</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
+            <div class="mkt-figure"><span class="mkt-num" data-f="display">80.64</span><span class="mkt-unit" data-f="unit">USD/bbl</span></div>
+            <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 4.28 (+5.61%)</span><span class="mkt-chg-note">전일 대비</span></div>
           </div>
+          <div class="mkt-quote" data-mkt-id="brent">
+          <div class="mkt-q-top"><span class="mkt-name">브렌트유 <span class="mkt-code" lang="en">BRENT · USD/bbl</span></span><span class="mkt-asof" data-f="asof">2027-01-01 06:59 KST</span></div>
+          <div class="mkt-figure"><span class="mkt-num" data-f="display">90.26</span><span class="mkt-unit" data-f="unit">USD/bbl</span></div>
+          <div class="mkt-chg-row"><span class="mkt-chg is-up" data-f="change">▲ 3.23 (+3.71%)</span><span class="mkt-chg-note">전일 대비</span></div>
         </div>
+        </div>
+        <p class="mkt-hint">WTI는 미국산 원유, 브렌트유는 북해산 원유의 선물 가격입니다. 국제 원유는 달러로 거래되며 국내 휘발유·경유 가격과 물가에 시차를 두고 반영됩니다.</p>
         <div class="desk-links">
           <a class="desk-link" href="https://stock.naver.com/market/marketindex/energy" target="_blank" rel="noopener"><span><span class="dl-name">네이버 금융 유가</span><span class="dl-desc">WTI·브렌트유·국내 유가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
           <a class="desk-link" href="https://finance.yahoo.com/quote/CL=F/" target="_blank" rel="noopener"><span><span class="dl-name">WTI·브렌트 선물 차트</span><span class="dl-desc">Yahoo Finance 원유 선물 시세</span></span><span class="dl-go">실시간 차트 <span aria-hidden="true">↗</span></span></a>
