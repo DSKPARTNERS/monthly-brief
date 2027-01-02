@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=26">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=26">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=26">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=26">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=27">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=27">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=27">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -801,6 +801,64 @@
   .mkt-eq-card .mkt-hint{margin:10px 0 0;}
   .mkt-eq-card .mkt-hint b{color:var(--navy-1);font-weight:700;}
   .mkt-eq-card .mkt-hint a{color:var(--gold-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
+
+  /* ---------- v27 · 기간별 실데이터 시세 차트 (1일·1주·1개월·분기·반기·1년) ---------- */
+  .mktc-panel{position:relative;overflow:hidden;margin:16px 0 20px;padding:20px 22px 15px;border-radius:16px;color:#F8F6F1;
+    background:radial-gradient(120% 150% at 100% 0%,rgba(197,160,89,.2),rgba(197,160,89,0) 55%),linear-gradient(155deg,#0B1624 0%,#11203A 56%,#162E4A 100%);
+    border:1px solid rgba(197,160,89,.4);box-shadow:0 14px 32px rgba(13,27,42,.22);}
+  .mktc-panel::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));}
+  .mktc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;}
+  .mktc-kicker{font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--gold-light);margin:0;text-transform:uppercase;}
+  .mktc-title{font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.7vw,24px);line-height:1.3;color:#fff;margin:3px 0 0;letter-spacing:-.01em;}
+  .mktc-title-sub{font-family:var(--serif);font-weight:500;font-size:12.5px;color:rgba(248,246,241,.66);margin-left:8px;letter-spacing:0;}
+  .mktc-flag{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#F0D9A8;border:1px solid rgba(197,160,89,.5);background:rgba(13,27,42,.4);white-space:nowrap;}
+  .mktc-flag i{width:6px;height:6px;border-radius:50%;background:var(--gold-light);flex:none;}
+  .mktc-chips{display:flex;gap:6px;margin-top:13px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;}
+  .mktc-chips::-webkit-scrollbar{display:none;}
+  .mktc-chip{flex:0 0 auto;appearance:none;-webkit-appearance:none;min-height:34px;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    border:1px solid rgba(197,160,89,.3);background:rgba(255,255,255,.05);color:rgba(248,246,241,.82);font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.3;transition:background .15s ease,color .15s ease,border-color .15s ease;}
+  .mktc-chip.is-on{background:linear-gradient(180deg,#EBD5A6 0%,#C5A059 62%,#B08B45 100%);border-color:#EBD5A6;color:#0D1B2A;}
+  .mktc-chip:focus-visible,.mktc-period:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .mktc-quote{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-top:14px;}
+  .mktc-quote-l{min-width:0;}
+  .mktc-name{display:block;font-size:13px;font-weight:700;letter-spacing:.02em;color:#F3EAD5;}
+  .mktc-name i{font-style:normal;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.1em;color:rgba(212,180,117,.92);margin-left:6px;}
+  .mktc-asof{display:block;margin-top:2px;font-size:10.5px;line-height:1.5;color:rgba(248,246,241,.62);letter-spacing:.01em;}
+  .mktc-fig-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:3px;}
+  .mktc-fig{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;}
+  .mktc-fig b{font-family:var(--display);font-weight:600;font-size:clamp(34px,5.8vw,46px);line-height:1.02;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;
+    background:linear-gradient(180deg,#FCF2DA 0%,#E6C88D 46%,#C29A52 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .mktc-fig i{font-style:normal;font-family:var(--serif);font-size:12.5px;font-weight:600;color:rgba(248,246,241,.82);letter-spacing:.02em;}
+  .mktc-chg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(255,255,255,.08);color:rgba(248,246,241,.86);}
+  .mktc-chg.is-up{color:#8FE7BA;background:rgba(61,220,151,.13);}
+  .mktc-chg.is-down{color:#FFB4A6;background:rgba(255,122,100,.15);}
+  .mktc-chg.is-flat{color:rgba(248,246,241,.8);}
+  .mktc-chg-note{display:block;margin-top:4px;font-size:10.5px;color:rgba(248,246,241,.52);}
+  .mktc-periods{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(4,10,20,.42);border:1px solid rgba(197,160,89,.28);max-width:100%;}
+  .mktc-period{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:rgba(248,246,241,.74);font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.01em;padding:7px 13px;min-height:32px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.3;transition:background .15s ease,color .15s ease;}
+  .mktc-period.is-on{background:linear-gradient(180deg,#EBD6A6 0%,#C5A059 60%,#B08B45 100%);color:#0D1B2A;}
+  .mktc-plot{position:relative;margin-top:12px;padding-top:4px;border-top:1px solid rgba(197,160,89,.18);touch-action:pan-y;}
+  .mktc-svg{display:block;width:100%;overflow:visible;user-select:none;-webkit-user-select:none;}
+  .mktc-tip{position:absolute;top:8px;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 10px 6px;border-radius:9px;pointer-events:none;z-index:3;
+    background:rgba(8,16,28,.94);border:1px solid rgba(197,160,89,.55);box-shadow:0 8px 18px rgba(0,0,0,.4);white-space:nowrap;}
+  .mktc-tip[hidden]{display:none;}
+  .mktc-tip-d{font-size:10px;letter-spacing:.02em;color:rgba(248,246,241,.64);font-variant-numeric:tabular-nums;}
+  .mktc-tip-v{font-family:var(--display);font-weight:600;font-size:14px;color:#F0D9A8;font-variant-numeric:tabular-nums;}
+  .mktc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;border-top:1px solid rgba(197,160,89,.24);}
+  .mktc-stats > div{padding:9px 10px 2px;border-left:1px solid rgba(197,160,89,.18);min-width:0;}
+  .mktc-stats > div:first-child{border-left:0;padding-left:0;}
+  .mktc-stats dt{font-size:10.5px;letter-spacing:.06em;color:rgba(248,246,241,.56);margin:0;}
+  .mktc-stats dd{margin:3px 0 0;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.2;color:#F0D9A8;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .mktc-src{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:rgba(248,246,241,.5);}
+  @media (max-width:620px){
+    .mktc-panel{padding:16px 14px 12px;border-radius:14px;}
+    .mktc-title-sub{display:block;margin:3px 0 0;}
+    .mktc-quote{align-items:stretch;}
+    .mktc-periods{width:100%;justify-content:space-between;}
+    .mktc-period{flex:1 1 0;padding:7px 2px;font-size:12px;}
+    .mktc-fig b{font-size:36px;}
+    .mktc-stats dd{font-size:15px;}
+  }
 
   /* ---------- CLINIC & TAX CALENDAR ---------- */
   .timeline{display:flex;flex-direction:column;gap:14px;}
@@ -2471,7 +2529,7 @@
     <ol class="dl-news" id="dlNews" aria-label="오늘의 핵심 뉴스 10선"><li class="dl-item"><span class="dl-rank" aria-hidden="true">01</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">국제</span><span class="dl-out">연합뉴스</span></div><h3 class="dl-title"><a href="https://www.yna.co.kr/view/AKR20270102013252071" target="_blank" rel="noopener noreferrer">美·이스라엘, 새해 첫날 이란 대규모 공습 재개…“현대전 유례 없는 규모” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">트럼프 대통령이 1일(현지시간) 이스라엘과 함께 이란을 대규모 공습했다. 테헤란·마슈하드·이스파한 등에서 폭발음이 들렸고, 최고지도자 모즈타바 하메네이의 은신처로 추정되는 곳도 표적이 됐다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">02</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">정치·국제</span><span class="dl-out">동아일보</span></div><h3 class="dl-title"><a href="https://www.donga.com/news/Inter/article/all/20270101/135304546/2" target="_blank" rel="noopener noreferrer">레임덕 벼랑 끝 트럼프, 새해부터 또 전쟁 카드 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">쿠바 공습 역풍과 3일 출범하는 민주당 주도 의회를 앞두고, 트럼프 대통령이 대외 강경책으로 수세를 돌파하려 한다는 분석이 나온다. 뉴욕타임스는 대규모 이란 공습을 진지하게 검토 중이라고 보도했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">03</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">에너지·시장</span><span class="dl-out">Reuters · The Korea Times</span></div><h3 class="dl-title"><a href="https://www.koreatimes.co.kr/world/20270101/oil-surges-7-as-trump-weighs-resuming-iran-strikes" target="_blank" rel="noopener noreferrer">유가 7.1% 급등…브렌트 90.33달러·WTI 80.87달러 마감 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">이란 공습 재개 우려만으로 지난달 31일 브렌트유가 7.1% 뛰어 배럴당 90.33달러, WTI는 5.9% 올라 80.87달러에 마감했다. 로이터는 호르무즈 해협 차질이 풀리지 않으면 지리적 프리미엄이 상반기까지 이어질 수 있다고 전했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">04</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">경제</span><span class="dl-out">머니투데이</span></div><h3 class="dl-title"><a href="https://www.mt.co.kr/economy/2027/01/01/2027010109185733439" target="_blank" rel="noopener noreferrer">지난해 수출 1조1,931억달러 역대 최대…“중·미·독 이어 세계 4위” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">산업통상부에 따르면 지난해 수출은 전년 대비 68.2% 늘어난 1조1,931억달러로 사상 최대였다. 반도체가 208% 급증한 5,342억달러로 이끌었고, 무역수지는 4,048억달러 흑자로 역대 최대를 새로 썼다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">05</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">산업</span><span class="dl-out">매일경제</span></div><h3 class="dl-title"><a href="https://www.mk.co.kr/news/business/12247852" target="_blank" rel="noopener noreferrer">“D램칩 다음 승부처는 패키징 생태계” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표가 만나 “2나노 이후 승부는 첨단 패키징”이라며 M&amp;A와 생태계 투자가 시급하다고 강조했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">06</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">통상</span><span class="dl-out">연합뉴스</span></div><h3 class="dl-title"><a href="https://www.yna.co.kr/view/AKR20270102009700071" target="_blank" rel="noopener noreferrer">칩 통제·중국차 美판매 금지 시행…연초부터 미중관계 먹구름 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">중국 자동차의 미국 내 판매 금지와 반도체 수출통제를 골자로 한 ‘2026 수출통제 현대화법’이 2일(현지시간)부터 시행에 들어갔다. 중국이 보복 의지를 밝히면서 무역휴전이 깨질 수 있다는 우려가 나온다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">07</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">사이버</span><span class="dl-out">SBS</span></div><h3 class="dl-title"><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008919867" target="_blank" rel="noopener noreferrer">‘비상사태 선포·현금 인출 쇄도’…AI 해킹 공포 북미 확산 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">AI를 활용한 해킹이 잇따르자 미국 버지니아를 포함한 5개 주가 사이버 비상사태를 선포했다. 캐나다에서는 정부 권고로 현금 인출이 몰려 지난달 지폐 유통액이 4조3천억원 넘게 늘었다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">08</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">중국·부동산</span><span class="dl-out">조선비즈</span></div><h3 class="dl-title"><a href="https://biz.chosun.com/international/international_economy/2027/01/02/PHW73GL3IRAPLM6FSFUY7ME4FY/" target="_blank" rel="noopener noreferrer">중국 헝다 부동산 결국 파산…채권액 240조원 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">광저우 중급인민법원이 헝다그룹 핵심 자회사인 헝다부동산에 파산을 선고했다. 채권 규모는 1조2,000억위안(약 240조원)인데 현금성 자산은 3억8,000만위안(약 760억원)에 그쳤다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">09</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">테크</span><span class="dl-out">한겨레</span></div><h3 class="dl-title"><a href="https://www.hani.co.kr/arti/economy/global/1294665.html" target="_blank" rel="noopener noreferrer">로봇이 사람처럼 드리블하네…테슬라 ‘옵티머스 3세대’ 공개 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">테슬라가 원격 조종 없이 두 대가 축구를 하는 3세대 휴머노이드 로봇 ‘옵티머스’ 영상을 공개했다. 외부 기업 인도 목표 시점은 올해 말로 미뤄졌다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">10</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">사회·날씨</span><span class="dl-out">KBS</span></div><h3 class="dl-title"><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8754304" target="_blank" rel="noopener noreferrer">서해안 많은 눈에 한파…서울 연휴 내내 영하권 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">3일까지 서해안과 제주도를 중심으로 눈이 이어지고 많은 곳은 15cm 이상 쌓이겠다. 서울은 연휴 내내 낮 기온이 영하권에 머물고, 수도권에는 3일 오후부터 눈이 예상된다.</p></div></li></ol>
 
     <div class="dl-block dl-block-pal">
-      <div id="dlPalette"><div class="dl-panel dl-pal"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S PALETTE · FASHION WEEK</p><h3 class="dl-pal-title">딥 버건디 × 웜 카멜 × 차콜</h3></div><div class="dl-pal-bar" role="img" aria-label="컬러 비율 웜 카멜 60%, 차콜 30%, 딥 버건디 10%"><span style="flex:60 1 0;background:#A9825A"></span><span style="flex:30 1 0;background:#3A3A3F"></span><span style="flex:10 1 0;background:#7A3E36"></span></div><div class="dl-pal-visual"><figure class="dl-look"><img src="./assets/daily-lookbook.png?v=26&amp;d=2027-01-02" alt="오늘의 컬러 팔레트 룩북" width="864" height="1152" decoding="async"><figcaption class="lk-figcap"><span lang="en">Today’s Lookbook</span><span>60 : 30 : 10</span></figcaption></figure><div class="dl-sw-grid"><div class="dl-sw"><span class="dl-chip" style="background:#A9825A"></span><span class="dl-sw-ko">웜 카멜</span><span class="dl-sw-en" lang="en">Warm Camel</span><span class="dl-sw-hex">#A9825A · 13-0613 TCX</span><span class="dl-sw-role">베이스 60%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#3A3A3F"></span><span class="dl-sw-ko">차콜</span><span class="dl-sw-en" lang="en">Charcoal</span><span class="dl-sw-hex">#3A3A3F · 19-0205 TCX</span><span class="dl-sw-role">서브 30%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#7A3E36"></span><span class="dl-sw-ko">딥 버건디</span><span class="dl-sw-en" lang="en">Red Mahogany</span><span class="dl-sw-hex">#7A3E36 · 19-1521 TCX</span><span class="dl-sw-role">포인트 10%</span></div></div></div><p class="dl-pal-mood">카멜 코트와 니트로 60%의 바탕을 깔고, 차콜 테일러링으로 무게를 잡은 뒤 버건디는 가방·스카프·니트 한 겹에만 얹습니다. 캐시미어·울 개버딘·스웨이드처럼 결이 다른 소재를 같은 톤으로 겹치면 런웨이의 깊이가 살아납니다.</p><p class="dl-pal-tip">얼굴에 가까운 색은 카멜·아이보리로 밝게, 버건디는 하체나 액세서리로 무게를 주면 어색하지 않습니다.</p><p class="dl-pal-src">PANTONE Fashion Color Trend Report · New York Fashion Week A/W 2026–2027 (Red Mahogany · Toffee · Underworld) · T-Fashion 2027 S/S Paris Runway Index (Camel 3.5% · Charcoal 5.7%)</p><p class="dl-attrib">출처: <a href="https://www.pantone.com/na/en-us/articles/fashion-color-trend-report/new-york-fashion-week-autumn-winter-2026-2027" target="_blank" rel="noopener">PANTONE 원문 ↗</a> · <a href="https://tfashion.ai/runway/ss27/paris/colors" target="_blank" rel="noopener">T-Fashion 원문 ↗</a></p></div></div>
+      <div id="dlPalette"><div class="dl-panel dl-pal"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S PALETTE · FASHION WEEK</p><h3 class="dl-pal-title">딥 버건디 × 웜 카멜 × 차콜</h3></div><div class="dl-pal-bar" role="img" aria-label="컬러 비율 웜 카멜 60%, 차콜 30%, 딥 버건디 10%"><span style="flex:60 1 0;background:#A9825A"></span><span style="flex:30 1 0;background:#3A3A3F"></span><span style="flex:10 1 0;background:#7A3E36"></span></div><div class="dl-pal-visual"><figure class="dl-look"><img src="./assets/daily-lookbook.png?v=27&amp;d=2027-01-02" alt="오늘의 컬러 팔레트 룩북" width="864" height="1152" decoding="async"><figcaption class="lk-figcap"><span lang="en">Today’s Lookbook</span><span>60 : 30 : 10</span></figcaption></figure><div class="dl-sw-grid"><div class="dl-sw"><span class="dl-chip" style="background:#A9825A"></span><span class="dl-sw-ko">웜 카멜</span><span class="dl-sw-en" lang="en">Warm Camel</span><span class="dl-sw-hex">#A9825A · 13-0613 TCX</span><span class="dl-sw-role">베이스 60%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#3A3A3F"></span><span class="dl-sw-ko">차콜</span><span class="dl-sw-en" lang="en">Charcoal</span><span class="dl-sw-hex">#3A3A3F · 19-0205 TCX</span><span class="dl-sw-role">서브 30%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#7A3E36"></span><span class="dl-sw-ko">딥 버건디</span><span class="dl-sw-en" lang="en">Red Mahogany</span><span class="dl-sw-hex">#7A3E36 · 19-1521 TCX</span><span class="dl-sw-role">포인트 10%</span></div></div></div><p class="dl-pal-mood">카멜 코트와 니트로 60%의 바탕을 깔고, 차콜 테일러링으로 무게를 잡은 뒤 버건디는 가방·스카프·니트 한 겹에만 얹습니다. 캐시미어·울 개버딘·스웨이드처럼 결이 다른 소재를 같은 톤으로 겹치면 런웨이의 깊이가 살아납니다.</p><p class="dl-pal-tip">얼굴에 가까운 색은 카멜·아이보리로 밝게, 버건디는 하체나 액세서리로 무게를 주면 어색하지 않습니다.</p><p class="dl-pal-src">PANTONE Fashion Color Trend Report · New York Fashion Week A/W 2026–2027 (Red Mahogany · Toffee · Underworld) · T-Fashion 2027 S/S Paris Runway Index (Camel 3.5% · Charcoal 5.7%)</p><p class="dl-attrib">출처: <a href="https://www.pantone.com/na/en-us/articles/fashion-color-trend-report/new-york-fashion-week-autumn-winter-2026-2027" target="_blank" rel="noopener">PANTONE 원문 ↗</a> · <a href="https://tfashion.ai/runway/ss27/paris/colors" target="_blank" rel="noopener">T-Fashion 원문 ↗</a></p></div></div>
     </div>
 
     <p class="dl-foot">※ 기사 제목과 요약은 해당 언론사 보도를 바탕으로 정리했으며, 원문과 저작권은 각 언론사에 있습니다. 날씨는 Apple Weather·AirKorea, 컬러 팔레트는 패션위크 컬러 리포트를 근거로 했습니다. 투자 권유가 아닙니다.</p>
@@ -2494,6 +2552,56 @@
       <span class="mkt-status-live" id="mktLive" hidden></span>
     </div>
     <p class="mkt-guide">환율·미국 10년물 국채금리·금값·국제 유가는 <b>1시간 단위로 자동 갱신</b>됩니다(환율은 접속 시 실시간 보정, 한국·미국 기준금리는 중앙은행 공시 기준).<br><span class="mkt-guide-key"><b>코인·환율 = 실시간</b> / <b>국내·미국 증시 = 기준일 종가</b> (증시 카드 탭 시 실시간 차트)</span></p>
+
+    <!-- ================= v27 · 기간별 실데이터 시세 차트 (1일 · 1주 · 1개월 · 분기 · 반기 · 1년) ================= -->
+    <div class="mktc-panel" id="mktChart" role="region" aria-labelledby="mcTitle">
+      <div class="mktc-top">
+        <div>
+          <p class="mktc-kicker" lang="en">MARKET HISTORY · 1D – 1Y · REAL DATA</p>
+          <h3 class="mktc-title" id="mcTitle">기간별 시세 차트<span class="mktc-title-sub">1일에서 1년까지, 실제 시세로</span></h3>
+        </div>
+        <span class="mktc-flag"><i aria-hidden="true"></i><span id="mcFlagText">실데이터 불러오는 중</span></span>
+      </div>
+      <div class="mktc-chips" role="tablist" aria-label="자산 선택">
+        <button type="button" class="mktc-chip is-on" role="tab" aria-selected="true" data-mc-asset="usdkrw">USD/KRW</button>
+        <button type="button" class="mktc-chip" role="tab" aria-selected="false" data-mc-asset="kospi">KOSPI</button>
+        <button type="button" class="mktc-chip" role="tab" aria-selected="false" data-mc-asset="nasdaq">NASDAQ</button>
+        <button type="button" class="mktc-chip" role="tab" aria-selected="false" data-mc-asset="sp500">S&amp;P 500</button>
+        <button type="button" class="mktc-chip" role="tab" aria-selected="false" data-mc-asset="btc">BTC</button>
+        <button type="button" class="mktc-chip" role="tab" aria-selected="false" data-mc-asset="eth">ETH</button>
+        <button type="button" class="mktc-chip" role="tab" aria-selected="false" data-mc-asset="gold">금</button>
+        <button type="button" class="mktc-chip" role="tab" aria-selected="false" data-mc-asset="wti">유가</button>
+      </div>
+      <div class="mktc-quote">
+        <div class="mktc-quote-l">
+          <span class="mktc-name" id="mcName">원/달러 <i lang="en">USD/KRW</i></span>
+          <span class="mktc-asof" id="mcAsOf">기준 시세를 불러오는 중입니다</span>
+          <div class="mktc-fig-row">
+            <span class="mktc-fig"><b id="mcVal">—</b><i id="mcUnit">원</i></span>
+            <span class="mktc-chg is-flat" id="mcChg">—</span>
+          </div>
+          <span class="mktc-chg-note" id="mcChgNote">선택 기간 등락 (구간 첫 값 대비)</span>
+        </div>
+        <div class="mktc-periods" role="tablist" aria-label="조회 기간 선택">
+          <button type="button" class="mktc-period is-on" role="tab" aria-selected="true" data-mc-p="1d">1일</button>
+          <button type="button" class="mktc-period" role="tab" aria-selected="false" data-mc-p="1w">1주</button>
+          <button type="button" class="mktc-period" role="tab" aria-selected="false" data-mc-p="1m">1개월</button>
+          <button type="button" class="mktc-period" role="tab" aria-selected="false" data-mc-p="3m">분기</button>
+          <button type="button" class="mktc-period" role="tab" aria-selected="false" data-mc-p="6m">반기</button>
+          <button type="button" class="mktc-period" role="tab" aria-selected="false" data-mc-p="1y">1년</button>
+        </div>
+      </div>
+      <div class="mktc-plot" id="mcPlot">
+        <svg class="mktc-svg" id="mcSvg" role="img" aria-label="기간별 시세 차트"></svg>
+        <div class="mktc-tip" id="mcTip" hidden><span class="mktc-tip-d" id="mcTipD"></span><span class="mktc-tip-v" id="mcTipV"></span></div>
+      </div>
+      <dl class="mktc-stats">
+        <div><dt>기간 최고</dt><dd id="mcHigh">—</dd></div>
+        <div><dt>기간 최저</dt><dd id="mcLow">—</dd></div>
+        <div><dt>기간 평균</dt><dd id="mcAvg">—</dd></div>
+      </dl>
+      <p class="mktc-src" id="mcSrc">출처: Yahoo Finance · CoinGecko · 휴장 시 직전 거래일 기준</p>
+    </div>
 
     <div class="desk-grid mkt-grid">
 
@@ -6121,7 +6229,7 @@
   function lkLookbook(p, dateKey){
     var cs = (p && p.colors) || [];
     var n0 = lkPct(cs[0] && cs[0].pct, '60'), n1 = lkPct(cs[1] && cs[1].pct, '30'), n2 = lkPct(cs[2] && cs[2].pct, '10');
-    var q = '?v=26' + (dateKey ? '&d=' + encodeURIComponent(dateKey) : '');
+    var q = '?v=27' + (dateKey ? '&d=' + encodeURIComponent(dateKey) : '');
     var h = '<figure class="dl-look">';
     h += '<img src="./assets/daily-lookbook.png' + q + '" alt="오늘의 컬러 팔레트 룩북" width="864" height="1152" decoding="async">';
     h += '<figcaption class="lk-figcap"><span lang="en">Today’s Lookbook</span><span>' + esc(n0) + ' : ' + esc(n1) + ' : ' + esc(n2) + '</span></figcaption>';
@@ -6380,6 +6488,218 @@
       .catch(function(){ /* 정적 폴백 유지 */ });
   }
 
+  /* ---------- v27 · 기간별 실데이터 시세 차트 (market-history.json · 1일·1주·1개월·분기·반기·1년 · 순수 인라인 SVG) ---------- */
+  var mc = { doc: null, asset: 'usdkrw', period: '1d', pts: [], geom: null, W: 0, H: 0, dec: 2, unit: '', meta: null };
+  var MC_PERIODS = { '1d': { days: 0 }, '1w': { days: 6 }, '1m': { days: 30 }, '3m': { days: 91 }, '6m': { days: 182 }, '1y': { days: 365 } };
+  var MC_PLABEL = { '1d': '1일', '1w': '1주', '1m': '1개월', '3m': '분기', '6m': '반기', '1y': '1년' };
+
+  function mcEsc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function mcFmt(n, d){
+    try{ return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    catch(e){ return Number(n).toFixed(d); }
+  }
+  function mcSetText(id, txt){ var el = document.getElementById(id); if(el) el.textContent = txt; }
+  function mcDateSub(day, days){
+    var p = String(day).split('-');
+    var t = Date.UTC(+p[0], +p[1] - 1, +p[2]) - days * 86400000;
+    var d = new Date(t);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function mcAsset(){ return (mc.doc && mc.doc.assets) ? mc.doc.assets[mc.asset] : null; }
+
+  function mcCollect(){
+    var a = mcAsset(); if(!a) return null;
+    var pts = [], meta = {}, i, all;
+    if(mc.period === '1d'){
+      var intra = a.intraday_1d || [];
+      if(intra.length >= 2){
+        for(i = 0; i < intra.length; i++) pts.push({ t: String(intra[i][0]), v: Number(intra[i][1]) });
+        meta.mode = 'intraday';
+        meta.asis = (a.intraday_note || '최근 거래일 기준') + ' · ' + (a.intraday_label || '');
+        meta.live = !!a.is_intraday_live;
+        meta.days = false;
+      } else {
+        all = a.series_1y || [];
+        for(i = Math.max(0, all.length - 2); i < all.length; i++) pts.push({ t: String(all[i][0]), v: Number(all[i][1]) });
+        meta.mode = 'daily'; meta.live = false; meta.days = true;
+        meta.asis = '최근 거래일 기준 · 일별 종가';
+      }
+    } else {
+      all = a.series_1y || [];
+      var pd = MC_PERIODS[mc.period] || { days: 365 };
+      if(pd.days >= 365 || !all.length){
+        for(i = 0; i < all.length; i++) pts.push({ t: String(all[i][0]), v: Number(all[i][1]) });
+      } else {
+        var lastDay = String(all[all.length - 1][0]);
+        var fromDay = mcDateSub(lastDay, pd.days);
+        for(i = 0; i < all.length; i++){ if(String(all[i][0]) >= fromDay) pts.push({ t: String(all[i][0]), v: Number(all[i][1]) }); }
+      }
+      meta.mode = 'daily'; meta.live = false; meta.days = true;
+      var lbl = { '1w': '최근 1주', '1m': '최근 1개월', '3m': '최근 분기(3개월)', '6m': '최근 반기(6개월)', '1y': '최근 1년' }[mc.period] || '';
+      meta.asis = lbl + ' 일별 종가 기준' + (pts.length ? ' · ' + pts[0].t + ' ~ ' + pts[pts.length - 1].t : '');
+    }
+    return { a: a, pts: pts, meta: meta };
+  }
+  function mcTick(t, mode, spanDays){
+    if(mode === 'intraday') return spanDays ? (String(t).slice(5, 10).replace('-', '.') + ' ' + String(t).slice(11, 16)) : String(t).slice(11, 16);
+    return String(t).slice(2).replace(/-/g, '.');
+  }
+  function mcFull(t, mode){ return mode === 'intraday' ? (String(t).slice(5, 10).replace('-', '.') + ' ' + String(t).slice(11, 16)) : String(t); }
+
+  function mcRender(){
+    var root = document.getElementById('mktChart'); if(!root || !mc.doc) return;
+    var c = mcCollect(); if(!c || !c.pts.length) return;
+    var a = c.a, pts = c.pts, meta = c.meta, n = pts.length;
+    var dec = (typeof a.decimals === 'number') ? a.decimals : 2;
+    mc.pts = pts; mc.meta = meta; mc.dec = dec; mc.unit = a.unit || '';
+    var first = pts[0].v, last = pts[n - 1].v;
+
+    var nm = document.getElementById('mcName');
+    if(nm) nm.innerHTML = mcEsc(a.name_ko || a.label) + ' <i lang="en">' + mcEsc(a.label) + '</i>';
+    mcSetText('mcAsOf', meta.asis);
+    mcSetText('mcVal', mcFmt(last, dec));
+    mcSetText('mcUnit', mc.unit);
+    mcSetText('mcFlagText', meta.mode === 'intraday' ? (meta.live ? '오늘 실시간 기준' : '최근 거래일 기준') : '일별 종가 · 최근 1년');
+    mcSetText('mcChgNote', meta.mode === 'intraday' ? '세션 내 등락 (첫 값 대비)' : '선택 기간 등락 (구간 첫 값 대비)');
+
+    var chg = document.getElementById('mcChg'), delta = last - first, pct = first ? (last / first - 1) * 100 : 0;
+    if(chg){
+      chg.classList.remove('is-up', 'is-down', 'is-flat');
+      if(Math.abs(delta) < 0.5 * Math.pow(10, -dec) && Math.abs(pct) < 0.005){ chg.textContent = '보합'; chg.classList.add('is-flat'); }
+      else if(delta > 0){ chg.textContent = '▲ ' + mcFmt(Math.abs(delta), dec) + ' (+' + Math.abs(pct).toFixed(2) + '%)'; chg.classList.add('is-up'); }
+      else { chg.textContent = '▼ ' + mcFmt(Math.abs(delta), dec) + ' (−' + Math.abs(pct).toFixed(2) + '%)'; chg.classList.add('is-down'); }
+    }
+
+    var vals = [], i, hi, lo, sum = 0, avg;
+    for(i = 0; i < n; i++){ vals.push(pts[i].v); sum += pts[i].v; }
+    hi = Math.max.apply(null, vals); lo = Math.min.apply(null, vals); avg = sum / n;
+    mcSetText('mcHigh', mcFmt(hi, dec)); mcSetText('mcLow', mcFmt(lo, dec)); mcSetText('mcAvg', mcFmt(avg, dec));
+    var srcDate = meta.mode === 'intraday' ? (a.intraday_date || a.last_date || pts[n - 1].t) : (a.last_date || pts[n - 1].t);
+    var srcDetail = String(a.source || '').replace(/^Yahoo Finance\s*·\s*/, '');
+    mcSetText('mcSrc', '출처: Yahoo Finance · CoinGecko · 기준일 ' + srcDate + ' (휴장 시 직전 거래일 기준) · ' + srcDetail + ' · 기준 시각 ' + ((mc.doc.updated_label) || ''));
+
+    var plot = document.getElementById('mcPlot'), svg = document.getElementById('mcSvg'); if(!plot || !svg) return;
+    var W = Math.round(plot.clientWidth) || 320; if(W < 240) W = 240;
+    var H = W < 520 ? 214 : 290;
+    var padL = 4, padR = 54, padT = 12, padB = 22;
+    var x0 = padL, x1 = W - padR, y0 = padT, y1 = H - padB;
+    var span = hi - lo;
+    if(!(span > 0)) span = Math.abs(hi) * 0.02 || 1;
+    var padV = span * 0.1, yMin = lo - padV, yMax = hi + padV, ySpan = yMax - yMin;
+    var X = function(idx){ return n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * idx / (n - 1); };
+    var Y = function(v){ return y0 + (y1 - y0) * (1 - (v - yMin) / ySpan); };
+
+    var line = '', px, py;
+    for(i = 0; i < n; i++){ px = X(i).toFixed(2); py = Y(pts[i].v).toFixed(2); line += (i ? ' L ' : 'M ') + px + ' ' + py; }
+    var area = line + ' L ' + X(n - 1).toFixed(2) + ' ' + y1.toFixed(2) + ' L ' + X(0).toFixed(2) + ' ' + y1.toFixed(2) + ' Z';
+
+    var grid = '', rows = [hi, (hi + lo) / 2, lo];
+    for(i = 0; i < rows.length; i++){
+      var gy = Y(rows[i]).toFixed(2);
+      grid += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + gy + '" y2="' + gy + '" stroke="rgba(197,160,89,' + (i === 1 ? '0.12' : '0.2') + ')" stroke-width="1"' + (i === 1 ? ' stroke-dasharray="2 4"' : '') + '/>';
+      grid += '<text x="' + (x1 + 6) + '" y="' + (Number(gy) + 3.2).toFixed(2) + '" font-size="10" fill="rgba(248,246,241,.52)" font-family="system-ui,-apple-system,sans-serif" style="font-variant-numeric:tabular-nums">' + mcEsc(mcFmt(rows[i], dec)) + '</text>';
+    }
+    grid += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y1 + '" y2="' + y1 + '" stroke="rgba(197,160,89,.26)" stroke-width="1"/>';
+
+    var xt = '', count = W >= 640 ? 4 : 3, used = {};
+    var spanDays = meta.mode === 'intraday' && String(pts[0].t).slice(0, 10) !== String(pts[n - 1].t).slice(0, 10);
+    for(i = 0; i < count; i++){
+      var idx = Math.round(i * (n - 1) / (count - 1)); if(used[idx]) continue; used[idx] = 1;
+      var tx = X(idx), anchor = (i === 0) ? 'start' : (i === count - 1 ? 'end' : 'middle');
+      xt += '<text x="' + tx.toFixed(2) + '" y="' + (H - 5) + '" text-anchor="' + anchor + '" font-size="10" fill="rgba(248,246,241,.5)" font-family="system-ui,-apple-system,sans-serif" style="font-variant-numeric:tabular-nums">' + mcEsc(mcTick(pts[idx].t, meta.mode, spanDays)) + '</text>';
+    }
+
+    var svgHtml = '<defs>'
+      + '<linearGradient id="mcAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5A059" stop-opacity="0.34"/><stop offset="0.55" stop-color="#C5A059" stop-opacity="0.11"/><stop offset="1" stop-color="#C5A059" stop-opacity="0"/></linearGradient>'
+      + '<linearGradient id="mcLineGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EBD5A6"/><stop offset="0.5" stop-color="#C5A059"/><stop offset="1" stop-color="#A9873F"/></linearGradient>'
+      + '</defs>'
+      + grid
+      + '<path d="' + area + '" fill="url(#mcAreaGrad)"/>'
+      + '<path d="' + line + '" fill="none" stroke="url(#mcLineGrad)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<circle cx="' + X(n - 1).toFixed(2) + '" cy="' + Y(last).toFixed(2) + '" r="3.2" fill="#EBD5A6" stroke="#0B1624" stroke-width="1.6"/>'
+      + xt
+      + '<line id="mcCross" x1="0" x2="0" y1="' + y0 + '" y2="' + y1 + '" stroke="rgba(235,213,166,.6)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>'
+      + '<circle id="mcDot" cx="0" cy="0" r="5" fill="#EBD5A6" stroke="#0B1624" stroke-width="2" visibility="hidden"/>';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.style.height = H + 'px';
+    svg.innerHTML = svgHtml;
+    svg.setAttribute('aria-label', (a.name_ko || a.label) + ' ' + (MC_PLABEL[mc.period] || '') + ' 시세 차트 · ' + mcFmt(last, dec) + ' ' + mc.unit + ' · ' + (chg ? chg.textContent : ''));
+    mc.geom = { W: W, H: H, x0: x0, x1: x1, y0: y0, y1: y1, X: X, Y: Y };
+    mc.W = W;
+    mcHide();
+  }
+
+  function mcIdxFromX(clientX){
+    var g = mc.geom, plot = document.getElementById('mcPlot');
+    if(!g || !plot || !mc.pts.length) return -1;
+    var r = plot.getBoundingClientRect(); if(!r.width) return -1;
+    var x = (clientX - r.left) * (g.W / r.width);
+    var t = (x - g.x0) / (g.x1 - g.x0); t = Math.max(0, Math.min(1, t));
+    return Math.round(t * (mc.pts.length - 1));
+  }
+  function mcShowAt(i){
+    if(i < 0 || i >= mc.pts.length || !mc.geom) return;
+    var g = mc.geom, p = mc.pts[i], cx = g.X(i), cy = g.Y(p.v);
+    var cross = document.getElementById('mcCross'), dot = document.getElementById('mcDot');
+    if(cross){ cross.setAttribute('x1', cx.toFixed(2)); cross.setAttribute('x2', cx.toFixed(2)); cross.setAttribute('visibility', 'visible'); }
+    if(dot){ dot.setAttribute('cx', cx.toFixed(2)); dot.setAttribute('cy', cy.toFixed(2)); dot.setAttribute('visibility', 'visible'); }
+    var tip = document.getElementById('mcTip'); if(!tip) return;
+    mcSetText('mcTipD', mcFull(p.t, mc.meta.mode));
+    mcSetText('mcTipV', mcFmt(p.v, mc.dec) + ' ' + mc.unit);
+    tip.hidden = false;
+    var tw = tip.offsetWidth || 112;
+    var left = Math.max(tw / 2 + 4, Math.min(mc.W - tw / 2 - 4, cx));
+    tip.style.left = left.toFixed(1) + 'px';
+  }
+  function mcHide(){
+    var cross = document.getElementById('mcCross'), dot = document.getElementById('mcDot'), tip = document.getElementById('mcTip');
+    if(cross) cross.setAttribute('visibility', 'hidden');
+    if(dot) dot.setAttribute('visibility', 'hidden');
+    if(tip) tip.hidden = true;
+  }
+  function mcMark(){
+    var root = document.getElementById('mktChart'); if(!root) return;
+    var chips = root.querySelectorAll('[data-mc-asset]'), i, on;
+    for(i = 0; i < chips.length; i++){ on = chips[i].getAttribute('data-mc-asset') === mc.asset; chips[i].classList.toggle('is-on', on); chips[i].setAttribute('aria-selected', on ? 'true' : 'false'); }
+    var ps = root.querySelectorAll('[data-mc-p]');
+    for(i = 0; i < ps.length; i++){ on = ps[i].getAttribute('data-mc-p') === mc.period; ps[i].classList.toggle('is-on', on); ps[i].setAttribute('aria-selected', on ? 'true' : 'false'); }
+  }
+  function mcSetAsset(key){ if(!mc.doc || !mc.doc.assets || !mc.doc.assets[key] || mc.asset === key) return; mc.asset = key; mcMark(); mcRender(); }
+  function mcSetPeriod(p){ if(!MC_PERIODS[p] || mc.period === p) return; mc.period = p; mcMark(); mcRender(); }
+  function mcBind(){
+    var root = document.getElementById('mktChart'); if(!root || root.getAttribute('data-mc-bound')) return;
+    root.setAttribute('data-mc-bound', '1');
+    root.addEventListener('click', function(e){
+      var t = e.target, chip = null, pb = null, hop = 0;
+      while(t && t !== root && hop < 6){ if(t.getAttribute){ if(t.getAttribute('data-mc-asset')){ chip = t; break; } if(t.getAttribute('data-mc-p')){ pb = t; break; } } t = t.parentNode; hop++; }
+      if(chip){ mcSetAsset(chip.getAttribute('data-mc-asset')); return; }
+      if(pb){ mcSetPeriod(pb.getAttribute('data-mc-p')); return; }
+    });
+    var plot = document.getElementById('mcPlot');
+    if(plot){
+      plot.addEventListener('pointerdown', function(e){ var i = mcIdxFromX(e.clientX); if(i >= 0) mcShowAt(i); });
+      plot.addEventListener('pointermove', function(e){ var i = mcIdxFromX(e.clientX); if(i >= 0) mcShowAt(i); });
+      plot.addEventListener('pointerleave', function(e){ if(e.pointerType !== 'touch') mcHide(); });
+      plot.addEventListener('pointercancel', function(){ mcHide(); });
+    }
+    var tm = null;
+    window.addEventListener('resize', function(){ clearTimeout(tm); tm = setTimeout(function(){ if(mc.doc) mcRender(); }, 140); });
+    if(typeof ResizeObserver !== 'undefined' && plot){
+      var ro = new ResizeObserver(function(){ var w = Math.round(plot.clientWidth); if(w > 0 && w !== mc.W && mc.doc) mcRender(); });
+      ro.observe(plot);
+    }
+  }
+  function loadMarketChart(){
+    if(!window.fetch || !document.getElementById('mktChart')) return;
+    mcBind();
+    fetch('./market-history.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function(d){ if(!d || !d.assets) throw new Error('bad market-history'); mc.doc = d; mcMark(); mcRender(); })
+      .catch(function(){ mcSetText('mcFlagText', '데이터 준비 중'); mcSetText('mcAsOf', '기간별 시세 데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'); });
+  }
+
   /* ---------- Boot ---------- */
   coverEl.hidden = false;
   tocEl.hidden = false;
@@ -6409,6 +6729,7 @@
   }
   loadDaily();
   loadMarket();
+  loadMarketChart();
 })();
 </script>
 <!-- ================= v17 · DSK EQUIPMENT EXCHANGE MODAL & TOAST — 예시 칩 · 드롭다운 · 2단계 카톡 접수 ================= -->
