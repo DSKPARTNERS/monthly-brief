@@ -1,5 +1,5 @@
 /* DSK PARTNERS MONTHLY BRIEF — offline fallback service worker (network first) */
-const CACHE_NAME = 'dsk-brief-v23-2027-01';
+const CACHE_NAME = 'dsk-brief-v24-2027-01';
 const CORE_ASSETS = [
   './',
   './index.html',
