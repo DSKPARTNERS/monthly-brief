@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=16">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=16">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=16">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=16">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=17">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=17">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=17">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -876,6 +876,36 @@
   .eqx-actions .eqx-btn-main{flex:1 1 200px;}
   .eqx-btn-ghost{color:#F8F6F1;background:rgba(248,246,241,.08);border:1px solid rgba(197,160,89,.45);}
   .eqx-fine{margin:10px 0 0;font-size:10.5px;line-height:1.6;color:rgba(248,246,241,.55);}
+  .eqx-fine b{color:var(--gold-light);font-weight:700;}
+  /* ---------- v17 · 등록 모달 UX 개편: 예시 칩 · 드롭다운 · 2단계 카톡 접수 ---------- */
+  .eqx-dtitle:focus{outline:none;}
+  .eqx-ex{display:flex;flex-direction:column;gap:5px;margin:7px 0 9px;min-width:0;}
+  .eqx-ex[hidden]{display:none!important;}
+  .eqx-ex-cap{margin:0;font-size:10.5px;font-weight:600;letter-spacing:.02em;line-height:1.5;color:rgba(248,246,241,.62);}
+  .eqx-ex-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .eqx-exchip{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid rgba(197,160,89,.55);background:rgba(248,246,241,.07);color:#F8F6F1;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1.3;cursor:pointer;transition:background .14s ease,color .14s ease,border-color .14s ease;}
+  .eqx-exchip.is-on{background:linear-gradient(180deg,#EBD6A6 0%,#C5A059 60%,#B08B45 100%);border-color:transparent;color:#0D1B2A;}
+  .eqx-exchip:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  select.eqx-input.is-empty{color:rgba(248,246,241,.5);}
+  .eqx-subarea{margin-top:0;}
+  .eqx-price-custom{margin-top:6px;}
+  .eqx-price-custom[hidden]{display:none!important;}
+  .eqx-copy-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 8px;}
+  .eqx-copy-state{display:inline-flex;align-items:center;min-height:22px;font-size:13px;font-weight:700;letter-spacing:.01em;color:rgba(248,246,241,.7);}
+  .eqx-copy-state.is-ok{color:#F5D98F;}
+  .eqx-copy-state.is-warn{color:#FFC7A8;}
+  .eqx-btn-sm{min-height:36px;padding:7px 15px;font-size:12px;letter-spacing:.02em;}
+  .eqx-msg{display:block;width:100%;box-sizing:border-box;min-height:168px;max-height:44vh;margin:0 0 12px;padding:12px 13px;font-size:16px;line-height:1.6;color:#F8F6F1;background:rgba(248,246,241,.08);border:1px solid rgba(197,160,89,.45);border-radius:12px;resize:vertical;}
+  .eqx-msg:focus{outline:none;border-color:var(--gold-light);background:rgba(248,246,241,.11);box-shadow:0 0 0 3px rgba(197,160,89,.22);}
+  .eqx-kakao{display:flex;width:100%;box-sizing:border-box;min-height:54px;margin:0;color:#191600;text-decoration:none;background:linear-gradient(180deg,#FFE84D 0%,#FEE500 55%,#F2D600 100%);border:1px solid rgba(0,0,0,.08);box-shadow:0 12px 26px rgba(254,229,0,.2),inset 0 1px 0 rgba(255,255,255,.6);font-size:15.5px;font-weight:800;letter-spacing:.01em;}
+  .eqx-kakao:hover{transform:translateY(-1px);filter:brightness(.98);}
+  .eqx-kakao:active{transform:translateY(0);}
+  .eqx-kakao:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
+  .eqx-step-hint{margin:12px 0 0;font-size:12.8px;line-height:1.65;color:rgba(248,246,241,.88);text-align:center;}
+  .eqx-step-hint b{color:var(--gold-light);font-weight:700;}
+  .eqx-step-note{margin:6px 0 0;font-size:11px;line-height:1.6;color:rgba(248,246,241,.56);text-align:center;}
+  .eqx-actions-result{position:static;flex-wrap:nowrap;justify-content:space-between;margin-top:0;padding:14px 0 2px;background:none;}
+  .eqx-actions-result .eqx-btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px;}
   .eqx-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:210;max-width:calc(100vw - 28px);width:max-content;padding:12px 18px;border-radius:16px;background:#0D1B2A;border:1px solid rgba(197,160,89,.65);color:#F8F6F1;font-size:12.5px;font-weight:600;line-height:1.55;text-align:center;box-shadow:0 16px 38px rgba(0,0,0,.45);}
   .eqx-toast[hidden]{display:none!important;}
   @media (min-width:720px){
@@ -5579,13 +5609,14 @@
   loadMarket();
 })();
 </script>
-<!-- ================= v15 · DSK EQUIPMENT EXCHANGE MODAL & TOAST ================= -->
+<!-- ================= v17 · DSK EQUIPMENT EXCHANGE MODAL & TOAST — 예시 칩 · 드롭다운 · 2단계 카톡 접수 ================= -->
 <div class="eqx-modal" id="eqxModal" hidden>
   <div class="eqx-dialog" role="dialog" aria-modal="true" aria-labelledby="eqxModalTitle" aria-describedby="eqxModalSub">
     <button type="button" class="eqx-x" data-eqx-close aria-label="닫기">×</button>
-    <p class="eqx-mk" lang="en">DSK EQUIPMENT EXCHANGE</p>
-    <h3 class="eqx-dtitle" id="eqxModalTitle">장비 등록하기</h3>
-    <p class="eqx-dsub" id="eqxModalSub">10초면 됩니다. 적어 주신 내용을 카톡 접수 문구로 정리해 오픈채팅으로 바로 연결해 드립니다.</p>
+    <p class="eqx-mk" id="eqxModalKicker" lang="en">DSK EQUIPMENT EXCHANGE</p>
+    <h3 class="eqx-dtitle" id="eqxModalTitle" tabindex="-1">장비 등록하기</h3>
+    <p class="eqx-dsub" id="eqxModalSub">10초면 됩니다. 골라서 적어 주시면 카톡 접수 문구를 만들어 드립니다.</p>
+
     <form id="eqxForm" novalidate>
       <div class="eqx-field">
         <span class="eqx-lbl" id="eqxKindLbl">유형</span>
@@ -5613,42 +5644,125 @@
           </select>
         </label>
       </div>
-      <label class="eqx-field"><span class="eqx-lbl">장비명·모델 <em>필수</em></span>
-        <input id="eqxName" class="eqx-input" type="text" autocomplete="off" placeholder="예: 체외충격파 치료기 (Storz)" maxlength="80" required>
-      </label>
+      <div class="eqx-field">
+        <label class="eqx-lbl" for="eqxName">장비명·모델 <em>필수</em></label>
+        <input id="eqxName" class="eqx-input" type="text" autocomplete="off" placeholder="예: 울쎄라 (Ulthera)" maxlength="80" required>
+      </div>
+      <div class="eqx-ex" id="eqxEx">
+        <p class="eqx-ex-cap" id="eqxExCap">대표 모델 예시 <span aria-hidden="true">·</span> 누르면 장비명에 바로 입력돼요 (실매물 아님)</p>
+        <div class="eqx-ex-chips" id="eqxExChips" role="group" aria-label="대표 모델 예시"></div>
+      </div>
       <div class="eqx-2col">
         <label class="eqx-field"><span class="eqx-lbl">연식</span>
-          <input id="eqxYear" class="eqx-input" type="text" autocomplete="off" placeholder="예: 2021년식" maxlength="20">
+          <select id="eqxYear" class="eqx-input is-empty">
+            <option value="">선택해 주세요</option>
+            <option value="2027년">2027년</option>
+            <option value="2026년">2026년</option>
+            <option value="2025년">2025년</option>
+            <option value="2024년">2024년</option>
+            <option value="2023년">2023년</option>
+            <option value="2022년">2022년</option>
+            <option value="2021년">2021년</option>
+            <option value="2020년">2020년</option>
+            <option value="2019년">2019년</option>
+            <option value="2018년">2018년</option>
+            <option value="2017년">2017년</option>
+            <option value="2016년">2016년</option>
+            <option value="2015년">2015년</option>
+            <option value="2014년">2014년</option>
+            <option value="2013년">2013년</option>
+            <option value="2012년">2012년</option>
+            <option value="2011년">2011년</option>
+            <option value="2010년 이하">2010년 이하</option>
+            <option value="연식 미정 / 협의">연식 미정 / 협의</option>
+          </select>
         </label>
-        <label class="eqx-field"><span class="eqx-lbl">지역 (시/구)</span>
-          <input id="eqxArea" class="eqx-input" type="text" autocomplete="off" placeholder="예: 서울 강남구" maxlength="30">
-        </label>
+        <div class="eqx-field">
+          <label class="eqx-lbl" for="eqxArea">지역 (시·도)</label>
+          <select id="eqxArea" class="eqx-input is-empty">
+            <option value="">선택해 주세요</option>
+            <option value="서울">서울</option>
+            <option value="경기">경기</option>
+            <option value="인천">인천</option>
+            <option value="부산">부산</option>
+            <option value="대구">대구</option>
+            <option value="광주">광주</option>
+            <option value="대전">대전</option>
+            <option value="울산">울산</option>
+            <option value="세종">세종</option>
+            <option value="강원">강원</option>
+            <option value="충북">충북</option>
+            <option value="충남">충남</option>
+            <option value="전북">전북</option>
+            <option value="전남">전남</option>
+            <option value="경북">경북</option>
+            <option value="경남">경남</option>
+            <option value="제주">제주</option>
+          </select>
+          <input id="eqxAreaDetail" class="eqx-input eqx-subarea" type="text" autocomplete="off" placeholder="세부 지역 (예: 강남구, 분당구 · 선택)" aria-label="세부 지역 (선택)" maxlength="30">
+        </div>
       </div>
-      <label class="eqx-field"><span class="eqx-lbl">희망가 <em class="eqx-opt">선택</em></span>
-        <input id="eqxPrice" class="eqx-input" type="text" autocomplete="off" placeholder="예: 2,500만 원 / 협의" maxlength="30">
-      </label>
+      <div class="eqx-field">
+        <label class="eqx-lbl" for="eqxPrice">희망가 <em class="eqx-opt">선택</em></label>
+        <select id="eqxPrice" class="eqx-input">
+          <option value="">협의 (가격 미정)</option>
+          <option value="1,000만 원">1,000만 원</option>
+          <option value="1,500만 원">1,500만 원</option>
+          <option value="2,000만 원">2,000만 원</option>
+          <option value="2,500만 원">2,500만 원</option>
+          <option value="3,000만 원">3,000만 원</option>
+          <option value="3,500만 원">3,500만 원</option>
+          <option value="4,000만 원">4,000만 원</option>
+          <option value="5,000만 원">5,000만 원</option>
+          <option value="6,000만 원">6,000만 원</option>
+          <option value="7,000만 원">7,000만 원</option>
+          <option value="8,000만 원">8,000만 원</option>
+          <option value="9,000만 원">9,000만 원</option>
+          <option value="1억 원">1억 원</option>
+          <option value="1억 2,000만 원">1억 2,000만 원</option>
+          <option value="1억 5,000만 원">1억 5,000만 원</option>
+          <option value="2억 원">2억 원</option>
+          <option value="2억 원 이상">2억 원 이상</option>
+          <option value="__custom">직접 입력</option>
+        </select>
+        <input id="eqxPriceCustom" class="eqx-input eqx-price-custom" type="text" autocomplete="off" placeholder="직접 입력 (예: 2,300만 원)" aria-label="희망가 직접 입력" maxlength="30" hidden>
+      </div>
       <label class="eqx-field"><span class="eqx-lbl">메모</span>
         <textarea id="eqxMemo" class="eqx-input eqx-ta" rows="3" placeholder="옵션·부속품·거래 방식 등" maxlength="300"></textarea>
       </label>
       <p class="eqx-err" id="eqxErr" role="alert" hidden>장비명·모델을 적어 주세요.</p>
       <div class="eqx-actions">
-        <button type="submit" class="eqx-btn eqx-btn-main" id="eqxSend">카톡으로 바로 접수하기</button>
+        <button type="submit" class="eqx-btn eqx-btn-main" id="eqxSend">접수 문구 만들기 · 복사</button>
         <button type="button" class="eqx-btn eqx-btn-ghost" data-eqx-close>닫기</button>
       </div>
-      <p class="eqx-fine">접수 문구가 자동으로 복사되고 카카오톡 오픈채팅이 새 창으로 열립니다 — 열린 채팅방에 붙여넣기만 하세요. 본 데스크는 수수료 0원이며 대금은 당사자가 직접 해결합니다.</p>
+      <p class="eqx-fine">다음 화면에 접수 문구가 자동으로 복사되고 <b>카카오톡 오픈채팅 열기</b> 버튼이 나타납니다. 본 데스크는 수수료 0원이며 대금은 당사자가 직접 해결합니다.</p>
     </form>
+
+    <div id="eqxResultView" hidden>
+      <div class="eqx-copy-bar">
+        <span class="eqx-copy-state" id="eqxCopyState" role="status" aria-live="polite" data-state="copying">복사하는 중…</span>
+        <button type="button" class="eqx-btn eqx-btn-line eqx-btn-sm" id="eqxRecopy">다시 복사하기</button>
+      </div>
+      <textarea id="eqxMsg" class="eqx-input eqx-msg" rows="8" readonly spellcheck="false" aria-label="카톡 접수 문구"></textarea>
+      <a class="eqx-btn eqx-kakao" id="eqxKakao" href="https://open.kakao.com/o/sFzBxMHi" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.4 2.8 10.6c0 2.4 1.3 4.5 3.3 5.9-.2 1-.7 2.2-1.4 3.1 1.6-.2 3.3-1 4.4-1.9.9.2 1.9.4 2.9.4 5.1 0 9.2-3.4 9.2-7.5S17.1 3 12 3z"/></svg>카카오톡 오픈채팅 열기 <span aria-hidden="true">→</span></a>
+      <p class="eqx-step-hint">열린 카톡방에서 <b>붙여넣기 → 전송</b>만 하시면 대표님이 확인 후 연결해 드립니다.</p>
+      <p class="eqx-step-note">정적 웹 페이지라 자동 전송은 되지 않아요 — 위 문구를 붙여넣어 전송하시면 접수가 완료됩니다.</p>
+      <div class="eqx-actions eqx-actions-result">
+        <button type="button" class="eqx-btn eqx-btn-ghost" id="eqxBack">← 내용 수정</button>
+        <button type="button" class="eqx-btn eqx-btn-ghost" data-eqx-close>닫기</button>
+      </div>
+    </div>
   </div>
 </div>
-<div class="eqx-toast" id="eqxToast" role="status" aria-live="polite" hidden></div>
 
 <script>
-/* ================= v15 · DSK EQUIPMENT EXCHANGE — 중고 의료기기 직거래 매칭 보드 ================= */
+/* ================= v17 · DSK EQUIPMENT EXCHANGE — 중고 의료기기 직거래 매칭 보드 (예시 칩 · 드롭다운 · 2단계 카톡 접수) ================= */
 (function(){
   var root = document.getElementById('dskExchange');
   if(!root) return;
   var modal = document.getElementById('eqxModal');
-  var toast = document.getElementById('eqxToast');
   var form = document.getElementById('eqxForm');
+  var resultView = document.getElementById('eqxResultView');
   var KAKAO = 'https://open.kakao.com/o/sFzBxMHi';
   var state = { tab:'sell', cat:'all' };
   var tabBtns = [].slice.call(root.querySelectorAll('[data-eqx-tab]'));
@@ -5682,6 +5796,25 @@
   applyFilter();
 
   var CATVAL = { skin:'피부·미용', diag:'진단·초음파', rehab:'치료·재활', all:'피부·미용' };
+  var EXAMPLES = {
+    '피부·미용': ['울쎄라', '써마지 FLX', '슈링크 유니버스', '인모드'],
+    '진단·초음파': ['GE Voluson E8', '삼성 RS85', '필립스 EPIQ 5', '캐논 Aplio'],
+    '치료·재활': ['체외충격파(ESWT)', '레이저 치료기', 'cryo 냉각치료기', '고주파(RF) 치료기'],
+    '기타': []
+  };
+  var PH = {
+    '피부·미용': '예: 울쎄라 (Ulthera)',
+    '진단·초음파': '예: GE Voluson E8',
+    '치료·재활': '예: 체외충격파 치료기 (Storz)',
+    '기타': '예: 장비명·모델명'
+  };
+  var COPY_TXT = { copying:'복사하는 중…', done:'✓ 복사 완료', fail:'아래 문구를 길게 눌러 복사해 주세요' };
+  var TITLES = {
+    register: { kicker:'DSK EQUIPMENT EXCHANGE', title:'장비 등록하기', sub:'10초면 됩니다. 카테고리를 고르고 예시를 누르거나 직접 적어 주시면 카톡 접수 문구를 만들어 드립니다.' },
+    request: { kicker:'DSK EQUIPMENT EXCHANGE', title:'연결 요청', sub:'찾는 장비·연결을 적어 주시면 카톡 접수 문구로 정리해 드립니다.' },
+    result: { kicker:'STEP 2 · KAKAOTALK', title:'접수 문구가 준비되었어요', sub:'아래 문구를 카카오톡 오픈채팅에 붙여넣어 전송해 주세요.' }
+  };
+
   var els = {
     kind: form.elements.eqxKind,
     cat: document.getElementById('eqxCat'),
@@ -5689,15 +5822,26 @@
     year: document.getElementById('eqxYear'),
     cond: document.getElementById('eqxCond'),
     price: document.getElementById('eqxPrice'),
+    priceCustom: document.getElementById('eqxPriceCustom'),
     area: document.getElementById('eqxArea'),
+    areaDetail: document.getElementById('eqxAreaDetail'),
     memo: document.getElementById('eqxMemo'),
-    err: document.getElementById('eqxErr')
+    err: document.getElementById('eqxErr'),
+    ex: document.getElementById('eqxEx'),
+    exChips: document.getElementById('eqxExChips'),
+    msg: document.getElementById('eqxMsg'),
+    copyState: document.getElementById('eqxCopyState'),
+    recopy: document.getElementById('eqxRecopy'),
+    back: document.getElementById('eqxBack')
   };
+  var dKicker = document.getElementById('eqxModalKicker');
   var dTitle = document.getElementById('eqxModalTitle');
   var dSub = document.getElementById('eqxModalSub');
+  var dialog = modal.querySelector('.eqx-dialog');
   var sendBtn = document.getElementById('eqxSend');
   var openMode = 'register';
   var lastFocus = null;
+  var phOverride = '';
 
   function setKind(v){
     [].slice.call(els.kind).forEach(function(r){ r.checked = (r.value === v); });
@@ -5707,27 +5851,103 @@
     for(var i = 0; i < list.length; i++){ if(list[i].checked) return list[i].value; }
     return 'sell';
   }
+  function paintSelect(sel){ sel.classList.toggle('is-empty', sel.value === ''); }
+
+  /* --- 예시 칩: 선택한 카테고리에 맞는 대표 모델 예시를 그리고, 누르면 장비명에 바로 입력 --- */
+  function syncExampleState(){
+    var v = (els.name.value || '').trim();
+    [].slice.call(els.exChips.querySelectorAll('.eqx-exchip')).forEach(function(b){
+      var on = b.textContent === v;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function renderExamples(cat){
+    var list = EXAMPLES[cat] || [];
+    els.exChips.innerHTML = '';
+    list.forEach(function(txt){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'eqx-exchip';
+      b.textContent = txt;
+      b.setAttribute('aria-pressed', 'false');
+      els.exChips.appendChild(b);
+    });
+    els.ex.hidden = list.length === 0;
+    els.name.placeholder = phOverride || PH[cat] || PH['기타'];
+    syncExampleState();
+  }
+  els.exChips.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.eqx-exchip') : null;
+    if(!b) return;
+    els.name.value = b.textContent;
+    els.err.hidden = true;
+    syncExampleState();
+    try{ els.name.focus({ preventScroll:true }); }catch(err){ try{ els.name.focus(); }catch(e2){} }
+  });
+  els.name.addEventListener('input', syncExampleState);
+  els.cat.addEventListener('change', function(){
+    phOverride = '';
+    renderExamples(els.cat.value);
+  });
+
+  /* --- 드롭다운: 연식 · 지역 · 희망가(직접 입력 펼침) --- */
+  [els.year, els.area, els.price].forEach(function(s){
+    s.addEventListener('change', function(){ paintSelect(s); });
+  });
+  els.price.addEventListener('change', function(){
+    var custom = els.price.value === '__custom';
+    els.priceCustom.hidden = !custom;
+    if(custom){ try{ els.priceCustom.focus({ preventScroll:true }); }catch(err){ try{ els.priceCustom.focus(); }catch(e2){} } }
+  });
+
+  function yearText(){ return els.year.value || '연식 미정 / 협의'; }
+  function priceText(){
+    var v = els.price.value;
+    if(v === '__custom') return (els.priceCustom.value || '').trim() || '협의 (가격 미정)';
+    return v || '협의 (가격 미정)';
+  }
+  function areaText(){
+    var a = els.area.value, d = (els.areaDetail.value || '').trim();
+    if(a && d) return a + ' ' + d;
+    if(a) return a;
+    if(d) return d;
+    return '협의';
+  }
+
+  function setView(v){
+    var res = (v === 'result');
+    form.hidden = res;
+    resultView.hidden = !res;
+    var t = TITLES[res ? 'result' : openMode] || TITLES.register;
+    dKicker.textContent = t.kicker;
+    dTitle.textContent = t.title;
+    dSub.textContent = t.sub;
+    if(dialog) dialog.scrollTop = 0;
+  }
+
   function openModal(opts){
     opts = opts || {};
     lastFocus = document.activeElement;
     openMode = opts.mode === 'request' ? 'request' : 'register';
-    if(openMode === 'request'){
-      dTitle.textContent = '연결 요청';
-      dSub.textContent = '찾는 장비·연결을 적어 주시면 카톡 접수 문구로 정리해 오픈채팅으로 바로 연결해 드립니다.';
-      sendBtn.textContent = '카톡으로 바로 접수하기';
-      setKind(opts.kind || 'buy');
-      els.name.placeholder = opts.ph || '예: 도수·충격파 겸용 재활 장비';
-    } else {
-      dTitle.textContent = '장비 등록하기';
-      dSub.textContent = '10초면 됩니다. 적어 주신 내용을 카톡 접수 문구로 정리해 오픈채팅으로 바로 연결해 드립니다.';
-      sendBtn.textContent = '카톡으로 바로 접수하기';
-      setKind(opts.kind || (state.tab === 'buy' ? 'buy' : 'sell'));
-      els.name.placeholder = opts.ph || '예: 체외충격파 치료기 (Storz)';
-    }
-    els.cat.value = CATVAL[opts.cat] || opts.cat || '피부·미용';
+    sendBtn.textContent = '접수 문구 만들기 · 복사';
+    setKind(opts.kind || (openMode === 'request' ? 'buy' : (state.tab === 'buy' ? 'buy' : 'sell')));
     els.cond.value = '상';
-    els.name.value = ''; els.year.value = ''; els.price.value = ''; els.area.value = ''; els.memo.value = '';
+    els.name.value = ''; els.memo.value = '';
+    els.year.value = ''; els.area.value = ''; els.areaDetail.value = '';
+    els.price.value = ''; els.priceCustom.value = ''; els.priceCustom.hidden = true;
+    paintSelect(els.year); paintSelect(els.area); paintSelect(els.price);
     els.err.hidden = true;
+    els.copyState.textContent = COPY_TXT.copying;
+    els.copyState.setAttribute('data-state', 'copying');
+    els.copyState.classList.remove('is-ok', 'is-warn');
+    els.msg.value = '';
+    var cat = CATVAL[opts.cat] || opts.cat || '피부·미용';
+    if(!Object.prototype.hasOwnProperty.call(EXAMPLES, cat)) cat = '피부·미용';
+    els.cat.value = cat;
+    phOverride = opts.ph || '';
+    renderExamples(cat);
+    setView('form');
     modal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     setTimeout(function(){ try{ els.name.focus({ preventScroll:true }); }catch(e){ try{ els.name.focus(); }catch(e2){} } }, 40);
@@ -5750,23 +5970,21 @@
     L.push('· 유형: ' + (kind === 'sell' ? '내놓기 (매물 있어요)' : '구해요 (찾아요 · 연결 요청)'));
     L.push('· 카테고리: ' + els.cat.value);
     L.push('· 장비명·모델: ' + (els.name.value || '').trim());
-    L.push('· 연식: ' + ((els.year.value || '').trim() || '협의'));
+    L.push('· 연식: ' + yearText());
     L.push('· 상태: ' + els.cond.value);
-    L.push('· 희망가: ' + ((els.price.value || '').trim() || '협의'));
-    L.push('· 지역: ' + ((els.area.value || '').trim() || '협의'));
+    L.push('· 희망가: ' + priceText());
+    L.push('· 지역: ' + areaText());
     L.push('· 메모: ' + ((els.memo.value || '').trim() || '없음'));
     L.push('· 접수: ' + nowKst());
     L.push('※ 수수료 0원 · 대금 미수령 비공개 정보 교류/연결 데스크 — 실제 거래 시 의료기기판매업 신고·검사필증·리스 잔여 여부를 확인해 주세요.');
     return L.join('\n');
   }
 
-  var toastTimer = 0;
-  function showToast(msg, ms){
-    if(!toast) return;
-    toast.textContent = msg;
-    toast.hidden = false;
-    if(toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.hidden = true; }, ms || 4600);
+  function setCopyState(s){
+    els.copyState.textContent = COPY_TXT[s] || COPY_TXT.copying;
+    els.copyState.setAttribute('data-state', s);
+    els.copyState.classList.toggle('is-ok', s === 'done');
+    els.copyState.classList.toggle('is-warn', s === 'fail');
   }
   function legacyCopy(txt){
     try{
@@ -5786,17 +6004,6 @@
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(legacyCopy(txt)); });
     } else { done(legacyCopy(txt)); }
-  }
-  function openKakao(){
-    try{
-      var a = document.createElement('a');
-      a.href = KAKAO; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.style.display = 'none';
-      document.body.appendChild(a); a.click(); a.remove();
-      return true;
-    }catch(e){
-      try{ window.open(KAKAO, '_blank', 'noopener'); return true; }catch(e2){ return false; }
-    }
   }
 
   root.addEventListener('click', function(e){
@@ -5823,6 +6030,7 @@
     if(e.key === 'Escape'){ e.preventDefault(); closeModal(); }
   });
 
+  /* Step 1: 모달을 닫지 않고 결과 뷰로 전환 + 문구 자동 복사 */
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if(!(els.name.value || '').trim()){
@@ -5833,15 +6041,26 @@
     els.err.hidden = true;
     var msg = buildMessage();
     window.__eqxLast = msg;
-    openKakao();
-    copyText(msg, function(ok){
-      if(ok) showToast('접수 문구를 복사했어요 · 열린 카톡 오픈채팅에 붙여넣기(⌘/Ctrl+V)만 하세요.', 5200);
-      else showToast('카톡 오픈채팅을 열었어요 · 자동 복사가 막혀 있으니 문구를 직접 복사해 주세요.', 6000);
-    });
-    closeModal();
+    els.msg.value = msg;
+    setView('result');
+    setCopyState('copying');
+    copyText(msg, function(ok){ setCopyState(ok ? 'done' : 'fail'); });
+    try{ dTitle.focus({ preventScroll:true }); }catch(err){}
   });
 
-  window.__eqx = { open: openModal, close: closeModal, state: state, buildMessage: buildMessage, KAKAO: KAKAO };
+  els.recopy.addEventListener('click', function(){
+    var msg = els.msg.value || window.__eqxLast || '';
+    if(!msg) return;
+    setCopyState('copying');
+    copyText(msg, function(ok){ setCopyState(ok ? 'done' : 'fail'); });
+  });
+
+  els.back.addEventListener('click', function(){
+    setView('form');
+    try{ els.name.focus({ preventScroll:true }); }catch(err){ try{ els.name.focus(); }catch(e2){} }
+  });
+
+  window.__eqx = { open: openModal, close: closeModal, state: state, buildMessage: buildMessage, KAKAO: KAKAO, EXAMPLES: EXAMPLES, PH: PH };
 })();
 </script>
 </body>
