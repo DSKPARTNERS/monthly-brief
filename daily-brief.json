@@ -1,0 +1,186 @@
+{
+  "updated_at": "2027-01-02T11:55:00+09:00",
+  "date_label": "2027. 01. 02 (토)",
+  "edition": "Vol. 01 · No. 002",
+  "weather": {
+    "observed": "2027-01-02 11:46~11:51 KST 관측",
+    "cities": [
+      {
+        "name": "서울",
+        "area": "서울 중구",
+        "condition": "대체로 맑음",
+        "condition_en": "Mostly Clear",
+        "temp_c": -5,
+        "feels_c": -8,
+        "low_c": -10,
+        "high_c": -4,
+        "precip_pct": 0,
+        "wind_kmh": 12,
+        "wind_dir": "NW",
+        "humidity": 52,
+        "pm10": 17,
+        "pm10_grade": "좋음",
+        "pm25": 11,
+        "pm25_grade": "좋음"
+      },
+      {
+        "name": "경기 동탄",
+        "area": "화성시 동탄",
+        "condition": "눈발",
+        "condition_en": "Flurries",
+        "temp_c": -5,
+        "feels_c": -10,
+        "low_c": -11,
+        "high_c": -3,
+        "precip_pct": 63,
+        "wind_kmh": 14,
+        "wind_dir": "NW",
+        "humidity": 55,
+        "pm10": 16,
+        "pm10_grade": "좋음",
+        "pm25": 13,
+        "pm25_grade": "좋음"
+      },
+      {
+        "name": "부산",
+        "area": "부산 연산동",
+        "condition": "구름 조금",
+        "condition_en": "Partly Cloudy",
+        "temp_c": 0,
+        "feels_c": -2,
+        "low_c": -5,
+        "high_c": 2,
+        "precip_pct": 0,
+        "wind_kmh": 13,
+        "wind_dir": "W",
+        "humidity": 57,
+        "pm10": 8,
+        "pm10_grade": "좋음",
+        "pm25": 7,
+        "pm25_grade": "좋음"
+      },
+      {
+        "name": "제주",
+        "area": "제주 이도동",
+        "condition": "진눈깨비 · 강풍",
+        "condition_en": "Sleet · Windy",
+        "temp_c": 5,
+        "feels_c": -5,
+        "low_c": 2,
+        "high_c": 5,
+        "precip_pct": 69,
+        "wind_kmh": 29,
+        "wind_dir": "NW",
+        "humidity": 66,
+        "pm10": 32,
+        "pm10_grade": "보통",
+        "pm25": 8,
+        "pm25_grade": "좋음"
+      }
+    ],
+    "attribution": {
+      "label": " Weather",
+      "url": "https://developer.apple.com/weatherkit/data-source-attribution/"
+    },
+    "air_quality_attribution": {
+      "label": "AirKorea · 한국환경공단",
+      "url": "https://www.airkorea.or.kr/"
+    },
+    "note": "기상청 한파특보·대설특보 발효 중 · 제주는 강풍으로 항공편 운항 확인 필요"
+  },
+  "daily_palette": {
+    "title": "딥 버건디 × 웜 카멜 × 차콜",
+    "season_source": "PANTONE Fashion Color Trend Report · New York Fashion Week A/W 2026–2027 (Red Mahogany · Toffee · Underworld) · T-Fashion 2027 S/S Paris Runway Index (Camel 3.5% · Charcoal 5.7%)",
+    "source_url": "https://www.pantone.com/na/en-us/articles/fashion-color-trend-report/new-york-fashion-week-autumn-winter-2026-2027",
+    "source_url_2": "https://tfashion.ai/runway/ss27/paris/colors",
+    "colors": [
+      { "name": "Warm Camel", "ko": "웜 카멜", "hex": "#A9825A", "pct": 60, "role": "베이스 60%", "pantone": "13-0613 TCX" },
+      { "name": "Charcoal", "ko": "차콜", "hex": "#3A3A3F", "pct": 30, "role": "서브 30%", "pantone": "19-0205 TCX" },
+      { "name": "Red Mahogany", "ko": "딥 버건디", "hex": "#7A3E36", "pct": 10, "role": "포인트 10%", "pantone": "19-1521 TCX" }
+    ],
+    "mood": "카멜 코트와 니트로 60%의 바탕을 깔고, 차콜 테일러링으로 무게를 잡은 뒤 버건디는 가방·스카프·니트 한 겹에만 얹습니다. 캐시미어·울 개버딘·스웨이드처럼 결이 다른 소재를 같은 톤으로 겹치면 런웨이의 깊이가 살아납니다.",
+    "tip": "얼굴에 가까운 색은 카멜·아이보리로 밝게, 버건디는 하체나 액세서리로 무게를 주면 어색하지 않습니다."
+  },
+  "headlines": [
+    {
+      "rank": 1,
+      "category": "국제",
+      "outlet": "연합뉴스",
+      "title": "美·이스라엘, 새해 첫날 이란 대규모 공습 재개…“현대전 유례 없는 규모”",
+      "summary": "트럼프 대통령이 1일(현지시간) 이스라엘과 함께 이란을 대규모 공습했다. 테헤란·마슈하드·이스파한 등에서 폭발음이 들렸고, 최고지도자 모즈타바 하메네이의 은신처로 추정되는 곳도 표적이 됐다.",
+      "url": "https://www.yna.co.kr/view/AKR20270102013252071"
+    },
+    {
+      "rank": 2,
+      "category": "정치·국제",
+      "outlet": "동아일보",
+      "title": "레임덕 벼랑 끝 트럼프, 새해부터 또 전쟁 카드",
+      "summary": "쿠바 공습 역풍과 3일 출범하는 민주당 주도 의회를 앞두고, 트럼프 대통령이 대외 강경책으로 수세를 돌파하려 한다는 분석이 나온다. 뉴욕타임스는 대규모 이란 공습을 진지하게 검토 중이라고 보도했다.",
+      "url": "https://www.donga.com/news/Inter/article/all/20270101/135304546/2"
+    },
+    {
+      "rank": 3,
+      "category": "에너지·시장",
+      "outlet": "Reuters · The Korea Times",
+      "title": "유가 7.1% 급등…브렌트 90.33달러·WTI 80.87달러 마감",
+      "summary": "이란 공습 재개 우려만으로 지난달 31일 브렌트유가 7.1% 뛰어 배럴당 90.33달러, WTI는 5.9% 올라 80.87달러에 마감했다. 로이터는 호르무즈 해협 차질이 풀리지 않으면 지리적 프리미엄이 상반기까지 이어질 수 있다고 전했다.",
+      "url": "https://www.koreatimes.co.kr/world/20270101/oil-surges-7-as-trump-weighs-resuming-iran-strikes"
+    },
+    {
+      "rank": 4,
+      "category": "경제",
+      "outlet": "머니투데이",
+      "title": "지난해 수출 1조1,931억달러 역대 최대…“중·미·독 이어 세계 4위”",
+      "summary": "산업통상부에 따르면 지난해 수출은 전년 대비 68.2% 늘어난 1조1,931억달러로 사상 최대였다. 반도체가 208% 급증한 5,342억달러로 이끌었고, 무역수지는 4,048억달러 흑자로 역대 최대를 새로 썼다.",
+      "url": "https://www.mt.co.kr/economy/2027/01/01/2027010109185733439"
+    },
+    {
+      "rank": 5,
+      "category": "산업",
+      "outlet": "매일경제",
+      "title": "“D램칩 다음 승부처는 패키징 생태계”",
+      "summary": "진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표가 만나 “2나노 이후 승부는 첨단 패키징”이라며 M&A와 생태계 투자가 시급하다고 강조했다.",
+      "url": "https://www.mk.co.kr/news/business/12247852"
+    },
+    {
+      "rank": 6,
+      "category": "통상",
+      "outlet": "연합뉴스",
+      "title": "칩 통제·중국차 美판매 금지 시행…연초부터 미중관계 먹구름",
+      "summary": "중국 자동차의 미국 내 판매 금지와 반도체 수출통제를 골자로 한 ‘2026 수출통제 현대화법’이 2일(현지시간)부터 시행에 들어갔다. 중국이 보복 의지를 밝히면서 무역휴전이 깨질 수 있다는 우려가 나온다.",
+      "url": "https://www.yna.co.kr/view/AKR20270102009700071"
+    },
+    {
+      "rank": 7,
+      "category": "사이버",
+      "outlet": "SBS",
+      "title": "‘비상사태 선포·현금 인출 쇄도’…AI 해킹 공포 북미 확산",
+      "summary": "AI를 활용한 해킹이 잇따르자 미국 버지니아를 포함한 5개 주가 사이버 비상사태를 선포했다. 캐나다에서는 정부 권고로 현금 인출이 몰려 지난달 지폐 유통액이 4조3천억원 넘게 늘었다.",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919867"
+    },
+    {
+      "rank": 8,
+      "category": "중국·부동산",
+      "outlet": "조선비즈",
+      "title": "중국 헝다 부동산 결국 파산…채권액 240조원",
+      "summary": "광저우 중급인민법원이 헝다그룹 핵심 자회사인 헝다부동산에 파산을 선고했다. 채권 규모는 1조2,000억위안(약 240조원)인데 현금성 자산은 3억8,000만위안(약 760억원)에 그쳤다.",
+      "url": "https://biz.chosun.com/international/international_economy/2027/01/02/PHW73GL3IRAPLM6FSFUY7ME4FY/"
+    },
+    {
+      "rank": 9,
+      "category": "테크",
+      "outlet": "한겨레",
+      "title": "로봇이 사람처럼 드리블하네…테슬라 ‘옵티머스 3세대’ 공개",
+      "summary": "테슬라가 원격 조종 없이 두 대가 축구를 하는 3세대 휴머노이드 로봇 ‘옵티머스’ 영상을 공개했다. 외부 기업 인도 목표 시점은 올해 말로 미뤄졌다.",
+      "url": "https://www.hani.co.kr/arti/economy/global/1294665.html"
+    },
+    {
+      "rank": 10,
+      "category": "사회·날씨",
+      "outlet": "KBS",
+      "title": "서해안 많은 눈에 한파…서울 연휴 내내 영하권",
+      "summary": "3일까지 서해안과 제주도를 중심으로 눈이 이어지고 많은 곳은 15cm 이상 쌓이겠다. 서울은 연휴 내내 낮 기온이 영하권에 머물고, 수도권에는 3일 오후부터 눈이 예상된다.",
+      "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8754304"
+    }
+  ]
+}

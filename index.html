@@ -24,12 +24,12 @@
 <meta name="twitter:image:alt" content="미드나잇 네이비 바탕에 골드 지구본과 스카이라인, 2027년, 돈의 판이 새로 짜인다">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=10">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=10">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=10">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=10">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=11">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=11">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=11">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1272,9 +1272,416 @@
     .vip-qna-cta .btn{width:100%;}
   }
 
+  /* ================= V11 · LUXURY MAGAZINE MODE (COVER · CONTENTS · 3D PAGE-TURN) ================= */
+  :root{--magbar-h:46px;--display:'Cormorant Garamond',Georgia,'Times New Roman',serif;}
+  [hidden]{display:none!important;}
+
+  /* ---------- Top mini bar ---------- */
+  .magbar{display:none;}
+  body.mag .magbar{
+    display:block;position:fixed;top:0;left:0;right:0;z-index:80;
+    height:calc(var(--magbar-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);
+    background:linear-gradient(180deg,rgba(9,19,32,.985) 0%,rgba(13,27,42,.95) 100%);
+    border-bottom:1px solid rgba(197,160,89,.45);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:0 6px 22px rgba(0,0,0,.32);
+  }
+  .magbar-in{max-width:1100px;margin:0 auto;height:var(--magbar-h);display:flex;align-items:center;gap:8px;padding:0 14px;}
+  .mb-brand{display:inline-flex;align-items:center;gap:7px;text-decoration:none;flex:none;min-width:0;}
+  .mb-mk{width:24px;height:24px;flex:none;border:1px solid var(--gold);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-size:8px;letter-spacing:.01em;color:var(--gold-light);}
+  .mb-name{font-family:var(--serif);font-weight:600;font-size:11.5px;letter-spacing:.14em;color:var(--gold-light);white-space:nowrap;}
+  .mb-pos{flex:none;min-width:58px;text-align:center;font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:#fff;border:1px solid rgba(197,160,89,.42);border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.35;}
+  .mb-sp{flex:1 1 auto;min-width:0;}
+  .mb-toggle,.mb-install{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:5px 10px;border-radius:999px;cursor:pointer;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap;line-height:1.2;flex:none;appearance:none;-webkit-appearance:none;}
+  .mb-toggle{border:1px solid rgba(197,160,89,.62);background:rgba(197,160,89,.15);color:var(--gold-light);}
+  .mb-toggle:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
+  .mb-install{border:1px solid rgba(248,246,241,.3);background:rgba(255,255,255,.04);color:var(--ivory);font-weight:500;}
+  .mb-install:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
+  .mb-toggle svg,.mb-install svg{width:12px;height:12px;flex:none;}
+  .mb-toggle:focus-visible,.mb-install:focus-visible,.mb-brand:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+
+  /* ---------- Bottom page navigation ---------- */
+  .magnav{display:none;}
+  body.mag.view-mag .magnav:not([hidden]){
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:75;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(10,20,33,.9) 0%,rgba(9,18,30,.98) 100%);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid rgba(197,160,89,.4);box-shadow:0 -8px 24px rgba(0,0,0,.32);
+  }
+  .magnav-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:6px;}
+  .mn-btn{
+    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:42px;padding:8px 4px;border-radius:11px;cursor:pointer;appearance:none;-webkit-appearance:none;
+    border:1px solid rgba(197,160,89,.42);background:rgba(255,255,255,.045);color:var(--ivory);
+    font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;line-height:1.1;
+    transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease;
+  }
+  .mn-btn:hover{background:rgba(197,160,89,.2);border-color:var(--gold-light);}
+  .mn-btn:active{transform:scale(.97);}
+  .mn-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .mn-btn.mn-next{background:linear-gradient(180deg,#E6CE99 0%,#C5A059 100%);border-color:var(--gold-light);color:var(--navy-1);font-weight:700;}
+  .mn-btn.mn-next:hover{background:linear-gradient(180deg,#F0DCAD 0%,#D4B475 100%);}
+  .mn-btn[disabled]{opacity:.32;cursor:default;pointer-events:none;}
+  .mn-btn .mn-ico{font-size:14px;line-height:1;flex:none;}
+  body.mag.view-mag .magnav[data-kind="toc"] .mn-btn[data-nav="toc"],
+  body.mag.view-mag .magnav[data-kind="toc"] .mn-btn[data-nav="cover"]{display:none;}
+  body.mag.view-mag .magnav[data-kind="toc"] .mn-btn{flex:1 1 0;}
+
+  /* ---------- Magazine stage ---------- */
+  body.mag.view-mag{
+    background:
+      radial-gradient(900px 520px at 50% -140px,rgba(197,160,89,.2),rgba(197,160,89,0) 62%),
+      linear-gradient(180deg,#0C1A2B 0%,#0A1421 52%,#050B14 100%);
+    background-attachment:fixed;
+  }
+  body.mag.view-mag .mini-toc,
+  body.mag.view-mag header.hero,
+  body.mag.view-mag .metrics,
+  body.mag.view-mag footer{display:none!important;}
+
+  body.mag.view-mag main{
+    display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;
+    perspective:2400px;perspective-origin:50% 30%;
+    overflow:clip;
+    padding:calc(var(--magbar-h) + 14px) 22px calc(86px + env(safe-area-inset-bottom));
+    min-height:calc(100vh - var(--magbar-h));
+  }
+  body.mag.view-mag[data-cur="cover"] main{padding-bottom:26px;}
+  body.mag.view-mag:not(.mag-ready) main > section{display:none!important;}
+
+  body.mag.view-mag main > .mag-page{
+    grid-area:1/1;position:relative;display:none;width:100%;max-width:980px;min-width:0;
+    background:linear-gradient(180deg,#FEFCF8 0%,#FBF8F2 55%,#F6F2E8 100%);
+    border-radius:3px 6px 6px 3px;
+    box-shadow:inset 18px 0 24px -18px rgba(10,22,38,.34),inset 1px 0 0 rgba(255,255,255,.75),0 28px 64px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.3);
+    color:var(--ink);
+    padding-bottom:30px;
+  }
+  body.mag.view-mag main > .mag-page.is-active{display:block;z-index:1;}
+  body.mag.view-mag main > .mag-page.is-under{display:block;z-index:1;animation:magUnder .6s ease both;}
+  body.mag.view-mag main > .mag-page.is-leaf{
+    display:block;z-index:3;transform-origin:0% 50%;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform;
+  }
+  body.mag.view-mag main > .mag-page.leaf-next{animation:magTurnNext .62s cubic-bezier(.48,.04,.32,1) both;}
+  body.mag.view-mag main > .mag-page.leaf-prev{animation:magTurnPrev .62s cubic-bezier(.48,.04,.32,1) both;}
+  @keyframes magTurnNext{0%{transform:rotateY(0deg);}100%{transform:rotateY(-178deg);}}
+  @keyframes magTurnPrev{0%{transform:rotateY(-178deg);}100%{transform:rotateY(0deg);}}
+  @keyframes magUnder{0%{opacity:.42;}100%{opacity:1;}}
+  .mag-shade{display:none;}
+  body.mag.view-mag .mag-page.is-leaf > .mag-shade{display:block;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:6;}
+  body.mag.view-mag .mag-page.leaf-next > .mag-shade{
+    background:linear-gradient(to right,rgba(7,14,24,.66) 0%,rgba(7,14,24,.26) 34%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.24) 100%);
+    animation:magShadeNext .62s ease both;
+  }
+  body.mag.view-mag .mag-page.leaf-prev > .mag-shade{
+    background:linear-gradient(to left,rgba(7,14,24,.66) 0%,rgba(7,14,24,.26) 34%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.24) 100%);
+    animation:magShadePrev .62s ease both;
+  }
+  @keyframes magShadeNext{0%{opacity:0;}42%{opacity:1;}100%{opacity:1;}}
+  @keyframes magShadePrev{0%{opacity:1;}55%{opacity:.85;}100%{opacity:0;}}
+
+  /* ---------- Chapter sheet internals ---------- */
+  body.mag.view-mag section.mag-page{padding:0 0 10px;}
+  body.mag.view-mag main > .mag-page.alt{border-top:0;}
+  body.mag.view-mag #viewer.mag-page{background:linear-gradient(180deg,#FEFCF8 0%,#FBF8F2 55%,#F6F2E8 100%);border:0;margin-top:0;padding:0 0 10px;}
+  body.mag.view-mag #headlines.mag-page{background:linear-gradient(180deg,#FEFCF8 0%,#FBF8F2 55%,#F6F2E8 100%);border-top:0;padding:0 0 10px;}
+  body.mag.view-mag .mag-page > .wrap{padding-top:16px;padding-bottom:0;}
+  body.mag.view-mag .mag-folio{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 24px;padding:22px 0 11px;border-bottom:1px solid rgba(197,160,89,.42);
+  }
+  body.mag.view-mag .mag-folio .mf-l{display:flex;align-items:center;gap:9px;min-width:0;font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.22em;color:var(--gold-deep);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  body.mag.view-mag .mag-folio .mf-l b{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border:1px solid rgba(169,135,63,.6);border-radius:50%;font-size:12px;letter-spacing:.02em;color:var(--gold-deep);font-weight:600;line-height:1;}
+  body.mag.view-mag .mag-folio .mf-r{flex:none;font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--muted);}
+  body.mag.view-mag .mag-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:26px 24px 0;padding-top:11px;border-top:1px solid rgba(197,160,89,.32);
+    font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.2em;color:#9A8660;text-transform:uppercase;white-space:nowrap;
+  }
+  .mag-folio,.mag-foot,.mag-shade{display:none;}
+
+  /* ---------- COVER (Page 01) ---------- */
+  body.mag.view-mag .mag-page.mag-cover{
+    background:#0A1626;color:var(--ivory);padding-bottom:0;overflow:hidden;
+    min-height:clamp(600px,calc(100dvh - var(--magbar-h) - 44px),860px);
+    box-shadow:0 30px 70px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.3);
+  }
+  .mag-cover .mc-bg{position:absolute;inset:0;z-index:0;background:url("2027-01/assets/hero-visual.png") 78% bottom/cover no-repeat;}
+  .mag-cover .mc-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(90deg,rgba(8,18,31,.95) 0%,rgba(8,18,31,.8) 30%,rgba(8,18,31,.22) 58%,rgba(8,18,31,.06) 100%),
+      radial-gradient(70% 55% at 82% 26%,rgba(197,160,89,.2),rgba(197,160,89,0) 70%),
+      linear-gradient(180deg,rgba(8,18,31,.72) 0%,rgba(8,18,31,0) 22%,rgba(8,18,31,0) 62%,rgba(8,18,31,.9) 100%);
+  }
+  .mag-cover .mc-frame{
+    position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;
+    min-height:inherit;margin:13px;padding:20px 28px 22px;border:1px solid rgba(197,160,89,.55);
+  }
+  .mag-cover .mc-frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(197,160,89,.2);pointer-events:none;}
+  .mc-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.24em;color:var(--gold-light);text-transform:uppercase;white-space:nowrap;line-height:1.4;}
+  .mc-top-brand{justify-self:start;}
+  .mc-top-mid{justify-self:center;color:rgba(248,246,241,.72);font-weight:500;}
+  .mc-top-vol{justify-self:end;}
+  .mc-mid{padding:24px 0 14px;max-width:660px;}
+  .mc-emblem{width:82px;height:82px;margin:0 0 20px;}
+  .mc-emblem svg{display:block;width:100%;height:100%;}
+  .mc-kicker{margin:0 0 12px;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;line-height:1.5;}
+  .mc-title{margin:0;font-family:var(--serif);font-weight:700;color:#fff;font-size:clamp(38px,9.4vw,68px);line-height:1.16;letter-spacing:-.02em;text-shadow:0 2px 26px rgba(0,0,0,.5);}
+  .mc-title-gold{color:var(--gold-light);}
+  .mc-sub-en{margin:18px 0 5px;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(21px,4.6vw,30px);letter-spacing:.02em;color:var(--gold-light);line-height:1.25;}
+  .mc-sub-ko{margin:0;font-size:13px;line-height:1.6;color:rgba(248,246,241,.82);letter-spacing:.01em;}
+  .mc-bottom{display:flex;flex-direction:column;gap:14px;}
+  .mc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;}
+  .mc-open{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 30px 12px 32px;border-radius:999px;text-decoration:none;
+    font-family:var(--sans);font-weight:700;font-size:15.5px;letter-spacing:.05em;color:var(--navy-1);
+    background:linear-gradient(180deg,#EBD6A6 0%,#C5A059 56%,#A9873F 100%);
+    box-shadow:0 12px 28px rgba(197,160,89,.36),inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+  }
+  .mc-open:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(197,160,89,.48),inset 0 1px 0 rgba(255,255,255,.6);filter:brightness(1.04);}
+  .mc-open:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
+  .mc-open-arrow{font-size:21px;line-height:1;margin-top:-3px;}
+  .mc-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:12.5px;}
+  .mc-links a{color:rgba(248,246,241,.88);text-decoration:none;border-bottom:1px solid rgba(197,160,89,.5);padding-bottom:2px;letter-spacing:.02em;white-space:nowrap;transition:color .15s ease,border-color .15s ease;}
+  .mc-links a:hover{color:var(--gold-light);border-color:var(--gold-light);}
+  .mc-links a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
+  .mc-signrow{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid rgba(197,160,89,.3);font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(212,180,117,.92);white-space:nowrap;}
+  .mc-signrow .mc-sign{margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .mc-signrow .mc-dia{flex:none;color:var(--gold);font-size:9px;letter-spacing:0;}
+
+  /* ---------- CONTENTS (Page 02) ---------- */
+  body.mag.view-mag .mag-toc{padding-bottom:30px;}
+  .tc-head{padding:24px 26px 0;}
+  .tc-run{display:flex;justify-content:space-between;gap:10px;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);padding-bottom:11px;border-bottom:1px solid rgba(197,160,89,.42);white-space:nowrap;}
+  .tc-titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 0 2px;}
+  .tc-title{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(46px,7vw,78px);line-height:.92;letter-spacing:.005em;color:var(--navy-1);}
+  .tc-title .tc-dot{color:var(--gold);}
+  .tc-sub{display:flex;align-items:center;gap:10px;padding-bottom:9px;font-size:11px;color:var(--muted);letter-spacing:.14em;white-space:nowrap;}
+  .tc-sub .tc-ko{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink);letter-spacing:.24em;}
+  .tc-sub .tc-rule{width:26px;height:1px;background:rgba(197,160,89,.7);}
+  .tc-list{padding:2px 26px 0;}
+  .tc-group{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px;}
+  .tc-group:first-child{margin-top:10px;}
+  .tc-group .tg-en{flex:none;font-family:var(--display);font-size:13.5px;font-weight:600;letter-spacing:.22em;color:var(--gold-deep);white-space:nowrap;text-transform:uppercase;}
+  .tc-group .tg-ko{flex:none;font-size:10.5px;color:var(--muted);letter-spacing:.04em;white-space:nowrap;}
+  .tc-group .tg-line{flex:1 1 auto;min-width:10px;height:1px;background:linear-gradient(to right,rgba(197,160,89,.65),rgba(197,160,89,.08));align-self:center;}
+  .tc-rows{display:flex;flex-direction:column;}
+  .tr{
+    display:flex;align-items:center;gap:10px;padding:8px 6px;text-decoration:none;color:var(--ink);
+    border-bottom:1px solid rgba(22,38,58,.07);border-radius:4px;
+    transition:background .15s ease,padding-left .15s ease;
+  }
+  .tr:hover{background:rgba(197,160,89,.1);}
+  .tr:focus-visible{outline:2px solid var(--gold-deep);outline-offset:-2px;}
+  .tr-no{flex:none;width:32px;font-family:var(--display);font-size:23px;font-weight:600;line-height:.9;color:var(--gold-deep);font-variant-numeric:tabular-nums;}
+  .tr-main{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .tr-en{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--gold-deep);text-transform:uppercase;line-height:1.35;white-space:nowrap;}
+  .tr-new{font-family:var(--sans);font-size:8px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--gold-deep);border-radius:3px;padding:1px 4px;line-height:1.4;}
+  .tr-ko{font-family:var(--serif);font-weight:600;font-size:14.5px;line-height:1.4;color:var(--ink);word-break:keep-all;}
+  .tr-lead{flex:1 1 auto;min-width:10px;align-self:flex-end;margin-bottom:7px;border-bottom:1px dotted rgba(169,135,63,.55);}
+  .tr-pg{flex:none;font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--gold-deep);font-variant-numeric:tabular-nums;line-height:1;}
+  .tr-ext .tr-no{font-size:19px;}
+  .tr-ext .tr-pg{font-size:11px;letter-spacing:.12em;color:var(--slate);}
+
+  /* ---------- Scroll-mode chrome offset ---------- */
+  body.mag.view-scroll .mag-only{display:none!important;}
+  body.mag.view-scroll .hero{padding-top:var(--magbar-h);}
+  body.mag.view-scroll .mini-toc{top:var(--magbar-h);}
+  body.mag.view-scroll main section[id]{scroll-margin-top:calc(var(--magbar-h) + 58px);}
+  body.mag.view-scroll main{padding-top:0;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:520px){
+    :root{--magbar-h:42px;}
+    .magbar-in{padding:0 9px;gap:5px;}
+    .mb-brand{gap:5px;}
+    .mb-mk{width:21px;height:21px;font-size:7px;}
+    .mb-name{font-size:8.6px;letter-spacing:.08em;}
+    .mb-pos{min-width:50px;font-size:10.5px;padding:2px 6px;letter-spacing:.06em;}
+    .mb-toggle,.mb-install{font-size:10px;padding:5px 7px;gap:3px;min-height:28px;}
+    .mb-toggle svg,.mb-install svg{width:10px;height:10px;}
+    body.mag.view-mag main{padding-left:0;padding-right:0;padding-top:calc(var(--magbar-h) + 0px);padding-bottom:calc(78px + env(safe-area-inset-bottom));}
+    body.mag.view-mag[data-cur="cover"] main{padding-bottom:0;}
+    body.mag.view-mag main > .mag-page{border-radius:0;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+    body.mag.view-mag .mag-folio{margin:0 16px;padding:16px 0 9px;}
+    body.mag.view-mag .mag-folio .mf-l{font-size:10.5px;letter-spacing:.14em;gap:7px;}
+    body.mag.view-mag .mag-folio .mf-l b{width:22px;height:22px;font-size:10px;}
+    body.mag.view-mag .mag-folio .mf-r{font-size:10.5px;}
+    body.mag.view-mag .mag-foot{margin:20px 16px 0;font-size:9px;letter-spacing:.12em;}
+    body.mag.view-mag .mag-page > .wrap{padding-top:12px;}
+    .mn-btn{min-height:44px;font-size:12px;border-radius:10px;gap:3px;}
+    .magnav{padding:7px 8px calc(7px + env(safe-area-inset-bottom));}
+    .magnav-in{gap:5px;}
+
+    .mag-cover .mc-frame{margin:9px;padding:16px 16px 15px;}
+    .mc-top{grid-template-columns:1fr auto;font-size:9px;letter-spacing:.16em;gap:6px;}
+    .mc-top-mid{display:none;}
+    .mc-mid{padding:18px 0 12px;}
+    .mc-emblem{width:60px;height:60px;margin-bottom:14px;}
+    .mc-kicker{font-size:9.5px;letter-spacing:.26em;margin-bottom:10px;}
+    .mc-title{font-size:clamp(36px,10.6vw,46px);}
+    .mc-sub-en{margin:13px 0 4px;font-size:20px;}
+    .mc-sub-ko{font-size:12px;line-height:1.55;}
+    .mc-open{width:100%;min-height:50px;font-size:15px;padding:11px 20px;}
+    .mc-links{gap:6px 14px;font-size:11.5px;justify-content:center;}
+    .mc-signrow{font-size:8.8px;letter-spacing:.12em;padding-top:10px;}
+    .mc-bottom{gap:11px;}
+
+    .tc-head{padding:16px 16px 0;}
+    .tc-run{font-size:9px;letter-spacing:.13em;padding-bottom:9px;}
+    .tc-titlebar{padding:14px 0 0;}
+    .tc-title{font-size:50px;}
+    .tc-sub{padding-bottom:7px;gap:7px;}
+    .tc-sub .tc-ko{font-size:13px;letter-spacing:.18em;}
+    .tc-sub .tc-rule{width:16px;}
+    .tc-list{padding:0 16px;}
+    .tc-group{gap:6px;margin:18px 0 3px;}
+    .tc-group .tg-en{font-size:11px;letter-spacing:.12em;}
+    .tc-group .tg-ko{font-size:9.5px;}
+    .tr{gap:7px;padding:8px 2px;}
+    .tr-no{width:26px;font-size:19px;}
+    .tr-en{font-size:9px;letter-spacing:.12em;gap:4px;}
+    .tr-ko{font-size:13.5px;}
+    .tr-pg{font-size:15px;}
+    .tr-lead{min-width:6px;margin-bottom:6px;}
+    .tr-ext .tr-no{font-size:15px;}
+    .tr-ext .tr-pg{font-size:9.5px;}
+  }
+  @media (max-width:680px){
+    .mag-cover .mc-bg{background-position:78% bottom;background-size:auto 60%;}
+    .mag-cover .mc-bg::after{
+      background:
+        linear-gradient(180deg,rgba(8,18,31,.86) 0%,rgba(8,18,31,.3) 24%,rgba(8,18,31,.16) 52%,rgba(8,18,31,.9) 84%,rgba(8,18,31,.97) 100%),
+        radial-gradient(70% 40% at 80% 42%,rgba(197,160,89,.16),rgba(197,160,89,0) 70%);
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    body.mag.view-mag main > .mag-page.is-leaf,
+    body.mag.view-mag main > .mag-page.is-under,
+    body.mag.view-mag .mag-page.is-leaf > .mag-shade{animation:none!important;}
+  }
+
+  /* ================= V11.1 · DAILY BRIEF PAGE (#daily) ================= */
+  #daily .dl-duo{display:grid;grid-template-columns:1.04fr .96fr;gap:14px;margin:0 0 18px;}
+  #daily .dl-panel{position:relative;border-radius:16px;padding:18px 18px 14px;overflow:hidden;color:var(--ivory);background:linear-gradient(155deg,#0D1B2A 0%,#17293E 100%);box-shadow:0 10px 26px rgba(13,27,42,.18);}
+  #daily .dl-panel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(197,160,89,.22);border-radius:11px;pointer-events:none;}
+  #daily .dl-panel > *{position:relative;z-index:1;}
+  #daily .dl-kicker{margin:0 0 2px;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.26em;color:var(--gold-light);text-transform:uppercase;}
+  #daily .dl-panel-note{margin:0;font-size:10px;color:rgba(248,246,241,.62);letter-spacing:.02em;}
+  #daily .dl-panel-head{display:flex;flex-direction:column;gap:1px;margin-bottom:11px;}
+
+  #daily .wx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  #daily .wx-cell{min-width:0;padding:10px 11px 9px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(197,160,89,.26);}
+  #daily .wx-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;}
+  #daily .wx-city{font-family:var(--serif);font-weight:700;font-size:13px;color:#fff;letter-spacing:.01em;white-space:nowrap;}
+  #daily .wx-cond{font-size:10px;color:var(--gold-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #daily .wx-temp{display:flex;align-items:baseline;gap:6px;margin:3px 0 2px;flex-wrap:wrap;}
+  #daily .wx-now{font-family:var(--display);font-weight:600;font-size:27px;line-height:1;color:#fff;letter-spacing:.01em;}
+  #daily .wx-range{font-size:10.5px;color:rgba(248,246,241,.72);white-space:nowrap;}
+  #daily .wx-meta{display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center;font-size:9.5px;color:rgba(248,246,241,.66);}
+  #daily .wx-pm{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;font-weight:700;font-size:9px;letter-spacing:.01em;white-space:nowrap;}
+  #daily .wx-pm::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;}
+  #daily .wx-pm.pm-good{color:#8FD9A8;background:rgba(66,160,96,.18);border:1px solid rgba(120,210,150,.35);}
+  #daily .wx-pm.pm-mid{color:#F2C879;background:rgba(197,160,89,.18);border:1px solid rgba(212,180,117,.4);}
+  #daily .wx-pm.pm-bad{color:#F6A1A1;background:rgba(190,70,70,.2);border:1px solid rgba(230,120,120,.4);}
+  #daily .wx-wind{white-space:nowrap;}
+  #daily .dl-wx-note{margin:10px 0 0;font-size:10.5px;line-height:1.55;color:rgba(248,246,241,.74);}
+  #daily .dl-attrib{margin:7px 0 0;font-size:9.5px;line-height:1.55;color:rgba(248,246,241,.52);letter-spacing:.01em;}
+  #daily .dl-attrib a{color:rgba(212,180,117,.9);text-decoration:none;border-bottom:1px solid rgba(197,160,89,.35);}
+  #daily .dl-attrib a:hover{color:#fff;}
+
+  #daily .dl-pal-title{margin:2px 0 0;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.35;color:#fff;letter-spacing:-.01em;}
+  #daily .dl-pal-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid rgba(197,160,89,.4);margin:2px 0 11px;background:#0A1624;}
+  #daily .dl-pal-bar span{display:block;height:100%;min-width:6px;}
+  #daily .dl-sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  #daily .dl-sw{min-width:0;display:flex;flex-direction:column;}
+  #daily .dl-chip{display:block;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.25);margin-bottom:6px;}
+  #daily .dl-sw-ko{font-family:var(--serif);font-weight:700;font-size:12.5px;color:#fff;line-height:1.3;}
+  #daily .dl-sw-en{font-family:var(--display);font-size:10.5px;letter-spacing:.1em;color:var(--gold-light);line-height:1.3;text-transform:uppercase;}
+  #daily .dl-sw-hex{font-size:10px;letter-spacing:.05em;color:rgba(248,246,241,.7);font-variant-numeric:tabular-nums;line-height:1.45;}
+  #daily .dl-sw-role{display:inline-block;align-self:flex-start;margin-top:2px;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:700;letter-spacing:.02em;color:var(--navy-1);background:linear-gradient(90deg,#E6CE99,#C5A059);white-space:nowrap;}
+  #daily .dl-pal-mood{margin:11px 0 0;font-size:11.5px;line-height:1.62;color:rgba(248,246,241,.86);}
+  #daily .dl-pal-tip{margin:5px 0 0;font-size:10.5px;line-height:1.55;color:rgba(212,180,117,.86);}
+  #daily .dl-pal-src{margin:8px 0 0;font-size:9.5px;line-height:1.5;color:rgba(248,246,241,.5);letter-spacing:.02em;}
+
+  #daily .dl-news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  #daily .dl-item{display:flex;gap:12px;padding:13px 16px 13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 4px 14px rgba(13,27,42,.05);}
+  #daily .dl-rank{flex:none;width:32px;font-family:var(--display);font-size:27px;font-weight:600;line-height:.95;color:var(--gold-deep);font-variant-numeric:tabular-nums;}
+  #daily .dl-body{flex:1;min-width:0;}
+  #daily .dl-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px;}
+  #daily .dl-cat{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:var(--navy-1);background:rgba(197,160,89,.24);border:1px solid rgba(197,160,89,.5);border-radius:999px;padding:1px 8px;white-space:nowrap;}
+  #daily .dl-out{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;}
+  #daily .dl-title{margin:0 0 3px;font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.42;letter-spacing:-.005em;}
+  #daily .dl-title a{color:var(--ink);text-decoration:none;}
+  #daily .dl-title a:hover{color:var(--gold-deep);text-decoration:underline;}
+  #daily .dl-title a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;border-radius:3px;}
+  #daily .dl-arr{display:inline-block;font-size:11px;color:var(--gold-deep);margin-left:2px;transform:translateY(-1px);}
+  #daily .dl-sum{margin:0;font-size:12.5px;line-height:1.62;color:#3B4B5B;}
+  #daily .dl-foot{margin:12px 0 0;font-size:11px;line-height:1.65;color:var(--muted);}
+  #daily .dl-foot a{color:var(--gold-deep);}
+
+  /* cover LIVE link */
+  .mc-links a.mc-live{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;border-bottom-color:var(--gold-light);}
+  .mc-links a.mc-live .mc-livedot{width:7px;height:7px;border-radius:50%;background:#7CE0A0;box-shadow:0 0 0 0 rgba(124,224,160,.7);animation:mcLive 1.9s ease-out infinite;flex:none;}
+  @keyframes mcLive{0%{box-shadow:0 0 0 0 rgba(124,224,160,.65);}70%{box-shadow:0 0 0 7px rgba(124,224,160,0);}100%{box-shadow:0 0 0 0 rgba(124,224,160,0);}}
+
+  @media (max-width:900px){
+    #daily .dl-duo{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    #daily .dl-duo{gap:10px;margin-bottom:14px;}
+    #daily .dl-panel{padding:15px 13px 12px;border-radius:14px;}
+    #daily .dl-panel::before{inset:5px;border-radius:10px;}
+    #daily .dl-kicker{font-size:9.5px;letter-spacing:.2em;}
+    #daily .wx-cell{padding:8px 8px 7px;}
+    #daily .wx-city{font-size:12px;}
+    #daily .wx-cond{font-size:9px;}
+    #daily .wx-now{font-size:23px;}
+    #daily .wx-range{font-size:9.5px;}
+    #daily .wx-meta{font-size:8.8px;gap:2px 5px;}
+    #daily .dl-pal-title{font-size:16.5px;}
+    #daily .dl-chip{height:40px;}
+    #daily .dl-sw-ko{font-size:11.5px;}
+    #daily .dl-sw-en{font-size:9px;letter-spacing:.06em;}
+    #daily .dl-sw-hex{font-size:9px;}
+    #daily .dl-sw-role{font-size:8.2px;padding:1px 4px;}
+    #daily .dl-pal-mood{font-size:11px;}
+    #daily .dl-item{gap:9px;padding:11px 12px 11px 10px;border-radius:12px;}
+    #daily .dl-rank{width:25px;font-size:22px;}
+    #daily .dl-title{font-size:14.5px;}
+    #daily .dl-sum{font-size:12px;}
+  }
+  #daily .dl-updated-line{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:-8px 0 14px;padding:5px 12px;border-radius:999px;background:rgba(13,27,42,.045);border:1px solid rgba(197,160,89,.38);font-size:11px;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
+  #daily .dl-live-dot{width:6px;height:6px;border-radius:50%;background:#2E9E5B;flex:none;box-shadow:0 0 0 3px rgba(46,158,91,.16);margin-right:2px;}
+
 </style>
 </head>
-<body>
+<body class="mag view-mag">
+<noscript><style>body.mag.view-mag main{display:block!important;padding:18px 0 30px!important}body.mag.view-mag main > section{display:block!important}body.mag.view-mag main > .mag-page.mag-only{display:none!important}.magbar,.magnav{display:none!important}body.mag.view-mag header.hero,body.mag.view-mag .metrics,body.mag.view-mag footer,body.mag.view-mag .mini-toc{display:block!important}</style></noscript>
+
+<!-- ================= V11 · MAGAZINE TOP BAR (fixed) ================= -->
+<div class="magbar" id="magBar" hidden>
+  <div class="magbar-in">
+    <a class="mb-brand" href="#mag-cover" aria-label="DSK PARTNERS MONTHLY BRIEF — 표지로">
+      <span class="mb-mk" aria-hidden="true">DSK</span>
+      <span class="mb-name" lang="en">DSK PARTNERS</span>
+    </a>
+    <span class="mb-pos" id="magPos" aria-live="polite">COVER</span>
+    <span class="mb-sp" aria-hidden="true"></span>
+    <button type="button" class="mb-toggle" id="magToggle" aria-pressed="true" aria-label="전체 스크롤로 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg>
+      <span class="mb-toggle-txt">전체 스크롤</span>
+    </button>
+    <button type="button" class="mb-install" data-install-tip aria-label="홈 화면에 앱으로 추가 안내">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 18.2h.01"/></svg>
+      <span class="mb-install-txt">앱으로 추가</span>
+    </button>
+  </div>
+</div>
 
 <!-- ================= STICKY MINI TOC ================= -->
 <nav class="mini-toc" id="miniToc" aria-label="빠른 목차">
@@ -1368,6 +1775,88 @@
 
 <!-- ================= LATEST ISSUE ================= -->
 <main>
+
+<!-- ================= V11 · PAGE 01 · COVER (magazine-only) ================= -->
+<section id="mag-cover" class="mag-page mag-cover mag-only" hidden aria-label="표지 — DSK PARTNERS MONTHLY BRIEF 2027년 1월호">
+  <div class="mc-bg" aria-hidden="true"></div>
+  <div class="mc-frame">
+    <div class="mc-top">
+      <span class="mc-top-brand" lang="en">DSK PARTNERS</span>
+      <span class="mc-top-mid" lang="en">MONTHLY BRIEF</span>
+      <span class="mc-top-vol" lang="en">VOL. 01 · JANUARY 2027</span>
+    </div>
+    <div class="mc-mid">
+      <div class="mc-emblem" aria-hidden="true">
+        <svg viewBox="0 0 160 160" focusable="false">
+          <circle cx="80" cy="80" r="77" fill="none" stroke="#C5A059" stroke-width="1.5"/>
+          <circle cx="80" cy="80" r="71" fill="none" stroke="#C5A059" stroke-width=".8" opacity=".7"/>
+          <circle cx="80" cy="80" r="54" fill="none" stroke="#D4B475" stroke-width=".7" opacity=".4"/>
+          <circle cx="80" cy="9" r="1.8" fill="#EBD6A6"/>
+          <circle cx="80" cy="151" r="1.8" fill="#EBD6A6"/>
+          <circle cx="9" cy="80" r="1.8" fill="#EBD6A6"/>
+          <circle cx="151" cy="80" r="1.8" fill="#EBD6A6"/>
+          <text x="80" y="86" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,'Times New Roman',serif" font-size="43" font-weight="600" letter-spacing="2" fill="#EBD6A6">DSK</text>
+          <line x1="57" y1="97" x2="103" y2="97" stroke="#C5A059" stroke-width=".8" opacity=".85"/>
+          <text x="80" y="113" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="7.6" letter-spacing="4" fill="#C5A059">PARTNERS</text>
+        </svg>
+      </div>
+      <p class="mc-kicker">THE JANUARY 2027 ISSUE</p>
+      <h1 class="mc-title">2027년,<br>돈의 판이<br><span class="mc-title-gold">새로 짜인다</span></h1>
+      <p class="mc-sub-en" lang="en">Clarity Beyond the Noise.</p>
+      <p class="mc-sub-ko">2026년 결산에서 읽는 2027년 금리·환율·자산의 새 기준</p>
+    </div>
+    <div class="mc-bottom">
+      <div class="mc-cta">
+        <a class="mc-open" href="#mag-toc">매거진 펼치기 <span class="mc-open-arrow" aria-hidden="true">›</span></a>
+        <div class="mc-links">
+          <a class="mc-live" href="#daily"><span class="mc-livedot" aria-hidden="true"></span>오늘의 데일리 브리프 <span aria-hidden="true">›</span></a>
+          <a href="#mag-toc">목차 바로가기</a>
+          <a href="./simulator.html">달러 시뮬레이터 <span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/channel/UCNdd6FWiL2hc_2L81ikqZUw" target="_blank" rel="noopener noreferrer">유튜브 김쌤 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="mc-signrow">
+        <span class="mc-dia" aria-hidden="true">◆</span>
+        <span class="mc-sign" lang="en">DSK PARTNERS · KIMDONG SUB, Director</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= V11 · PAGE 02 · CONTENTS (magazine-only, built by JS from GROUPS) ================= -->
+<section id="mag-toc" class="mag-page mag-toc mag-only" hidden aria-label="목차 — CONTENTS">
+  <div class="tc-head">
+    <div class="tc-run"><span>DSK PARTNERS · MONTHLY BRIEF</span><span>VOL. 01 · JANUARY 2027</span></div>
+    <div class="tc-titlebar">
+      <h2 class="tc-title">Contents<span class="tc-dot">.</span></h2>
+      <div class="tc-sub"><span class="tc-ko">목차</span><span class="tc-rule" aria-hidden="true"></span><span class="tc-page">P. 02</span></div>
+    </div>
+  </div>
+  <div class="tc-list" id="magTocList"></div>
+</section>
+<!-- ================= V11.1 · DAILY BRIEF (#daily) — static fallback rendered from daily-brief.json ================= -->
+<section id="daily" aria-labelledby="daily-title">
+  <div class="wrap wrap-wide">
+    <div class="sec-head">
+      <p class="sec-kicker" lang="en">DAILY BRIEF<span class="dot">·</span><span data-dl="date">2027. 01. 02 (토)</span></p>
+      <h2 class="sec-title" id="daily-title">오늘의 뉴스 10선, <span class="accent">아침 1분</span></h2>
+      <p class="sec-desc">매일 아침 전해드리는 오늘의 핵심 뉴스 10개와 날씨, 그리고 오늘의 컬러 팔레트입니다. 새 호는 매일 자동으로 갱신됩니다.</p>
+    </div>
+
+    <p class="dl-updated-line"><span class="dl-live-dot" aria-hidden="true"></span><span id="dlUpdated">업데이트 2027-01-02 11:55 KST</span> · <span id="dlDate">2027. 01. 02 (토)</span></p>
+
+    <div class="dl-duo">
+      <div id="dlWeather"><div class="dl-panel dl-wx"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S WEATHER</p><p class="dl-panel-note">2027-01-02 11:46~11:51 KST 관측</p></div><div class="wx-grid"><div class="wx-cell"><div class="wx-top"><span class="wx-city">서울</span><span class="wx-cond">대체로 맑음</span></div><div class="wx-temp"><span class="wx-now">-5°</span><span class="wx-range">최저 -10° · 최고 -4°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 12km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">경기 동탄</span><span class="wx-cond">눈발</span></div><div class="wx-temp"><span class="wx-now">-5°</span><span class="wx-range">최저 -11° · 최고 -3°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 14km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">부산</span><span class="wx-cond">구름 조금</span></div><div class="wx-temp"><span class="wx-now">0°</span><span class="wx-range">최저 -5° · 최고 2°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">W 13km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">제주</span><span class="wx-cond">진눈깨비 · 강풍</span></div><div class="wx-temp"><span class="wx-now">5°</span><span class="wx-range">최저 2° · 최고 5°</span></div><div class="wx-meta"><span class="wx-pm pm-mid">미세먼지 보통</span><span class="wx-wind">NW 29km/h</span></div></div></div><p class="dl-wx-note">기상청 한파특보·대설특보 발효 중 · 제주는 강풍으로 항공편 운항 확인 필요</p><p class="dl-attrib"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener"> Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></p></div></div>
+      <div id="dlPalette"><div class="dl-panel dl-pal"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S PALETTE · FASHION WEEK</p><h3 class="dl-pal-title">딥 버건디 × 웜 카멜 × 차콜</h3></div><div class="dl-pal-bar" role="img" aria-label="컬러 비율 웜 카멜 60%, 차콜 30%, 딥 버건디 10%"><span style="flex:60 1 0;background:#A9825A"></span><span style="flex:30 1 0;background:#3A3A3F"></span><span style="flex:10 1 0;background:#7A3E36"></span></div><div class="dl-sw-grid"><div class="dl-sw"><span class="dl-chip" style="background:#A9825A"></span><span class="dl-sw-ko">웜 카멜</span><span class="dl-sw-en" lang="en">Warm Camel</span><span class="dl-sw-hex">#A9825A · 13-0613 TCX</span><span class="dl-sw-role">베이스 60%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#3A3A3F"></span><span class="dl-sw-ko">차콜</span><span class="dl-sw-en" lang="en">Charcoal</span><span class="dl-sw-hex">#3A3A3F · 19-0205 TCX</span><span class="dl-sw-role">서브 30%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#7A3E36"></span><span class="dl-sw-ko">딥 버건디</span><span class="dl-sw-en" lang="en">Red Mahogany</span><span class="dl-sw-hex">#7A3E36 · 19-1521 TCX</span><span class="dl-sw-role">포인트 10%</span></div></div><p class="dl-pal-mood">카멜 코트와 니트로 60%의 바탕을 깔고, 차콜 테일러링으로 무게를 잡은 뒤 버건디는 가방·스카프·니트 한 겹에만 얹습니다. 캐시미어·울 개버딘·스웨이드처럼 결이 다른 소재를 같은 톤으로 겹치면 런웨이의 깊이가 살아납니다.</p><p class="dl-pal-tip">얼굴에 가까운 색은 카멜·아이보리로 밝게, 버건디는 하체나 액세서리로 무게를 주면 어색하지 않습니다.</p><p class="dl-pal-src">PANTONE Fashion Color Trend Report · New York Fashion Week A/W 2026–2027 (Red Mahogany · Toffee · Underworld) · T-Fashion 2027 S/S Paris Runway Index (Camel 3.5% · Charcoal 5.7%)</p><p class="dl-attrib">출처: <a href="https://www.pantone.com/na/en-us/articles/fashion-color-trend-report/new-york-fashion-week-autumn-winter-2026-2027" target="_blank" rel="noopener">PANTONE 원문 ↗</a> · <a href="https://tfashion.ai/runway/ss27/paris/colors" target="_blank" rel="noopener">T-Fashion 원문 ↗</a></p></div></div>
+    </div>
+
+    <ol class="dl-news" id="dlNews" aria-label="오늘의 핵심 뉴스 10선"><li class="dl-item"><span class="dl-rank" aria-hidden="true">01</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">국제</span><span class="dl-out">연합뉴스</span></div><h3 class="dl-title"><a href="https://www.yna.co.kr/view/AKR20270102013252071" target="_blank" rel="noopener noreferrer">美·이스라엘, 새해 첫날 이란 대규모 공습 재개…“현대전 유례 없는 규모” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">트럼프 대통령이 1일(현지시간) 이스라엘과 함께 이란을 대규모 공습했다. 테헤란·마슈하드·이스파한 등에서 폭발음이 들렸고, 최고지도자 모즈타바 하메네이의 은신처로 추정되는 곳도 표적이 됐다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">02</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">정치·국제</span><span class="dl-out">동아일보</span></div><h3 class="dl-title"><a href="https://www.donga.com/news/Inter/article/all/20270101/135304546/2" target="_blank" rel="noopener noreferrer">레임덕 벼랑 끝 트럼프, 새해부터 또 전쟁 카드 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">쿠바 공습 역풍과 3일 출범하는 민주당 주도 의회를 앞두고, 트럼프 대통령이 대외 강경책으로 수세를 돌파하려 한다는 분석이 나온다. 뉴욕타임스는 대규모 이란 공습을 진지하게 검토 중이라고 보도했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">03</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">에너지·시장</span><span class="dl-out">Reuters · The Korea Times</span></div><h3 class="dl-title"><a href="https://www.koreatimes.co.kr/world/20270101/oil-surges-7-as-trump-weighs-resuming-iran-strikes" target="_blank" rel="noopener noreferrer">유가 7.1% 급등…브렌트 90.33달러·WTI 80.87달러 마감 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">이란 공습 재개 우려만으로 지난달 31일 브렌트유가 7.1% 뛰어 배럴당 90.33달러, WTI는 5.9% 올라 80.87달러에 마감했다. 로이터는 호르무즈 해협 차질이 풀리지 않으면 지리적 프리미엄이 상반기까지 이어질 수 있다고 전했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">04</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">경제</span><span class="dl-out">머니투데이</span></div><h3 class="dl-title"><a href="https://www.mt.co.kr/economy/2027/01/01/2027010109185733439" target="_blank" rel="noopener noreferrer">지난해 수출 1조1,931억달러 역대 최대…“중·미·독 이어 세계 4위” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">산업통상부에 따르면 지난해 수출은 전년 대비 68.2% 늘어난 1조1,931억달러로 사상 최대였다. 반도체가 208% 급증한 5,342억달러로 이끌었고, 무역수지는 4,048억달러 흑자로 역대 최대를 새로 썼다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">05</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">산업</span><span class="dl-out">매일경제</span></div><h3 class="dl-title"><a href="https://www.mk.co.kr/news/business/12247852" target="_blank" rel="noopener noreferrer">“D램칩 다음 승부처는 패키징 생태계” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표가 만나 “2나노 이후 승부는 첨단 패키징”이라며 M&amp;A와 생태계 투자가 시급하다고 강조했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">06</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">통상</span><span class="dl-out">연합뉴스</span></div><h3 class="dl-title"><a href="https://www.yna.co.kr/view/AKR20270102009700071" target="_blank" rel="noopener noreferrer">칩 통제·중국차 美판매 금지 시행…연초부터 미중관계 먹구름 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">중국 자동차의 미국 내 판매 금지와 반도체 수출통제를 골자로 한 ‘2026 수출통제 현대화법’이 2일(현지시간)부터 시행에 들어갔다. 중국이 보복 의지를 밝히면서 무역휴전이 깨질 수 있다는 우려가 나온다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">07</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">사이버</span><span class="dl-out">SBS</span></div><h3 class="dl-title"><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008919867" target="_blank" rel="noopener noreferrer">‘비상사태 선포·현금 인출 쇄도’…AI 해킹 공포 북미 확산 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">AI를 활용한 해킹이 잇따르자 미국 버지니아를 포함한 5개 주가 사이버 비상사태를 선포했다. 캐나다에서는 정부 권고로 현금 인출이 몰려 지난달 지폐 유통액이 4조3천억원 넘게 늘었다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">08</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">중국·부동산</span><span class="dl-out">조선비즈</span></div><h3 class="dl-title"><a href="https://biz.chosun.com/international/international_economy/2027/01/02/PHW73GL3IRAPLM6FSFUY7ME4FY/" target="_blank" rel="noopener noreferrer">중국 헝다 부동산 결국 파산…채권액 240조원 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">광저우 중급인민법원이 헝다그룹 핵심 자회사인 헝다부동산에 파산을 선고했다. 채권 규모는 1조2,000억위안(약 240조원)인데 현금성 자산은 3억8,000만위안(약 760억원)에 그쳤다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">09</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">테크</span><span class="dl-out">한겨레</span></div><h3 class="dl-title"><a href="https://www.hani.co.kr/arti/economy/global/1294665.html" target="_blank" rel="noopener noreferrer">로봇이 사람처럼 드리블하네…테슬라 ‘옵티머스 3세대’ 공개 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">테슬라가 원격 조종 없이 두 대가 축구를 하는 3세대 휴머노이드 로봇 ‘옵티머스’ 영상을 공개했다. 외부 기업 인도 목표 시점은 올해 말로 미뤄졌다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">10</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">사회·날씨</span><span class="dl-out">KBS</span></div><h3 class="dl-title"><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8754304" target="_blank" rel="noopener noreferrer">서해안 많은 눈에 한파…서울 연휴 내내 영하권 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">3일까지 서해안과 제주도를 중심으로 눈이 이어지고 많은 곳은 15cm 이상 쌓이겠다. 서울은 연휴 내내 낮 기온이 영하권에 머물고, 수도권에는 3일 오후부터 눈이 예상된다.</p></div></li></ol>
+
+    <p class="dl-foot">※ 기사 제목과 요약은 해당 언론사 보도를 바탕으로 정리했으며, 원문과 저작권은 각 언론사에 있습니다. 날씨는 Apple Weather·AirKorea, 컬러 팔레트는 패션위크 컬러 리포트를 근거로 했습니다. 투자 권유가 아닙니다.</p>
+    <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
+  </div>
+</section>
+
 <!-- ================= LATEST VIDEO · 해외금융 코치 김쌤 (auto-synced from latest-video.json) ================= -->
 <section id="video" aria-labelledby="lv-title">
   <div class="wrap">
@@ -2626,6 +3115,16 @@
 </section>
 </main>
 
+<!-- ================= V11 · MAGAZINE BOTTOM NAVIGATION ================= -->
+<nav class="magnav" id="magNav" aria-label="매거진 페이지 이동" hidden>
+  <div class="magnav-in">
+    <button type="button" class="mn-btn" data-nav="prev"><span class="mn-ico" aria-hidden="true">‹</span><span class="mn-txt">이전</span></button>
+    <button type="button" class="mn-btn" data-nav="toc"><span class="mn-ico" aria-hidden="true">☰</span><span class="mn-txt">목차</span></button>
+    <button type="button" class="mn-btn" data-nav="cover"><span class="mn-ico" aria-hidden="true">⌂</span><span class="mn-txt">표지로</span></button>
+    <button type="button" class="mn-btn mn-next" data-nav="next"><span class="mn-txt">다음</span><span class="mn-ico" aria-hidden="true">›</span></button>
+  </div>
+</nav>
+
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap foot-inner">
@@ -3256,6 +3755,7 @@
   document.querySelectorAll('[data-back-top]').forEach(function(el){
     el.addEventListener('click', function(e){
       e.preventDefault();
+      if(window.__mag && window.__mag.handleBackTop()) return;
       try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }
       catch(err){ window.scrollTo(0, 0); }
       var topEl = document.getElementById('top');
@@ -3352,5 +3852,532 @@
 })();
 </script>
 
+<script>
+/* ================= V11 · LUXURY MAGAZINE ENGINE (COVER → CONTENTS → 3D PAGE-TURN) ================= */
+(function(){
+  var body = document.body;
+  var bar = document.getElementById('magBar');
+  var posEl = document.getElementById('magPos');
+  var toggleBtn = document.getElementById('magToggle');
+  var toggleTxt = toggleBtn ? toggleBtn.querySelector('.mb-toggle-txt') : null;
+  var nav = document.getElementById('magNav');
+  var coverEl = document.getElementById('mag-cover');
+  var tocEl = document.getElementById('mag-toc');
+  var listEl = document.getElementById('magTocList');
+  if(!bar || !nav || !coverEl || !tocEl || !listEl) return;
+
+  /* ---------- Table of contents (single source of truth) ---------- */
+  var GROUPS = [
+    { en:'DAILY BRIEF', ko:'오늘의 뉴스 10선 · 날씨 · 컬러', items:['daily'] },
+    { en:'MARKETS & INSIGHT', ko:'시장과 인사이트', items:['video','latest','brief','headlines','glance','insight','market'] },
+    { en:'DIRECTORS & VIP', ko:'원장님을 위한 섹션', items:['clinic','med','culture','dining','golf'] },
+    { en:'NEW · JANUARY 2027', ko:'1월 신설 VIP 5대 카테고리', items:['art','edu','wellness','realestate','qna'] },
+    { en:'ARCHIVE & TOOLS', ko:'다시 보기와 도구', items:['viewer','archive'] }
+  ];
+  var META = {
+    daily:{ en:'TODAY\u2019S BRIEFING', ko:'오늘의 핵심 뉴스 10선 · 날씨 · 컬러 팔레트' },
+    video:{ en:'LATEST VIDEO', ko:'최신 영상 · 해외금융 코치 김쌤' },
+    latest:{ en:'EDITOR\u2019S LETTER', ko:'Clarity Beyond the Noise — 발행의 말' },
+    brief:{ en:'1-MIN BRIEF & BOOK', ko:'1분 요약 · 이달의 추천도서' },
+    headlines:{ en:'KEY HEADLINES', ko:'이달의 핵심 뉴스 8장' },
+    glance:{ en:'2026 AT A GLANCE', ko:'한눈에 보는 2026 — 금리와 자산의 방향' },
+    insight:{ en:'GLOBAL ASSET INSIGHT', ko:'국내 무배당 vs 해외 유배당' },
+    market:{ en:'LIVE MARKET DESK', ko:'실시간 시세, 공식 창구로 바로' },
+    clinic:{ en:'CLINIC & TAX CALENDAR', ko:'1월의 세무·노무, 이 세 줄만' },
+    med:{ en:'GLOBAL MED & BEAUTY', ko:'글로벌 미용·헬스케어' },
+    culture:{ en:'CULTURE & ARTS', ko:'전시·공연 — 새해의 첫 무대' },
+    dining:{ en:'PRIVATE DINING & STAY', ko:'프라이빗 다이닝 · 제주 5성급 호텔' },
+    golf:{ en:'GOLF & LEISURE', ko:'전국 골프장 부킹 허브 18곳' },
+    art:{ en:'ART & AUCTION', ko:'1월의 미술품 경매 — 두 하우스의 달력', isNew:true },
+    edu:{ en:'NEXT-GEN & EDU', ko:'자녀 교육 — 국제학교 입학 안내', isNew:true },
+    wellness:{ en:'LONGEVITY & WELLNESS', ko:'롱제비티 · 프라이빗 웰니스 리트릿', isNew:true },
+    realestate:{ en:'REAL ESTATE BRIEF', ko:'새해 첫 주 부동산 브리프', isNew:true },
+    qna:{ en:'DIRECTORS\u2019 Q&A', ko:'원장님이 가장 많이 물으신 세 가지', isNew:true },
+    viewer:{ en:'4-PAGE WEB VIEWER', ko:'4페이지 웹 뷰어 — 스크롤로 바로 읽기' },
+    archive:{ en:'ARCHIVE', ko:'과월호 아카이브' }
+  };
+  var ORDER = [];
+  GROUPS.forEach(function(g){ g.items.forEach(function(id){ ORDER.push(id); }); });
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- Assemble pages: [cover, contents, ...chapters] ---------- */
+  var pages = [coverEl, tocEl];
+  var idIndex = { 'mag-cover':0, 'mag-toc':1 };
+  ORDER.forEach(function(id, i){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.classList.add('mag-page');
+    el.setAttribute('data-mag', id);
+    pages.push(el);
+    idIndex[id] = pages.length - 1;
+    var no = i + 1, pg = i + 3;
+    var m = META[id] || { en:id, ko:id };
+    var folio = document.createElement('div');
+    folio.className = 'mag-folio'; folio.setAttribute('aria-hidden','true');
+    folio.innerHTML = '<span class="mf-l"><b>' + p2(no) + '</b><span class="mf-en">' + esc(m.en) + '</span></span><span class="mf-r">P. ' + p2(pg) + '</span>';
+    el.insertBefore(folio, el.firstChild);
+    var foot = document.createElement('div');
+    foot.className = 'mag-foot'; foot.setAttribute('aria-hidden','true');
+    foot.innerHTML = '<span>DSK PARTNERS · MONTHLY BRIEF</span><span>JANUARY 2027 · ' + p2(pg) + '</span>';
+    el.appendChild(foot);
+    var shade = document.createElement('div');
+    shade.className = 'mag-shade'; shade.setAttribute('aria-hidden','true');
+    el.appendChild(shade);
+  });
+  var TOTAL = pages.length;
+
+  /* ---------- Build CONTENTS ---------- */
+  (function buildToc(){
+    var html = '', idx = 0;
+    GROUPS.forEach(function(g){
+      html += '<div class="tc-group"><span class="tg-en">' + esc(g.en) + '</span><span class="tg-line" aria-hidden="true"></span><span class="tg-ko">' + esc(g.ko) + '</span></div><div class="tc-rows">';
+      g.items.forEach(function(id){
+        idx++;
+        var m = META[id] || { en:id, ko:id };
+        var pg = idx + 2;
+        html += '<a class="tr" href="#' + id + '" data-mag-go="' + id + '">'
+          + '<span class="tr-no" aria-hidden="true">' + p2(idx) + '</span>'
+          + '<span class="tr-main"><span class="tr-en">' + esc(m.en) + (m.isNew ? '<span class="tr-new">NEW</span>' : '') + '</span><span class="tr-ko">' + esc(m.ko) + '</span></span>'
+          + '<span class="tr-lead" aria-hidden="true"></span>'
+          + '<span class="tr-pg"><span class="tr-pg-n">P.' + p2(pg) + '</span></span></a>';
+      });
+      html += '</div>';
+      if(g.en.indexOf('ARCHIVE') === 0){
+        html += '<div class="tc-rows"><a class="tr tr-ext" href="./simulator.html">'
+          + '<span class="tr-no" aria-hidden="true">↗</span>'
+          + '<span class="tr-main"><span class="tr-en">DOLLAR SIMULATOR</span><span class="tr-ko">달러 자산 시뮬레이터 — 내 달러 수익률 계산</span></span>'
+          + '<span class="tr-lead" aria-hidden="true"></span>'
+          + '<span class="tr-pg"><span class="tr-pg-n">OPEN ↗</span></span></a></div>';
+      }
+    });
+    listEl.innerHTML = html;
+  })();
+
+  /* ---------- State ---------- */
+  var view = 'mag';
+  var curIdx = 0;
+  var lastMag = 0;
+  var animating = false;
+
+  function reduceMotion(){
+    try{ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    catch(e){ return false; }
+  }
+
+  /* ---------- Top bar / bottom nav ---------- */
+  function updateBar(){
+    if(!posEl) return;
+    if(view !== 'mag'){ posEl.textContent = 'SCROLL'; return; }
+    if(curIdx === 0) posEl.textContent = 'COVER';
+    else if(curIdx === 1) posEl.textContent = 'CONTENTS';
+    else posEl.textContent = p2(curIdx + 1) + ' / ' + TOTAL;
+    body.setAttribute('data-cur', pages[curIdx].id);
+  }
+  function btn(which){ return nav.querySelector('.mn-btn[data-nav="' + which + '"]'); }
+  function setBtn(which, txt, label){
+    var b = btn(which); if(!b) return;
+    var t = b.querySelector('.mn-txt'); if(t) t.textContent = txt;
+    if(label) b.setAttribute('aria-label', label);
+  }
+  function updateNav(){
+    if(!nav) return;
+    if(view !== 'mag' || curIdx === 0){ nav.hidden = true; return; }
+    nav.hidden = false;
+    var kind = curIdx === 1 ? 'toc' : 'page';
+    nav.setAttribute('data-kind', kind);
+    var prevB = btn('prev'), nextB = btn('next');
+    if(kind === 'toc'){
+      setBtn('prev', '표지로', '표지로 돌아가기');
+      setBtn('next', '01장부터 읽기', '01장부터 읽기');
+      if(nextB) nextB.disabled = false;
+    } else {
+      setBtn('prev', '이전', '이전 페이지');
+      setBtn('next', '다음', '다음 페이지');
+      if(nextB) nextB.disabled = (curIdx === TOTAL - 1);
+    }
+    if(prevB) prevB.disabled = false;
+    nav.setAttribute('aria-label', '매거진 페이지 이동 — ' + posEl.textContent);
+  }
+  function setToggle(){
+    if(toggleTxt) toggleTxt.textContent = (view === 'mag') ? '전체 스크롤' : '책장으로 보기';
+    if(toggleBtn){
+      toggleBtn.setAttribute('aria-pressed', view === 'mag' ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', (view === 'mag') ? '전체 스크롤로 보기' : '책장으로 보기');
+    }
+  }
+
+  /* ---------- URL hash (share links stay compatible) ---------- */
+  function writeHash(idx){
+    try{
+      var base = location.pathname + location.search;
+      var url = (idx >= 2) ? base + '#' + pages[idx].id : base;
+      history.replaceState(null, '', url);
+    }catch(e){}
+  }
+
+  function instantScrollTo(y){
+    var de = document.documentElement;
+    var prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    try{ window.scrollTo(0, y); }catch(e){}
+    de.style.scrollBehavior = prev;
+  }
+  function resetScroll(){
+    instantScrollTo(0);
+  }
+
+  /* ---------- Page turn ---------- */
+  function clearTurn(){
+    for(var i = 0; i < pages.length; i++){
+      pages[i].classList.remove('is-leaf','leaf-next','leaf-prev','is-under');
+    }
+  }
+  function go(idx, opts){
+    opts = opts || {};
+    if(idx < 0 || idx >= TOTAL) return;
+    if(animating) return;
+    if(idx === curIdx && !opts.force){
+      resetScroll();
+      return;
+    }
+    var prev = curIdx;
+    var instant = opts.instant || reduceMotion();
+    curIdx = idx;
+    if(view === 'mag') lastMag = idx;
+    updateBar();
+    updateNav();
+    writeHash(idx);
+    resetScroll();
+
+    if(instant){
+      clearTurn();
+      for(var i = 0; i < pages.length; i++){
+        pages[i].classList.toggle('is-active', i === idx);
+      }
+      return;
+    }
+
+    var dir = idx > prev ? 'next' : 'prev';
+    var incoming = pages[idx], outgoing = pages[prev];
+    for(var j = 0; j < pages.length; j++){
+      if(j !== idx && j !== prev) pages[j].classList.remove('is-active','is-leaf','leaf-next','leaf-prev','is-under');
+    }
+    animating = true;
+    var leaf;
+    if(dir === 'next'){
+      incoming.classList.remove('is-leaf','leaf-next','leaf-prev');
+      incoming.classList.add('is-active','is-under');
+      outgoing.classList.remove('is-under','leaf-prev');
+      outgoing.classList.add('is-active','is-leaf','leaf-next');
+      leaf = outgoing;
+    } else {
+      outgoing.classList.remove('is-leaf','leaf-next','leaf-prev');
+      outgoing.classList.add('is-active','is-under');
+      incoming.classList.remove('is-under','leaf-next');
+      incoming.classList.add('is-leaf','leaf-prev');
+      leaf = incoming;
+    }
+    var finished = false;
+    var timer = null;
+    function done(){
+      if(finished) return;
+      finished = true;
+      animating = false;
+      if(timer) clearTimeout(timer);
+      leaf.removeEventListener('animationend', onEnd);
+      clearTurn();
+      for(var k = 0; k < pages.length; k++){
+        pages[k].classList.toggle('is-active', k === idx);
+      }
+      updateBar();
+      updateNav();
+    }
+    function onEnd(e){
+      if(e.target !== leaf) return;
+      if(e.animationName && e.animationName.indexOf('magTurn') !== 0) return;
+      done();
+    }
+    leaf.addEventListener('animationend', onEnd);
+    timer = setTimeout(done, 900);
+  }
+
+  /* ---------- View switch: magazine ⇄ full scroll ---------- */
+  function enterScroll(){
+    if(view === 'scroll') return;
+    view = 'scroll';
+    lastMag = curIdx;
+    body.classList.remove('view-mag');
+    body.classList.add('view-scroll');
+    nav.hidden = true;
+    setToggle();
+    updateBar();
+    setViewAria();
+    var el = pages[curIdx];
+    if(curIdx >= 2 && el){
+      window.requestAnimationFrame(function(){
+        var off = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--magbar-h'), 10) || 46) + 58;
+        var y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
+        instantScrollTo(Math.max(0, y));
+      });
+    } else {
+      instantScrollTo(0);
+    }
+  }
+  function enterMag(idx){
+    if(view === 'mag'){ go(idx); return; }
+    view = 'mag';
+    body.classList.remove('view-scroll');
+    body.classList.add('view-mag');
+    setToggle();
+    setViewAria();
+    go(idx, { instant:true, force:true });
+  }
+  function setViewAria(){
+    if(!toggleBtn) return;
+    toggleBtn.setAttribute('aria-pressed', view === 'mag' ? 'true' : 'false');
+  }
+
+  if(toggleBtn){
+    toggleBtn.addEventListener('click', function(){
+      if(view === 'mag') enterScroll(); else enterMag(lastMag);
+    });
+  }
+  if(nav){
+    nav.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.mn-btn') : null;
+      if(!b || b.disabled) return;
+      var which = b.getAttribute('data-nav');
+      if(which === 'prev') go(curIdx - 1);
+      else if(which === 'next') go(curIdx + 1);
+      else if(which === 'toc') go(1);
+      else if(which === 'cover') go(0);
+    });
+  }
+
+  /* ---------- Hash links (TOC rows, in-page anchors, cover CTAs) ---------- */
+  function indexOfHash(href){
+    if(!href || href.charAt(0) !== '#') return -1;
+    var id = href.slice(1);
+    if(id === 'top' || id === '') return 0;
+    return Object.prototype.hasOwnProperty.call(idIndex, id) ? idIndex[id] : -1;
+  }
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.charAt(0) !== '#') return; /* only pure in-page hash links are re-routed */
+    var idx = indexOfHash(href);
+    if(idx < 0) return;
+    if(view !== 'mag'){
+      if(idx <= 1){ e.preventDefault(); enterMag(idx); }
+      return;
+    }
+    e.preventDefault();
+    go(idx);
+  }, false);
+
+  window.addEventListener('hashchange', function(){
+    if(view !== 'mag') return;
+    var h = '#' + (location.hash || '').replace(/^#/, '');
+    var idx = indexOfHash(h);
+    if(idx >= 0 && idx !== curIdx) go(idx);
+  });
+
+  /* ---------- Keyboard ← / → ---------- */
+  document.addEventListener('keydown', function(e){
+    if(view !== 'mag') return;
+    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var t = e.target;
+    if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    var modal = document.getElementById('installModal');
+    if(modal && !modal.hidden) return;
+    var lb = document.getElementById('lightbox');
+    if(lb && !lb.hidden) return;
+    e.preventDefault();
+    if(e.key === 'ArrowRight') go(curIdx + 1); else go(curIdx - 1);
+  });
+
+  /* ---------- Touch swipe (left = next, right = prev) ---------- */
+  var sw = { tracking:false, x:0, y:0, t:0 };
+  function inNoSwipe(target){
+    var el = target;
+    while(el && el.nodeType === 1 && el !== body){
+      var tag = el.tagName;
+      if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if(el.hasAttribute && el.hasAttribute('data-no-swipe')) return true;
+      if(el.scrollWidth > el.clientWidth + 2){
+        var ox = '';
+        try{ ox = getComputedStyle(el).overflowX; }catch(err){}
+        if(ox === 'auto' || ox === 'scroll') return true;
+      }
+      el = el.parentNode;
+    }
+    return false;
+  }
+  document.addEventListener('touchstart', function(e){
+    sw.tracking = false;
+    if(view !== 'mag') return;
+    if(!e.touches || e.touches.length !== 1) return;
+    var modal = document.getElementById('installModal');
+    if(modal && !modal.hidden) return;
+    var lb = document.getElementById('lightbox');
+    if(lb && !lb.hidden) return;
+    var t = e.touches[0];
+    if(t.clientX < 18 || t.clientX > window.innerWidth - 18) return;
+    if(inNoSwipe(e.target)) return;
+    sw.tracking = true; sw.x = t.clientX; sw.y = t.clientY; sw.t = Date.now();
+  }, { passive:true });
+  document.addEventListener('touchend', function(e){
+    if(!sw.tracking) return;
+    sw.tracking = false;
+    if(!e.changedTouches || !e.changedTouches.length) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sw.x, dy = t.clientY - sw.y, dt = Date.now() - sw.t;
+    if(dt > 1000) return;
+    if(Math.abs(dx) < 56) return;
+    if(Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if(dx < 0) go(curIdx + 1); else go(curIdx - 1);
+  }, { passive:true });
+
+  /* ---------- Hook for the legacy "↑ 처음 화면으로" buttons ---------- */
+  window.__mag = {
+    handleBackTop: function(){
+      if(view !== 'mag') return false;
+      go(0);
+      return true;
+    },
+    go: go
+  };
+
+  /* ---------- DAILY BRIEF (daily-brief.json → #daily, same markup as the static fallback) ---------- */
+  function pmClass(g){
+    var s = String(g || '');
+    if(s.indexOf('좋음') >= 0) return 'pm-good';
+    if(s.indexOf('나쁨') >= 0 || s.indexOf('매우') >= 0) return 'pm-bad';
+    return 'pm-mid';
+  }
+  function deg(n){ return (typeof n === 'number' && isFinite(n)) ? String(n) + '°' : '–'; }
+  function renderDailyWeather(w){
+    if(!w || !w.cities || !w.cities.length) return;
+    var h = '<div class="dl-panel dl-wx">';
+    h += '<div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S WEATHER</p>' + (w.observed ? '<p class="dl-panel-note">' + esc(w.observed) + '</p>' : '') + '</div>';
+    h += '<div class="wx-grid">';
+    w.cities.forEach(function(c){
+      h += '<div class="wx-cell">'
+        + '<div class="wx-top"><span class="wx-city">' + esc(c.name) + '</span><span class="wx-cond">' + esc(c.condition) + '</span></div>'
+        + '<div class="wx-temp"><span class="wx-now">' + deg(c.temp_c) + '</span><span class="wx-range">최저 ' + deg(c.low_c) + ' · 최고 ' + deg(c.high_c) + '</span></div>'
+        + '<div class="wx-meta"><span class="wx-pm ' + pmClass(c.pm10_grade) + '">미세먼지 ' + esc(c.pm10_grade) + '</span><span class="wx-wind">' + esc(c.wind_dir || '') + ' ' + esc(c.wind_kmh) + 'km/h</span></div>'
+        + '</div>';
+    });
+    h += '</div>';
+    if(w.note) h += '<p class="dl-wx-note">' + esc(w.note) + '</p>';
+    var at = w.attribution || {}, aq = w.air_quality_attribution || {};
+    if(at.label || aq.label){
+      h += '<p class="dl-attrib">';
+      if(at.label) h += '<a href="' + esc(at.url || '#') + '" target="_blank" rel="noopener">' + esc(at.label) + '</a>';
+      if(at.label && aq.label) h += ' · ';
+      if(aq.label) h += '<a href="' + esc(aq.url || '#') + '" target="_blank" rel="noopener">' + esc(aq.label) + '</a>';
+      h += '</p>';
+    }
+    h += '</div>';
+    var el = document.getElementById('dlWeather');
+    if(el) el.innerHTML = h;
+  }
+  function renderDailyPalette(p){
+    if(!p || !p.colors || !p.colors.length) return;
+    var h = '<div class="dl-panel dl-pal">';
+    h += '<div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S PALETTE · FASHION WEEK</p><h3 class="dl-pal-title">' + esc(p.title || '') + '</h3></div>';
+    var aria = p.colors.map(function(c){ return c.ko + ' ' + c.pct + '%'; }).join(', ');
+    h += '<div class="dl-pal-bar" role="img" aria-label="컬러 비율 ' + esc(aria) + '">';
+    p.colors.forEach(function(c){ h += '<span style="flex:' + c.pct + ' 1 0;background:' + esc(c.hex) + '"></span>'; });
+    h += '</div><div class="dl-sw-grid">';
+    p.colors.forEach(function(c){
+      h += '<div class="dl-sw">'
+        + '<span class="dl-chip" style="background:' + esc(c.hex) + '"></span>'
+        + '<span class="dl-sw-ko">' + esc(c.ko) + '</span>'
+        + '<span class="dl-sw-en" lang="en">' + esc(c.name) + '</span>'
+        + '<span class="dl-sw-hex">' + esc(c.hex) + (c.pantone ? ' · ' + esc(c.pantone) : '') + '</span>'
+        + '<span class="dl-sw-role">' + esc(c.role) + '</span>'
+        + '</div>';
+    });
+    h += '</div>';
+    if(p.mood) h += '<p class="dl-pal-mood">' + esc(p.mood) + '</p>';
+    if(p.tip) h += '<p class="dl-pal-tip">' + esc(p.tip) + '</p>';
+    if(p.season_source) h += '<p class="dl-pal-src">' + esc(p.season_source) + '</p>';
+    if(p.source_url || p.source_url_2){
+      h += '<p class="dl-attrib">출처: ';
+      if(p.source_url) h += '<a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">PANTONE 원문 ↗</a>';
+      if(p.source_url && p.source_url_2) h += ' · ';
+      if(p.source_url_2) h += '<a href="' + esc(p.source_url_2) + '" target="_blank" rel="noopener">T-Fashion 원문 ↗</a>';
+      h += '</p>';
+    }
+    h += '</div>';
+    var el = document.getElementById('dlPalette');
+    if(el) el.innerHTML = h;
+  }
+  function renderDailyHeadlines(list){
+    if(!list || !list.length) return;
+    var h = '';
+    list.forEach(function(it, i){
+      var r = (typeof it.rank === 'number' && it.rank > 0) ? it.rank : (i + 1);
+      h += '<li class="dl-item">'
+        + '<span class="dl-rank" aria-hidden="true">' + p2(r) + '</span>'
+        + '<div class="dl-body"><div class="dl-tags"><span class="dl-cat">' + esc(it.category || '뉴스') + '</span><span class="dl-out">' + esc(it.outlet || '') + '</span></div>'
+        + '<h3 class="dl-title"><a href="' + esc(it.url || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(it.title || '') + ' <span class="dl-arr" aria-hidden="true">↗</span></a></h3>'
+        + '<p class="dl-sum">' + esc(it.summary || '') + '</p>'
+        + '</div></li>';
+    });
+    var el = document.getElementById('dlNews');
+    if(el) el.innerHTML = h;
+  }
+  function applyDaily(d){
+    if(!d || typeof d !== 'object') return;
+    if(d.date_label){
+      var tops = document.querySelectorAll('[data-dl="date"]');
+      for(var i = 0; i < tops.length; i++) tops[i].textContent = d.date_label;
+      var dl = document.getElementById('dlDate');
+      if(dl) dl.textContent = d.date_label;
+    }
+    if(d.updated_at){
+      var up = document.getElementById('dlUpdated');
+      if(up) up.textContent = '업데이트 ' + String(d.updated_at).replace('T', ' ').slice(0, 16) + ' KST';
+    }
+    if(d.weather) renderDailyWeather(d.weather);
+    if(d.daily_palette) renderDailyPalette(d.daily_palette);
+    if(d.headlines) renderDailyHeadlines(d.headlines);
+  }
+  function loadDaily(){
+    if(!window.fetch || !document.getElementById('daily')) return;
+    fetch('./daily-brief.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(applyDaily)
+      .catch(function(){ /* keep the static fallback rendered at build time */ });
+  }
+
+  /* ---------- Boot ---------- */
+  coverEl.hidden = false;
+  tocEl.hidden = false;
+  bar.hidden = false;
+  view = 'mag';
+  body.classList.add('view-mag');
+  body.classList.remove('view-scroll');
+  setToggle();
+  var start = 0;
+  var h0 = (location.hash || '').replace(/^#/, '');
+  if(h0 && Object.prototype.hasOwnProperty.call(idIndex, h0)) start = idIndex[h0];
+  go(start, { instant:true, force:true });
+  body.classList.add('mag-ready');
+  /* deep link (#insight 등): 브라우저의 기본 프래그먼트 스크롤이 늦게 적용되면 다시 맨 위로 */
+  if(start > 0){
+    setTimeout(function(){ if(view === 'mag') resetScroll(); }, 80);
+    window.addEventListener('load', function(){ if(view === 'mag' && animating === false) resetScroll(); });
+  }
+  loadDaily();
+})();
+</script>
 </body>
 </html>

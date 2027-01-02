@@ -56,11 +56,38 @@
 | `#realestate` · REAL ESTATE BRIEF | 규제지역 40곳·토지거래허가구역 현황, 주간 아파트가격 동향, 공식 실거래 창구 | 동일 JSON |
 | `#qna` · DIRECTORS' Q&A | 원장님 이달의 질문 3선(달러 분할 매입·장기 배분 구조·1분기 체크리스트) | 동일 JSON |
 
+## 명품 매거진 모드 + 데일리 브리프 (v11 · 2027-01-02)
+
+`index.html`이 **표지 → 목차 → 3D 책장 넘김**의 디지털 매거진으로 바뀌었습니다(기본 진입 = 매거진 모드). 서비스워커 캐시는 `dsk-brief-v11-2027-01`이며, `manifest.json`·`apple-touch-icon` 캐시 버스트 쿼리는 `?v=11`로 통일했습니다.
+
+- **상단 미니 바**: `DSK PARTNERS` 로고 · 현재 지면(`COVER` / `CONTENTS` / `03 / 22`) · `[전체 스크롤] ↔ [책장으로 보기]` 토글 · `[앱으로 추가]`
+- **Page 01 COVER**: 미드나잇 네이비 + 골드 헤어라인 프레임, `DSK` 모노그램 엠블럼, `VOL. 01 · JANUARY 2027`, `2027년, 돈의 판이 새로 짜인다`, `Clarity Beyond the Noise.`, 서명, `[매거진 펼치기 ›]` · `[오늘의 데일리 브리프 ›]`(LIVE 점) · `[목차 바로가기]` · `[달러 시뮬레이터 ↗]` · `[유튜브 김쌤 ↗]`
+- **Page 02 CONTENTS**: 영문 카테고리 라벨 + 한글 제목 + 점선 리더 + `P.xx`, 4개 그룹(DAILY BRIEF / MARKETS & INSIGHT / DIRECTORS & VIP / NEW · JANUARY 2027 / ARCHIVE & TOOLS)과 달러 시뮬레이터 링크. 하단 `[‹ 표지로]` · `[01장부터 읽기 ›]`
+- **Page 03 `#daily` DAILY BRIEF**: 오늘의 날씨 4곳(서울·경기 동탄·부산·제주, Apple Weather·AirKorea 표기) · `TODAY'S PALETTE · FASHION WEEK` 60:30:10 컬러 스와치 · 핵심 뉴스 10선. 데이터는 [`daily-brief.json`](daily-brief.json)에서 `fetch('./daily-brief.json?v=' + Date.now())`로 매일 자동 갱신되며, 실패·오프라인 시에도 정적 폴백이 그대로 보입니다.
+- **Page 04~22**: 기존 19개 섹션 전부(`#video` … `#archive`)가 한 장씩 독립 페이지로 구성됩니다. 각 장 머리·꼬리에 챕터 번호·제목·`P.xx` 러닝 푸터가 붙고, 하단 고정 바에 `[‹ 이전] [☰ 목차] [⌂ 표지로] [다음 ›]`가 항상 있습니다.
+- **조작**: 좌/우 스와이프(모바일), `←`/`→` 키(데스크톱), 목차·본문 앵커 탭, URL 해시 딥링크(`?v=11#insight`) 모두 페이지 넘김으로 동작하며 `prefers-reduced-motion`을 존중합니다.
+- **전체 스크롤 모드**: 상단 토글을 누르면 기존 세로 스크롤 뷰(히어로·미니 목차·푸터)로 전환되고, `[책장으로 보기]`를 누르면 보던 지면으로 돌아옵니다.
+
+### `daily-brief.json` 구조
+
+| 키 | 내용 |
+|---|---|
+| `updated_at` · `date_label` | 갱신 시각, `2027. 01. 02 (토)` 표기 |
+| `weather.cities[]` | 도시별 현재/최저/최고 기온, 날씨, 체감, 습도, 바람, 미세먼지(PM10·PM2.5 등급) |
+| `weather.attribution` · `air_quality_attribution` | Apple Weather · AirKorea 출처 링크 |
+| `daily_palette` | `title`, `colors[]`(name·ko·hex·pct·role·pantone), `season_source`, `source_url`, `mood`, `tip` |
+| `headlines[]` | `rank`, `category`, `outlet`, `title`, `summary`, `url` (검증된 원문 링크 10건) |
+
+다음 날 아침에는 `daily-brief.json`만 새 내용으로 바꿔 커밋·푸시하면 사이트가 알아서 바뀝니다. (정적 폴백 HTML도 같은 내용으로 다시 만들려면 `index.html`의 `#daily` 섹션을 같은 JSON으로 재생성)
+
 ## 저장소 구조
 
 ```
 monthly-brief/
-├── index.html                     # GitHub Pages 메인 랜딩 + 핵심 뉴스 카드 · 한눈에 차트 · 웹 뷰어
+├── index.html                     # GitHub Pages 메인 랜딩 + 명품 매거진(표지·목차·3D 책장 넘김) + 데일리 브리프
+├── daily-brief.json               # 데일리 브리프 데이터(날씨·컬러 팔레트·뉴스 10선) — 매일 갱신
+├── sw.js                          # 서비스워커(캐시 dsk-brief-v11-2027-01)
+├── manifest.json                  # PWA 매니페스트
 ├── README.md                      # 이 문서 (아카이브 안내)
 └── 2027-01/                       # 2027년 1월호 (Vol. 01)
     ├── dsk_letter_2027_01.pdf     # A4 4페이지 큰 글씨판 PDF
