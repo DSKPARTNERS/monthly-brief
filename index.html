@@ -779,6 +779,97 @@
 
   /* ---------- GLOBAL MED & BEAUTY ---------- */
   .med-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  /* ---------- v15 · DSK EQUIPMENT EXCHANGE — 중고 의료기기 직거래 매칭 보드 ---------- */
+  .med-trade{margin-top:18px;}
+  .eqx{position:relative;margin-top:18px;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px rgba(13,27,42,.10);}
+  .eqx-top{position:relative;padding:20px 22px 18px;color:#F8F6F1;background:radial-gradient(120% 170% at 100% 0%,rgba(197,160,89,.26),rgba(197,160,89,0) 56%),linear-gradient(140deg,#0B1828 0%,#132438 58%,#1B3049 100%);}
+  .eqx-top::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));}
+  .eqx-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .eqx-kicker{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.26em;color:var(--gold-light);text-transform:uppercase;white-space:nowrap;}
+  .eqx-flag-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-light);border:1px solid rgba(197,160,89,.5);border-radius:999px;padding:4px 10px;white-space:nowrap;background:rgba(13,27,42,.35);}
+  .eqx-flag-live i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;}
+  .eqx-title{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(21px,4.6vw,26px);line-height:1.28;letter-spacing:-.01em;color:#fff;}
+  .eqx-desc{margin:8px 0 0;font-size:12.8px;line-height:1.68;color:rgba(248,246,241,.8);}
+  .eqx-desc b{color:var(--gold-light);font-weight:700;}
+  .eqx-body{padding:16px 16px 18px;}
+  .eqx-bar{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+  .eqx-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#0D1B2A;}
+  .eqx-tab{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:rgba(248,246,241,.72);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.02em;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:36px;transition:background .15s ease,color .15s ease;}
+  .eqx-tab.is-on{background:linear-gradient(180deg,#EBD6A6 0%,#C5A059 60%,#B08B45 100%);color:#0D1B2A;}
+  .eqx-tab:focus-visible,.eqx-chip:focus-visible,.eqx-btn:focus-visible,.eqx-mini:focus-visible,.eqx-x:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
+  .eqx-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .eqx-chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#FBFAF5;color:var(--navy-1);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.01em;padding:6px 13px;border-radius:999px;cursor:pointer;min-height:32px;}
+  .eqx-chip.is-on{background:var(--navy-1);border-color:var(--navy-1);color:#F8F6F1;}
+  .eqx-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;}
+  .eqx-card{position:relative;border:1px dashed rgba(169,135,63,.55);border-radius:12px;padding:13px 13px 11px;background:#FCFBF7;min-width:0;}
+  .eqx-card[hidden]{display:none!important;}
+  .eqx-flag{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;letter-spacing:.04em;color:#7A5B20;background:rgba(197,160,89,.18);border:1px solid rgba(169,135,63,.5);border-radius:999px;padding:2px 8px;white-space:nowrap;}
+  .eqx-cat{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--gold-deep);}
+  .eqx-name{margin:5px 0 4px;font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.3;color:var(--navy-1);padding-right:62px;word-break:keep-all;}
+  .eqx-meta{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted);}
+  .eqx-mini{margin-top:8px;padding:2px 0;border:0;background:none;color:var(--gold-deep);font-family:var(--sans);font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+  .eqx-empty{margin-top:12px;padding:20px 14px;border:1px dashed rgba(169,135,63,.5);border-radius:12px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--muted);background:#FCFBF7;}
+  .eqx-empty b{color:var(--navy-1);}
+  .eqx-empty[hidden]{display:none!important;}
+  .eqx-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .eqx-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.03em;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;}
+  .eqx-btn-main{color:#0D1B2A;background:linear-gradient(180deg,#EBD6A6 0%,#C5A059 56%,#A9873F 100%);box-shadow:0 10px 24px rgba(197,160,89,.34),inset 0 1px 0 rgba(255,255,255,.55);}
+  .eqx-btn-main:hover{transform:translateY(-1px);filter:brightness(1.03);}
+  .eqx-btn-line{color:var(--navy-1);background:#fff;border:1px solid rgba(169,135,63,.6);box-shadow:0 4px 12px rgba(13,27,42,.06);}
+  .eqx-btn-line:hover{border-color:var(--gold-deep);transform:translateY(-1px);}
+  .eqx-partners{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+  .eqx-partners-cap{margin:0 0 8px;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--gold-deep);text-transform:uppercase;}
+  .eqx-plinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .eqx-plinks .desk-link{min-width:0;}
+  .eqx-note{margin:12px 2px 0;font-size:11.5px;line-height:1.65;color:var(--muted);}
+
+  /* 등록·연결 요청 모달 (DSK 네이비/골드) + 토스트 */
+  .eqx-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,10,18,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+  .eqx-modal[hidden]{display:none!important;}
+  .eqx-dialog{position:relative;width:100%;max-width:540px;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 20px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;border:1px solid rgba(197,160,89,.45);border-bottom:0;color:#F8F6F1;background:radial-gradient(120% 120% at 100% 0%,rgba(197,160,89,.22),rgba(197,160,89,0) 55%),linear-gradient(155deg,#0B1828 0%,#132438 60%,#1B3049 100%);box-shadow:0 -22px 60px rgba(0,0,0,.55);}
+  .eqx-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(197,160,89,.45);background:rgba(248,246,241,.06);color:#F8F6F1;font-size:20px;line-height:1;cursor:pointer;}
+  .eqx-mk{margin:0 0 4px;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.26em;color:var(--gold-light);text-transform:uppercase;}
+  .eqx-dtitle{margin:0;font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.25;color:#fff;}
+  .eqx-dsub{margin:6px 0 11px;font-size:12px;line-height:1.65;color:rgba(248,246,241,.78);padding-right:34px;}
+  .eqx-field{display:flex;flex-direction:column;gap:4px;margin:0 0 9px;min-width:0;}
+  .eqx-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--gold-light);}
+  .eqx-lbl em{font-style:normal;font-size:9.5px;letter-spacing:.04em;color:#0D1B2A;background:var(--gold-light);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px;}
+  .eqx-lbl em.eqx-opt{background:rgba(248,246,241,.16);color:rgba(248,246,241,.8);}
+  .eqx-input{appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border-radius:11px;border:1px solid rgba(197,160,89,.4);background:rgba(248,246,241,.07);color:#fff;font-family:var(--sans);font-size:16px;line-height:1.4;}
+  .eqx-input::placeholder{color:rgba(248,246,241,.42);}
+  .eqx-input:focus{outline:none;border-color:var(--gold-light);background:rgba(248,246,241,.11);box-shadow:0 0 0 3px rgba(197,160,89,.22);}
+  select.eqx-input{background-image:linear-gradient(45deg,transparent 50%,var(--gold-light) 50%),linear-gradient(135deg,var(--gold-light) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px;}
+  select.eqx-input option{color:#0D1B2A;background:#fff;}
+  .eqx-ta{min-height:62px;resize:vertical;}
+  .eqx-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .eqx-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+  .eqx-seg label{position:relative;display:block;cursor:pointer;}
+  .eqx-seg input{position:absolute;opacity:0;pointer-events:none;}
+  .eqx-seg span{display:flex;align-items:center;justify-content:center;min-height:42px;padding:7px 10px;border-radius:11px;border:1px solid rgba(197,160,89,.4);background:rgba(248,246,241,.06);color:rgba(248,246,241,.8);font-size:13px;font-weight:700;text-align:center;}
+  .eqx-seg input:checked + span{background:linear-gradient(180deg,#EBD6A6 0%,#C5A059 60%,#B08B45 100%);border-color:transparent;color:#0D1B2A;}
+  .eqx-seg input:focus-visible + span{outline:2px solid var(--gold-light);outline-offset:2px;}
+  .eqx-err{margin:2px 0 8px;font-size:12px;font-weight:700;color:#FFC7A8;}
+  .eqx-err[hidden]{display:none!important;}
+  .eqx-actions{position:sticky;bottom:-2px;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;padding:12px 0 6px;background:linear-gradient(180deg,rgba(19,36,56,0) 0%,rgba(20,37,58,.96) 28%,rgba(21,39,60,.99) 100%);}
+  .eqx-actions .eqx-btn-main{flex:1 1 200px;}
+  .eqx-btn-ghost{color:#F8F6F1;background:rgba(248,246,241,.08);border:1px solid rgba(197,160,89,.45);}
+  .eqx-fine{margin:10px 0 0;font-size:10.5px;line-height:1.6;color:rgba(248,246,241,.55);}
+  .eqx-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:210;max-width:calc(100vw - 28px);width:max-content;padding:12px 18px;border-radius:16px;background:#0D1B2A;border:1px solid rgba(197,160,89,.65);color:#F8F6F1;font-size:12.5px;font-weight:600;line-height:1.55;text-align:center;box-shadow:0 16px 38px rgba(0,0,0,.45);}
+  .eqx-toast[hidden]{display:none!important;}
+  @media (min-width:720px){
+    .eqx-dialog{border-radius:20px;border-bottom:1px solid rgba(197,160,89,.45);padding-bottom:22px;margin:24px;}
+    .eqx-toast{bottom:28px;font-size:13px;}
+  }
+  @media (max-width:640px){
+    .eqx-top{padding:18px 16px 16px;}
+    .eqx-body{padding:14px 12px 16px;}
+    .eqx-board{grid-template-columns:1fr;}
+    .eqx-plinks{grid-template-columns:1fr;}
+    .eqx-cta .eqx-btn{flex:1 1 140px;padding:12px 14px;}
+  }
+  @media (max-width:400px){
+    .eqx-2col{grid-template-columns:1fr;gap:0;}
+  }
   .med-card{
     position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
     background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 19px 16px;box-shadow:0 8px 22px rgba(13,27,42,.06);
@@ -2831,6 +2922,79 @@
     </div>
     <div class="med-grid">
       <article class="med-card"><div class="med-top"><span class="med-cat">K-뷰티 수출</span><span class="med-no">01</span></div><h3 class="med-title">[2026 유통 결산] 올해도 'K뷰티'…제조사·유통사 모두 웃었다</h3><p class="med-sum">2026년 1~11월 화장품 수출은 138억 9,500만 달러(전년 대비 +34.2%)로 지난해 연간 실적(114억 1,800만 달러)을 한 달 남기고 넘어섰고, 연간 150억 달러 돌파가 확실시됩니다. 미국 비중 21.1%, 영국 수출 +179.3%로 시장이 다변화됐습니다.</p><div class="med-angle"><b>원장님 관점</b>K-뷰티의 글로벌 확장은 국내 피부과·성형외과를 찾는 외국인 환자 유입과 같은 방향입니다. 홈케어·시술 후 관리(애프터케어) 제품 수요까지 함께 커지는 흐름입니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>2026년 1~11월 화장품 수출 138억 9,500만 달러(전년 동기 대비 +34.2%)</li><li>2025년 연간 수출액 114억 1,800만 달러를 이미 20% 이상 상회</li><li>9~11월 3개월 연속 월 14억 달러 이상 수출</li><li>1~3분기 대미 수출 23억 5,000만 달러(+40.6%), 전체 수출 비중 21.1%</li><li>1~3분기 영국 수출 4억 4,300만 달러(+179.3%) — 수출 대상국 상위 5위권 진입</li><li>중소기업 1~3분기 화장품 수출 76억 5,000만 달러(+26.4%)</li></ul></details><div class="med-foot"><span class="med-src">비즈워치 · 2026-12-30</span><a class="med-go" href="https://news.bizwatch.co.kr/article/consumer/2026/12/29/0017" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">미용의료기기·피부과 투자</span><span class="med-no">02</span></div><h3 class="med-title">"화장품 다음은 피부과"…돈 냄새 맡은 사모펀드들 몰려간다</h3><p class="med-sum">국내 사모펀드 UCK가 메디컬 에스테틱 기업 에이치투메디의 경영권 지분 51%를 약 350억 원에 인수했습니다. 10월 쎄라덤(지분 100%) 인수에 이은 볼트온으로, 화장품 브랜드에 쏠렸던 투자금이 피부과 시술용 필러·미용의료기기·병의원용 스킨케어로 옮겨가는 흐름입니다.</p><div class="med-angle"><b>원장님 관점</b>병·의원용 시술 제품은 거래처 신뢰와 반복 시술 수요가 진입장벽이라 사모펀드가 눈독을 들입니다. 장비·필러·필링제의 유통 주인이 바뀌면 도입 조건과 가격 협상력에도 영향이 생길 수 있습니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>UCK, 에이치투메디 경영권 지분 51%를 약 350억 원에 인수</li><li>에이치투메디는 필링 제품 '라라필' 운영사 — 50여 개국 진출, 해외 매출 비중 70%</li><li>2026년 10월 쎄라덤 지분 100% 인수(200억 원 중후반)에 이은 두 번째 거래</li><li>쎄라덤: 국내 병·의원 3,000여 곳 거래, 해외 매출 비중 50% 이상</li><li>MBK가 스킨이데아 인수, 케이스톤이 필러 제조사 제이원글로벌 경영권 인수 계약</li><li>베인캐피탈(클래시스·이루다), 한앤컴퍼니(루트로닉·사이노슈어) 등 미용의료기기 볼트온 투자 이어져</li></ul></details><div class="med-foot"><span class="med-src">이데일리 · 2026-12-26</span><a class="med-go" href="https://www.edaily.co.kr/news/read?newsid=01207046645682456" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">바이오·헬스케어 투자</span><span class="med-no">03</span></div><h3 class="med-title">K바이오, 새해 벽두 샌프란시스코행… JP모건서 '빅딜' 타진</h3><p class="med-sum">세계 최대 제약·바이오 투자 행사인 JP모건 헬스케어 콘퍼런스가 1월 11~14일(현지) 샌프란시스코에서 열립니다. 삼성바이오로직스·셀트리온이 12일 메인 무대에, 한미약품·SK바이오팜·롯데바이오로직스가 14일 공식 발표에 나서며, 차세대 비만약과 AI 신약이 최대 화두로 꼽힙니다.</p><div class="med-angle"><b>원장님 관점</b>미용·웰니스의 다음 축은 비만 치료입니다. 비만약 대중화 이후 리프팅·보톡스 수요가 새로 창출된다는 분석이 나오는 만큼, 1월 JP모건 발표 내용은 원내 비만·체형 관리 프로그램의 방향을 잡는 참고가 됩니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>제45회 JP모건 헬스케어 콘퍼런스: 2027.1.11.~14.(현지), 미국 샌프란시스코</li><li>공식 발표 5곳: 삼성바이오로직스·셀트리온(1.12. 메인 무대), 한미약품·SK바이오팜·롯데바이오로직스(1.14.)</li><li>삼성바이오로직스, 2026년 말 누적 수주액 223억 달러(약 30조 원)</li><li>셀트리온, 4중 작용 비만약 후보 'CT-G32(SCO-940)' 임상 1상을 1월 FDA에 신청 예정</li><li>세계 비만 치료제 시장: 2025년 74억 8,000만 달러 → 2034년 671억 6,000만 달러 전망(포춘 비즈니스 인사이트)</li></ul></details><div class="med-foot"><span class="med-src">조선비즈 · 2027-01-01</span><a class="med-go" href="https://biz.chosun.com/science-chosun/bio/2027/01/01/HDMF3FQHLRFW3DGGORGFKHA7FE/" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article>
+    </div>
+        <!-- v15 · DSK EQUIPMENT EXCHANGE — 중고 의료기기 직거래 매칭 보드 -->
+    <div class="eqx med-trade" id="dskExchange">
+      <div class="eqx-top">
+        <div class="eqx-top-row">
+          <span class="eqx-kicker" lang="en">DSK EQUIPMENT EXCHANGE</span>
+          <span class="eqx-flag-live"><i aria-hidden="true"></i>예시 양식 · 실제 등록 0건</span>
+        </div>
+        <h3 class="eqx-title" id="medTradeTitle">중고 의료기기 직거래 매칭 보드</h3>
+        <p class="eqx-desc">원장님이 직접 올리고 직접 연결하는 <b>DSK 비공개 정보 교류·연결 데스크</b>입니다. 수수료 0원, 대금은 당사자가 직접 주고받습니다. 아직 실제 등록 매물은 없으며, 아래 카드는 <b>예시 양식</b>입니다 — 첫 등록 원장님을 기다리고 있어요.</p>
+      </div>
+      <div class="eqx-body">
+        <div class="eqx-bar">
+          <div class="eqx-tabs" role="tablist" aria-label="게시판 구분">
+            <button type="button" class="eqx-tab is-on" role="tab" aria-selected="true" id="eqxTabSell" data-eqx-tab="sell">매물 있어요</button>
+            <button type="button" class="eqx-tab" role="tab" aria-selected="false" id="eqxTabBuy" data-eqx-tab="buy">구해요</button>
+          </div>
+          <div class="eqx-chips" role="group" aria-label="카테고리 필터">
+            <button type="button" class="eqx-chip is-on" data-eqx-cat="all" aria-pressed="true">전체</button>
+            <button type="button" class="eqx-chip" data-eqx-cat="skin" aria-pressed="false">피부·미용</button>
+            <button type="button" class="eqx-chip" data-eqx-cat="diag" aria-pressed="false">진단·초음파</button>
+            <button type="button" class="eqx-chip" data-eqx-cat="rehab" aria-pressed="false">치료·재활</button>
+          </div>
+        </div>
+
+        <div class="eqx-empty" id="eqxEmpty" hidden><b>첫 등록 원장님을 기다리고 있어요.</b><br>아래 <b>장비 등록하기</b>로 10초면 바로 올릴 수 있습니다.</div>
+
+        <div class="eqx-board" id="eqxBoard" aria-live="polite">
+          <article class="eqx-card" data-eqx-kind="sell" data-eqx-cat="skin">
+            <span class="eqx-flag">예시 양식</span>
+            <span class="eqx-cat">피부·미용</span>
+            <h4 class="eqx-name">체외충격파 치료기</h4>
+            <p class="eqx-meta">2019년식 · 상태 상 · 희망가 협의<br>서울 강남구 · 부속품 일체</p>
+            <button type="button" class="eqx-mini" data-eqx-sample="sell" data-eqx-catsel="skin" data-eqx-ph="예: 체외충격파 치료기">이 양식으로 등록하기</button>
+          </article>
+          <article class="eqx-card" data-eqx-kind="sell" data-eqx-cat="diag">
+            <span class="eqx-flag">예시 양식</span>
+            <span class="eqx-cat">진단·초음파</span>
+            <h4 class="eqx-name">피부과용 고주파 초음파</h4>
+            <p class="eqx-meta">2020년식 · 신품급 · 희망가 2,800만 원<br>경기 성남시 · 정기 점검 이력 있음</p>
+            <button type="button" class="eqx-mini" data-eqx-sample="sell" data-eqx-catsel="diag" data-eqx-ph="예: 피부과용 고주파 초음파">이 양식으로 등록하기</button>
+          </article>
+          <article class="eqx-card" data-eqx-kind="buy" data-eqx-cat="rehab">
+            <span class="eqx-flag">예시 양식</span>
+            <span class="eqx-cat">치료·재활</span>
+            <h4 class="eqx-name">도수·충격파 겸용 재활 장비</h4>
+            <p class="eqx-meta">2020년 이후 · 상태 무관 · 예산 1,500만 원 이하<br>부산 해운대구</p>
+            <button type="button" class="eqx-mini" data-eqx-sample="buy" data-eqx-catsel="rehab" data-eqx-ph="예: 도수·충격파 겸용 재활 장비">이 양식으로 구하기</button>
+          </article>
+          <article class="eqx-card" data-eqx-kind="buy" data-eqx-cat="skin">
+            <span class="eqx-flag">예시 양식</span>
+            <span class="eqx-cat">피부·미용</span>
+            <h4 class="eqx-name">레이저 토닝 장비</h4>
+            <p class="eqx-meta">연식·상태 협의 · 예산 1,000만 원 내외<br>대전 서구</p>
+            <button type="button" class="eqx-mini" data-eqx-sample="buy" data-eqx-catsel="skin" data-eqx-ph="예: 레이저 토닝 장비">이 양식으로 구하기</button>
+          </article>
+        </div>
+
+        <div class="eqx-cta">
+          <button type="button" class="eqx-btn eqx-btn-main" data-eqx-open="sell">장비 등록하기</button>
+          <button type="button" class="eqx-btn eqx-btn-line" data-eqx-open="request">연결 요청</button>
+        </div>
+
+        <div class="eqx-partners">
+          <p class="eqx-partners-cap"><span lang="en">VERIFIED PLATFORMS</span> · 검증된 국내 거래 플랫폼 3곳</p>
+          <div class="desk-links eqx-plinks">
+            <a class="desk-link" href="https://medicaldepot.medigate.net/main" target="_blank" rel="noopener noreferrer"><span><span class="dl-name">메디칼데포</span><span class="dl-desc">메디게이트 의사 포털 기반 중고 의료기기 매매·위탁판매 (피부·미용, 초음파, 체외충격파 등)</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+            <a class="desk-link" href="https://company.mediforte.co.kr/11b0f343-1f71-4761-860c-6ea6d076bd6c" target="_blank" rel="noopener noreferrer"><span><span class="dl-name">메디포르테</span><span class="dl-desc">직접 등록·판매대행·검사필증 갱신·무진동 전국 배송</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+            <a class="desk-link" href="https://apps.apple.com/kr/app/%EB%8B%A5%ED%84%B0%EC%9E%A5%ED%84%B0-no-1-%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0-%EA%B1%B0%EB%9E%98-%ED%94%8C%EB%9E%AB%ED%8F%BC/id6557061257" target="_blank" rel="noopener noreferrer"><span><span class="dl-name">닥터장터</span><span class="dl-desc">의사 면허·판매업 신고 인증 기반 가격 제안·중개 앱 (웹 drmarket.kr)</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a>
+          </div>
+        </div>
+        <p class="eqx-note">※ 본 보드는 수수료 0원·대금 미수령 비공개 정보 교류/연결 데스크이며, 실제 의료기기 거래 시 관련 법령(의료기기판매업 신고·검사필증·리스 잔여 여부 확인)을 준수해야 합니다.</p>
+      </div>
     </div>
     <p class="sec-fine">기사 제목·수치는 보도 시점 기준이며 발행일은 한국시간입니다. 원문은 각 카드의 ‘원문 기사’에서 확인하실 수 있습니다.</p>
       <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
@@ -5002,6 +5166,8 @@
     if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
     var modal = document.getElementById('installModal');
     if(modal && !modal.hidden) return;
+    var eqm = document.getElementById('eqxModal');
+    if(eqm && !eqm.hidden) return;
     var lb = document.getElementById('lightbox');
     if(lb && !lb.hidden) return;
     e.preventDefault();
@@ -5035,6 +5201,8 @@
     if(!e.touches || e.touches.length !== 1) return;
     var modal = document.getElementById('installModal');
     if(modal && !modal.hidden) return;
+    var eqm = document.getElementById('eqxModal');
+    if(eqm && !eqm.hidden) return;
     var lb = document.getElementById('lightbox');
     if(lb && !lb.hidden) return;
     var t = e.touches[0];
@@ -5369,6 +5537,271 @@
   }
   loadDaily();
   loadMarket();
+})();
+</script>
+<!-- ================= v15 · DSK EQUIPMENT EXCHANGE MODAL & TOAST ================= -->
+<div class="eqx-modal" id="eqxModal" hidden>
+  <div class="eqx-dialog" role="dialog" aria-modal="true" aria-labelledby="eqxModalTitle" aria-describedby="eqxModalSub">
+    <button type="button" class="eqx-x" data-eqx-close aria-label="닫기">×</button>
+    <p class="eqx-mk" lang="en">DSK EQUIPMENT EXCHANGE</p>
+    <h3 class="eqx-dtitle" id="eqxModalTitle">장비 등록하기</h3>
+    <p class="eqx-dsub" id="eqxModalSub">10초면 됩니다. 적어 주신 내용을 카톡 접수 문구로 정리해 오픈채팅으로 바로 연결해 드립니다.</p>
+    <form id="eqxForm" novalidate>
+      <div class="eqx-field">
+        <span class="eqx-lbl" id="eqxKindLbl">유형</span>
+        <div class="eqx-seg" role="radiogroup" aria-labelledby="eqxKindLbl">
+          <label><input type="radio" name="eqxKind" value="sell" checked><span>내놓기 · 매물 있어요</span></label>
+          <label><input type="radio" name="eqxKind" value="buy"><span>구해요</span></label>
+        </div>
+      </div>
+      <div class="eqx-2col">
+        <label class="eqx-field"><span class="eqx-lbl">카테고리</span>
+          <select id="eqxCat" class="eqx-input">
+            <option value="피부·미용">피부·미용</option>
+            <option value="진단·초음파">진단·초음파</option>
+            <option value="치료·재활">치료·재활</option>
+            <option value="기타">기타</option>
+          </select>
+        </label>
+        <label class="eqx-field"><span class="eqx-lbl">상태</span>
+          <select id="eqxCond" class="eqx-input">
+            <option value="신품급">신품급</option>
+            <option value="상" selected>상</option>
+            <option value="중">중</option>
+            <option value="사용감 있음">사용감 있음</option>
+            <option value="협의">협의</option>
+          </select>
+        </label>
+      </div>
+      <label class="eqx-field"><span class="eqx-lbl">장비명·모델 <em>필수</em></span>
+        <input id="eqxName" class="eqx-input" type="text" autocomplete="off" placeholder="예: 체외충격파 치료기 (Storz)" maxlength="80" required>
+      </label>
+      <div class="eqx-2col">
+        <label class="eqx-field"><span class="eqx-lbl">연식</span>
+          <input id="eqxYear" class="eqx-input" type="text" autocomplete="off" placeholder="예: 2021년식" maxlength="20">
+        </label>
+        <label class="eqx-field"><span class="eqx-lbl">지역 (시/구)</span>
+          <input id="eqxArea" class="eqx-input" type="text" autocomplete="off" placeholder="예: 서울 강남구" maxlength="30">
+        </label>
+      </div>
+      <label class="eqx-field"><span class="eqx-lbl">희망가 <em class="eqx-opt">선택</em></span>
+        <input id="eqxPrice" class="eqx-input" type="text" autocomplete="off" placeholder="예: 2,500만 원 / 협의" maxlength="30">
+      </label>
+      <label class="eqx-field"><span class="eqx-lbl">메모</span>
+        <textarea id="eqxMemo" class="eqx-input eqx-ta" rows="3" placeholder="옵션·부속품·거래 방식 등" maxlength="300"></textarea>
+      </label>
+      <p class="eqx-err" id="eqxErr" role="alert" hidden>장비명·모델을 적어 주세요.</p>
+      <div class="eqx-actions">
+        <button type="submit" class="eqx-btn eqx-btn-main" id="eqxSend">카톡으로 바로 접수하기</button>
+        <button type="button" class="eqx-btn eqx-btn-ghost" data-eqx-close>닫기</button>
+      </div>
+      <p class="eqx-fine">접수 문구가 자동으로 복사되고 카카오톡 오픈채팅이 새 창으로 열립니다 — 열린 채팅방에 붙여넣기만 하세요. 본 데스크는 수수료 0원이며 대금은 당사자가 직접 해결합니다.</p>
+    </form>
+  </div>
+</div>
+<div class="eqx-toast" id="eqxToast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ================= v15 · DSK EQUIPMENT EXCHANGE — 중고 의료기기 직거래 매칭 보드 ================= */
+(function(){
+  var root = document.getElementById('dskExchange');
+  if(!root) return;
+  var modal = document.getElementById('eqxModal');
+  var toast = document.getElementById('eqxToast');
+  var form = document.getElementById('eqxForm');
+  var KAKAO = 'https://open.kakao.com/o/sFzBxMHi';
+  var state = { tab:'sell', cat:'all' };
+  var tabBtns = [].slice.call(root.querySelectorAll('[data-eqx-tab]'));
+  var chipBtns = [].slice.call(root.querySelectorAll('.eqx-chip[data-eqx-cat]'));
+  var cards = [].slice.call(root.querySelectorAll('.eqx-card'));
+  var emptyEl = document.getElementById('eqxEmpty');
+
+  function applyFilter(){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (c.getAttribute('data-eqx-kind') === state.tab) && (state.cat === 'all' || c.getAttribute('data-eqx-cat') === state.cat);
+      c.hidden = !ok;
+      if(ok) shown++;
+    });
+    if(emptyEl) emptyEl.hidden = shown > 0;
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.tab = b.getAttribute('data-eqx-tab');
+      tabBtns.forEach(function(x){ var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+  chipBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.cat = b.getAttribute('data-eqx-cat');
+      chipBtns.forEach(function(x){ var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  var CATVAL = { skin:'피부·미용', diag:'진단·초음파', rehab:'치료·재활', all:'피부·미용' };
+  var els = {
+    kind: form.elements.eqxKind,
+    cat: document.getElementById('eqxCat'),
+    name: document.getElementById('eqxName'),
+    year: document.getElementById('eqxYear'),
+    cond: document.getElementById('eqxCond'),
+    price: document.getElementById('eqxPrice'),
+    area: document.getElementById('eqxArea'),
+    memo: document.getElementById('eqxMemo'),
+    err: document.getElementById('eqxErr')
+  };
+  var dTitle = document.getElementById('eqxModalTitle');
+  var dSub = document.getElementById('eqxModalSub');
+  var sendBtn = document.getElementById('eqxSend');
+  var openMode = 'register';
+  var lastFocus = null;
+
+  function setKind(v){
+    [].slice.call(els.kind).forEach(function(r){ r.checked = (r.value === v); });
+  }
+  function getKind(){
+    var list = [].slice.call(els.kind);
+    for(var i = 0; i < list.length; i++){ if(list[i].checked) return list[i].value; }
+    return 'sell';
+  }
+  function openModal(opts){
+    opts = opts || {};
+    lastFocus = document.activeElement;
+    openMode = opts.mode === 'request' ? 'request' : 'register';
+    if(openMode === 'request'){
+      dTitle.textContent = '연결 요청';
+      dSub.textContent = '찾는 장비·연결을 적어 주시면 카톡 접수 문구로 정리해 오픈채팅으로 바로 연결해 드립니다.';
+      sendBtn.textContent = '카톡으로 바로 접수하기';
+      setKind(opts.kind || 'buy');
+      els.name.placeholder = opts.ph || '예: 도수·충격파 겸용 재활 장비';
+    } else {
+      dTitle.textContent = '장비 등록하기';
+      dSub.textContent = '10초면 됩니다. 적어 주신 내용을 카톡 접수 문구로 정리해 오픈채팅으로 바로 연결해 드립니다.';
+      sendBtn.textContent = '카톡으로 바로 접수하기';
+      setKind(opts.kind || (state.tab === 'buy' ? 'buy' : 'sell'));
+      els.name.placeholder = opts.ph || '예: 체외충격파 치료기 (Storz)';
+    }
+    els.cat.value = CATVAL[opts.cat] || opts.cat || '피부·미용';
+    els.cond.value = '상';
+    els.name.value = ''; els.year.value = ''; els.price.value = ''; els.area.value = ''; els.memo.value = '';
+    els.err.hidden = true;
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(function(){ try{ els.name.focus({ preventScroll:true }); }catch(e){ try{ els.name.focus(); }catch(e2){} } }, 40);
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({ preventScroll:true }); }catch(e){ try{ lastFocus.focus(); }catch(e2){} } }
+  }
+
+  function z2(n){ return (n < 10 ? '0' : '') + n; }
+  function nowKst(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + z2(d.getUTCMonth() + 1) + '-' + z2(d.getUTCDate()) + ' ' + z2(d.getUTCHours()) + ':' + z2(d.getUTCMinutes()) + ' KST';
+  }
+  function buildMessage(){
+    var kind = getKind();
+    var L = [];
+    L.push('[DSK EQUIPMENT EXCHANGE · ' + (openMode === 'request' ? '연결 요청' : '장비 접수') + ']');
+    L.push('· 유형: ' + (kind === 'sell' ? '내놓기 (매물 있어요)' : '구해요 (찾아요 · 연결 요청)'));
+    L.push('· 카테고리: ' + els.cat.value);
+    L.push('· 장비명·모델: ' + (els.name.value || '').trim());
+    L.push('· 연식: ' + ((els.year.value || '').trim() || '협의'));
+    L.push('· 상태: ' + els.cond.value);
+    L.push('· 희망가: ' + ((els.price.value || '').trim() || '협의'));
+    L.push('· 지역: ' + ((els.area.value || '').trim() || '협의'));
+    L.push('· 메모: ' + ((els.memo.value || '').trim() || '없음'));
+    L.push('· 접수: ' + nowKst());
+    L.push('※ 수수료 0원 · 대금 미수령 비공개 정보 교류/연결 데스크 — 실제 거래 시 의료기기판매업 신고·검사필증·리스 잔여 여부를 확인해 주세요.');
+    return L.join('\n');
+  }
+
+  var toastTimer = 0;
+  function showToast(msg, ms){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.hidden = true; }, ms || 4600);
+  }
+  function legacyCopy(txt){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0, txt.length); }catch(e){}
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e2){ ok = false; }
+      ta.remove();
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(txt, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(legacyCopy(txt)); });
+    } else { done(legacyCopy(txt)); }
+  }
+  function openKakao(){
+    try{
+      var a = document.createElement('a');
+      a.href = KAKAO; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      return true;
+    }catch(e){
+      try{ window.open(KAKAO, '_blank', 'noopener'); return true; }catch(e2){ return false; }
+    }
+  }
+
+  root.addEventListener('click', function(e){
+    var t = e.target;
+    var openB = t.closest ? t.closest('[data-eqx-open]') : null;
+    if(openB){
+      var which = openB.getAttribute('data-eqx-open');
+      if(which === 'request') openModal({ mode:'request', kind:'buy' });
+      else openModal({ mode:'register', kind: state.tab === 'buy' ? 'buy' : 'sell' });
+      return;
+    }
+    var sB = t.closest ? t.closest('[data-eqx-sample]') : null;
+    if(sB){
+      openModal({ mode:'register', kind: sB.getAttribute('data-eqx-sample'), cat: sB.getAttribute('data-eqx-catsel'), ph: sB.getAttribute('data-eqx-ph') });
+    }
+  });
+
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+    if(e.target.closest && e.target.closest('[data-eqx-close]')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){ e.preventDefault(); closeModal(); }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!(els.name.value || '').trim()){
+      els.err.hidden = false;
+      try{ els.name.focus(); }catch(err){}
+      return;
+    }
+    els.err.hidden = true;
+    var msg = buildMessage();
+    window.__eqxLast = msg;
+    openKakao();
+    copyText(msg, function(ok){
+      if(ok) showToast('접수 문구를 복사했어요 · 열린 카톡 오픈채팅에 붙여넣기(⌘/Ctrl+V)만 하세요.', 5200);
+      else showToast('카톡 오픈채팅을 열었어요 · 자동 복사가 막혀 있으니 문구를 직접 복사해 주세요.', 6000);
+    });
+    closeModal();
+  });
+
+  window.__eqx = { open: openModal, close: closeModal, state: state, buildMessage: buildMessage, KAKAO: KAKAO };
 })();
 </script>
 </body>
