@@ -1236,6 +1236,64 @@
   .vip-edu-text{font-size:12.8px;line-height:1.74;color:#3b5064;margin:0 0 10px;}
   .vip-edu-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--line);}
 
+  /* ---------- v12 · STUDY ABROAD & FX GUIDE (#edu) ---------- */
+  .ab-guide{position:relative;margin-top:16px;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#FBF7EC 0%,#FFFFFF 62%);padding:22px 22px 18px;box-shadow:0 8px 22px rgba(13,27,42,.06);}
+  .ab-guide::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));}
+  .ab-kicker{font-family:var(--display);font-size:11.5px;font-weight:700;letter-spacing:.22em;color:var(--gold-deep);margin:0 0 3px;}
+  .ab-title{font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.4vw,23px);color:var(--navy-1);margin:0 0 6px;line-height:1.35;letter-spacing:-.01em;}
+  .ab-desc{font-size:12.8px;line-height:1.72;color:#42586c;margin:0 0 14px;}
+  .ab-sub{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--navy-1);margin:0 0 10px;line-height:1.4;letter-spacing:-.005em;}
+  .ab-no{flex:none;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--gold-light);background:var(--navy-1);border-radius:999px;padding:2px 9px;line-height:1.4;}
+  .ab-cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 6px;}
+  .ab-cost-card{min-width:0;border-radius:12px;padding:12px 14px 11px;color:var(--ivory);background:radial-gradient(120% 130% at 100% 0%,rgba(197,160,89,.2),rgba(197,160,89,0) 55%),linear-gradient(155deg,#0C1929 0%,#14273C 58%,#1A3049 100%);box-shadow:inset 0 0 0 1px rgba(197,160,89,.22);}
+  .ab-cost-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;}
+  .ab-cost-name{font-size:13px;font-weight:700;color:#F3EAD5;}
+  .ab-cost-basis{font-size:10px;color:rgba(248,246,241,.6);}
+  .ab-cost-fig{display:flex;align-items:baseline;gap:6px;margin-top:3px;flex-wrap:wrap;}
+  .ab-cost-fig b{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.2vw,30px);line-height:1.12;color:#F0D9A8;letter-spacing:.005em;}
+  .ab-cost-fig span{font-family:var(--serif);font-size:12.5px;font-weight:600;color:rgba(248,246,241,.88);}
+  .ab-cost-note{font-size:11px;line-height:1.58;color:rgba(248,246,241,.68);margin:4px 0 0;}
+  .ab-src{font-size:11px;line-height:1.6;color:var(--muted);margin:2px 0 14px;}
+  .ab-fx{border-radius:13px;padding:14px 15px 13px;color:var(--ivory);background:linear-gradient(155deg,#0C1929 0%,#16293F 60%,#1C3350 100%);box-shadow:inset 0 0 0 1px rgba(197,160,89,.24);}
+  .ab-fx .ab-sub{color:var(--gold-light);}
+  .ab-fx .ab-no{color:var(--navy-1);background:linear-gradient(180deg,#EBD5A6,#C5A059);}
+  .ab-fx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .ab-fx-col{min-width:0;border-radius:10px;padding:9px 6px 8px;text-align:center;background:rgba(255,255,255,.055);border:1px solid rgba(197,160,89,.28);}
+  .ab-fx-col.is-hot{background:rgba(197,160,89,.16);border-color:var(--gold-light);}
+  .ab-fx-rate{display:block;font-size:11.5px;font-weight:700;color:rgba(248,246,241,.82);white-space:nowrap;}
+  .ab-fx-won{display:block;font-family:var(--display);font-weight:600;font-size:clamp(19px,2.7vw,24px);line-height:1.18;color:#F0D9A8;margin:2px 0 1px;white-space:nowrap;letter-spacing:.005em;}
+  .ab-fx-diff{display:block;font-size:10.5px;font-weight:700;color:rgba(248,246,241,.62);white-space:nowrap;}
+  .ab-won{font-style:normal;font-size:.68em;margin-left:2px;letter-spacing:0;}
+  .ab-fx-col.is-hot .ab-fx-diff{color:#FFB4A6;}
+  .ab-fx-note{font-size:11.8px;line-height:1.68;color:rgba(248,246,241,.78);margin:10px 0 0;}
+  .ab-fx-note b{color:var(--gold-light);}
+  .ab-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+  .ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 15px;border-radius:9px;font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.3;background:linear-gradient(180deg,#EBD5A6,#C5A059);color:#0D1B2A;border:1px solid var(--gold-light);transition:transform .14s ease,box-shadow .14s ease;}
+  .ab-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.28);}
+  .ab-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .ab-board{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#FBFAF5;padding:15px 15px 13px;}
+  .ab-board-lead{font-size:12.8px;line-height:1.72;color:#42586c;margin:0 0 11px;}
+  .ab-board-lead b{color:var(--navy-1);}
+  .ab-fact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;}
+  .ab-fact-cell{min-width:0;border-radius:10px;border:1px solid var(--line);background:#fff;padding:9px 10px 8px;}
+  .ab-fact-cell b{display:block;font-family:var(--display);font-weight:600;font-size:22px;line-height:1.15;color:var(--navy-1);letter-spacing:.005em;}
+  .ab-fact-cell span{display:block;font-size:10.8px;line-height:1.5;color:var(--muted);margin-top:2px;}
+  .ab-table{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;}
+  .ab-row{display:grid;grid-template-columns:1.12fr 1.78fr 1.2fr;gap:4px 12px;padding:10px 12px;border-top:1px solid var(--line);font-size:12px;line-height:1.62;color:#42586c;}
+  .ab-row:first-child{border-top:0;}
+  .ab-row.ab-head{background:var(--navy-1);color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:.04em;border-top:0;}
+  .ab-who{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .ab-who b{font-size:12.8px;color:var(--navy-1);font-weight:700;line-height:1.4;}
+  .ab-who i{font-style:normal;font-family:var(--display);font-size:11.5px;letter-spacing:.03em;color:var(--gold-deep);line-height:1.4;}
+  .ab-what,.ab-when{min-width:0;}
+  .ab-what em{font-style:normal;font-weight:700;color:var(--navy-1);}
+  .ab-when{font-size:11.5px;color:#3e5266;}
+  .ab-check{margin:10px 0 0;padding:9px 12px;border-radius:9px;background:#FAF6EC;border-left:3px solid var(--gold);font-size:12px;line-height:1.66;color:#5a4a26;font-weight:600;}
+  .ab-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);}
+  .ab-link{font-size:11.5px;line-height:1.5;color:var(--slate);text-decoration:none;border-bottom:1px solid rgba(62,92,118,.35);padding-bottom:1px;}
+  .ab-link:hover{color:var(--gold-deep);border-color:var(--gold);}
+  .ab-link::after{content:" ↗";font-size:10px;}
+
   /* ---------- 03 LONGEVITY & WELLNESS ---------- */
   .vip-quote{position:relative;overflow:hidden;border-radius:16px;padding:24px 26px 20px;color:var(--ivory);background:linear-gradient(150deg,var(--navy-1) 0%,var(--navy-2) 100%);box-shadow:0 14px 34px rgba(13,27,42,.16);margin-bottom:14px;}
   .vip-quote::after{content:"";position:absolute;right:-90px;top:-110px;width:310px;height:310px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(197,160,89,.22) 0%,rgba(197,160,89,0) 68%);}
@@ -1309,6 +1367,19 @@
   @media (max-width:820px){
     .vip-auct-grid{grid-template-columns:1fr;}
     .vip-edu-grid{grid-template-columns:1fr;}
+    .ab-guide{padding:18px 14px 14px;}
+    .ab-cost{grid-template-columns:1fr;}
+    .ab-fact{grid-template-columns:1fr;}
+    .ab-row.ab-head{display:none;}
+    .ab-row{grid-template-columns:1fr;gap:4px;padding:11px 12px;}
+    .ab-what::before{content:"무엇인가요";display:block;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--gold-deep);margin-bottom:1px;}
+    .ab-when::before{content:"국제학생 · 시기";display:block;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--gold-deep);margin-bottom:1px;}
+    .ab-fx{padding:13px 11px 12px;}
+    .ab-fx-grid{gap:6px;}
+    .ab-fx-won{font-size:15px;letter-spacing:-.01em;}
+    .ab-fx-rate{font-size:10.5px;}
+    .ab-fx-diff{font-size:9.5px;}
+    .ab-btn{width:100%;}
     .vip-re-grid{grid-template-columns:1fr;}
   }
   @media (max-width:680px){
@@ -1650,9 +1721,7 @@
   #daily .dl-panel-note{margin:0;font-size:10px;color:rgba(248,246,241,.62);letter-spacing:.02em;}
   #daily .dl-panel-head{display:flex;flex-direction:column;gap:1px;margin-bottom:11px;}
 
-  #daily .wx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-  #daily .wx-cell:last-child:nth-child(odd){grid-column:1 / -1;}
-  #daily .wx-cell:last-child:nth-child(odd) .wx-top{justify-content:flex-start;gap:10px;}
+  #daily .wx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
   #daily .wx-cell{min-width:0;padding:10px 11px 9px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(197,160,89,.26);}
   #daily .wx-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;}
   #daily .wx-city{font-family:var(--serif);font-weight:700;font-size:13px;color:#fff;letter-spacing:.01em;white-space:nowrap;}
@@ -1715,6 +1784,7 @@
     #daily .dl-panel{padding:15px 13px 12px;border-radius:14px;}
     #daily .dl-panel::before{inset:5px;border-radius:10px;}
     #daily .dl-kicker{font-size:9.5px;letter-spacing:.2em;}
+    #daily .wx-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
     #daily .wx-cell{padding:8px 8px 7px;}
     #daily .wx-city{font-size:12px;}
     #daily .wx-cond{font-size:9px;}
@@ -1924,7 +1994,7 @@
     <p class="dl-updated-line"><span class="dl-live-dot" aria-hidden="true"></span><span id="dlUpdated">업데이트 2027-01-02 11:55 KST</span> · <span id="dlDate">2027. 01. 02 (토)</span></p>
 
     <div class="dl-duo">
-      <div id="dlWeather"><div class="dl-panel dl-wx"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S WEATHER</p><p class="dl-panel-note">2027-01-02 12:40~12:42 KST 관측</p></div><div class="wx-grid"><div class="wx-cell"><div class="wx-top"><span class="wx-city">서울</span><span class="wx-cond">구름 조금</span></div><div class="wx-temp"><span class="wx-now">-4°</span><span class="wx-range">최저 -10° · 최고 -3°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 15km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">대전</span><span class="wx-cond">흐림</span></div><div class="wx-temp"><span class="wx-now">-4°</span><span class="wx-range">최저 -9° · 최고 -3°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 8km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">대구</span><span class="wx-cond">흐림</span></div><div class="wx-temp"><span class="wx-now">-1°</span><span class="wx-range">최저 -6° · 최고 0°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 15km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">부산</span><span class="wx-cond">대체로 맑음</span></div><div class="wx-temp"><span class="wx-now">1°</span><span class="wx-range">최저 -5° · 최고 2°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">W 16km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">제주</span><span class="wx-cond">강풍</span></div><div class="wx-temp"><span class="wx-now">6°</span><span class="wx-range">최저 3° · 최고 6°</span></div><div class="wx-meta"><span class="wx-pm pm-mid">미세먼지 보통</span><span class="wx-wind">NW 38km/h</span></div></div></div><p class="dl-wx-note">강추위 지속 — 대전·대구는 눈(대전 92%·대구 49%), 제주는 강풍(38km/h)으로 항공편 운항 확인 필요</p><p class="dl-attrib"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener"> Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></p></div></div>
+      <div id="dlWeather"><div class="dl-panel dl-wx"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S WEATHER</p><p class="dl-panel-note">2027-01-02 12:40~12:45 KST 관측</p></div><div class="wx-grid"><div class="wx-cell"><div class="wx-top"><span class="wx-city">서울</span><span class="wx-cond">구름 조금</span></div><div class="wx-temp"><span class="wx-now">-4°</span><span class="wx-range">최저 -10° · 최고 -3°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 15km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">대전</span><span class="wx-cond">흐림</span></div><div class="wx-temp"><span class="wx-now">-4°</span><span class="wx-range">최저 -9° · 최고 -3°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 8km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">대구</span><span class="wx-cond">흐림</span></div><div class="wx-temp"><span class="wx-now">-1°</span><span class="wx-range">최저 -6° · 최고 0°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 15km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">광주</span><span class="wx-cond">흐림</span></div><div class="wx-temp"><span class="wx-now">1°</span><span class="wx-range">최저 -2° · 최고 2°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">NW 12km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">부산</span><span class="wx-cond">대체로 맑음</span></div><div class="wx-temp"><span class="wx-now">1°</span><span class="wx-range">최저 -5° · 최고 2°</span></div><div class="wx-meta"><span class="wx-pm pm-good">미세먼지 좋음</span><span class="wx-wind">W 16km/h</span></div></div><div class="wx-cell"><div class="wx-top"><span class="wx-city">제주</span><span class="wx-cond">강풍</span></div><div class="wx-temp"><span class="wx-now">6°</span><span class="wx-range">최저 3° · 최고 6°</span></div><div class="wx-meta"><span class="wx-pm pm-mid">미세먼지 보통</span><span class="wx-wind">NW 38km/h</span></div></div></div><p class="dl-wx-note">강추위·눈 소식 — 대전(92%)·광주(74%)·대구(49%) 눈 예보, 제주는 강풍(38km/h)으로 항공편 운항 확인 필요</p><p class="dl-attrib"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener"> Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></p></div></div>
       <div id="dlPalette"><div class="dl-panel dl-pal"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S PALETTE · FASHION WEEK</p><h3 class="dl-pal-title">딥 버건디 × 웜 카멜 × 차콜</h3></div><div class="dl-pal-bar" role="img" aria-label="컬러 비율 웜 카멜 60%, 차콜 30%, 딥 버건디 10%"><span style="flex:60 1 0;background:#A9825A"></span><span style="flex:30 1 0;background:#3A3A3F"></span><span style="flex:10 1 0;background:#7A3E36"></span></div><div class="dl-sw-grid"><div class="dl-sw"><span class="dl-chip" style="background:#A9825A"></span><span class="dl-sw-ko">웜 카멜</span><span class="dl-sw-en" lang="en">Warm Camel</span><span class="dl-sw-hex">#A9825A · 13-0613 TCX</span><span class="dl-sw-role">베이스 60%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#3A3A3F"></span><span class="dl-sw-ko">차콜</span><span class="dl-sw-en" lang="en">Charcoal</span><span class="dl-sw-hex">#3A3A3F · 19-0205 TCX</span><span class="dl-sw-role">서브 30%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#7A3E36"></span><span class="dl-sw-ko">딥 버건디</span><span class="dl-sw-en" lang="en">Red Mahogany</span><span class="dl-sw-hex">#7A3E36 · 19-1521 TCX</span><span class="dl-sw-role">포인트 10%</span></div></div><p class="dl-pal-mood">카멜 코트와 니트로 60%의 바탕을 깔고, 차콜 테일러링으로 무게를 잡은 뒤 버건디는 가방·스카프·니트 한 겹에만 얹습니다. 캐시미어·울 개버딘·스웨이드처럼 결이 다른 소재를 같은 톤으로 겹치면 런웨이의 깊이가 살아납니다.</p><p class="dl-pal-tip">얼굴에 가까운 색은 카멜·아이보리로 밝게, 버건디는 하체나 액세서리로 무게를 주면 어색하지 않습니다.</p><p class="dl-pal-src">PANTONE Fashion Color Trend Report · New York Fashion Week A/W 2026–2027 (Red Mahogany · Toffee · Underworld) · T-Fashion 2027 S/S Paris Runway Index (Camel 3.5% · Charcoal 5.7%)</p><p class="dl-attrib">출처: <a href="https://www.pantone.com/na/en-us/articles/fashion-color-trend-report/new-york-fashion-week-autumn-winter-2026-2027" target="_blank" rel="noopener">PANTONE 원문 ↗</a> · <a href="https://tfashion.ai/runway/ss27/paris/colors" target="_blank" rel="noopener">T-Fashion 원문 ↗</a></p></div></div>
     </div>
 
@@ -3009,6 +3079,100 @@
         <div class="vip-edu-foot"><a class="cul-btn primary" href="https://www.citibank.com.sg/content/dam/cgcpc/sg/prelogin/www-citibank-com-sg/pdf/newsroom-page/2026/education-planning-partnerships.pdf" target="_blank" rel="noopener noreferrer">씨티 보도자료 (PDF) <span aria-hidden="true">↗</span></a><a class="cul-btn" href="https://www.businesstimes.com.sg/wealth/private-banks-turn-health-wellness-and-education-offerings-stand-out-wealth-management" target="_blank" rel="noopener noreferrer">Business Times <span aria-hidden="true">↗</span></a></div>
       </article>
     </div>
+
+    <!-- ================= v12 · STUDY ABROAD & FX GUIDE (달러로 준비하는 자녀 유학 비용) ================= -->
+    <section class="ab-guide" aria-labelledby="abguide-title">
+      <p class="ab-kicker" lang="en">STUDY ABROAD &amp; FX GUIDE</p>
+      <h3 class="ab-title" id="abguide-title">달러로 준비하는 자녀 유학 비용 지도</h3>
+      <p class="ab-desc">유학 자금은 결국 달러·파운드·캐나다달러로 나가는 돈입니다. 2026–2027학년도 공식 통계로 나라별 1년 비용을 정리하고, 환율이 바뀔 때 원화 부담이 얼마나 달라지는지 한 장에 담았습니다. <b>환산 환율은 ECB 기준환율(2026-12-31): 1달러 1,328.35원 · 1파운드 1,687.95원 · 1캐나다달러 920.32원.</b></p>
+
+      <!-- 01 · 나라별 1년 비용 -->
+      <h4 class="ab-sub"><span class="ab-no">01</span>나라별 1년 비용 — 2026–2027학년도 공식 기준</h4>
+      <div class="ab-cost">
+        <div class="ab-cost-card">
+          <div class="ab-cost-top"><span class="ab-cost-name">미국 사립대</span><span class="ab-cost-basis">College Board 2026-27 · 4년제 비영리</span></div>
+          <div class="ab-cost-fig"><b>$62,920</b><span>/ 1년 ≈ 8,358만 원</span></div>
+          <p class="ab-cost-note">등록금·수업료 $46,350 + 기숙사·식비 $16,570. 책·교통까지 넣은 총 교육비(COA)는 $67,610 ≈ 8,981만 원.</p>
+        </div>
+        <div class="ab-cost-card">
+          <div class="ab-cost-top"><span class="ab-cost-name">미국 주립대 (외국인)</span><span class="ab-cost-basis">College Board 2026-27 · 주립 4년제 out-of-state</span></div>
+          <div class="ab-cost-fig"><b>$47,160</b><span>/ 1년 ≈ 6,264만 원</span></div>
+          <p class="ab-cost-note">등록금·수업료 $32,730 + 기숙사·식비 $14,430. 총 교육비 기준 $52,470 ≈ 6,970만 원.</p>
+        </div>
+        <div class="ab-cost-card">
+          <div class="ab-cost-top"><span class="ab-cost-name">영국 대학</span><span class="ab-cost-basis">셰필드대 국제학부 2026/27 + 영국 정부 생활비 요건</span></div>
+          <div class="ab-cost-fig"><b>£35,827~42,927</b><span>/ 1년 ≈ 6,047만~7,246만 원</span></div>
+          <p class="ab-cost-note">학비 £25,000~32,100 + 생활비 £10,827(런던 밖·9개월). 런던은 생활비 £14,130이 더해져 약 6,605만~7,803만 원.</p>
+        </div>
+        <div class="ab-cost-card">
+          <div class="ab-cost-top"><span class="ab-cost-name">캐나다 대학</span><span class="ab-cost-basis">StatCan 2026/27 국제학부 평균 + IRCC 생활비 요건</span></div>
+          <div class="ab-cost-fig"><b>CAD 65,510</b><span>/ 1년 ≈ 6,029만 원</span></div>
+          <p class="ab-cost-note">학비 평균 CAD 42,062(온타리오 50,088) + 생활비 CAD 23,448. 학비만 원화로 약 3,871만 원.</p>
+        </div>
+      </div>
+      <div class="ab-links" aria-label="유학 비용 공식 출처">
+        <a class="ab-link" href="https://research.collegeboard.org/trends/college-pricing/highlights" target="_blank" rel="noopener noreferrer">College Board Trends in College Pricing 2026</a>
+        <a class="ab-link" href="https://www.gov.uk/student-visa/money" target="_blank" rel="noopener noreferrer">GOV.UK Student visa — Money you need</a>
+        <a class="ab-link" href="https://sheffield.ac.uk/new-students/tuition-fees/undergraduate-overseas" target="_blank" rel="noopener noreferrer">University of Sheffield — 2026/27 overseas fees</a>
+        <a class="ab-link" href="https://www150.statcan.gc.ca/n1/daily-quotidien/260916/dq260916e-eng.htm" target="_blank" rel="noopener noreferrer">Statistics Canada — Tuition fees 2026/2027</a>
+        <a class="ab-link" href="https://www.sfu.ca/students/isap/news/newsletters/new-financial-requirements-for-study-permit-application--effecti.html" target="_blank" rel="noopener noreferrer">SFU — IRCC 생활비 요건 CAD 23,448</a>
+      </div>
+
+      <!-- 02 · 환율 민감도 -->
+      <div class="ab-fx" style="margin-top:16px;">
+        <h4 class="ab-sub"><span class="ab-no">02</span>환율 민감도 — 4년 총유학자금 $200,000 예시</h4>
+        <div class="ab-fx-grid">
+          <div class="ab-fx-col"><span class="ab-fx-rate">1달러 = 1,250원</span><b class="ab-fx-won">2억 5,000만<i class="ab-won">원</i></b><span class="ab-fx-diff">기준</span></div>
+          <div class="ab-fx-col"><span class="ab-fx-rate">1달러 = 1,350원</span><b class="ab-fx-won">2억 7,000만<i class="ab-won">원</i></b><span class="ab-fx-diff">+2,000만 원</span></div>
+          <div class="ab-fx-col is-hot"><span class="ab-fx-rate">1달러 = 1,450원</span><b class="ab-fx-won">2억 9,000만<i class="ab-won">원</i></b><span class="ab-fx-diff">+4,000만 원</span></div>
+        </div>
+        <p class="ab-fx-note">같은 $200,000이라도 환율이 <b>100원 오를 때마다 원화 부담은 2,000만 원씩</b> 늘어납니다. 1,250원과 1,450원의 차이는 <b>4,000만 원</b>. 2027년 1월 2일 시장 환율(1,329.78원)을 적용하면 <b>2억 6,596만 원</b>입니다.</p>
+        <div class="ab-cta"><a class="ab-btn" href="./simulator.html">달러 시뮬레이터로 유학 자금 미리 보기 <span aria-hidden="true">↗</span></a></div>
+      </div>
+
+      <!-- 03 · 미국 보딩스쿨 & 장학금·재정지원 -->
+      <div class="ab-board">
+        <h4 class="ab-sub"><span class="ab-no">03</span>미국 보딩스쿨 · 장학금·재정지원, 한눈에 보기</h4>
+        <p class="ab-board-lead"><b>미국 보딩스쿨</b>은 중·고등학교 기숙학교를 말하는 <b>학교 형태</b>입니다. 장학금 이름이 아니고, 장학금·재정지원은 학교가 따로 운영합니다(TABS 회원교 학생의 15.5%가 국제학생).</p>
+        <div class="ab-fact">
+          <div class="ab-fact-cell"><b>$76,040</b><span>보딩스쿨 1년 비용 중앙값 · 7일 기숙 9학년 (TABS 139교, 2025-26) ≈ 1억 100만 원</span></div>
+          <div class="ab-fact-cell"><b>36.3%</b><span>재정지원 받는 학생 비율(중앙값) · 1인당 지원액 중앙값 $35,287 ≈ 4,687만 원</span></div>
+          <div class="ab-fact-cell"><b>$79,800</b><span>앤도버 2026-27 기숙 과정 ≈ 1억 600만 원 · 학생 47%가 지원, 평균 $45,000</span></div>
+        </div>
+        <div class="ab-table" role="table" aria-label="미국 보딩스쿨·대학 재정지원 한눈에 비교">
+          <div class="ab-row ab-head" role="row"><span>구분</span><span>무엇인가요</span><span>국제학생 · 시기</span></div>
+          <div class="ab-row" role="row">
+            <span class="ab-who"><b>미국 보딩스쿨 재정지원</b><i>Need-Based Financial Aid · 소득 기준</i></span>
+            <span class="ab-what">가정의 <em>소득·형편</em>을 보고 학교가 내어 주는 지원금(학비·생활비). 앤도버는 국제학생도 신청 가능</span>
+            <span class="ab-when">국제학생 신청 가능한 학교 많음(학교별 확인) · <b>원서와 함께 1~2월</b>(앤도버 2월 1일)</span>
+          </div>
+          <div class="ab-row" role="row">
+            <span class="ab-who"><b>미국 보딩스쿨 장학금</b><i>Merit Scholarship · 성적·예체능 우수</i></span>
+            <span class="ab-what">성적·예술·스포츠 등이 <em>뛰어난 학생</em>에게 주는 장학금. 학교마다 있고 없고·금액이 달라요</span>
+            <span class="ab-when">학교별로 다름 · 대개 12월~2월</span>
+          </div>
+          <div class="ab-row" role="row">
+            <span class="ab-who"><b>미국 대학 재정지원</b><i>Financial Aid · 소득 기준</i></span>
+            <span class="ab-what"><em>‘학비 상관없이 심사’</em>(Need-Blind)와 <em>‘지원 필요 여부도 함께 검토’</em>(Need-Aware) 중 하나 — 학교 정책을 먼저 확인</span>
+            <span class="ab-when">대개 1~2월 (원서와 함께)</span>
+          </div>
+          <div class="ab-row" role="row">
+            <span class="ab-who"><b>미국 공립 고교 교환학생</b><i>J-1 · 1년 단기</i></span>
+            <span class="ab-what">공립학교에서 <em>1년(최대 2학기)</em> 수업 — 학교 수업료 없이 홈스테이 가정에서 생활, 주최 기관 프로그램 비용만</span>
+            <span class="ab-when">1년 단기 · 보딩스쿨보다 부담 적은 경우 많음</span>
+          </div>
+        </div>
+        <p class="ab-check">지원 가능 여부와 서류 마감(보통 1~2월)은 학교마다 다르니 공식 홈페이지에서 꼭 확인하세요.</p>
+        <div class="ab-links" aria-label="보딩스쿨·재정지원 공식 출처">
+          <a class="ab-link" href="https://www.nais.org/getContentAsset/eeae486f-4457-4ea9-a312-16340ae48c9d/c49d1af0-7c49-4d7c-9da0-f8e2d7bbf1a8/Facts-at-a-Glance-2025-2026-(TABS).pdf?language=en-US" target="_blank" rel="noopener noreferrer">NAIS Facts at a Glance 2025-26 (TABS PDF)</a>
+          <a class="ab-link" href="https://www.andover.edu/admission/tuition-and-financial-aid" target="_blank" rel="noopener noreferrer">Phillips Academy Andover — Tuition &amp; Financial Aid</a>
+          <a class="ab-link" href="https://www.andover.edu/admission/admission-faqs" target="_blank" rel="noopener noreferrer">Andover — Admission FAQs (마감 2월 1일)</a>
+          <a class="ab-link" href="https://j1visa.state.gov/programs/secondary-school-student" target="_blank" rel="noopener noreferrer">U.S. Dept. of State — Secondary School Student (J-1)</a>
+          <a class="ab-link" href="https://www.ecfr.gov/current/title-22/section-62.25" target="_blank" rel="noopener noreferrer">22 CFR 62.25 — J-1 교환학생 규정</a>
+        </div>
+      </div>
+    </section>
+
     <p class="sec-fine">입학 일정·전형료·제출 서류는 학교 사정에 따라 달라질 수 있으니 지원 전 각 학교 입학처 공식 페이지에서 최종 확인하시기 바랍니다. 이 코너는 정보 제공 목적이며 특정 학교·서비스의 광고가 아닙니다.</p>
       <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>

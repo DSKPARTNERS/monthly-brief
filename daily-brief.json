@@ -3,7 +3,7 @@
   "date_label": "2027. 01. 02 (토)",
   "edition": "Vol. 01 · No. 002",
   "weather": {
-    "observed": "2027-01-02 12:40~12:42 KST 관측",
+    "observed": "2027-01-02 12:40~12:45 KST 관측",
     "cities": [
       {
         "name": "서울",
@@ -60,6 +60,24 @@
         "pm25_grade": "좋음"
       },
       {
+        "name": "광주",
+        "area": "광주 유촌동",
+        "condition": "흐림",
+        "condition_en": "Cloudy",
+        "temp_c": 1,
+        "feels_c": -3,
+        "low_c": -2,
+        "high_c": 2,
+        "precip_pct": 74,
+        "wind_kmh": 12,
+        "wind_dir": "NW",
+        "humidity": 78,
+        "pm10": 17,
+        "pm10_grade": "좋음",
+        "pm25": 9,
+        "pm25_grade": "좋음"
+      },
+      {
         "name": "부산",
         "area": "부산 연산동",
         "condition": "대체로 맑음",
@@ -104,7 +122,7 @@
       "label": "AirKorea · 한국환경공단",
       "url": "https://www.airkorea.or.kr/"
     },
-    "note": "강추위 지속 — 대전·대구는 눈(대전 92%·대구 49%), 제주는 강풍(38km/h)으로 항공편 운항 확인 필요"
+    "note": "강추위·눈 소식 — 대전(92%)·광주(74%)·대구(49%) 눈 예보, 제주는 강풍(38km/h)으로 항공편 운항 확인 필요"
   },
   "daily_palette": {
     "title": "딥 버건디 × 웜 카멜 × 차콜",
