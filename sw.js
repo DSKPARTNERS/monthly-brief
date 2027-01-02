@@ -1,11 +1,12 @@
 /* DSK PARTNERS MONTHLY BRIEF — offline fallback service worker (network first) */
-const CACHE_NAME = 'dsk-brief-v21-2027-01';
+const CACHE_NAME = 'dsk-brief-v22-2027-01';
 const CORE_ASSETS = [
   './',
   './index.html',
   './daily-brief.json',
   './market-rates.json',
   './manifest.json',
+  './assets/daily-lookbook.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
