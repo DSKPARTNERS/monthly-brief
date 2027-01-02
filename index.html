@@ -1725,16 +1725,6 @@
   .mb-install:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-1);}
   .mb-toggle svg,.mb-install svg{width:12px;height:12px;flex:none;}
   .mb-toggle:focus-visible,.mb-install:focus-visible,.mb-brand:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
-  /* V24 · 책장 넘김 소리 토글 — 30px(모바일 26px) 절제된 골드 헤어라인 원형 아이콘 버튼 */
-  .mb-sound{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;flex:none;border-radius:999px;cursor:pointer;appearance:none;-webkit-appearance:none;border:1px solid rgba(197,160,89,.58);background:rgba(197,160,89,.1);color:var(--gold-light);transition:background .15s ease,color .15s ease,border-color .15s ease;}
-  .mb-sound:hover{background:rgba(197,160,89,.24);border-color:var(--gold-light);}
-  .mb-sound svg{width:15px;height:15px;display:block;}
-  .mb-sound .mb-snd-off{display:none;}
-  .mb-sound[aria-pressed="false"]{border-color:rgba(248,246,241,.24);background:rgba(255,255,255,.03);color:rgba(248,246,241,.58);}
-  .mb-sound[aria-pressed="false"]:hover{background:rgba(255,255,255,.09);border-color:rgba(248,246,241,.42);color:var(--ivory);}
-  .mb-sound[aria-pressed="false"] .mb-snd-on{display:none;}
-  .mb-sound[aria-pressed="false"] .mb-snd-off{display:block;}
-  .mb-sound:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;}
 
   /* ---------- Bottom page navigation ---------- */
   .magnav{display:none;}
@@ -1934,8 +1924,6 @@
     .mb-pos{min-width:48px;font-size:10.5px;padding:2px 5px;letter-spacing:.05em;}
     .mb-toggle,.mb-install{font-size:9.6px;letter-spacing:.01em;padding:5px 6px;gap:2px;min-height:28px;}
     .mb-toggle svg,.mb-install svg{width:10px;height:10px;}
-    .mb-sound{width:26px;height:26px;}
-    .mb-sound svg{width:13px;height:13px;}
     body.mag.view-mag main{padding-left:0;padding-right:0;padding-top:calc(var(--magbar-h) + 0px);padding-bottom:calc(78px + env(safe-area-inset-bottom));}
     body.mag.view-mag[data-cur="cover"] main{padding-bottom:0;}
     body.mag.view-mag main > .mag-page{border-radius:0;box-shadow:0 10px 30px rgba(0,0,0,.45);}
@@ -2322,10 +2310,6 @@
     </a>
     <span class="mb-pos" id="magPos" aria-live="polite">COVER</span>
     <span class="mb-sp" aria-hidden="true"></span>
-    <button type="button" class="mb-sound" id="soundToggle" aria-pressed="false" aria-label="책장 넘김 소리 켜기/끄기" title="책장 넘김 소리 켜기">
-      <svg class="mb-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.4h3.3L11.6 6v12l-4.3-3.4H4z"/><path d="M15.1 9.2a4.1 4.1 0 0 1 0 5.6"/><path d="M17.7 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
-      <svg class="mb-snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.4h3.3L11.6 6v12l-4.3-3.4H4z"/><path d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg>
-    </button>
     <button type="button" class="mb-toggle" id="magToggle" aria-pressed="true" aria-label="전체 스크롤로 보기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg>
       <span class="mb-toggle-txt">전체 스크롤</span>
@@ -5209,116 +5193,6 @@
   var lastMag = 0;
   var animating = false;
 
-  /* ================= V28 · SOFT PAGE-TURN WHISPER ENGINE (Web Audio 0KB 합성) =================
-     외부 MP3 없이 짧은 핑크 노이즈 버퍼 → 밴드패스 주파수 스윕으로 아주 작고 부드러운 '스르륵' 종이 넘김 소리를 합성한다.
-     V28: 기본값 음소거(OFF) — 저장값이 없는 최초 방문자는 소리 없이 시작하고, 상단 #soundToggle을 눌러 켰을 때만 재생.
-          켰을 때도 거친 저역 '톡' 버스트 완전 제거 · lowpass 상한 5500Hz→2600Hz · 버퍼 배율 0.55→0.30
-          · 피크 gain next 0.08 / prev 0.075 / 간지 0.09 / 미리듣기 0.065 (속삭이는 스르륵).
-     iOS Safari 오디오 세션 'playback' 유지(측면 무음 스위치 ON에서도 재생). */
-  var SND_KEY = 'dsk_page_sound';
-  var soundOn = false;
-  try{ soundOn = (localStorage.getItem(SND_KEY) === 'on'); }catch(e){}
-  var sndCtx = null, sndBuf = null;
-  var sndState = { playCount: 0, last: null, isOn: function(){ return soundOn; } };
-  window.__pageTurnSound = sndState;
-  function isPartPage(el){ return !!(el && el.classList && el.classList.contains('mag-part')); }
-
-  function sndEnsure(){
-    /* iOS 17+ Safari: 측면 무음 스위치가 켜져 있어도 들리도록 재생 오디오 세션 사용 */
-    try{ if(navigator.audioSession){ navigator.audioSession.type = 'playback'; } }catch(e){}
-    if(sndCtx && sndBuf) return sndCtx;
-    try{
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC) return null;
-      sndCtx = new AC();
-      var sr = sndCtx.sampleRate || 44100, len = Math.max(4096, Math.floor(sr * 1.15));
-      sndBuf = sndCtx.createBuffer(1, len, sr);
-      var d = sndBuf.getChannelData(0), b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for(var i = 0; i < len; i++){
-        var w = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759;
-        b2 = 0.96900 * b2 + w * 0.1538520; b3 = 0.86650 * b3 + w * 0.3104856;
-        b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
-        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.30; b6 = w * 0.115926;
-      }
-      /* 버퍼 이음매 클릭 방지 — 앞뒤 아주 짧은 페이드 */
-      var fade = Math.min(600, Math.floor(len / 8));
-      for(var k = 0; k < fade; k++){ var a = k / fade; d[k] *= a; d[len - 1 - k] *= a; }
-      return sndCtx;
-    }catch(e){ sndCtx = null; sndBuf = null; return null; }
-  }
-  function sndResume(){
-    try{
-      if(sndCtx && sndCtx.state === 'suspended' && sndCtx.resume){
-        var pr = sndCtx.resume();
-        if(pr && pr.catch) pr.catch(function(){});
-      }
-    }catch(e){}
-  }
-  /* iOS Safari: 첫 사용자 제스처에서 AudioContext 생성·resume (음소거 상태면 미리 만들지 않는다) */
-  function sndUnlock(){ if(!soundOn) return; try{ if(sndEnsure()) sndResume(); }catch(e){} }
-  ['pointerdown', 'click', 'keydown', 'touchstart'].forEach(function(ev){
-    document.addEventListener(ev, sndUnlock, { passive: true });
-  });
-
-  /* dir: 'next' | 'prev', isHeavy: 간지(#part-*, 무광 카드지), opts.preview: 토글 켤 때 확인용 작은 스침 */
-  function playPageTurn(dir, isHeavy, opts){
-    opts = opts || {};
-    if(!soundOn) return false;
-    var ctx = sndEnsure();
-    if(!ctx || !sndBuf) return false;
-    try{
-      sndResume();
-      var now = (ctx.currentTime || 0) + 0.012;
-      var heavy = !!isHeavy, prev = (dir === 'prev');
-      var dur, f0, fMid, fEnd, peak, q, lpF, hpF;
-      if(opts.preview){ dur = 0.30; f0 = 680; fMid = 1900; fEnd = 860; peak = 0.065; q = 0.9;  lpF = 2400; hpF = 200; }
-      else if(heavy)  { dur = 0.44; f0 = 520; fMid = 1400; fEnd = 640; peak = 0.09;  q = 1.15; lpF = 2200; hpF = 140; }
-      else if(prev)   { dur = 0.36; f0 = 580; fMid = 1700; fEnd = 700; peak = 0.075; q = 1.0;  lpF = 2400; hpF = 170; }
-      else            { dur = 0.34; f0 = 650; fMid = 2000; fEnd = 800; peak = 0.08;  q = 0.9;  lpF = 2600; hpF = 190; }
-
-      /* 1) 종이가 휘며 공기를 가르는 소리 — 밴드패스 스윕 */
-      var src = ctx.createBufferSource(); src.buffer = sndBuf;
-      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.setValueAtTime(hpF, now); hp.Q.setValueAtTime(0.7, now);
-      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.setValueAtTime(q, now);
-      bp.frequency.setValueAtTime(f0, now);
-      bp.frequency.exponentialRampToValueAtTime(fMid, now + dur * 0.42);
-      bp.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
-      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(lpF, now); lp.Q.setValueAtTime(0.7, now);
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(peak * 0.30, now + dur * 0.16);
-      g.gain.linearRampToValueAtTime(peak, now + dur * 0.46);
-      g.gain.linearRampToValueAtTime(peak * 0.34, now + dur * 0.78);
-      g.gain.linearRampToValueAtTime(0.0001, now + dur);
-      src.connect(hp); hp.connect(bp); bp.connect(lp); lp.connect(g); g.connect(ctx.destination);
-      var off = Math.random() * Math.max(0.02, 1.02 - dur);
-      src.start(now, off, dur + 0.02);
-      src.stop(now + dur + 0.02);
-
-      /* V28: 거친 저역 '톡' 버스트 레이어 제거 — 부드러운 스르륵 한 겹만 남긴다 */
-      sndState.playCount++;
-      sndState.last = { dir: dir || 'next', heavy: heavy, preview: !!opts.preview, dur: dur, peak: peak };
-      return true;
-    }catch(e){ try{ /* 조용히 무시 */ }catch(e2){} return false; }
-  }
-
-  var soundBtn = document.getElementById('soundToggle');
-  function applySoundUI(){
-    if(!soundBtn) return;
-    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-    soundBtn.setAttribute('title', soundOn ? '책장 넘김 소리 끄기' : '책장 넘김 소리 켜기');
-  }
-  if(soundBtn){
-    applySoundUI();
-    soundBtn.addEventListener('click', function(){
-      soundOn = !soundOn;
-      try{ localStorage.setItem(SND_KEY, soundOn ? 'on' : 'off'); }catch(e){}
-      applySoundUI();
-      if(soundOn) playPageTurn('next', false, { preview:true }); /* 꺼짐 → 켜짐 확인용 작은 종이 스침 */
-    });
-  }
-
   function reduceMotion(){
     try{ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
     catch(e){ return false; }
@@ -5849,7 +5723,6 @@
     animating = true;
     turn = t;
     t.win = measureWindow(setup.leaf);
-    if(view === 'mag'){ try{ playPageTurn(dir, isPartPage(setup.leaf) || isPartPage(pages[idx])); }catch(e){} }
     var dur = opts.duration || TURN_MS;
     if(dir === 'next'){
       poseTurn(t, 0);
@@ -6102,7 +5975,6 @@
       t.committed = true;
       curIdx = t.to; if(view === 'mag') lastMag = t.to;
       updateBar(); updateNav(); writeHash(t.to); resetScroll();
-      if(view === 'mag'){ try{ playPageTurn(t.dir, isPartPage(t.leaf) || isPartPage(pages[t.to])); }catch(e){} }
       var target = t.dir === 'next' ? 1 : 0;
       animateTurn(t, q, target, Math.max(190, 560 * Math.abs(target - q)));
     } else {
