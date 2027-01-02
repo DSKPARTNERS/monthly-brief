@@ -1,5 +1,5 @@
 /* DSK PARTNERS MONTHLY BRIEF — offline fallback service worker (network first) */
-const CACHE_NAME = 'dsk-brief-v31-2027-01';
+const CACHE_NAME = 'dsk-brief-v32-2027-01';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -45,13 +45,17 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  /* v32: 오디오(BGM) 스트리밍은 프리캐시·SW 개입 없이 브라우저가 네트워크에서 직접 Range 요청으로 받는다 */
+  if (/\.(mp3|m4a|aac|ogg|wav)$/i.test(url.pathname)) return;
 
   event.respondWith(
     fetch(req)
       .then(function (res) {
-        if (res && res.ok && res.type === 'basic') {
+        if (res && res.ok && res.status === 200 && res.type === 'basic') {
           var copy = res.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+          caches.open(CACHE_NAME)
+            .then(function (cache) { return cache.put(req, copy); })
+            .catch(function () {});
         }
         return res;
       })
