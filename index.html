@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=15">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=15">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=15">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=15">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=16">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=16">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=16">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -433,7 +433,7 @@
   }
 
   /* ================= V5 · 1-MIN BRIEF · MARKET DESK · TAX CALENDAR · MED & BEAUTY · CULTURE · DINING · GOLF · PWA ================= */
-  #latest,#headlines,#glance,#brief,#insight,#market,#clinic,#med,#culture,#dining,#golf,#art,#edu,#wellness,#realestate,#qna,#viewer,#archive{scroll-margin-top:54px;}
+  #latest,#headlines,#glance,#brief,#insight,#market,#clinic,#med,#exchange,#culture,#dining,#golf,#art,#edu,#wellness,#realestate,#qna,#viewer,#archive{scroll-margin-top:54px;}
   section.alt{background:linear-gradient(180deg,#F2EEE4 0%,#F8F6F1 82%);border-top:1px solid var(--line);}
   .sec-fine{font-size:11.5px;line-height:1.65;color:var(--muted);margin:12px 0 0;}
   .accent{color:var(--gold);}
@@ -822,6 +822,28 @@
   .eqx-plinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
   .eqx-plinks .desk-link{min-width:0;}
   .eqx-note{margin:12px 2px 0;font-size:11.5px;line-height:1.65;color:var(--muted);}
+  /* ---------- v16 · 08-B DSK EQUIPMENT EXCHANGE 독립 페이지 + 표지 바로가기 ---------- */
+  #exchange .eqx{margin-top:0;}
+  .exq-hero{padding:22px 24px 20px;}
+  .exq-kicker{margin:0;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--gold-light);text-transform:uppercase;line-height:1.5;}
+  .exq-title{margin:6px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(24px,4.8vw,32px);line-height:1.28;letter-spacing:-.01em;color:#fff;word-break:keep-all;}
+  .exq-title .accent{color:var(--gold-light);white-space:nowrap;}
+  .exq-desc{margin:9px 0 0;font-size:13px;line-height:1.7;color:rgba(248,246,241,.82);}
+  .exq-desc b{color:var(--gold-light);font-weight:700;}
+  #exchange .eqx-top-row{margin-bottom:0;}
+  .next-ex{margin:16px 0 0;}
+  .next-ex a{display:inline-block;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1.5;color:var(--gold-deep);text-decoration:none;border-bottom:1px solid rgba(169,135,63,.5);padding-bottom:3px;transition:color .15s ease,border-color .15s ease;}
+  .next-ex a b{font-weight:700;color:var(--navy-1);}
+  .next-ex a:hover{color:var(--navy-1);border-color:var(--navy-1);}
+  .next-ex a:hover b{color:var(--gold-deep);}
+  .next-ex a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
+  .next-ex-arrow{display:inline-block;margin-left:4px;font-size:14px;line-height:1;transform:translateY(1px);}
+  .mc-quick{display:flex;align-items:center;gap:10px;}
+  .mc-quick .mc-eqx{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 9px;border:1px solid rgba(197,160,89,.55);border-radius:999px;text-decoration:none;color:rgba(248,246,241,.93);font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;line-height:1.45;white-space:nowrap;background:linear-gradient(180deg,rgba(197,160,89,.14),rgba(197,160,89,.04));transition:color .15s ease,border-color .15s ease,background .15s ease,transform .15s ease;}
+  .mc-quick .mc-eqx:hover{color:var(--gold-light);border-color:var(--gold-light);background:linear-gradient(180deg,rgba(197,160,89,.24),rgba(197,160,89,.08));transform:translateY(-1px);}
+  .mc-quick .mc-eqx:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;}
+  .mc-eqx-no{display:inline-flex;align-items:center;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--gold-light);padding:1px 6px;border-radius:999px;border:1px solid rgba(197,160,89,.5);line-height:1.5;}
+  .mc-eqx-arrow{font-size:16px;line-height:1;color:var(--gold-light);margin-top:-2px;}
 
   /* 등록·연결 요청 모달 (DSK 네이비/골드) + 토스트 */
   .eqx-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,10,18,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
@@ -862,6 +884,8 @@
   }
   @media (max-width:640px){
     .eqx-top{padding:18px 16px 16px;}
+    .exq-hero{padding:18px 16px 16px;}
+    .exq-title{margin-top:5px;}
     .eqx-body{padding:14px 12px 16px;}
     .eqx-board{grid-template-columns:1fr;}
     .eqx-plinks{grid-template-columns:1fr;}
@@ -1754,6 +1778,8 @@
     .mc-sub-ko{font-size:12px;line-height:1.55;}
     .mc-open{width:100%;min-height:50px;font-size:15px;padding:11px 20px;}
     .mc-links{gap:6px 14px;font-size:11.5px;justify-content:center;}
+    .mc-quick{justify-content:center;}
+    .mc-quick .mc-eqx{font-size:11.5px;padding:5px 12px 5px 8px;gap:7px;}
     .mc-signrow{font-size:8.8px;letter-spacing:.12em;padding-top:10px;}
     .mc-bottom{gap:11px;}
 
@@ -1913,7 +1939,7 @@
 <nav class="mini-toc" id="miniToc" aria-label="빠른 목차">
   <div class="mini-toc-inner">
     <a class="mini-toc-brand" href="#top" aria-label="맨 위로"><span class="mk">DSK</span>BRIEF</a>
-    <div class="mini-toc-track"><a class="toc-link" href="#market">실시간 시세</a><a class="toc-link" href="#glance">2026 한눈에</a><a class="toc-link" href="#headlines">핵심뉴스</a><a class="toc-link" href="#brief">1분 요약</a><a class="toc-link" href="#insight">자산 인사이트</a><a class="toc-link" href="#clinic">세무 캘린더</a><a class="toc-link" href="#med">미용·헬스</a><a class="toc-link" href="#culture">전시·공연</a><a class="toc-link" href="#dining">다이닝·호텔</a><a class="toc-link" href="#golf">골프 부킹</a><a class="toc-link" href="#art">아트·경매</a><a class="toc-link" href="#edu">자녀 교육</a><a class="toc-link" href="#wellness">롱제비티</a><a class="toc-link" href="#realestate">부동산 브리프</a><a class="toc-link" href="#qna">원장님 Q&amp;A</a><a class="toc-link" href="#viewer">웹 뷰어</a><a class="toc-link" href="#archive">아카이브</a><a class="toc-link toc-sim" href="./simulator.html">시뮬레이터</a></div>
+    <div class="mini-toc-track"><a class="toc-link" href="#market">실시간 시세</a><a class="toc-link" href="#glance">2026 한눈에</a><a class="toc-link" href="#headlines">핵심뉴스</a><a class="toc-link" href="#brief">1분 요약</a><a class="toc-link" href="#insight">자산 인사이트</a><a class="toc-link" href="#clinic">세무 캘린더</a><a class="toc-link" href="#med">미용·헬스</a><a class="toc-link" href="#exchange">중고 의료기기</a><a class="toc-link" href="#culture">전시·공연</a><a class="toc-link" href="#dining">다이닝·호텔</a><a class="toc-link" href="#golf">골프 부킹</a><a class="toc-link" href="#art">아트·경매</a><a class="toc-link" href="#edu">자녀 교육</a><a class="toc-link" href="#wellness">롱제비티</a><a class="toc-link" href="#realestate">부동산 브리프</a><a class="toc-link" href="#qna">원장님 Q&amp;A</a><a class="toc-link" href="#viewer">웹 뷰어</a><a class="toc-link" href="#archive">아카이브</a><a class="toc-link toc-sim" href="./simulator.html">시뮬레이터</a></div>
   </div>
 </nav>
 
@@ -2039,6 +2065,9 @@
           <a href="#mag-toc">목차 바로가기</a>
           <a href="./simulator.html">달러 시뮬레이터 <span aria-hidden="true">↗</span></a>
           <a href="https://www.youtube.com/channel/UCNdd6FWiL2hc_2L81ikqZUw" target="_blank" rel="noopener noreferrer">유튜브 김쌤 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="mc-quick">
+          <a class="mc-eqx" href="#exchange"><span class="mc-eqx-no" lang="en">08-B</span><span class="mc-eqx-txt">중고 의료기기 직거래</span><span class="mc-eqx-arrow" aria-hidden="true">›</span></a>
         </div>
       </div>
       <div class="mc-signrow">
@@ -2923,15 +2952,23 @@
     <div class="med-grid">
       <article class="med-card"><div class="med-top"><span class="med-cat">K-뷰티 수출</span><span class="med-no">01</span></div><h3 class="med-title">[2026 유통 결산] 올해도 'K뷰티'…제조사·유통사 모두 웃었다</h3><p class="med-sum">2026년 1~11월 화장품 수출은 138억 9,500만 달러(전년 대비 +34.2%)로 지난해 연간 실적(114억 1,800만 달러)을 한 달 남기고 넘어섰고, 연간 150억 달러 돌파가 확실시됩니다. 미국 비중 21.1%, 영국 수출 +179.3%로 시장이 다변화됐습니다.</p><div class="med-angle"><b>원장님 관점</b>K-뷰티의 글로벌 확장은 국내 피부과·성형외과를 찾는 외국인 환자 유입과 같은 방향입니다. 홈케어·시술 후 관리(애프터케어) 제품 수요까지 함께 커지는 흐름입니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>2026년 1~11월 화장품 수출 138억 9,500만 달러(전년 동기 대비 +34.2%)</li><li>2025년 연간 수출액 114억 1,800만 달러를 이미 20% 이상 상회</li><li>9~11월 3개월 연속 월 14억 달러 이상 수출</li><li>1~3분기 대미 수출 23억 5,000만 달러(+40.6%), 전체 수출 비중 21.1%</li><li>1~3분기 영국 수출 4억 4,300만 달러(+179.3%) — 수출 대상국 상위 5위권 진입</li><li>중소기업 1~3분기 화장품 수출 76억 5,000만 달러(+26.4%)</li></ul></details><div class="med-foot"><span class="med-src">비즈워치 · 2026-12-30</span><a class="med-go" href="https://news.bizwatch.co.kr/article/consumer/2026/12/29/0017" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">미용의료기기·피부과 투자</span><span class="med-no">02</span></div><h3 class="med-title">"화장품 다음은 피부과"…돈 냄새 맡은 사모펀드들 몰려간다</h3><p class="med-sum">국내 사모펀드 UCK가 메디컬 에스테틱 기업 에이치투메디의 경영권 지분 51%를 약 350억 원에 인수했습니다. 10월 쎄라덤(지분 100%) 인수에 이은 볼트온으로, 화장품 브랜드에 쏠렸던 투자금이 피부과 시술용 필러·미용의료기기·병의원용 스킨케어로 옮겨가는 흐름입니다.</p><div class="med-angle"><b>원장님 관점</b>병·의원용 시술 제품은 거래처 신뢰와 반복 시술 수요가 진입장벽이라 사모펀드가 눈독을 들입니다. 장비·필러·필링제의 유통 주인이 바뀌면 도입 조건과 가격 협상력에도 영향이 생길 수 있습니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>UCK, 에이치투메디 경영권 지분 51%를 약 350억 원에 인수</li><li>에이치투메디는 필링 제품 '라라필' 운영사 — 50여 개국 진출, 해외 매출 비중 70%</li><li>2026년 10월 쎄라덤 지분 100% 인수(200억 원 중후반)에 이은 두 번째 거래</li><li>쎄라덤: 국내 병·의원 3,000여 곳 거래, 해외 매출 비중 50% 이상</li><li>MBK가 스킨이데아 인수, 케이스톤이 필러 제조사 제이원글로벌 경영권 인수 계약</li><li>베인캐피탈(클래시스·이루다), 한앤컴퍼니(루트로닉·사이노슈어) 등 미용의료기기 볼트온 투자 이어져</li></ul></details><div class="med-foot"><span class="med-src">이데일리 · 2026-12-26</span><a class="med-go" href="https://www.edaily.co.kr/news/read?newsid=01207046645682456" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article><article class="med-card"><div class="med-top"><span class="med-cat">바이오·헬스케어 투자</span><span class="med-no">03</span></div><h3 class="med-title">K바이오, 새해 벽두 샌프란시스코행… JP모건서 '빅딜' 타진</h3><p class="med-sum">세계 최대 제약·바이오 투자 행사인 JP모건 헬스케어 콘퍼런스가 1월 11~14일(현지) 샌프란시스코에서 열립니다. 삼성바이오로직스·셀트리온이 12일 메인 무대에, 한미약품·SK바이오팜·롯데바이오로직스가 14일 공식 발표에 나서며, 차세대 비만약과 AI 신약이 최대 화두로 꼽힙니다.</p><div class="med-angle"><b>원장님 관점</b>미용·웰니스의 다음 축은 비만 치료입니다. 비만약 대중화 이후 리프팅·보톡스 수요가 새로 창출된다는 분석이 나오는 만큼, 1월 JP모건 발표 내용은 원내 비만·체형 관리 프로그램의 방향을 잡는 참고가 됩니다.</div><details class="cul-more"><summary>주요 수치 보기</summary><ul><li>제45회 JP모건 헬스케어 콘퍼런스: 2027.1.11.~14.(현지), 미국 샌프란시스코</li><li>공식 발표 5곳: 삼성바이오로직스·셀트리온(1.12. 메인 무대), 한미약품·SK바이오팜·롯데바이오로직스(1.14.)</li><li>삼성바이오로직스, 2026년 말 누적 수주액 223억 달러(약 30조 원)</li><li>셀트리온, 4중 작용 비만약 후보 'CT-G32(SCO-940)' 임상 1상을 1월 FDA에 신청 예정</li><li>세계 비만 치료제 시장: 2025년 74억 8,000만 달러 → 2034년 671억 6,000만 달러 전망(포춘 비즈니스 인사이트)</li></ul></details><div class="med-foot"><span class="med-src">조선비즈 · 2027-01-01</span><a class="med-go" href="https://biz.chosun.com/science-chosun/bio/2027/01/01/HDMF3FQHLRFW3DGGORGFKHA7FE/" target="_blank" rel="noopener">원문 기사 <span aria-hidden="true">↗</span></a></div></article>
     </div>
-        <!-- v15 · DSK EQUIPMENT EXCHANGE — 중고 의료기기 직거래 매칭 보드 -->
+    <p class="next-ex"><a href="#exchange">다음 장에서 <b>중고 의료기기 직거래 매칭 보드</b> 보기 <span class="next-ex-arrow" aria-hidden="true">→</span></a></p>
+    <p class="sec-fine">기사 제목·수치는 보도 시점 기준이며 발행일은 한국시간입니다. 원문은 각 카드의 ‘원문 기사’에서 확인하실 수 있습니다.</p>
+      <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
+  </div>
+</section>
+
+<!-- ================= v16 · 08-B · DSK EQUIPMENT EXCHANGE — 중고 의료기기 직거래 매칭 보드 (독립 페이지) ================= -->
+<section id="exchange" class="alt" aria-labelledby="exchange-title">
+  <div class="wrap wrap-wide">
     <div class="eqx med-trade" id="dskExchange">
-      <div class="eqx-top">
+      <div class="eqx-top exq-hero">
         <div class="eqx-top-row">
-          <span class="eqx-kicker" lang="en">DSK EQUIPMENT EXCHANGE</span>
+          <p class="sec-kicker exq-kicker" lang="en">08-B · DSK EQUIPMENT EXCHANGE</p>
           <span class="eqx-flag-live"><i aria-hidden="true"></i>예시 양식 · 실제 등록 0건</span>
         </div>
-        <h3 class="eqx-title" id="medTradeTitle">중고 의료기기 직거래 매칭 보드</h3>
-        <p class="eqx-desc">원장님이 직접 올리고 직접 연결하는 <b>DSK 비공개 정보 교류·연결 데스크</b>입니다. 수수료 0원, 대금은 당사자가 직접 주고받습니다. 아직 실제 등록 매물은 없으며, 아래 카드는 <b>예시 양식</b>입니다 — 첫 등록 원장님을 기다리고 있어요.</p>
+        <h2 class="sec-title exq-title" id="exchange-title">중고 의료기기 <span class="accent">직거래 매칭 보드</span></h2>
+        <p class="sec-desc exq-desc">원장님이 직접 올리고 직접 연결하는 <b>DSK 비공개 정보 교류·연결 데스크</b>입니다. 수수료 0원, 대금은 당사자가 직접 주고받습니다. 아직 실제 등록 매물은 없으며, 아래 카드는 <b>예시 양식</b>입니다 — 첫 등록 원장님을 기다리고 있어요.</p>
       </div>
       <div class="eqx-body">
         <div class="eqx-bar">
@@ -2996,10 +3033,11 @@
         <p class="eqx-note">※ 본 보드는 수수료 0원·대금 미수령 비공개 정보 교류/연결 데스크이며, 실제 의료기기 거래 시 관련 법령(의료기기판매업 신고·검사필증·리스 잔여 여부 확인)을 준수해야 합니다.</p>
       </div>
     </div>
-    <p class="sec-fine">기사 제목·수치는 보도 시점 기준이며 발행일은 한국시간입니다. 원문은 각 카드의 ‘원문 기사’에서 확인하실 수 있습니다.</p>
+    <p class="sec-fine">※ 본 페이지는 원장님 간 중고 의료기기 직거래 정보 교류·연결 데스크이며, DSK PARTNERS는 거래 당사자가 아닙니다. 실제 거래 시 의료기기판매업 신고·검사필증·리스 잔여 여부 등을 확인하세요.</p>
       <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
+
 
 
 <!-- ================= CULTURE & ARTS ================= -->
@@ -4393,7 +4431,7 @@
   var GROUPS = [
     { en:'DAILY BRIEF', ko:'오늘의 뉴스 · 시세 · 날씨 · 컬러 · 최신 영상', items:['daily','market','video'] },
     { en:'MARKETS & INSIGHT', ko:'시장과 인사이트', items:['latest','glance','headlines','brief','insight'] },
-    { en:'VIP LOUNGE', ko:'VIP를 위한 섹션', items:['clinic','med','culture','dining','golf'] },
+    { en:'VIP LOUNGE', ko:'VIP를 위한 섹션', items:['clinic','med','exchange','culture','dining','golf'] },
     { en:'NEW · JANUARY 2027', ko:'1월 신설 VIP 5대 카테고리', items:['art','edu','wellness','realestate','qna'] },
     { en:'ARCHIVE & TOOLS', ko:'다시 보기와 도구', items:['viewer','archive'] }
   ];
@@ -4408,6 +4446,7 @@
     market:{ en:'LIVE MARKET DESK', ko:'오늘의 시세 — 1시간 자동 갱신 · 공식 창구', no:'01-B' },
     clinic:{ en:'CLINIC & TAX CALENDAR', ko:'1월의 세무·노무, 이 세 줄만', no:'07' },
     med:{ en:'GLOBAL MED & BEAUTY', ko:'글로벌 미용·헬스케어', no:'08' },
+    exchange:{ en:'DSK EQUIPMENT EXCHANGE', ko:'중고 의료기기 직거래 매칭 보드', isNew:true, no:'08-B' },
     culture:{ en:'CULTURE & ARTS', ko:'전시·공연 — 새해의 첫 무대', no:'09' },
     dining:{ en:'PRIVATE DINING & STAY', ko:'프라이빗 다이닝 · 제주 5성급 호텔', no:'10' },
     golf:{ en:'GOLF & LEISURE', ko:'전국 골프장 부킹 허브 18곳', no:'11' },
@@ -5128,9 +5167,10 @@
   }
 
   /* ---------- Hash links (TOC rows, in-page anchors, cover CTAs) ---------- */
+  function resolveHashId(id){ return id === 'dskExchange' ? 'exchange' : id; }
   function indexOfHash(href){
     if(!href || href.charAt(0) !== '#') return -1;
-    var id = href.slice(1);
+    var id = resolveHashId(href.slice(1));
     if(id === 'top' || id === '') return 0;
     return Object.prototype.hasOwnProperty.call(idIndex, id) ? idIndex[id] : -1;
   }
@@ -5525,7 +5565,7 @@
   body.classList.remove('view-scroll');
   setToggle();
   var start = 0;
-  var h0 = (location.hash || '').replace(/^#/, '');
+  var h0 = resolveHashId((location.hash || '').replace(/^#/, ''));
   if(h0 && Object.prototype.hasOwnProperty.call(idIndex, h0)) start = idIndex[h0];
   go(start, { instant:true, force:true });
   body.classList.add('mag-ready');
