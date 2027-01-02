@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=12">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=12">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=12">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=12">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=13">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=13">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=13">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1502,32 +1502,18 @@
   body.mag.view-mag main > .mag-page.is-active{display:block;z-index:1;}
   body.mag.view-mag main > .mag-page.is-under{display:block;z-index:1;}
   body.mag.view-mag main > .mag-page.is-leaf{
-    display:block;z-index:3;transform-origin:0% 50%;
-    -webkit-backface-visibility:hidden;backface-visibility:hidden;
-    will-change:transform,opacity;
+    display:block;z-index:3;
+    will-change:clip-path;
   }
-  body.mag.view-mag main > .mag-page.is-leaf.is-back{-webkit-backface-visibility:visible;backface-visibility:visible;}
 
-  /* v12 · 곡선형 페이지 컬 — 접히는 면의 명암(접힘선·책등 그림자), 하이라이트 광택, 말린 종이 가장자리, 종이 뒷면, 아래 지면의 그림자 걷힘 */
-  .mag-shade,.mag-curl-back,.mag-curl-roll,.mag-curl-lift{display:none;}
-  body.mag.view-mag .mag-page.is-leaf > .mag-shade{display:block;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:8;overflow:hidden;}
-  body.mag.view-mag .mag-shade > i{position:absolute;top:0;bottom:0;left:0;display:block;pointer-events:none;opacity:0;will-change:transform,opacity;}
-  body.mag.view-mag .mag-shade > .mcurl-spine{width:32%;background:linear-gradient(90deg,rgba(5,10,18,.74) 0%,rgba(5,10,18,.4) 22%,rgba(5,10,18,.13) 55%,rgba(5,10,18,0) 100%);}
-  body.mag.view-mag .mag-shade > .mcurl-crease{width:36%;background:linear-gradient(90deg,rgba(8,12,20,0) 0%,rgba(8,12,20,.14) 26%,rgba(6,9,16,.44) 60%,rgba(6,9,16,.1) 86%,rgba(8,12,20,0) 100%);}
-  body.mag.view-mag .mag-shade > .mcurl-sheen{width:48%;background:linear-gradient(90deg,rgba(255,252,242,0) 0%,rgba(255,250,236,.18) 26%,rgba(255,252,244,.64) 52%,rgba(255,248,230,.22) 74%,rgba(255,252,242,0) 100%);mix-blend-mode:screen;}
-  body.mag.view-mag .mag-shade > .mcurl-warm{right:0;width:auto;background:radial-gradient(120% 90% at 0% 50%,rgba(197,160,89,.2),rgba(197,160,89,0) 60%);}
-  body.mag.view-mag .mag-page.is-leaf > .mag-curl-roll{display:block;position:absolute;top:-4px;bottom:-4px;right:-9px;width:18px;pointer-events:none;z-index:9;
-    border-radius:10px/12px;opacity:0;will-change:transform,opacity;
-    background:linear-gradient(90deg,#E3D9C2 0%,#F8F4E8 22%,#FFFEF9 46%,#F1E9D6 68%,#D5C8AB 88%,#B7A785 100%);
-    box-shadow:5px 0 14px rgba(0,0,0,.36),inset -2px 0 4px rgba(90,70,35,.24),inset 2px 0 2px rgba(255,255,255,.7);}
-  body.mag.view-mag .mag-page.is-leaf > .mag-curl-back{display:none;position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:inherit;overflow:hidden;transform:scaleX(-1);
-    background:radial-gradient(90% 60% at 100% 0%,rgba(197,160,89,.16),rgba(197,160,89,0) 60%),linear-gradient(90deg,#EDE5D3 0%,#F6F2E7 16%,#FBF8F0 52%,#F3EEE0 100%);}
-  body.mag.view-mag .mag-page.is-leaf.is-back > .mag-curl-back{display:block;}
-  body.mag.view-mag .mag-curl-back::before{content:"DSK";position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:600;font-size:clamp(70px,17vw,128px);letter-spacing:.12em;color:rgba(169,135,63,.14);line-height:1;}
-  body.mag.view-mag .mag-curl-back::after{content:"DSK PARTNERS · MONTHLY BRIEF";position:absolute;left:0;right:0;bottom:6%;text-align:center;font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.34em;color:rgba(150,124,72,.42);}
-  body.mag.view-mag main > .mag-page > .mag-curl-lift{display:none;position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;opacity:0;will-change:opacity;
-    background:radial-gradient(120% 70% at 0% 50%,rgba(4,8,14,.62),rgba(4,8,14,0) 62%),linear-gradient(90deg,rgba(4,8,14,.44) 0%,rgba(4,8,14,.17) 34%,rgba(4,8,14,.05) 68%,rgba(4,8,14,0) 100%);}
-  body.mag.view-mag main > .mag-page.is-under > .mag-curl-lift{display:block;}
+  /* v13 · 진짜 곡선 실루엣 Page-Curl — 화면 고정 SVG 리그(곡선 접힘선·말린 종이 뒷면·능선 하이라이트·아래 지면 그림자·코너 힌트) */
+  .mag-curl-rig{display:none;}
+  body.mag.view-mag .mag-curl-rig{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:60;pointer-events:none;overflow:hidden;}
+  .mag-curl-rig .v13-hint{animation:v13HintPulse 3.6s ease-in-out infinite;}
+  @keyframes v13HintPulse{0%,100%{opacity:.78;}50%{opacity:1;}}
+  @media (prefers-reduced-motion:reduce){
+    .mag-curl-rig .v13-hint{animation:none!important;opacity:.9;}
+  }
 
   /* ---------- Chapter sheet internals ---------- */
   body.mag.view-mag section.mag-page{padding:0 0 10px;}
@@ -1547,7 +1533,7 @@
     margin:26px 24px 0;padding-top:11px;border-top:1px solid rgba(197,160,89,.32);
     font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.2em;color:#9A8660;text-transform:uppercase;white-space:nowrap;
   }
-  .mag-folio,.mag-foot,.mag-shade{display:none;}
+  .mag-folio,.mag-foot{display:none;}
 
   /* ---------- COVER (Page 01) ---------- */
   body.mag.view-mag .mag-page.mag-cover{
@@ -1708,8 +1694,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     body.mag.view-mag main > .mag-page.is-leaf,
-    body.mag.view-mag main > .mag-page.is-under,
-    body.mag.view-mag .mag-page.is-leaf > .mag-shade{animation:none!important;}
+    body.mag.view-mag main > .mag-page.is-under{animation:none!important;}
   }
 
   /* ================= V11.1 · DAILY BRIEF PAGE (#daily) ================= */
@@ -4274,27 +4259,6 @@
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function p2(n){ return (n < 10 ? '0' : '') + n; }
 
-  /* ---------- v12 · 곡선형 페이지 컬 레이어(명암·광택·말린 가장자리·뒷면·그림자 걷힘) ---------- */
-  function prepareCurlLayers(el){
-    var shade = null, ch = el.children;
-    for(var i = 0; i < ch.length; i++){ if(ch[i].classList && ch[i].classList.contains('mag-shade')){ shade = ch[i]; break; } }
-    if(!shade){
-      shade = document.createElement('div'); shade.className = 'mag-shade'; shade.setAttribute('aria-hidden','true');
-      el.appendChild(shade);
-    }
-    if(!shade.querySelector('.mcurl-sheen')){
-      shade.innerHTML = '<i class="mcurl-spine"></i><i class="mcurl-crease"></i><i class="mcurl-sheen"></i><i class="mcurl-warm"></i>';
-    }
-    function add(cls, tag){
-      for(var k = 0; k < el.children.length; k++){ if(el.children[k].classList && el.children[k].classList.contains(cls)) return; }
-      var n = document.createElement(tag || 'div'); n.className = cls; n.setAttribute('aria-hidden','true');
-      el.appendChild(n);
-    }
-    add('mag-curl-back', 'div');
-    add('mag-curl-roll', 'i');
-    add('mag-curl-lift', 'i');
-  }
-
   /* ---------- Assemble pages: [cover, contents, ...chapters] ---------- */
   var pages = [coverEl, tocEl];
   var idIndex = { 'mag-cover':0, 'mag-toc':1 };
@@ -4315,12 +4279,9 @@
     foot.className = 'mag-foot'; foot.setAttribute('aria-hidden','true');
     foot.innerHTML = '<span>DSK PARTNERS · MONTHLY BRIEF</span><span>JANUARY 2027 · ' + p2(pg) + '</span>';
     el.appendChild(foot);
-    var shade = document.createElement('div');
-    shade.className = 'mag-shade'; shade.setAttribute('aria-hidden','true');
-    el.appendChild(shade);
-    prepareCurlLayers(el);
+    el.__curlApplied = false;
   });
-  prepareCurlLayers(coverEl); prepareCurlLayers(tocEl);
+  coverEl.__curlApplied = false; tocEl.__curlApplied = false;
   var TOTAL = pages.length;
 
   /* ---------- Build CONTENTS ---------- */
@@ -4423,12 +4384,13 @@
     instantScrollTo(0);
   }
 
-  /* ---------- Page turn · v12 curved paper curl (rAF, GPU transform/opacity only) ---------- */
-  var TURN_MS = 760;        // 버튼·키보드 넘김 시간
-  var CURL_MAX = 172;       // 최대 회전각(deg) — 종이가 말려 넘어가는 각
-  var DRAG_RATIO = 0.84;    // 지면 폭 대비 손가락 이동(→100% 넘김)
-  var TURN_COMMIT = 0.20;   // 20% 넘기면 손을 떼었을 때 넘어감
-  var turn = null;          // 진행 중인 넘김/드래그 상태
+  /* ---------- Page turn · v13 · 진짜 곡선 실루엣 Page-Curl (SVG 베지어 접힘 곡선 + clip-path 곡선 실루엣) ---------- */
+  var TURN_MS = 600;         // 버튼·키보드 넘김 시간(0.6초)
+  var DRAG_RATIO = 0.86;     // 지면 폭 대비 손가락 이동(→100% 넘김)
+  var TURN_COMMIT = 0.19;    // 19% 넘기면 손을 떼었을 때 끝까지 넘어감
+  var TURN_PI = Math.PI;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var turn = null;           // 진행 중인 넘김/드래그 상태
 
   function bezierEase(p1x, p1y, p2x, p2y){
     function A(a,b){ return 1 - 3*b + 3*a; }
@@ -4449,80 +4411,268 @@
       return calc(t, p1y, p2y);
     };
   }
-  var easeTurnFn = bezierEase(0.46, 0.04, 0.22, 1);
+  var easeTurnFn = bezierEase(0.42, 0.0, 0.2, 1);
 
-  function curlRefs(page){
-    return {
-      shade: page.querySelector(':scope > .mag-shade'),
-      spine: page.querySelector(':scope > .mag-shade > .mcurl-spine'),
-      crease: page.querySelector(':scope > .mag-shade > .mcurl-crease'),
-      sheen: page.querySelector(':scope > .mag-shade > .mcurl-sheen'),
-      warm: page.querySelector(':scope > .mag-shade > .mcurl-warm'),
-      roll: page.querySelector(':scope > .mag-curl-roll'),
-      lift: page.querySelector(':scope > .mag-curl-lift')
-    };
+  /* ---------- v13 SVG curl rig (viewport-fixed, pointer-events none) ---------- */
+  var rig = null, RG = {};
+
+  function ensureRig(){
+    if(rig) return rig;
+    var wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<svg xmlns="' + SVGNS + '" class="mag-curl-rig" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+          '<linearGradient id="v13FlapGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#C9B998"/><stop offset="0.07" stop-color="#E6DAC1"/>' +
+            '<stop offset="0.2" stop-color="#F5EFDF"/><stop offset="0.42" stop-color="#FCF9F2"/>' +
+            '<stop offset="0.68" stop-color="#FFFEF9"/><stop offset="0.86" stop-color="#F1E8D4"/>' +
+            '<stop offset="1" stop-color="#D8CBAE"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="v13HintGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#FFFDF8"/><stop offset="0.35" stop-color="#F7F0DF"/>' +
+            '<stop offset="0.7" stop-color="#EADFC5"/><stop offset="1" stop-color="#CBB98F"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="v13WarmGrad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1">' +
+            '<stop offset="0" stop-color="#C5A059" stop-opacity="0.20"/><stop offset="0.55" stop-color="#C5A059" stop-opacity="0.06"/>' +
+            '<stop offset="1" stop-color="#C5A059" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="v13ShadowGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#04080E" stop-opacity="0.52"/>' +
+            '<stop offset="0.16" stop-color="#04080E" stop-opacity="0.34"/>' +
+            '<stop offset="0.38" stop-color="#04080E" stop-opacity="0.17"/>' +
+            '<stop offset="0.64" stop-color="#04080E" stop-opacity="0.06"/>' +
+            '<stop offset="1" stop-color="#04080E" stop-opacity="0"/>' +
+          '</linearGradient>' +
+          '<clipPath id="v13FlapClip"><path id="v13FlapClipPath" d=""/></clipPath>' +
+          '<clipPath id="v13PeelClip"><path id="v13PeelClipPath" d=""/></clipPath>' +
+        '</defs>' +
+        '<g class="v13-hint" id="v13HintG" display="none">' +
+          '<path id="v13HintShadow" fill="#03070D" fill-opacity="0.24"/>' +
+          '<path id="v13HintFlap" fill="url(#v13HintGrad)"/>' +
+          '<path id="v13HintEdge" fill="none" stroke="rgba(169,135,63,0.62)" stroke-width="1.1" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g id="v13TurnG" display="none">' +
+          '<path id="v13UnderShadow" fill="url(#v13ShadowGrad)"/>' +
+          '<path id="v13Flap" fill="url(#v13FlapGrad)"/>' +
+          '<g clip-path="url(#v13FlapClip)">' +
+            '<path id="v13FlapWarm" fill="url(#v13WarmGrad)"/>' +
+            '<path id="v13FlapCrease" fill="#3A2C16"/>' +
+            '<path id="v13FlapRidge" fill="#FFFFFA"/>' +
+            '<text id="v13Wm1" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#A9873F">DSK</text>' +
+            '<text id="v13Wm2" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#967C48">DSK PARTNERS · MONTHLY BRIEF</text>' +
+          '</g>' +
+          '<path id="v13FoldDark" fill="none" stroke="#261C0C" stroke-opacity="0.5" stroke-width="1.1" stroke-linejoin="round"/>' +
+          '<path id="v13FoldEdge" fill="none" stroke="#FFFBF0" stroke-opacity="0.86" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</g>' +
+      '</svg>';
+    rig = wrap.firstChild;
+    document.body.appendChild(rig);
+    var ids = ['v13FlapGrad','v13HintGrad','v13WarmGrad','v13ShadowGrad','v13FlapClipPath','v13PeelClipPath','v13HintG','v13HintShadow','v13HintFlap','v13HintEdge','v13TurnG','v13UnderShadow','v13Flap','v13FlapWarm','v13FlapCrease','v13FlapRidge','v13Wm1','v13Wm2','v13FoldEdge','v13FoldDark'];
+    for(var i = 0; i < ids.length; i++){ RG[ids[i]] = rig.querySelector('#' + ids[i]); }
+    RG.hintGrad = RG.v13HintGrad;
+    RG.flapGrad = RG.v13FlapGrad;
+    RG.warmGrad = RG.v13WarmGrad;
+    RG.shadowGrad = RG.v13ShadowGrad;
+    return rig;
   }
 
-  /* q = 0(오른쪽에 놓여 있음) → 1(왼쪽으로 다 넘어감). 방향과 무관하게 q 만으로 자세가 결정된다. */
+  function sizeRig(){
+    if(!rig) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    rig.style.width = vw + 'px'; rig.style.height = vh + 'px';
+    rig.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
+  }
+
+  function hideTurnRig(){ if(RG.v13TurnG) RG.v13TurnG.setAttribute('display', 'none'); }
+  function setHintVisible(on){ if(RG.v13HintG) RG.v13HintG.setAttribute('display', on ? 'inline' : 'none'); }
+
+  function polyD(pts, close){
+    if(!pts || !pts.length) return '';
+    var s = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for(var i = 1; i < pts.length; i++) s += 'L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+    return close ? s + 'Z' : s;
+  }
+  function quadPts(p0, c, p1, n){
+    var out = [];
+    for(var i = 0; i <= n; i++){
+      var t = i / n, m = 1 - t;
+      out.push([m*m*p0[0] + 2*m*t*c[0] + t*t*p1[0], m*m*p0[1] + 2*m*t*c[1] + t*t*p1[1]]);
+    }
+    return out;
+  }
+
+  /* 지면에서 지금 눈에 보이는 창(상단 바 아래 ~ 하단 바 위)을 페이지 로컬 좌표로 잰다 */
+  function measureWindow(leaf){
+    var r = leaf.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var navH = 0, barB = 0;
+    if(nav && !nav.hidden){ var nr = nav.getBoundingClientRect(); navH = Math.max(0, vh - nr.top); }
+    if(bar && !bar.hidden){ var br = bar.getBoundingClientRect(); barB = Math.max(0, br.bottom); }
+    var W = r.width, H = r.height, L = r.left, T = r.top;
+    var y0 = Math.max(0, barB - T);
+    var y1 = Math.min(H, vh - navH - 6 - T);
+    if(y1 - y0 < 120){ y0 = Math.max(0, Math.min(y0, H - 160)); y1 = Math.min(H, Math.max(y0 + 160, vh - navH - 6)); }
+    if(y1 - y0 < 60 || !W || !H) return null;
+    return { L:L, T:T, W:W, H:H, y0:y0, y1:y1 };
+  }
+
+  /* q = 0(오른쪽에 펼쳐져 있음) → 1(왼쪽으로 다 넘어감). q 하나로 접힘 곡선·말림 뒷면·그림자가 결정된다. */
   function poseTurn(t, q){
     if(!t) return;
     q = Math.max(0, Math.min(1, q));
     t.q = q;
-    var leaf = t.leaf, r = t.refs;
-    var mid = Math.sin(Math.PI * q);
-    var theta = CURL_MAX * q;
-    // 아래 모서리가 살짝 먼저 나아가는 대각선 궤적 + 살짝 떠오르는 높이
-    var tilt = -1.25 * mid;
-    var liftZ = 14 * mid;
-    leaf.style.transform = 'translateZ(' + liftZ.toFixed(2) + 'px) rotateY(' + (-theta).toFixed(2) + 'deg) rotateZ(' + tilt.toFixed(2) + 'deg)';
-    leaf.style.opacity = q > 0.9 ? Math.max(0, (1 - q) / 0.1).toFixed(3) : '1';
-    var isBack = q > 0.5;
-    if(isBack !== !!t.isBack){ t.isBack = isBack; leaf.classList.toggle('is-back', isBack); }
-    var bell = Math.pow(Math.max(0, mid), 1.4);
-    if(r.spine){
-      var sp = q < 0.5 ? Math.min(1, q / 0.16) * 0.94 : 0.94 - 0.56 * ((q - 0.5) / 0.5);
-      r.spine.style.opacity = Math.max(0, sp).toFixed(3);
+    window.__v13q = q;
+    ensureRig(); sizeRig();
+    var leaf = t.leaf;
+    var win = t.win || (t.win = measureWindow(leaf));
+    if(!win){
+      leaf.style.opacity = q > 0.5 ? Math.max(0, 1 - (q - 0.5) * 2).toFixed(3) : '1';
+      return;
     }
-    if(r.sheen){
-      r.sheen.style.opacity = (0.88 * bell).toFixed(3);
-      r.sheen.style.transform = 'translate3d(' + (78 + 40 * q).toFixed(1) + '%,0,0)';
+    setHintVisible(false);
+    var W = win.W, y0 = win.y0, y1 = win.y1;
+    var xL = win.L, xR = win.L + W;
+    var yT = win.T + y0, yB = win.T + y1;
+    var S = [xL, yB], O = [xR, yB];
+    var phi = TURN_PI * q;
+    var K = [S[0] + W * Math.cos(phi), S[1] - W * Math.sin(phi)];
+    var nx = O[0] - K[0], ny = O[1] - K[1];
+    var nl = Math.sqrt(nx * nx + ny * ny);
+    if(q < 0.002 || nl < 1e-3){
+      leaf.style.clipPath = ''; leaf.style.webkitClipPath = '';
+      hideTurnRig();
+      return;
     }
-    if(r.crease){
-      r.crease.style.opacity = (0.92 * bell).toFixed(3);
-      r.crease.style.transform = 'translate3d(' + (146 + 48 * q).toFixed(1) + '%,0,0)';
+    var ux = nx / nl, uy = ny / nl;   /* 접힘선의 법선 — 벗겨진(다음 지면이 드러나는) 쪽 */
+    var dx = uy, dy = -ux;            /* 접힘선 방향: 좌하단 책등 모서리 S에서 지면 안쪽으로 */
+    var tE = 1e9, onTop = false;
+    if(dx > 1e-6){ var tx = (xR - S[0]) / dx; if(tx > 0 && tx < tE){ tE = tx; onTop = false; } }
+    if(dy < -1e-6){ var ty = (yT - S[1]) / dy; if(ty > 0 && ty < tE){ tE = ty; onTop = true; } }
+    var E = [S[0] + dx * tE, S[1] + dy * tE];
+
+    /* 1) 접힘 곡선 — 직선 현(chord)을 말린 원통 쪽(+u)으로 부풀린 2차 베지어 호 */
+    var spq = Math.sin(TURN_PI * q);
+    var bow = Math.min(0.085 * W, 0.3 * tE) * spq;
+    var Cb = [(S[0] + E[0]) / 2 + ux * 2 * bow, (S[1] + E[1]) / 2 + uy * 2 * bow];
+    var NF = 22;
+    var fold = quadPts(S, Cb, E, NF);   /* S → E */
+
+    /* 2) 접힌 종이(뒷면) = 벗겨진 영역을 접힘선에 대해 반사 + 바깥 실루엣을 호로 부풀림 */
+    function refl(P){
+      var vx = P[0] - S[0], vy = P[1] - S[1], d = vx * ux + vy * uy;
+      return [P[0] - 2 * d * ux, P[1] - 2 * d * uy];
     }
-    if(r.warm){
-      r.warm.style.opacity = (q > 0.5 ? Math.min(1, (q - 0.5) / 0.22) * (1 - Math.max(0, (q - 0.84) / 0.16)) : Math.max(0, (q - 0.2) / 0.3) * 0.55).toFixed(3);
+    var RT = onTop ? refl([xR, yT]) : null;
+    var chain = onTop ? [S, K, RT, E] : [S, K, E];
+    var ccx = 0, ccy = 0;
+    for(var ci = 0; ci < chain.length; ci++){ ccx += chain[ci][0]; ccy += chain[ci][1]; }
+    ccx /= chain.length; ccy /= chain.length;
+    var amp = 0.13 * spq;
+    var outer = [chain[0]];
+    for(var si = 0; si < chain.length - 1; si++){
+      var P = chain[si], Q = chain[si + 1];
+      var vx = Q[0] - P[0], vy = Q[1] - P[1], len = Math.sqrt(vx * vx + vy * vy);
+      if(len < 1.5){ outer.push(Q); continue; }
+      var px = -vy / len, py = vx / len;
+      var mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2;
+      if((mx - ccx) * px + (my - ccy) * py < 0){ px = -px; py = -py; }
+      var b = len * amp;
+      var seg = quadPts(P, [mx + px * 2 * b, my + py * 2 * b], Q, 10);
+      for(var k = 1; k < seg.length; k++) outer.push(seg[k]);
     }
-    if(r.roll){
-      var ro = Math.min(1, q / 0.07) * (q < 0.86 ? 1 : Math.max(0, (1 - q) / 0.14));
-      r.roll.style.opacity = (0.95 * ro).toFixed(3);
-      r.roll.style.transform = 'scaleX(' + (0.5 + 0.6 * bell).toFixed(3) + ')';
+    var flapPts = fold.concat(outer.slice(0, -1).reverse());
+
+    /* 3) 리그 그리기 */
+    var flapD = polyD(flapPts, true);
+    RG.v13Flap.setAttribute('d', flapD);
+    RG.v13FlapClipPath.setAttribute('d', flapD);
+
+    var peelPts = fold.slice();
+    if(onTop) peelPts.push([xR, yT]);
+    peelPts.push(O);
+    RG.v13PeelClipPath.setAttribute('d', polyD(peelPts, true));
+
+    /* 접힘선 끝(roll) 방향 그라데이션: 접힘선 쪽 어두운 명암 → 말린 능선 하이라이트 → 가장자리 */
+    var fm = fold[Math.round(NF * 0.5)], om = outer[Math.round(outer.length * 0.5)];
+    RG.flapGrad.setAttribute('x1', fm[0].toFixed(1)); RG.flapGrad.setAttribute('y1', fm[1].toFixed(1));
+    RG.flapGrad.setAttribute('x2', om[0].toFixed(1)); RG.flapGrad.setAttribute('y2', om[1].toFixed(1));
+    var warmR = Math.max(120, W * 0.9);
+    if(RG.warmGrad){
+      RG.warmGrad.setAttribute('cx', ccx.toFixed(1)); RG.warmGrad.setAttribute('cy', ccy.toFixed(1));
+      RG.warmGrad.setAttribute('r', warmR.toFixed(1));
     }
-    if(r.lift){
-      var lf = Math.pow(Math.sin(Math.PI * Math.min(1, q * 1.02)), 1.15);
-      r.lift.style.opacity = (0.94 * lf).toFixed(3);
-    }
+
+    /* 아래 지면(벗겨진 영역)에 드리우는 부드러운 곡선 그림자 — 접힘선에서 멀어질수록 투명해지는 그라데이션 띠 */
+    function offsetPts(pts, d, sgn){ return pts.map(function(p){ return [p[0] + ux * d * sgn, p[1] + uy * d * sgn]; }); }
+    var shW = Math.max(26, Math.min(84, W * 0.2));
+    var shBand = fold.concat(offsetPts(fold, shW, 1).reverse());
+    RG.v13UnderShadow.setAttribute('d', polyD(shBand, true));
+    var fmSh = fold[Math.round(NF * 0.5)];
+    RG.shadowGrad.setAttribute('x1', fmSh[0].toFixed(1)); RG.shadowGrad.setAttribute('y1', fmSh[1].toFixed(1));
+    RG.shadowGrad.setAttribute('x2', (fmSh[0] + ux * shW).toFixed(1)); RG.shadowGrad.setAttribute('y2', (fmSh[1] + uy * shW).toFixed(1));
+    RG.v13UnderShadow.setAttribute('opacity', (0.45 + 0.55 * spq).toFixed(3));
+
+    /* 말린 종이 안쪽 접힘 그늘 + 능선 하이라이트 띠 */
+    var creaseW = Math.max(6, Math.min(22, W * 0.055));
+    var creaseBand = fold.concat(offsetPts(fold, creaseW, -1).reverse());
+    RG.v13FlapCrease.setAttribute('d', polyD(creaseBand, true));
+    RG.v13FlapCrease.setAttribute('fill-opacity', (0.42 * spq).toFixed(3));
+    var ridgeW = Math.max(8, Math.min(30, W * 0.085));
+    var ridgeBand = outer.concat(offsetPts(outer, ridgeW, 1).reverse());
+    RG.v13FlapRidge.setAttribute('d', polyD(ridgeBand, true));
+    RG.v13FlapRidge.setAttribute('fill-opacity', (0.62 * (0.35 + 0.65 * spq)).toFixed(3));
+
+    /* 종이 뒷면 DSK 워터마크 — 접힘선 방향으로 기울여 배치 */
+    var ang = Math.atan2(E[1] - S[1], E[0] - S[0]) * 180 / Math.PI;
+    var angR = ang * Math.PI / 180;
+    var fs = Math.max(34, Math.min(112, W * 0.17));
+    var fs2 = Math.max(7.5, Math.min(12.5, W * 0.028));
+    RG.v13Wm1.setAttribute('x', ccx.toFixed(1)); RG.v13Wm1.setAttribute('y', ccy.toFixed(1));
+    RG.v13Wm1.setAttribute('font-size', fs.toFixed(1));
+    RG.v13Wm1.setAttribute('fill-opacity', '0.17');
+    RG.v13Wm1.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' ' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ')');
+    RG.v13Wm2.setAttribute('x', (ccx - Math.sin(angR) * fs * 0.62).toFixed(1));
+    RG.v13Wm2.setAttribute('y', (ccy + Math.cos(angR) * fs * 0.62).toFixed(1));
+    RG.v13Wm2.setAttribute('font-size', fs2.toFixed(1));
+    RG.v13Wm2.setAttribute('letter-spacing', (fs2 * 0.3).toFixed(2));
+    RG.v13Wm2.setAttribute('fill-opacity', '0.42');
+    RG.v13Wm2.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' ' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ')');
+
+    RG.v13FoldEdge.setAttribute('d', polyD(fold, false));
+    RG.v13FoldDark.setAttribute('d', polyD(offsetPts(fold, 1.4, 1), false));
+
+    /* 넘김 끝 구간에서 종이가 왼쪽으로 빠져나가며 사라짐 */
+    var gop = q > 0.88 ? Math.max(0, (1 - q) / 0.12) : 1;
+    RG.v13TurnG.setAttribute('display', 'inline');
+    RG.v13TurnG.setAttribute('opacity', gop.toFixed(3));
+
+    /* 4) 현재 지면을 접힘 곡선으로 자른다 — 페이지 외곽선 자체가 곡선이 된다 */
+    var lx = function(p){ return [p[0] - xL, p[1] - win.T]; };
+    var clipPts = [[0, y0]];
+    if(onTop){ clipPts.push(lx(E)); }
+    else { clipPts.push([W, y0]); clipPts.push(lx(E)); }
+    for(var fi = fold.length - 1; fi >= 0; fi--) clipPts.push(lx(fold[fi]));
+    var cp = 'path("' + polyD(clipPts, true) + '")';
+    leaf.style.clipPath = cp; leaf.style.webkitClipPath = cp;
+    leaf.style.opacity = '1';
   }
 
   function clearPageInline(page){
-    page.style.transform = '';
     page.style.opacity = '';
-    var r = page.__curl || (page.__curl = curlRefs(page));
-    if(r.lift) r.lift.style.opacity = '';
-    if(r.roll){ r.roll.style.opacity = ''; r.roll.style.transform = ''; }
-    if(r.shade){
-      var kids = r.shade.children;
-      for(var k = 0; k < kids.length; k++){ kids[k].style.opacity = ''; kids[k].style.transform = ''; }
+    if(page.style.clipPath || page.__curlApplied){
+      page.style.clipPath = ''; page.style.webkitClipPath = '';
+      page.__curlApplied = false;
     }
   }
   function clearTurn(){
     if(turn && turn.raf) cancelAnimationFrame(turn.raf);
     turn = null;
+    window.__v13q = null;
     for(var i = 0; i < pages.length; i++){
       pages[i].classList.remove('is-leaf','leaf-next','leaf-prev','is-under','is-back');
       clearPageInline(pages[i]);
     }
+    hideTurnRig();
   }
 
   function setLeafSetup(fromIdx, toIdx, dir){
@@ -4543,7 +4693,7 @@
       incoming.classList.add('is-leaf','leaf-prev');
       leaf = incoming; under = outgoing;
     }
-    return { leaf: leaf, under: under, refs: leaf.__curl || (leaf.__curl = curlRefs(leaf)) };
+    return { leaf: leaf, under: under };
   }
 
   function finishTurn(t){
@@ -4560,6 +4710,7 @@
     updateBar();
     updateNav();
     writeHash(target);
+    updateHint();
   }
 
   function animateTurn(t, qFrom, qTo, dur){
@@ -4592,6 +4743,7 @@
     updateNav();
     writeHash(idx);
     resetScroll();
+    setHintVisible(false);
 
     if(instant){
       if(turn && turn.raf) cancelAnimationFrame(turn.raf);
@@ -4601,14 +4753,16 @@
       for(var i = 0; i < pages.length; i++){
         pages[i].classList.toggle('is-active', i === idx);
       }
+      updateHint();
       return;
     }
 
     var dir = idx > prev ? 'next' : 'prev';
     var setup = setLeafSetup(prev, idx, dir);
-    var t = { from: prev, to: idx, dir: dir, leaf: setup.leaf, under: setup.under, refs: setup.refs, q: dir === 'next' ? 0 : 1, isBack: false, raf: 0, committed: true };
+    var t = { from: prev, to: idx, dir: dir, leaf: setup.leaf, under: setup.under, q: dir === 'next' ? 0 : 1, raf: 0, committed: true, win: null };
     animating = true;
     turn = t;
+    t.win = measureWindow(setup.leaf);
     var dur = opts.duration || TURN_MS;
     if(dir === 'next'){
       poseTurn(t, 0);
@@ -4618,6 +4772,48 @@
       animateTurn(t, 1, 0, dur);
     }
   }
+
+  /* ---------- Page-Curl Corner Tease · 우하단 살짝 접힌 종이 귀퉁이 힌트 ---------- */
+  function updateHint(){
+    ensureRig();
+    var show = (view === 'mag') && !turn && !animating && curIdx >= 2 && curIdx < TOTAL - 1;
+    if(!show){ setHintVisible(false); return; }
+    var page = pages[curIdx];
+    if(!page){ setHintVisible(false); return; }
+    var r = page.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var navH = 0, barB = 0;
+    if(nav && !nav.hidden){ var nr = nav.getBoundingClientRect(); navH = Math.max(0, vh - nr.top); }
+    if(bar && !bar.hidden){ var br = bar.getBoundingClientRect(); barB = Math.max(0, br.bottom); }
+    var xR = Math.min(vw - 2, r.right);
+    var yB = Math.min(vh - navH - 8, r.bottom - 1);
+    if(yB < barB + 90 || yB - r.top < 120 || xR < 80){ setHintVisible(false); return; }
+    sizeRig();
+    var s = vw <= 520 ? 42 : 56;
+    var P1 = [xR - s, yB], P2 = [xR, yB - s], Cc = [xR, yB];
+    var mx = (P1[0] + P2[0]) / 2, my = (P1[1] + P2[1]) / 2;
+    var ctrl = [mx - (Cc[0] - mx) * 0.5, my - (Cc[1] - my) * 0.5];
+    var foldH = quadPts(P1, ctrl, P2, 14);
+    var flapH = foldH.concat([[xR, yB]]);
+    RG.v13HintFlap.setAttribute('d', polyD(flapH, true));
+    RG.v13HintEdge.setAttribute('d', polyD(foldH, false));
+    var shPts = flapH.map(function(p){ return [Cc[0] + (p[0] - Cc[0]) * 1.06 - 1.5, Cc[1] + (p[1] - Cc[1]) * 1.06 - 1.4]; });
+    RG.v13HintShadow.setAttribute('d', polyD(shPts, true));
+    RG.v13HintShadow.setAttribute('fill-opacity', '0.18');
+    if(RG.hintGrad){
+      RG.hintGrad.setAttribute('x1', P1[0].toFixed(1)); RG.hintGrad.setAttribute('y1', P1[1].toFixed(1));
+      RG.hintGrad.setAttribute('x2', Cc[0].toFixed(1)); RG.hintGrad.setAttribute('y2', Cc[1].toFixed(1));
+    }
+    setHintVisible(true);
+  }
+
+  var hintRaf = 0;
+  function scheduleHint(){
+    if(hintRaf) return;
+    hintRaf = requestAnimationFrame(function(){ hintRaf = 0; updateHint(); });
+  }
+  window.addEventListener('resize', function(){ if(rig){ sizeRig(); scheduleHint(); } });
+  window.addEventListener('scroll', function(){ if(view === 'mag' && !turn) scheduleHint(); }, { passive: true });
 
   /* ---------- View switch: magazine ⇄ full scroll ---------- */
   function enterScroll(){
@@ -4630,6 +4826,7 @@
     setToggle();
     updateBar();
     setViewAria();
+    updateHint();
     var el = pages[curIdx];
     if(curIdx >= 2 && el){
       window.requestAnimationFrame(function(){
@@ -4770,8 +4967,9 @@
       drag.locked = true; drag.dir = dir; drag.ox = tp.clientX;
       drag.W = Math.max(220, pages[curIdx].offsetWidth || pages[curIdx].getBoundingClientRect().width || 320);
       var setup = setLeafSetup(curIdx, to, dir);
-      drag.t = { from: curIdx, to: to, dir: dir, leaf: setup.leaf, under: setup.under, refs: setup.refs, q: dir === 'next' ? 0 : 1, isBack: false, raf: 0, committed: false };
+      drag.t = { from: curIdx, to: to, dir: dir, leaf: setup.leaf, under: setup.under, q: dir === 'next' ? 0 : 1, raf: 0, committed: false, win: null };
       turn = drag.t; animating = true;
+      drag.t.win = measureWindow(drag.t.leaf);
     }
     if(drag.locked && drag.t){
       if(e.cancelable) e.preventDefault();
@@ -4799,11 +4997,11 @@
       curIdx = t.to; if(view === 'mag') lastMag = t.to;
       updateBar(); updateNav(); writeHash(t.to); resetScroll();
       var target = t.dir === 'next' ? 1 : 0;
-      animateTurn(t, q, target, Math.max(180, 150 + 330 * Math.abs(target - q)));
+      animateTurn(t, q, target, Math.max(190, 560 * Math.abs(target - q)));
     } else {
       t.committed = false;
       var back = t.dir === 'next' ? 0 : 1;
-      animateTurn(t, q, back, Math.max(170, 130 + 250 * Math.abs(back - q)));
+      animateTurn(t, q, back, Math.max(170, 420 * Math.abs(back - q)));
     }
   }
   document.addEventListener('touchend', function(e){
@@ -5063,6 +5261,7 @@
   if(h0 && Object.prototype.hasOwnProperty.call(idIndex, h0)) start = idIndex[h0];
   go(start, { instant:true, force:true });
   body.classList.add('mag-ready');
+  updateHint();
   /* deep link (#insight 등): 브라우저의 기본 프래그먼트 스크롤이 늦게 적용되면 다시 맨 위로 */
   if(start > 0){
     setTimeout(function(){ if(view === 'mag') resetScroll(); }, 80);
