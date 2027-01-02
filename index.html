@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=13">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=13">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=13">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=13">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=14">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=14">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=14">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1506,7 +1506,7 @@
     will-change:clip-path;
   }
 
-  /* v13 · 진짜 곡선 실루엣 Page-Curl — 화면 고정 SVG 리그(곡선 접힘선·말린 종이 뒷면·능선 하이라이트·아래 지면 그림자·코너 힌트) */
+  /* v14 · 가로형(우→좌) 곡선 책장 넘김 — 화면 고정 SVG 리그(세로 원통 접힘 곡선·말린 종이 뒷면·능선 하이라이트·아래 지면 그림자·우측 세로 엣지 힌트) */
   .mag-curl-rig{display:none;}
   body.mag.view-mag .mag-curl-rig{display:block;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:60;pointer-events:none;overflow:hidden;}
   .mag-curl-rig .v13-hint{animation:v13HintPulse 3.6s ease-in-out infinite;}
@@ -4384,9 +4384,9 @@
     instantScrollTo(0);
   }
 
-  /* ---------- Page turn · v13 · 진짜 곡선 실루엣 Page-Curl (SVG 베지어 접힘 곡선 + clip-path 곡선 실루엣) ---------- */
+  /* ---------- Page turn · v14 · 정통 가로형(우→좌) 곡선 책장 넘김 (오른쪽 세로 끝→왼쪽 책등 수평 원통 접힘 · SVG 베지어 곡선 · clip-path 곡선 실루엣) ---------- */
   var TURN_MS = 600;         // 버튼·키보드 넘김 시간(0.6초)
-  var DRAG_RATIO = 0.86;     // 지면 폭 대비 손가락 이동(→100% 넘김)
+  var DRAG_RATIO = 1.0;      // 지면 폭 대비 손가락 이동 1:1 — 접힘선이 손가락 x 이동을 그대로 따라온다
   var TURN_COMMIT = 0.19;    // 19% 넘기면 손을 떼었을 때 끝까지 넘어감
   var TURN_PI = Math.PI;
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -4413,7 +4413,7 @@
   }
   var easeTurnFn = bezierEase(0.42, 0.0, 0.2, 1);
 
-  /* ---------- v13 SVG curl rig (viewport-fixed, pointer-events none) ---------- */
+  /* ---------- v14 SVG curl rig (viewport-fixed, pointer-events none) — v13 질감 그대로, 접힘 축만 세로 원통(우→좌)으로 ---------- */
   var rig = null, RG = {};
 
   function ensureRig(){
@@ -4510,18 +4510,20 @@
     if(bar && !bar.hidden){ var br = bar.getBoundingClientRect(); barB = Math.max(0, br.bottom); }
     var W = r.width, H = r.height, L = r.left, T = r.top;
     var y0 = Math.max(0, barB - T);
-    var y1 = Math.min(H, vh - navH - 6 - T);
-    if(y1 - y0 < 120){ y0 = Math.max(0, Math.min(y0, H - 160)); y1 = Math.min(H, Math.max(y0 + 160, vh - navH - 6)); }
+    var y1 = Math.min(H, vh - navH - T);
+    if(y1 - y0 < 120){ y0 = Math.max(0, Math.min(y0, H - 160)); y1 = Math.min(H, Math.max(y0 + 160, vh - navH)); }
     if(y1 - y0 < 60 || !W || !H) return null;
     return { L:L, T:T, W:W, H:H, y0:y0, y1:y1 };
   }
 
-  /* q = 0(오른쪽에 펼쳐져 있음) → 1(왼쪽으로 다 넘어감). q 하나로 접힘 곡선·말림 뒷면·그림자가 결정된다. */
+  /* q = 0(오른쪽에 펼쳐져 있음) → 1(왼쪽 책등으로 다 넘어감).
+     v14 · 정통 가로형(우→좌) 곡선 책장 넘김 — 오른쪽 세로 끝(x=W)에서 왼쪽 책등(x=0)으로
+     수평 이동하는 세로 원통 접힘선. q 하나로 접힘 곡선·말림 뒷면·그림자가 결정된다. */
   function poseTurn(t, q){
     if(!t) return;
     q = Math.max(0, Math.min(1, q));
     t.q = q;
-    window.__v13q = q;
+    window.__v14q = q; window.__v13q = q;
     ensureRig(); sizeRig();
     var leaf = t.leaf;
     var win = t.win || (t.win = measureWindow(leaf));
@@ -4532,126 +4534,102 @@
     setHintVisible(false);
     var W = win.W, y0 = win.y0, y1 = win.y1;
     var xL = win.L, xR = win.L + W;
-    var yT = win.T + y0, yB = win.T + y1;
-    var S = [xL, yB], O = [xR, yB];
-    var phi = TURN_PI * q;
-    var K = [S[0] + W * Math.cos(phi), S[1] - W * Math.sin(phi)];
-    var nx = O[0] - K[0], ny = O[1] - K[1];
-    var nl = Math.sqrt(nx * nx + ny * ny);
-    if(q < 0.002 || nl < 1e-3){
+    var yT = win.T + y0, yB = win.T + y1, yH = Math.max(1, yB - yT);
+
+    if(q < 0.002){
       leaf.style.clipPath = ''; leaf.style.webkitClipPath = '';
       hideTurnRig();
       return;
     }
-    var ux = nx / nl, uy = ny / nl;   /* 접힘선의 법선 — 벗겨진(다음 지면이 드러나는) 쪽 */
-    var dx = uy, dy = -ux;            /* 접힘선 방향: 좌하단 책등 모서리 S에서 지면 안쪽으로 */
-    var tE = 1e9, onTop = false;
-    if(dx > 1e-6){ var tx = (xR - S[0]) / dx; if(tx > 0 && tx < tE){ tE = tx; onTop = false; } }
-    if(dy < -1e-6){ var ty = (yT - S[1]) / dy; if(ty > 0 && ty < tE){ tE = ty; onTop = true; } }
-    var E = [S[0] + dx * tE, S[1] + dy * tE];
 
-    /* 1) 접힘 곡선 — 직선 현(chord)을 말린 원통 쪽(+u)으로 부풀린 2차 베지어 호 */
     var spq = Math.sin(TURN_PI * q);
-    var bow = Math.min(0.085 * W, 0.3 * tE) * spq;
-    var Cb = [(S[0] + E[0]) / 2 + ux * 2 * bow, (S[1] + E[1]) / 2 + uy * 2 * bow];
-    var NF = 22;
-    var fold = quadPts(S, Cb, E, NF);   /* S → E */
+    var fx = xR - W * q;                         /* 접힘선 중심 x: 오른쪽 끝 W → 왼쪽 책등 1:1 수평 이동 */
+    var bow = Math.min(38, W * 0.085) * spq;     /* 세로 접힘선의 완만한 활 — 가운데가 진행 방향으로 살짝 볼록 */
+    var bowO = bow * 0.5;                        /* 말린 뒷면 바깥 세로변은 반대 방향으로 살짝 아치 */
+    var outerBase = Math.max(xL, fx - W * q);    /* W*q 만큼 말려 넘어온 종이의 바깥 변(책등 밖으로는 못 나감) */
 
-    /* 2) 접힌 종이(뒷면) = 벗겨진 영역을 접힘선에 대해 반사 + 바깥 실루엣을 호로 부풀림 */
-    function refl(P){
-      var vx = P[0] - S[0], vy = P[1] - S[1], d = vx * ux + vy * uy;
-      return [P[0] - 2 * d * ux, P[1] - 2 * d * uy];
+    /* 1) 접힘 곡선(위→아래) + 말린 종이 바깥 세로변 곡선 */
+    var NF = 28;
+    var fold = [], outer = [];
+    for(var i = 0; i <= NF; i++){
+      var s = i / NF, sv = Math.sin(TURN_PI * s), yy = yT + yH * s;
+      fold.push([fx - bow * sv, yy]);
+      outer.push([Math.max(xL, Math.min(fx, outerBase + bowO * sv)), yy]);
     }
-    var RT = onTop ? refl([xR, yT]) : null;
-    var chain = onTop ? [S, K, RT, E] : [S, K, E];
-    var ccx = 0, ccy = 0;
-    for(var ci = 0; ci < chain.length; ci++){ ccx += chain[ci][0]; ccy += chain[ci][1]; }
-    ccx /= chain.length; ccy /= chain.length;
-    var amp = 0.13 * spq;
-    var outer = [chain[0]];
-    for(var si = 0; si < chain.length - 1; si++){
-      var P = chain[si], Q = chain[si + 1];
-      var vx = Q[0] - P[0], vy = Q[1] - P[1], len = Math.sqrt(vx * vx + vy * vy);
-      if(len < 1.5){ outer.push(Q); continue; }
-      var px = -vy / len, py = vx / len;
-      var mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2;
-      if((mx - ccx) * px + (my - ccy) * py < 0){ px = -px; py = -py; }
-      var b = len * amp;
-      var seg = quadPts(P, [mx + px * 2 * b, my + py * 2 * b], Q, 10);
-      for(var k = 1; k < seg.length; k++) outer.push(seg[k]);
-    }
-    var flapPts = fold.concat(outer.slice(0, -1).reverse());
+    var flapPts = fold.concat(outer.slice().reverse());
 
-    /* 3) 리그 그리기 */
+    /* 2) 말림 뒷면(클립 포함) 그리기 */
     var flapD = polyD(flapPts, true);
     RG.v13Flap.setAttribute('d', flapD);
     RG.v13FlapClipPath.setAttribute('d', flapD);
-
-    var peelPts = fold.slice();
-    if(onTop) peelPts.push([xR, yT]);
-    peelPts.push(O);
+    /* 벗겨진(다음 지면이 드러나는) 영역: 접힘선 오른쪽 */
+    var peelPts = fold.concat([[xR, yB], [xR, yT]]);
     RG.v13PeelClipPath.setAttribute('d', polyD(peelPts, true));
 
-    /* 접힘선 끝(roll) 방향 그라데이션: 접힘선 쪽 어두운 명암 → 말린 능선 하이라이트 → 가장자리 */
-    var fm = fold[Math.round(NF * 0.5)], om = outer[Math.round(outer.length * 0.5)];
+    var fm = fold[NF >> 1], om = outer[NF >> 1];
     RG.flapGrad.setAttribute('x1', fm[0].toFixed(1)); RG.flapGrad.setAttribute('y1', fm[1].toFixed(1));
     RG.flapGrad.setAttribute('x2', om[0].toFixed(1)); RG.flapGrad.setAttribute('y2', om[1].toFixed(1));
-    var warmR = Math.max(120, W * 0.9);
+
+    /* 말림 뒷면 가운데 좌표(지금 보이는 영역 기준) — 워터마크·온기 중심 */
+    var visLeft = outerBase;
+    var ccx = (visLeft + fx) / 2, ccy = yT + yH / 2;
+    var warmR = Math.max(140, W * 0.85);
     if(RG.warmGrad){
       RG.warmGrad.setAttribute('cx', ccx.toFixed(1)); RG.warmGrad.setAttribute('cy', ccy.toFixed(1));
       RG.warmGrad.setAttribute('r', warmR.toFixed(1));
     }
 
-    /* 아래 지면(벗겨진 영역)에 드리우는 부드러운 곡선 그림자 — 접힘선에서 멀어질수록 투명해지는 그라데이션 띠 */
-    function offsetPts(pts, d, sgn){ return pts.map(function(p){ return [p[0] + ux * d * sgn, p[1] + uy * d * sgn]; }); }
+    function offsetX(pts, dx, lo, hi){
+      return pts.map(function(p){ return [Math.max(lo, Math.min(hi, p[0] + dx)), p[1]]; });
+    }
+
+    /* 3) 벗겨진 지면(오른쪽)에 드리우는 부드러운 그림자 띠 — 접힘선에서 오른쪽으로 멀어질수록 투명 */
     var shW = Math.max(26, Math.min(84, W * 0.2));
-    var shBand = fold.concat(offsetPts(fold, shW, 1).reverse());
+    var shBand = fold.concat(offsetX(fold, shW, xL, xR).reverse());
     RG.v13UnderShadow.setAttribute('d', polyD(shBand, true));
-    var fmSh = fold[Math.round(NF * 0.5)];
-    RG.shadowGrad.setAttribute('x1', fmSh[0].toFixed(1)); RG.shadowGrad.setAttribute('y1', fmSh[1].toFixed(1));
-    RG.shadowGrad.setAttribute('x2', (fmSh[0] + ux * shW).toFixed(1)); RG.shadowGrad.setAttribute('y2', (fmSh[1] + uy * shW).toFixed(1));
+    RG.shadowGrad.setAttribute('x1', fm[0].toFixed(1)); RG.shadowGrad.setAttribute('y1', fm[1].toFixed(1));
+    RG.shadowGrad.setAttribute('x2', (fm[0] + shW).toFixed(1)); RG.shadowGrad.setAttribute('y2', fm[1].toFixed(1));
     RG.v13UnderShadow.setAttribute('opacity', (0.45 + 0.55 * spq).toFixed(3));
 
-    /* 말린 종이 안쪽 접힘 그늘 + 능선 하이라이트 띠 */
-    var creaseW = Math.max(6, Math.min(22, W * 0.055));
-    var creaseBand = fold.concat(offsetPts(fold, creaseW, -1).reverse());
+    /* 4) 말린 종이 안쪽 접힘 그늘(접힘선 왼쪽) + 능선 하이라이트 띠(바깥 세로변 안쪽) — 보이는 말림 폭에 비례 */
+    var midW = Math.max(1, fm[0] - om[0]);
+    var creaseW = Math.max(5, Math.min(22, midW * 0.14));
+    var creaseBand = fold.concat(offsetX(fold, -creaseW, visLeft, fx).reverse());
     RG.v13FlapCrease.setAttribute('d', polyD(creaseBand, true));
     RG.v13FlapCrease.setAttribute('fill-opacity', (0.42 * spq).toFixed(3));
-    var ridgeW = Math.max(8, Math.min(30, W * 0.085));
-    var ridgeBand = outer.concat(offsetPts(outer, ridgeW, 1).reverse());
+    var ridgeW = Math.max(6, Math.min(30, midW * 0.18));
+    var ridgeBand = outer.concat(offsetX(outer, ridgeW, visLeft, fx).reverse());
     RG.v13FlapRidge.setAttribute('d', polyD(ridgeBand, true));
     RG.v13FlapRidge.setAttribute('fill-opacity', (0.62 * (0.35 + 0.65 * spq)).toFixed(3));
 
-    /* 종이 뒷면 DSK 워터마크 — 접힘선 방향으로 기울여 배치 */
-    var ang = Math.atan2(E[1] - S[1], E[0] - S[0]) * 180 / Math.PI;
-    var angR = ang * Math.PI / 180;
-    var fs = Math.max(34, Math.min(112, W * 0.17));
-    var fs2 = Math.max(7.5, Math.min(12.5, W * 0.028));
-    RG.v13Wm1.setAttribute('x', ccx.toFixed(1)); RG.v13Wm1.setAttribute('y', ccy.toFixed(1));
+    /* 5) 종이 뒷면 DSK 워터마크 — 정방향 수평(0°에 아주 미세한 ±1.2° 호흡), 말림 뒷면 가운데 폭에 맞춰 스케일 */
+    var wmx = (fm[0] + om[0]) / 2;
+    var tilt = 1.2 * Math.sin(TURN_PI * 2 * q);
+    var tiltT = 'rotate(' + tilt.toFixed(2) + ' ' + wmx.toFixed(1) + ' ' + ccy.toFixed(1) + ')';
+    var fs = Math.max(22, Math.min(112, W * 0.17, midW * 0.36));
+    RG.v13Wm1.setAttribute('x', wmx.toFixed(1)); RG.v13Wm1.setAttribute('y', (ccy - fs * 0.10).toFixed(1));
     RG.v13Wm1.setAttribute('font-size', fs.toFixed(1));
     RG.v13Wm1.setAttribute('fill-opacity', '0.17');
-    RG.v13Wm1.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' ' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ')');
-    RG.v13Wm2.setAttribute('x', (ccx - Math.sin(angR) * fs * 0.62).toFixed(1));
-    RG.v13Wm2.setAttribute('y', (ccy + Math.cos(angR) * fs * 0.62).toFixed(1));
-    RG.v13Wm2.setAttribute('font-size', fs2.toFixed(1));
-    RG.v13Wm2.setAttribute('letter-spacing', (fs2 * 0.3).toFixed(2));
+    RG.v13Wm1.setAttribute('transform', tiltT);
+    var fs2 = Math.max(3.4, Math.min(12.5, W * 0.028, midW * 0.0425));
+    RG.v13Wm2.setAttribute('x', wmx.toFixed(1)); RG.v13Wm2.setAttribute('y', (ccy + fs * 0.56).toFixed(1));
+    RG.v13Wm2.setAttribute('font-size', fs2.toFixed(2));
+    RG.v13Wm2.setAttribute('letter-spacing', (fs2 * 0.16).toFixed(2));
     RG.v13Wm2.setAttribute('fill-opacity', '0.42');
-    RG.v13Wm2.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' ' + ccx.toFixed(1) + ' ' + ccy.toFixed(1) + ')');
+    RG.v13Wm2.setAttribute('transform', tiltT);
 
     RG.v13FoldEdge.setAttribute('d', polyD(fold, false));
-    RG.v13FoldDark.setAttribute('d', polyD(offsetPts(fold, 1.4, 1), false));
+    RG.v13FoldDark.setAttribute('d', polyD(offsetX(fold, 1.4, xL, xR), false));
 
     /* 넘김 끝 구간에서 종이가 왼쪽으로 빠져나가며 사라짐 */
     var gop = q > 0.88 ? Math.max(0, (1 - q) / 0.12) : 1;
     RG.v13TurnG.setAttribute('display', 'inline');
     RG.v13TurnG.setAttribute('opacity', gop.toFixed(3));
 
-    /* 4) 현재 지면을 접힘 곡선으로 자른다 — 페이지 외곽선 자체가 곡선이 된다 */
-    var lx = function(p){ return [p[0] - xL, p[1] - win.T]; };
+    /* 6) 현재 지면을 접힘 곡선으로 자른다 — 페이지 외곽선 자체가 곡선이 된다 */
     var clipPts = [[0, y0]];
-    if(onTop){ clipPts.push(lx(E)); }
-    else { clipPts.push([W, y0]); clipPts.push(lx(E)); }
-    for(var fi = fold.length - 1; fi >= 0; fi--) clipPts.push(lx(fold[fi]));
+    for(var fi = 0; fi < fold.length; fi++) clipPts.push([fold[fi][0] - xL, fold[fi][1] - win.T]);
+    clipPts.push([0, y1]);
     var cp = 'path("' + polyD(clipPts, true) + '")';
     leaf.style.clipPath = cp; leaf.style.webkitClipPath = cp;
     leaf.style.opacity = '1';
@@ -4667,7 +4645,7 @@
   function clearTurn(){
     if(turn && turn.raf) cancelAnimationFrame(turn.raf);
     turn = null;
-    window.__v13q = null;
+    window.__v14q = null; window.__v13q = null;
     for(var i = 0; i < pages.length; i++){
       pages[i].classList.remove('is-leaf','leaf-next','leaf-prev','is-under','is-back');
       clearPageInline(pages[i]);
@@ -4773,7 +4751,7 @@
     }
   }
 
-  /* ---------- Page-Curl Corner Tease · 우하단 살짝 접힌 종이 귀퉁이 힌트 ---------- */
+  /* ---------- Edge-Curl Hint · 우측 세로 중하단에 아주 얇게 들린 골드·크림 세로 엣지 힌트 (v14) ---------- */
   function updateHint(){
     ensureRig();
     var show = (view === 'mag') && !turn && !animating && curIdx >= 2 && curIdx < TOTAL - 1;
@@ -4785,24 +4763,31 @@
     var navH = 0, barB = 0;
     if(nav && !nav.hidden){ var nr = nav.getBoundingClientRect(); navH = Math.max(0, vh - nr.top); }
     if(bar && !bar.hidden){ var br = bar.getBoundingClientRect(); barB = Math.max(0, br.bottom); }
-    var xR = Math.min(vw - 2, r.right);
-    var yB = Math.min(vh - navH - 8, r.bottom - 1);
-    if(yB < barB + 90 || yB - r.top < 120 || xR < 80){ setHintVisible(false); return; }
+    var xR = Math.min(vw - 1, r.right - 0.5);
+    var yT = Math.max(barB, r.top) + 10;
+    var yB = Math.min(vh - navH, r.bottom) - 10;
+    if(yB - yT < 220 || xR < 120){ setHintVisible(false); return; }
     sizeRig();
-    var s = vw <= 520 ? 42 : 56;
-    var P1 = [xR - s, yB], P2 = [xR, yB - s], Cc = [xR, yB];
-    var mx = (P1[0] + P2[0]) / 2, my = (P1[1] + P2[1]) / 2;
-    var ctrl = [mx - (Cc[0] - mx) * 0.5, my - (Cc[1] - my) * 0.5];
-    var foldH = quadPts(P1, ctrl, P2, 14);
-    var flapH = foldH.concat([[xR, yB]]);
-    RG.v13HintFlap.setAttribute('d', polyD(flapH, true));
-    RG.v13HintEdge.setAttribute('d', polyD(foldH, false));
-    var shPts = flapH.map(function(p){ return [Cc[0] + (p[0] - Cc[0]) * 1.06 - 1.5, Cc[1] + (p[1] - Cc[1]) * 1.06 - 1.4]; });
+    var H = yB - yT;
+    var cy = yT + H * 0.58;                          /* 우측 세로 중하단 */
+    var half = Math.max(52, Math.min(126, H * 0.19));
+    var wmax = vw <= 520 ? 9 : 13;                   /* 아주 얇게 살짝 들린 가장자리 */
+    var N = 26, inner = [];
+    for(var i = 0; i <= N; i++){
+      var s = i / N, u = Math.sin(TURN_PI * s);
+      inner.push([xR - wmax * Math.pow(u, 1.35), cy - half + 2 * half * s]);
+    }
+    var flapPts = inner.concat([[xR, cy + half], [xR, cy - half]]);
+    RG.v13HintFlap.setAttribute('d', polyD(flapPts, true));
+    /* 접힘선(안쪽 곡선) 골드 라인 + 페이지 오른쪽 가장자리의 가는 크림 하이라이트 */
+    var edgeD = polyD(inner, false) + ' M' + (xR - 0.6).toFixed(1) + ' ' + (cy - half).toFixed(1) + ' L' + (xR - 0.6).toFixed(1) + ' ' + (cy + half).toFixed(1);
+    RG.v13HintEdge.setAttribute('d', edgeD);
+    var shPts = inner.concat(inner.map(function(p){ return [p[0] - 3.6, p[1] + 1.2]; }).reverse());
     RG.v13HintShadow.setAttribute('d', polyD(shPts, true));
     RG.v13HintShadow.setAttribute('fill-opacity', '0.18');
     if(RG.hintGrad){
-      RG.hintGrad.setAttribute('x1', P1[0].toFixed(1)); RG.hintGrad.setAttribute('y1', P1[1].toFixed(1));
-      RG.hintGrad.setAttribute('x2', Cc[0].toFixed(1)); RG.hintGrad.setAttribute('y2', Cc[1].toFixed(1));
+      RG.hintGrad.setAttribute('x1', xR.toFixed(1)); RG.hintGrad.setAttribute('y1', cy.toFixed(1));
+      RG.hintGrad.setAttribute('x2', (xR - wmax).toFixed(1)); RG.hintGrad.setAttribute('y2', cy.toFixed(1));
     }
     setHintVisible(true);
   }
