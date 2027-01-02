@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=28">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=28">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=28">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=28">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=29">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=29">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=29">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -760,6 +760,8 @@
   /* ---------- v18 · 국내·미국 증시 · 가상자산 ---------- */
   .mkt-guide-key{display:inline-block;margin-top:3px;color:var(--navy-1);font-weight:600;}
   .mkt-eq{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
+  /* v29 · 시세 타일 순서 재정렬 — 증시·가상자산 아래 환율·금리·국채·금·유가 그룹 구분선 */
+  .mkt-eq + .desk-grid{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);}
   .mkt-eq-head{margin:0 0 14px;}
   .mkt-eq-title{font-family:var(--serif);font-weight:700;font-size:clamp(20px,4.4vw,25px);line-height:1.3;color:var(--navy-1);margin:0;letter-spacing:-.01em;}
   .mkt-eq-title .accent{color:var(--gold);}
@@ -2529,7 +2531,7 @@
     <ol class="dl-news" id="dlNews" aria-label="오늘의 핵심 뉴스 10선"><li class="dl-item"><span class="dl-rank" aria-hidden="true">01</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">국제</span><span class="dl-out">연합뉴스</span></div><h3 class="dl-title"><a href="https://www.yna.co.kr/view/AKR20270102013252071" target="_blank" rel="noopener noreferrer">美·이스라엘, 새해 첫날 이란 대규모 공습 재개…“현대전 유례 없는 규모” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">트럼프 대통령이 1일(현지시간) 이스라엘과 함께 이란을 대규모 공습했다. 테헤란·마슈하드·이스파한 등에서 폭발음이 들렸고, 최고지도자 모즈타바 하메네이의 은신처로 추정되는 곳도 표적이 됐다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">02</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">정치·국제</span><span class="dl-out">동아일보</span></div><h3 class="dl-title"><a href="https://www.donga.com/news/Inter/article/all/20270101/135304546/2" target="_blank" rel="noopener noreferrer">레임덕 벼랑 끝 트럼프, 새해부터 또 전쟁 카드 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">쿠바 공습 역풍과 3일 출범하는 민주당 주도 의회를 앞두고, 트럼프 대통령이 대외 강경책으로 수세를 돌파하려 한다는 분석이 나온다. 뉴욕타임스는 대규모 이란 공습을 진지하게 검토 중이라고 보도했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">03</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">에너지·시장</span><span class="dl-out">Reuters · The Korea Times</span></div><h3 class="dl-title"><a href="https://www.koreatimes.co.kr/world/20270101/oil-surges-7-as-trump-weighs-resuming-iran-strikes" target="_blank" rel="noopener noreferrer">유가 7.1% 급등…브렌트 90.33달러·WTI 80.87달러 마감 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">이란 공습 재개 우려만으로 지난달 31일 브렌트유가 7.1% 뛰어 배럴당 90.33달러, WTI는 5.9% 올라 80.87달러에 마감했다. 로이터는 호르무즈 해협 차질이 풀리지 않으면 지리적 프리미엄이 상반기까지 이어질 수 있다고 전했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">04</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">경제</span><span class="dl-out">머니투데이</span></div><h3 class="dl-title"><a href="https://www.mt.co.kr/economy/2027/01/01/2027010109185733439" target="_blank" rel="noopener noreferrer">지난해 수출 1조1,931억달러 역대 최대…“중·미·독 이어 세계 4위” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">산업통상부에 따르면 지난해 수출은 전년 대비 68.2% 늘어난 1조1,931억달러로 사상 최대였다. 반도체가 208% 급증한 5,342억달러로 이끌었고, 무역수지는 4,048억달러 흑자로 역대 최대를 새로 썼다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">05</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">산업</span><span class="dl-out">매일경제</span></div><h3 class="dl-title"><a href="https://www.mk.co.kr/news/business/12247852" target="_blank" rel="noopener noreferrer">“D램칩 다음 승부처는 패키징 생태계” <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">진대제 스카이레이크인베스트먼트 회장과 박성현 리벨리온 대표가 만나 “2나노 이후 승부는 첨단 패키징”이라며 M&amp;A와 생태계 투자가 시급하다고 강조했다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">06</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">통상</span><span class="dl-out">연합뉴스</span></div><h3 class="dl-title"><a href="https://www.yna.co.kr/view/AKR20270102009700071" target="_blank" rel="noopener noreferrer">칩 통제·중국차 美판매 금지 시행…연초부터 미중관계 먹구름 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">중국 자동차의 미국 내 판매 금지와 반도체 수출통제를 골자로 한 ‘2026 수출통제 현대화법’이 2일(현지시간)부터 시행에 들어갔다. 중국이 보복 의지를 밝히면서 무역휴전이 깨질 수 있다는 우려가 나온다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">07</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">사이버</span><span class="dl-out">SBS</span></div><h3 class="dl-title"><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008919867" target="_blank" rel="noopener noreferrer">‘비상사태 선포·현금 인출 쇄도’…AI 해킹 공포 북미 확산 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">AI를 활용한 해킹이 잇따르자 미국 버지니아를 포함한 5개 주가 사이버 비상사태를 선포했다. 캐나다에서는 정부 권고로 현금 인출이 몰려 지난달 지폐 유통액이 4조3천억원 넘게 늘었다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">08</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">중국·부동산</span><span class="dl-out">조선비즈</span></div><h3 class="dl-title"><a href="https://biz.chosun.com/international/international_economy/2027/01/02/PHW73GL3IRAPLM6FSFUY7ME4FY/" target="_blank" rel="noopener noreferrer">중국 헝다 부동산 결국 파산…채권액 240조원 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">광저우 중급인민법원이 헝다그룹 핵심 자회사인 헝다부동산에 파산을 선고했다. 채권 규모는 1조2,000억위안(약 240조원)인데 현금성 자산은 3억8,000만위안(약 760억원)에 그쳤다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">09</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">테크</span><span class="dl-out">한겨레</span></div><h3 class="dl-title"><a href="https://www.hani.co.kr/arti/economy/global/1294665.html" target="_blank" rel="noopener noreferrer">로봇이 사람처럼 드리블하네…테슬라 ‘옵티머스 3세대’ 공개 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">테슬라가 원격 조종 없이 두 대가 축구를 하는 3세대 휴머노이드 로봇 ‘옵티머스’ 영상을 공개했다. 외부 기업 인도 목표 시점은 올해 말로 미뤄졌다.</p></div></li><li class="dl-item"><span class="dl-rank" aria-hidden="true">10</span><div class="dl-body"><div class="dl-tags"><span class="dl-cat">사회·날씨</span><span class="dl-out">KBS</span></div><h3 class="dl-title"><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8754304" target="_blank" rel="noopener noreferrer">서해안 많은 눈에 한파…서울 연휴 내내 영하권 <span class="dl-arr" aria-hidden="true">↗</span></a></h3><p class="dl-sum">3일까지 서해안과 제주도를 중심으로 눈이 이어지고 많은 곳은 15cm 이상 쌓이겠다. 서울은 연휴 내내 낮 기온이 영하권에 머물고, 수도권에는 3일 오후부터 눈이 예상된다.</p></div></li></ol>
 
     <div class="dl-block dl-block-pal">
-      <div id="dlPalette"><div class="dl-panel dl-pal"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S PALETTE · FASHION WEEK</p><h3 class="dl-pal-title">딥 버건디 × 웜 카멜 × 차콜</h3></div><div class="dl-pal-bar" role="img" aria-label="컬러 비율 웜 카멜 60%, 차콜 30%, 딥 버건디 10%"><span style="flex:60 1 0;background:#A9825A"></span><span style="flex:30 1 0;background:#3A3A3F"></span><span style="flex:10 1 0;background:#7A3E36"></span></div><div class="dl-pal-visual"><figure class="dl-look"><img src="./assets/daily-lookbook.png?v=28&amp;d=2027-01-02" alt="오늘의 컬러 팔레트 룩북" width="864" height="1152" decoding="async"><figcaption class="lk-figcap"><span lang="en">Today’s Lookbook</span><span>60 : 30 : 10</span></figcaption></figure><div class="dl-sw-grid"><div class="dl-sw"><span class="dl-chip" style="background:#A9825A"></span><span class="dl-sw-ko">웜 카멜</span><span class="dl-sw-en" lang="en">Warm Camel</span><span class="dl-sw-hex">#A9825A · 13-0613 TCX</span><span class="dl-sw-role">베이스 60%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#3A3A3F"></span><span class="dl-sw-ko">차콜</span><span class="dl-sw-en" lang="en">Charcoal</span><span class="dl-sw-hex">#3A3A3F · 19-0205 TCX</span><span class="dl-sw-role">서브 30%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#7A3E36"></span><span class="dl-sw-ko">딥 버건디</span><span class="dl-sw-en" lang="en">Red Mahogany</span><span class="dl-sw-hex">#7A3E36 · 19-1521 TCX</span><span class="dl-sw-role">포인트 10%</span></div></div></div><p class="dl-pal-mood">카멜 코트와 니트로 60%의 바탕을 깔고, 차콜 테일러링으로 무게를 잡은 뒤 버건디는 가방·스카프·니트 한 겹에만 얹습니다. 캐시미어·울 개버딘·스웨이드처럼 결이 다른 소재를 같은 톤으로 겹치면 런웨이의 깊이가 살아납니다.</p><p class="dl-pal-tip">얼굴에 가까운 색은 카멜·아이보리로 밝게, 버건디는 하체나 액세서리로 무게를 주면 어색하지 않습니다.</p><p class="dl-pal-src">PANTONE Fashion Color Trend Report · New York Fashion Week A/W 2026–2027 (Red Mahogany · Toffee · Underworld) · T-Fashion 2027 S/S Paris Runway Index (Camel 3.5% · Charcoal 5.7%)</p><p class="dl-attrib">출처: <a href="https://www.pantone.com/na/en-us/articles/fashion-color-trend-report/new-york-fashion-week-autumn-winter-2026-2027" target="_blank" rel="noopener">PANTONE 원문 ↗</a> · <a href="https://tfashion.ai/runway/ss27/paris/colors" target="_blank" rel="noopener">T-Fashion 원문 ↗</a></p></div></div>
+      <div id="dlPalette"><div class="dl-panel dl-pal"><div class="dl-panel-head"><p class="dl-kicker" lang="en">TODAY’S PALETTE · FASHION WEEK</p><h3 class="dl-pal-title">딥 버건디 × 웜 카멜 × 차콜</h3></div><div class="dl-pal-bar" role="img" aria-label="컬러 비율 웜 카멜 60%, 차콜 30%, 딥 버건디 10%"><span style="flex:60 1 0;background:#A9825A"></span><span style="flex:30 1 0;background:#3A3A3F"></span><span style="flex:10 1 0;background:#7A3E36"></span></div><div class="dl-pal-visual"><figure class="dl-look"><img src="./assets/daily-lookbook.png?v=29&amp;d=2027-01-02" alt="오늘의 컬러 팔레트 룩북" width="864" height="1152" decoding="async"><figcaption class="lk-figcap"><span lang="en">Today’s Lookbook</span><span>60 : 30 : 10</span></figcaption></figure><div class="dl-sw-grid"><div class="dl-sw"><span class="dl-chip" style="background:#A9825A"></span><span class="dl-sw-ko">웜 카멜</span><span class="dl-sw-en" lang="en">Warm Camel</span><span class="dl-sw-hex">#A9825A · 13-0613 TCX</span><span class="dl-sw-role">베이스 60%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#3A3A3F"></span><span class="dl-sw-ko">차콜</span><span class="dl-sw-en" lang="en">Charcoal</span><span class="dl-sw-hex">#3A3A3F · 19-0205 TCX</span><span class="dl-sw-role">서브 30%</span></div><div class="dl-sw"><span class="dl-chip" style="background:#7A3E36"></span><span class="dl-sw-ko">딥 버건디</span><span class="dl-sw-en" lang="en">Red Mahogany</span><span class="dl-sw-hex">#7A3E36 · 19-1521 TCX</span><span class="dl-sw-role">포인트 10%</span></div></div></div><p class="dl-pal-mood">카멜 코트와 니트로 60%의 바탕을 깔고, 차콜 테일러링으로 무게를 잡은 뒤 버건디는 가방·스카프·니트 한 겹에만 얹습니다. 캐시미어·울 개버딘·스웨이드처럼 결이 다른 소재를 같은 톤으로 겹치면 런웨이의 깊이가 살아납니다.</p><p class="dl-pal-tip">얼굴에 가까운 색은 카멜·아이보리로 밝게, 버건디는 하체나 액세서리로 무게를 주면 어색하지 않습니다.</p><p class="dl-pal-src">PANTONE Fashion Color Trend Report · New York Fashion Week A/W 2026–2027 (Red Mahogany · Toffee · Underworld) · T-Fashion 2027 S/S Paris Runway Index (Camel 3.5% · Charcoal 5.7%)</p><p class="dl-attrib">출처: <a href="https://www.pantone.com/na/en-us/articles/fashion-color-trend-report/new-york-fashion-week-autumn-winter-2026-2027" target="_blank" rel="noopener">PANTONE 원문 ↗</a> · <a href="https://tfashion.ai/runway/ss27/paris/colors" target="_blank" rel="noopener">T-Fashion 원문 ↗</a></p></div></div>
     </div>
 
     <p class="dl-foot">※ 기사 제목과 요약은 해당 언론사 보도를 바탕으로 정리했으며, 원문과 저작권은 각 언론사에 있습니다. 날씨는 Apple Weather·AirKorea, 컬러 팔레트는 패션위크 컬러 리포트를 근거로 했습니다. 투자 권유가 아닙니다.</p>
@@ -2603,6 +2605,90 @@
       <p class="mktc-src" id="mcSrc">출처: Yahoo Finance · CoinGecko · 휴장 시 직전 거래일 기준</p>
     </div>
 
+    <!-- ================= v18 · 국내·미국 증시 + 가상자산 (증시 = 직전 종가 · 코인 = 실시간) ================= -->
+    <div class="mkt-eq" id="mktEquities">
+      <div class="mkt-eq-head">
+        <p class="sec-kicker" lang="en">GLOBAL EQUITIES · DIGITAL ASSETS</p>
+        <h3 class="mkt-eq-title">국내·미국 증시 <span class="accent">·</span> 가상자산</h3>
+        <p class="mkt-eq-desc">증시 지수는 <b>직전 거래일 정규장 종가</b>입니다. 각 카드를 누르면 네이버 증권·Yahoo Finance의 실시간 차트가 새 창으로 열리고, 비트코인·이더리움은 열 때마다 <b>CoinGecko 실시간 시세</b>로 갱신됩니다.</p>
+      </div>
+      <div class="mkt-eq-grid">
+
+        <!-- 국내 증시 -->
+        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="kr">
+          <div class="desk-head">
+            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg></span>
+            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">KOREA · EQUITY INDEX</span><h4 class="desk-cat">국내 증시</h4></div>
+            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>직전 종가</span></span>
+          </div>
+          <div class="mkt-eq-pair">
+            <a class="mkt-tile" data-mkt-id="kospi" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener noreferrer" aria-label="KOSPI 5,177.80 · 네이버 증권 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">KOSPI <i class="mkt-tile-code">코스피</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-30 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">5,177.80</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 60.64 (−1.16%)</span>
+              <span class="mkt-tile-go">네이버 증권 <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="mkt-tile" data-mkt-id="kosdaq" href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener noreferrer" aria-label="KOSDAQ 779.11 · 네이버 증권 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">KOSDAQ <i class="mkt-tile-code">코스닥</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-30 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">779.11</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-up" data-f="change">▲ 17.31 (+2.27%)</span>
+              <span class="mkt-tile-go">네이버 증권 <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <p class="mkt-hint"><b>2026년 마지막 거래일 12월 30일(수) 정규장 종가</b> · 전일(12/29) 대비 · 카드를 누르면 네이버 증권 실시간 차트</p>
+        </article>
+
+        <!-- 미국 증시 -->
+        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="us">
+          <div class="desk-head">
+            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3.2 3.6 3.2 14.4 0 18"/><path d="M12 3c-3.2 3.6-3.2 14.4 0 18"/></svg></span>
+            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">US · WALL STREET INDEX</span><h4 class="desk-cat">미국 증시</h4></div>
+            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>직전 종가</span></span>
+          </div>
+          <div class="mkt-eq-pair">
+            <a class="mkt-tile" data-mkt-id="nasdaq" href="https://finance.yahoo.com/quote/%5EIXIC/" target="_blank" rel="noopener noreferrer" aria-label="NASDAQ Composite 24,493.17 · Yahoo Finance 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">NASDAQ <i class="mkt-tile-code">나스닥 종합</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-31 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">24,493.17</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 236.65 (−0.96%)</span>
+              <span class="mkt-tile-go">Yahoo Finance <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="mkt-tile" data-mkt-id="sp500" href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener noreferrer" aria-label="S&amp;P 500 7,265.61 · Yahoo Finance 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">S&amp;P 500 <i class="mkt-tile-code">미국 대형주</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-31 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">7,265.61</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 65.83 (−0.90%)</span>
+              <span class="mkt-tile-go">Yahoo Finance <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <p class="mkt-hint"><b>현지 12월 31일(목) 정규장 종가</b> · 전일(12/30) 대비 · 카드를 누르면 Yahoo Finance 실시간 차트</p>
+        </article>
+
+        <!-- 가상자산 -->
+        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="crypto">
+          <div class="desk-head">
+            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.9 9.3c-.6-.9-1.7-1.5-2.9-1.5-1.6 0-2.9.9-2.9 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.3 2.1-2.9 2.1-1.3 0-2.5-.6-3.1-1.5"/><path d="M12 6.2v1.6M12 16.3v1.6"/></svg></span>
+            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">CRYPTO · DIGITAL ASSET</span><h4 class="desk-cat">가상자산</h4></div>
+            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>기준일 시세</span></span>
+          </div>
+          <div class="mkt-eq-pair">
+            <a class="mkt-tile" data-mkt-id="btc" href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener noreferrer" aria-label="비트코인 46,890 USD · CoinGecko 실시간 시세 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">BTC <i class="mkt-tile-code">비트코인</i></span><span class="mkt-tile-asof" data-f="asof">2027-01-02 15:54 KST</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">46,890</b><i class="mkt-tile-unit" data-f="unit">USD</i></span>
+              <span class="mkt-tile-krw">≈ ₩<b data-f="krw">62,418,637</b></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 2,452 (−4.97%)</span>
+              <span class="mkt-tile-go">CoinGecko <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="mkt-tile" data-mkt-id="eth" href="https://www.coingecko.com/en/coins/ethereum" target="_blank" rel="noopener noreferrer" aria-label="이더리움 1,524.28 USD · CoinGecko 실시간 시세 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">ETH <i class="mkt-tile-code">이더리움</i></span><span class="mkt-tile-asof" data-f="asof">2027-01-02 15:54 KST</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">1,524.28</b><i class="mkt-tile-unit" data-f="unit">USD</i></span>
+              <span class="mkt-tile-krw">≈ ₩<b data-f="krw">2,029,080</b></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 77.91 (−4.86%)</span>
+              <span class="mkt-tile-go">CoinGecko <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <p class="mkt-hint">열 때마다 <b>CoinGecko 실시간 시세</b>로 갱신 · 24시간 변동 · 원화는 환산값(국내 거래소와 차이 가능) · 국내 거래소: <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC" target="_blank" rel="noopener noreferrer">업비트 BTC</a> · <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-ETH" target="_blank" rel="noopener noreferrer">ETH</a></p>
+        </article>
+      </div>
+    </div>
     <div class="desk-grid mkt-grid">
 
       <!-- 01 · 환율 -->
@@ -2728,90 +2814,6 @@
 
       <!-- 06 · 아파트 실거래·시세 (공식 창구) -->
       <article class="desk-card desk-card--wide"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><div><span class="desk-cat-en" lang="en">REAL ESTATE</span><h3 class="desk-cat">아파트 실거래·시세</h3></div></div><div class="desk-links"><a class="desk-link" href="https://kbland.kr" target="_blank" rel="noopener"><span><span class="dl-name">KB부동산</span><span class="dl-desc">KB시세·매물·시세지도</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><span><span class="dl-name">국토교통부 실거래가 공개시스템</span><span class="dl-desc">아파트·토지 등 실제 거래가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://hogangnono.com" target="_blank" rel="noopener"><span><span class="dl-name">호갱노노</span><span class="dl-desc">실거래가·학군·생활권 분석</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article>
-    </div>
-    <!-- ================= v18 · 국내·미국 증시 + 가상자산 (증시 = 직전 종가 · 코인 = 실시간) ================= -->
-    <div class="mkt-eq" id="mktEquities">
-      <div class="mkt-eq-head">
-        <p class="sec-kicker" lang="en">GLOBAL EQUITIES · DIGITAL ASSETS</p>
-        <h3 class="mkt-eq-title">국내·미국 증시 <span class="accent">·</span> 가상자산</h3>
-        <p class="mkt-eq-desc">증시 지수는 <b>직전 거래일 정규장 종가</b>입니다. 각 카드를 누르면 네이버 증권·Yahoo Finance의 실시간 차트가 새 창으로 열리고, 비트코인·이더리움은 열 때마다 <b>CoinGecko 실시간 시세</b>로 갱신됩니다.</p>
-      </div>
-      <div class="mkt-eq-grid">
-
-        <!-- 국내 증시 -->
-        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="kr">
-          <div class="desk-head">
-            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg></span>
-            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">KOREA · EQUITY INDEX</span><h4 class="desk-cat">국내 증시</h4></div>
-            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>직전 종가</span></span>
-          </div>
-          <div class="mkt-eq-pair">
-            <a class="mkt-tile" data-mkt-id="kospi" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener noreferrer" aria-label="KOSPI 5,177.80 · 네이버 증권 실시간 차트 새 창으로 보기">
-              <span class="mkt-tile-top"><span class="mkt-tile-name">KOSPI <i class="mkt-tile-code">코스피</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-30 종가</span></span>
-              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">5,177.80</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
-              <span class="mkt-tile-chg is-down" data-f="change">▼ 60.64 (−1.16%)</span>
-              <span class="mkt-tile-go">네이버 증권 <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="mkt-tile" data-mkt-id="kosdaq" href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener noreferrer" aria-label="KOSDAQ 779.11 · 네이버 증권 실시간 차트 새 창으로 보기">
-              <span class="mkt-tile-top"><span class="mkt-tile-name">KOSDAQ <i class="mkt-tile-code">코스닥</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-30 종가</span></span>
-              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">779.11</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
-              <span class="mkt-tile-chg is-up" data-f="change">▲ 17.31 (+2.27%)</span>
-              <span class="mkt-tile-go">네이버 증권 <span aria-hidden="true">↗</span></span>
-            </a>
-          </div>
-          <p class="mkt-hint"><b>2026년 마지막 거래일 12월 30일(수) 정규장 종가</b> · 전일(12/29) 대비 · 카드를 누르면 네이버 증권 실시간 차트</p>
-        </article>
-
-        <!-- 미국 증시 -->
-        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="us">
-          <div class="desk-head">
-            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3.2 3.6 3.2 14.4 0 18"/><path d="M12 3c-3.2 3.6-3.2 14.4 0 18"/></svg></span>
-            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">US · WALL STREET INDEX</span><h4 class="desk-cat">미국 증시</h4></div>
-            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>직전 종가</span></span>
-          </div>
-          <div class="mkt-eq-pair">
-            <a class="mkt-tile" data-mkt-id="nasdaq" href="https://finance.yahoo.com/quote/%5EIXIC/" target="_blank" rel="noopener noreferrer" aria-label="NASDAQ Composite 24,493.17 · Yahoo Finance 실시간 차트 새 창으로 보기">
-              <span class="mkt-tile-top"><span class="mkt-tile-name">NASDAQ <i class="mkt-tile-code">나스닥 종합</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-31 종가</span></span>
-              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">24,493.17</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
-              <span class="mkt-tile-chg is-down" data-f="change">▼ 236.65 (−0.96%)</span>
-              <span class="mkt-tile-go">Yahoo Finance <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="mkt-tile" data-mkt-id="sp500" href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener noreferrer" aria-label="S&amp;P 500 7,265.61 · Yahoo Finance 실시간 차트 새 창으로 보기">
-              <span class="mkt-tile-top"><span class="mkt-tile-name">S&amp;P 500 <i class="mkt-tile-code">미국 대형주</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-31 종가</span></span>
-              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">7,265.61</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
-              <span class="mkt-tile-chg is-down" data-f="change">▼ 65.83 (−0.90%)</span>
-              <span class="mkt-tile-go">Yahoo Finance <span aria-hidden="true">↗</span></span>
-            </a>
-          </div>
-          <p class="mkt-hint"><b>현지 12월 31일(목) 정규장 종가</b> · 전일(12/30) 대비 · 카드를 누르면 Yahoo Finance 실시간 차트</p>
-        </article>
-
-        <!-- 가상자산 -->
-        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="crypto">
-          <div class="desk-head">
-            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.9 9.3c-.6-.9-1.7-1.5-2.9-1.5-1.6 0-2.9.9-2.9 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.3 2.1-2.9 2.1-1.3 0-2.5-.6-3.1-1.5"/><path d="M12 6.2v1.6M12 16.3v1.6"/></svg></span>
-            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">CRYPTO · DIGITAL ASSET</span><h4 class="desk-cat">가상자산</h4></div>
-            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>기준일 시세</span></span>
-          </div>
-          <div class="mkt-eq-pair">
-            <a class="mkt-tile" data-mkt-id="btc" href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener noreferrer" aria-label="비트코인 46,890 USD · CoinGecko 실시간 시세 새 창으로 보기">
-              <span class="mkt-tile-top"><span class="mkt-tile-name">BTC <i class="mkt-tile-code">비트코인</i></span><span class="mkt-tile-asof" data-f="asof">2027-01-02 15:54 KST</span></span>
-              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">46,890</b><i class="mkt-tile-unit" data-f="unit">USD</i></span>
-              <span class="mkt-tile-krw">≈ ₩<b data-f="krw">62,418,637</b></span>
-              <span class="mkt-tile-chg is-down" data-f="change">▼ 2,452 (−4.97%)</span>
-              <span class="mkt-tile-go">CoinGecko <span aria-hidden="true">↗</span></span>
-            </a>
-            <a class="mkt-tile" data-mkt-id="eth" href="https://www.coingecko.com/en/coins/ethereum" target="_blank" rel="noopener noreferrer" aria-label="이더리움 1,524.28 USD · CoinGecko 실시간 시세 새 창으로 보기">
-              <span class="mkt-tile-top"><span class="mkt-tile-name">ETH <i class="mkt-tile-code">이더리움</i></span><span class="mkt-tile-asof" data-f="asof">2027-01-02 15:54 KST</span></span>
-              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">1,524.28</b><i class="mkt-tile-unit" data-f="unit">USD</i></span>
-              <span class="mkt-tile-krw">≈ ₩<b data-f="krw">2,029,080</b></span>
-              <span class="mkt-tile-chg is-down" data-f="change">▼ 77.91 (−4.86%)</span>
-              <span class="mkt-tile-go">CoinGecko <span aria-hidden="true">↗</span></span>
-            </a>
-          </div>
-          <p class="mkt-hint">열 때마다 <b>CoinGecko 실시간 시세</b>로 갱신 · 24시간 변동 · 원화는 환산값(국내 거래소와 차이 가능) · 국내 거래소: <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC" target="_blank" rel="noopener noreferrer">업비트 BTC</a> · <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-ETH" target="_blank" rel="noopener noreferrer">ETH</a></p>
-        </article>
-      </div>
     </div>
     <p class="desk-note">시세는 각 출처의 최근 거래·고시 시점 기준이며 조회 시점에 따라 달라집니다. 환율·금리·금값·유가는 1시간 단위로 자동 갱신되고 환율은 접속 시 실시간으로 한 번 더 보정되며, 국내·미국 증시 지수는 직전 거래일 정규장 종가, 비트코인·이더리움은 접속 시 CoinGecko 실시간 시세로 갱신됩니다. 카드(또는 시세 카드)를 누르면 해당 사이트가 새 창으로 열립니다. 투자 권유가 아닌 정보 제공 목적의 요약입니다.</p>
       <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
@@ -6220,7 +6222,7 @@
   function lkLookbook(p, dateKey){
     var cs = (p && p.colors) || [];
     var n0 = lkPct(cs[0] && cs[0].pct, '60'), n1 = lkPct(cs[1] && cs[1].pct, '30'), n2 = lkPct(cs[2] && cs[2].pct, '10');
-    var q = '?v=28' + (dateKey ? '&d=' + encodeURIComponent(dateKey) : '');
+    var q = '?v=29' + (dateKey ? '&d=' + encodeURIComponent(dateKey) : '');
     var h = '<figure class="dl-look">';
     h += '<img src="./assets/daily-lookbook.png' + q + '" alt="오늘의 컬러 팔레트 룩북" width="864" height="1152" decoding="async">';
     h += '<figcaption class="lk-figcap"><span lang="en">Today’s Lookbook</span><span>' + esc(n0) + ' : ' + esc(n1) + ' : ' + esc(n2) + '</span></figcaption>';
