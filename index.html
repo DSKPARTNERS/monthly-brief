@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230D1B2A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23C5A059'%3EDSK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=17">
-<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=17">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=17">
-<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=17">
+<link rel="manifest" href="https://dskpartners.github.io/monthly-brief/manifest.json?v=18">
+<link rel="apple-touch-icon" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=18">
+<link rel="apple-touch-icon" sizes="180x180" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=18">
+<link rel="apple-touch-icon-precomposed" href="https://dskpartners.github.io/monthly-brief/assets/apple-touch-icon.png?v=18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -425,6 +425,20 @@
   }
   @media (max-width:560px){
     .wrap.wrap-wide{padding-left:16px;padding-right:16px;}
+    .mkt-eq-card{padding:15px 12px 12px;}
+    .mkt-eq-card .desk-head{gap:9px;}
+    .mkt-eq-card .desk-ico{width:32px;height:32px;border-radius:9px;}
+    .mkt-eq-card .desk-cat-en{letter-spacing:.14em;}
+    .mkt-tile{padding:10px 9px 9px 11px;border-radius:11px;}
+    .mkt-tile-top{gap:1px 6px;}
+    .mkt-tile-name{font-size:12px;gap:4px;}
+    .mkt-tile-code{font-size:9.5px;}
+    .mkt-tile-asof{font-size:9.5px;}
+    .mkt-tile-chg{font-size:10px;padding:2px 6px;}
+    .mkt-tile-krw{font-size:10px;}
+    .mkt-tile-krw b{font-size:12px;}
+    .mkt-tile-go{font-size:10px;}
+    .mkt-tile-unit{font-size:10px;}
     .news-grid{grid-template-columns:1fr;gap:12px;}
     .nc-figure{font-size:27px;}
     .nc-title{font-size:15.5px;}
@@ -698,6 +712,8 @@
   .mkt-badge i{width:6px;height:6px;border-radius:50%;background:#2BAE7A;flex:none;}
   .mkt-badge[data-kind="official"]{background:rgba(197,160,89,.14);border-color:rgba(197,160,89,.55);color:#876828;}
   .mkt-badge[data-kind="official"] i{background:var(--gold-deep);}
+  .mkt-badge[data-kind="close"]{background:rgba(13,27,42,.05);border-color:rgba(13,27,42,.22);color:#33485e;}
+  .mkt-badge[data-kind="close"] i{background:var(--gold-deep);}
   .mkt-badge.is-live{background:linear-gradient(180deg,#EBD5A6,#D4B475);border-color:var(--gold-light);color:#0D1B2A;}
   .mkt-badge.is-live i{background:#0E8F5B;animation:mktPulse 2s ease-out infinite;}
 
@@ -740,6 +756,51 @@
   .mkt-sub-chg.is-up{color:#17795A;}
   .mkt-sub-chg.is-down{color:#B4453A;}
   .mkt-sub.is-live .mkt-sub-asof{color:#17795A;font-weight:700;}
+
+  /* ---------- v18 · 국내·미국 증시 · 가상자산 ---------- */
+  .mkt-guide-key{display:inline-block;margin-top:3px;color:var(--navy-1);font-weight:600;}
+  .mkt-eq{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
+  .mkt-eq-head{margin:0 0 14px;}
+  .mkt-eq-title{font-family:var(--serif);font-weight:700;font-size:clamp(20px,4.4vw,25px);line-height:1.3;color:var(--navy-1);margin:0;letter-spacing:-.01em;}
+  .mkt-eq-title .accent{color:var(--gold);}
+  .mkt-eq-desc{font-size:12.5px;line-height:1.68;color:#42586c;margin:7px 0 0;}
+  .mkt-eq-desc b{color:var(--gold-deep);font-weight:700;}
+  .mkt-eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .mkt-eq-card{padding:18px 18px 14px;}
+  .mkt-eq-card .desk-head{margin-bottom:11px;}
+  .mkt-eq-card .desk-cat{font-size:17px;}
+  .mkt-eq-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+  .mkt-tile{
+    position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;text-decoration:none;color:var(--ivory);
+    padding:11px 12px 10px 15px;border-radius:12px;
+    background:radial-gradient(120% 130% at 100% 0%,rgba(197,160,89,.2),rgba(197,160,89,0) 55%),linear-gradient(155deg,#0C1929 0%,#14273C 58%,#1A3049 100%);
+    box-shadow:0 8px 18px rgba(13,27,42,.16),inset 0 0 0 1px rgba(197,160,89,.22);
+    transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  }
+  .mkt-tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold-light),rgba(197,160,89,.18));}
+  .mkt-tile:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(13,27,42,.24),inset 0 0 0 1px rgba(212,180,117,.72);}
+  .mkt-tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .mkt-tile-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1px 8px;min-width:0;}
+  .mkt-tile-name{font-size:13px;font-weight:700;letter-spacing:.02em;color:#F3EAD5;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;}
+  .mkt-tile-code{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:rgba(212,180,117,.92);}
+  .mkt-tile-asof{font-size:10px;letter-spacing:.01em;color:rgba(248,246,241,.6);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .mkt-tile-fig{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap;}
+  .mkt-tile-num{font-family:var(--display);font-weight:600;font-size:clamp(17.5px,4.9vw,28px);line-height:1.1;letter-spacing:-.012em;font-variant-numeric:tabular-nums lining-nums;
+    background:linear-gradient(180deg,#FCF2DA 0%,#E6C88D 46%,#C29A52 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .mkt-tile-unit{font-style:normal;font-family:var(--serif);font-size:11px;font-weight:600;color:rgba(248,246,241,.8);letter-spacing:.02em;}
+  .mkt-tile-chg{display:inline-flex;align-self:flex-start;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.45;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(255,255,255,.08);color:rgba(248,246,241,.86);}
+  .mkt-tile-chg.is-up{color:#8FE7BA;background:rgba(61,220,151,.13);}
+  .mkt-tile-chg.is-down{color:#FFB4A6;background:rgba(255,122,100,.15);}
+  .mkt-tile-chg.is-flat{color:rgba(248,246,241,.8);}
+  .mkt-tile-chg[hidden]{display:none;}
+  .mkt-tile-krw{font-size:11px;font-weight:700;letter-spacing:.01em;color:rgba(248,246,241,.82);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .mkt-tile-krw b{font-family:var(--display);font-weight:600;font-size:13px;color:#F0D9A8;}
+  .mkt-tile-go{margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:var(--gold-light);white-space:nowrap;}
+  .mkt-tile:hover .mkt-tile-go{color:#F6E3BC;}
+  .mkt-tile.is-live .mkt-tile-asof{color:#8FE7BA;font-weight:700;}
+  .mkt-eq-card .mkt-hint{margin:10px 0 0;}
+  .mkt-eq-card .mkt-hint b{color:var(--navy-1);font-weight:700;}
+  .mkt-eq-card .mkt-hint a{color:var(--gold-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
 
   /* ---------- CLINIC & TAX CALENDAR ---------- */
   .timeline{display:flex;flex-direction:column;gap:14px;}
@@ -1053,6 +1114,10 @@
   @media (max-width:820px){
     .culture-grid{grid-template-columns:1fr;}
     .book-body{grid-template-columns:1fr;gap:16px;}
+  }
+  @media (max-width:820px){
+    .mkt-eq-grid{grid-template-columns:1fr;}
+    .mkt-eq-pair{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
   @media (max-width:720px){
     .desk-grid{grid-template-columns:1fr;}
@@ -2148,15 +2213,15 @@
     <div class="sec-head">
       <p class="sec-kicker" lang="en">DAILY BRIEF · LIVE MARKET DESK · HOURLY UPDATE · JANUARY 2027</p>
       <h2 class="sec-title" id="market-title">오늘의 시세, <span class="accent">한 시간마다 새로</span></h2>
-      <p class="sec-desc">환율·금리·미국 국채·금값·국제 유가를 이 페이지에서 바로 보시고, 더 깊은 차트와 원문이 필요하실 때는 카드 아래 공식 창구를 눌러 들어가시면 됩니다.</p>
+      <p class="sec-desc">환율·금리·미국 국채·금값·국제 유가에 <b>국내·미국 증시와 가상자산(비트코인·이더리움)</b>까지 이 페이지에서 바로 보시고, 더 깊은 차트와 원문이 필요하실 때는 카드를 눌러 공식 창구로 들어가시면 됩니다.</p>
     </div>
 
     <div class="mkt-status" role="status" aria-live="polite">
-      <span class="mkt-status-pill"><span class="mkt-dot" aria-hidden="true"></span>1시간마다 자동 업데이트</span>
-      <span class="mkt-status-last">마지막 갱신 <b id="mktUpdated">2027-01-02 12:27 KST</b></span>
+      <span class="mkt-status-pill"><span class="mkt-dot" aria-hidden="true"></span>실시간(환율·코인) · 1시간 자동 갱신</span>
+      <span class="mkt-status-last">마지막 갱신 <b id="mktUpdated">2027-01-02 15:54 KST</b></span>
       <span class="mkt-status-live" id="mktLive" hidden></span>
     </div>
-    <p class="mkt-guide">환율·미국 10년물 국채금리·금값·국제 유가는 <b>1시간 단위로 자동 갱신</b>됩니다(환율은 접속 시 실시간 보정, 한국·미국 기준금리는 중앙은행 공시 기준).</p>
+    <p class="mkt-guide">환율·미국 10년물 국채금리·금값·국제 유가는 <b>1시간 단위로 자동 갱신</b>됩니다(환율은 접속 시 실시간 보정, 한국·미국 기준금리는 중앙은행 공시 기준).<br><span class="mkt-guide-key"><b>코인·환율 = 실시간</b> / <b>국내·미국 증시 = 기준일 종가</b> (증시 카드 탭 시 실시간 차트)</span></p>
 
     <div class="desk-grid mkt-grid">
 
@@ -2284,7 +2349,91 @@
       <!-- 06 · 아파트 실거래·시세 (공식 창구) -->
       <article class="desk-card desk-card--wide"><div class="desk-head"><span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><div><span class="desk-cat-en" lang="en">REAL ESTATE</span><h3 class="desk-cat">아파트 실거래·시세</h3></div></div><div class="desk-links"><a class="desk-link" href="https://kbland.kr" target="_blank" rel="noopener"><span><span class="dl-name">KB부동산</span><span class="dl-desc">KB시세·매물·시세지도</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><span><span class="dl-name">국토교통부 실거래가 공개시스템</span><span class="dl-desc">아파트·토지 등 실제 거래가</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a><a class="desk-link" href="https://hogangnono.com" target="_blank" rel="noopener"><span><span class="dl-name">호갱노노</span><span class="dl-desc">실거래가·학군·생활권 분석</span></span><span class="dl-go">바로가기 <span aria-hidden="true">↗</span></span></a></div></article>
     </div>
-    <p class="desk-note">시세는 각 출처의 최근 거래·고시 시점 기준이며 조회 시점에 따라 달라집니다. 이 페이지의 수치는 1시간 단위로 자동 갱신되고, 환율은 접속 시 실시간으로 한 번 더 보정됩니다. 카드의 공식 창구를 누르면 해당 사이트가 새 창으로 열립니다. 투자 권유가 아닌 정보 제공 목적의 요약입니다.</p>
+    <!-- ================= v18 · 국내·미국 증시 + 가상자산 (증시 = 직전 종가 · 코인 = 실시간) ================= -->
+    <div class="mkt-eq" id="mktEquities">
+      <div class="mkt-eq-head">
+        <p class="sec-kicker" lang="en">GLOBAL EQUITIES · DIGITAL ASSETS</p>
+        <h3 class="mkt-eq-title">국내·미국 증시 <span class="accent">·</span> 가상자산</h3>
+        <p class="mkt-eq-desc">증시 지수는 <b>직전 거래일 정규장 종가</b>입니다. 각 카드를 누르면 네이버 증권·Yahoo Finance의 실시간 차트가 새 창으로 열리고, 비트코인·이더리움은 열 때마다 <b>CoinGecko 실시간 시세</b>로 갱신됩니다.</p>
+      </div>
+      <div class="mkt-eq-grid">
+
+        <!-- 국내 증시 -->
+        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="kr">
+          <div class="desk-head">
+            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg></span>
+            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">KOREA · EQUITY INDEX</span><h4 class="desk-cat">국내 증시</h4></div>
+            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>직전 종가</span></span>
+          </div>
+          <div class="mkt-eq-pair">
+            <a class="mkt-tile" data-mkt-id="kospi" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener noreferrer" aria-label="KOSPI 5,177.80 · 네이버 증권 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">KOSPI <i class="mkt-tile-code">코스피</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-30 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">5,177.80</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 60.64 (−1.16%)</span>
+              <span class="mkt-tile-go">네이버 증권 <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="mkt-tile" data-mkt-id="kosdaq" href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener noreferrer" aria-label="KOSDAQ 779.11 · 네이버 증권 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">KOSDAQ <i class="mkt-tile-code">코스닥</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-30 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">779.11</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-up" data-f="change">▲ 17.31 (+2.27%)</span>
+              <span class="mkt-tile-go">네이버 증권 <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <p class="mkt-hint"><b>2026년 마지막 거래일 12월 30일(수) 정규장 종가</b> · 전일(12/29) 대비 · 카드를 누르면 네이버 증권 실시간 차트</p>
+        </article>
+
+        <!-- 미국 증시 -->
+        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="us">
+          <div class="desk-head">
+            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3.2 3.6 3.2 14.4 0 18"/><path d="M12 3c-3.2 3.6-3.2 14.4 0 18"/></svg></span>
+            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">US · WALL STREET INDEX</span><h4 class="desk-cat">미국 증시</h4></div>
+            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>직전 종가</span></span>
+          </div>
+          <div class="mkt-eq-pair">
+            <a class="mkt-tile" data-mkt-id="nasdaq" href="https://finance.yahoo.com/quote/%5EIXIC/" target="_blank" rel="noopener noreferrer" aria-label="NASDAQ Composite 24,493.17 · Yahoo Finance 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">NASDAQ <i class="mkt-tile-code">나스닥 종합</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-31 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">24,493.17</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 236.65 (−0.96%)</span>
+              <span class="mkt-tile-go">Yahoo Finance <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="mkt-tile" data-mkt-id="sp500" href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener noreferrer" aria-label="S&amp;P 500 7,265.61 · Yahoo Finance 실시간 차트 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">S&amp;P 500 <i class="mkt-tile-code">미국 대형주</i></span><span class="mkt-tile-asof" data-f="asof">2026-12-31 종가</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">7,265.61</b><i class="mkt-tile-unit" data-f="unit">pt</i></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 65.83 (−0.90%)</span>
+              <span class="mkt-tile-go">Yahoo Finance <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <p class="mkt-hint"><b>현지 12월 31일(목) 정규장 종가</b> · 전일(12/30) 대비 · 카드를 누르면 Yahoo Finance 실시간 차트</p>
+        </article>
+
+        <!-- 가상자산 -->
+        <article class="desk-card mkt-card mkt-eq-card" data-mkt-card="crypto">
+          <div class="desk-head">
+            <span class="desk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.9 9.3c-.6-.9-1.7-1.5-2.9-1.5-1.6 0-2.9.9-2.9 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.3 2.1-2.9 2.1-1.3 0-2.5-.6-3.1-1.5"/><path d="M12 6.2v1.6M12 16.3v1.6"/></svg></span>
+            <div class="mkt-head-t"><span class="desk-cat-en" lang="en">CRYPTO · DIGITAL ASSET</span><h4 class="desk-cat">가상자산</h4></div>
+            <span class="mkt-badge" data-mkt-badge data-kind="close"><i aria-hidden="true"></i><span data-mkt-badge-text>기준일 시세</span></span>
+          </div>
+          <div class="mkt-eq-pair">
+            <a class="mkt-tile" data-mkt-id="btc" href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener noreferrer" aria-label="비트코인 46,890 USD · CoinGecko 실시간 시세 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">BTC <i class="mkt-tile-code">비트코인</i></span><span class="mkt-tile-asof" data-f="asof">2027-01-02 15:54 KST</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">46,890</b><i class="mkt-tile-unit" data-f="unit">USD</i></span>
+              <span class="mkt-tile-krw">≈ ₩<b data-f="krw">62,418,637</b></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 2,452 (−4.97%)</span>
+              <span class="mkt-tile-go">CoinGecko <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="mkt-tile" data-mkt-id="eth" href="https://www.coingecko.com/en/coins/ethereum" target="_blank" rel="noopener noreferrer" aria-label="이더리움 1,524.28 USD · CoinGecko 실시간 시세 새 창으로 보기">
+              <span class="mkt-tile-top"><span class="mkt-tile-name">ETH <i class="mkt-tile-code">이더리움</i></span><span class="mkt-tile-asof" data-f="asof">2027-01-02 15:54 KST</span></span>
+              <span class="mkt-tile-fig"><b class="mkt-tile-num" data-f="display">1,524.28</b><i class="mkt-tile-unit" data-f="unit">USD</i></span>
+              <span class="mkt-tile-krw">≈ ₩<b data-f="krw">2,029,080</b></span>
+              <span class="mkt-tile-chg is-down" data-f="change">▼ 77.91 (−4.86%)</span>
+              <span class="mkt-tile-go">CoinGecko <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+          <p class="mkt-hint">열 때마다 <b>CoinGecko 실시간 시세</b>로 갱신 · 24시간 변동 · 원화는 환산값(국내 거래소와 차이 가능) · 국내 거래소: <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC" target="_blank" rel="noopener noreferrer">업비트 BTC</a> · <a href="https://upbit.com/exchange?code=CRIX.UPBIT.KRW-ETH" target="_blank" rel="noopener noreferrer">ETH</a></p>
+        </article>
+      </div>
+    </div>
+    <p class="desk-note">시세는 각 출처의 최근 거래·고시 시점 기준이며 조회 시점에 따라 달라집니다. 환율·금리·금값·유가는 1시간 단위로 자동 갱신되고 환율은 접속 시 실시간으로 한 번 더 보정되며, 국내·미국 증시 지수는 직전 거래일 정규장 종가, 비트코인·이더리움은 접속 시 CoinGecko 실시간 시세로 갱신됩니다. 카드(또는 시세 카드)를 누르면 해당 사이트가 새 창으로 열립니다. 투자 권유가 아닌 정보 제공 목적의 요약입니다.</p>
       <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
   </div>
 </section>
@@ -2941,7 +3090,7 @@
 
       <div class="insight-cta">
         <a class="btn btn-primary" href="./simulator.html">달러 시뮬레이터로 직접 계산하기 <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-outline" href="https://open.kakao.com/o/sFzBxMHi" target="_blank" rel="noopener noreferrer">이 구조에 대해 1:1 문의하기 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="https://open.kakao.com/o/sQZVea4i" target="_blank" rel="noopener noreferrer">이 구조에 대해 1:1 문의하기 <span aria-hidden="true">↗</span></a>
         <p class="insight-fine">※ 배당금 포함 예시 수치 · 정보 제공 목적 · 투자 권유 아님</p>
       </div>
     </article>
@@ -3606,7 +3755,7 @@
         <h3 class="vip-qna-cta-title">직접 물어보고 싶은 질문이 있으신가요?</h3>
         <p class="vip-qna-cta-text">이달의 질문 3선에 담지 못한 개인별 상황은 카카오톡 오픈채팅 1:1 문의로 남겨 주세요.</p>
       </div>
-      <a class="btn btn-primary" href="https://open.kakao.com/o/sFzBxMHi" target="_blank" rel="noopener noreferrer">카카오톡 1:1 문의하기 <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-primary" href="https://open.kakao.com/o/sQZVea4i" target="_blank" rel="noopener noreferrer">카카오톡 1:1 문의하기 <span aria-hidden="true">↗</span></a>
     </article>
     <p class="sec-fine">이 코너의 답변은 일반적인 정보 제공 목적의 에디토리얼이며, 개별 상황에 대한 자문이나 특정 상품의 권유가 아닙니다.</p>
       <div class="back-top-row"><a class="back-top" href="#top" data-back-top aria-label="처음 화면으로 돌아가기"><span class="bt-arrow" aria-hidden="true">↑</span> 처음 화면으로</a></div>
@@ -5474,8 +5623,8 @@
       .catch(function(){ /* keep the static fallback rendered at build time */ });
   }
 
-  /* ---------- LIVE MARKET DESK · v12 (market-rates.json 1시간 갱신 + 브라우저 실시간 환율 보정) ---------- */
-  var mkt = { doc: null, items: {}, order: [] };
+  /* ---------- LIVE MARKET DESK · v18 (market-rates.json 1시간 갱신 + 브라우저 실시간 환율·코인 보정) ---------- */
+  var mkt = { doc: null, items: {}, order: [], liveFx: false, liveCoin: false, liveHm: '' };
 
   function mktFmt(n, d){
     try{ return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -5502,6 +5651,7 @@
       f = n.querySelector('[data-f="display"]'); if(f) f.textContent = (it.display != null && it.display !== '') ? String(it.display) : String(it.value);
       f = n.querySelector('[data-f="unit"]'); if(f && it.unit) f.textContent = it.unit;
       f = n.querySelector('[data-f="asof"]'); if(f && it.as_of) f.textContent = it.as_of;
+      f = n.querySelector('[data-f="krw"]'); if(f && it.krw_display != null && it.krw_display !== '') f.textContent = String(it.krw_display);
       f = n.querySelector('[data-f="change"]');
       if(f){
         var txt = it.change_text || '';
@@ -5523,15 +5673,27 @@
       var first = mkt.items[ids[0]];
       var badge = c.querySelector('[data-mkt-badge]'); if(!badge) continue;
       var btxt = badge.querySelector('[data-mkt-badge-text]');
-      if(btxt) btxt.textContent = anyLive ? '실시간 · 1시간 자동' : (first.cycle_label || '1시간 자동');
-      badge.setAttribute('data-kind', first.cycle === 'official' ? 'official' : 'live');
+      /* official = 중앙은행 공시 / close = 직전 거래일 종가(증시) / live = 1시간 자동(환율·금리·금·유가) */
+      var kind = first.cycle === 'official' ? 'official' : ((first.cycle === 'close' || first.cycle === 'live') ? 'close' : 'live');
+      if(anyLive) kind = 'live';
+      if(btxt) btxt.textContent = anyLive ? (first.live_label || '실시간 · 1시간 자동') : (first.cycle_label || '1시간 자동');
+      badge.setAttribute('data-kind', kind);
       if(anyLive) badge.classList.add('is-live'); else badge.classList.remove('is-live');
     }
+  }
+  function mktSetLiveStatus(){
+    var live = document.getElementById('mktLive'); if(!live) return;
+    var parts = [];
+    if(mkt.liveFx) parts.push('환율');
+    if(mkt.liveCoin) parts.push('코인');
+    if(parts.length && mkt.liveHm){ live.textContent = parts.join('·') + ' 실시간 반영 · ' + mkt.liveHm + ' KST'; live.hidden = false; }
   }
   function mktApply(doc){
     if(!doc || !doc.items || !doc.items.length) return;
     mkt.doc = doc;
     mkt.items = {}; mkt.order = [];
+    mkt.liveFx = false; mkt.liveCoin = false; mkt.liveHm = '';
+    var liveEl = document.getElementById('mktLive'); if(liveEl){ liveEl.hidden = true; liveEl.textContent = ''; }
     doc.items.forEach(function(it){ if(it && it.id){ mkt.items[it.id] = it; mkt.order.push(it.id); } });
     var up = document.getElementById('mktUpdated');
     if(up && doc.updated_label) up.textContent = doc.updated_label;
@@ -5563,9 +5725,35 @@
     mktApplyLive('usdkrw', r.KRW, hm);
     if(r.JPY > 0) mktApplyLive('jpy100', r.KRW / r.JPY * 100, hm);
     if(r.EUR > 0) mktApplyLive('eurkrw', r.KRW / r.EUR, hm);
+    mkt.liveFx = true; mkt.liveHm = hm;
     mktRenderBadges();
-    var live = document.getElementById('mktLive');
-    if(live){ live.textContent = '환율 실시간 반영 · ' + hm + ' KST'; live.hidden = false; }
+    mktSetLiveStatus();
+  }
+  /* CoinGecko 공개 CORS API → BTC·ETH 실시간(열 때마다). 실패/차단 시 market-rates.json 기준 시세 유지 */
+  function mktApplyLiveCrypto(cg, hm){
+    if(!mkt.doc || !cg || typeof cg !== 'object') return;
+    var okAny = false;
+    mkt.order.forEach(function(id){
+      var it = mkt.items[id];
+      if(!it || it.live_source !== 'coingecko' || !it.live_id) return;
+      var o = cg[it.live_id];
+      if(!o || typeof o.usd !== 'number' || !isFinite(o.usd) || o.usd <= 0) return;
+      var dec = (typeof it.decimals === 'number') ? it.decimals : 2;
+      var pct = (typeof o.usd_24h_change === 'number' && isFinite(o.usd_24h_change)) ? o.usd_24h_change : null;
+      it.value = o.usd;
+      it.display = mktFmt(o.usd, dec);
+      if(typeof o.krw === 'number' && isFinite(o.krw) && o.krw > 0){ it.krw_value = o.krw; it.krw_display = mktFmt(Math.round(o.krw), 0); }
+      it.as_of = '실시간 · ' + hm + ' KST';
+      if(pct !== null && pct > -99){
+        var prev = o.usd / (1 + pct / 100);
+        it.prev_close = prev;
+        var delta = o.usd - prev, c = mktChg(delta, dec, pct);
+        it.change_text = c.text; it.change_dir = c.dir; it.change_pct = Math.round(pct * 100) / 100;
+      }
+      it.__live = true; okAny = true;
+      mktRenderItem(id);
+    });
+    if(okAny){ mkt.liveCoin = true; mkt.liveHm = hm; mktRenderBadges(); mktSetLiveStatus(); }
   }
   function mktLoadLive(){
     if(!window.fetch || !mkt.doc) return;
@@ -5576,6 +5764,14 @@
         .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
         .then(function(d){ if(d && d.result === 'success') mktLiveFx(d); })
         .catch(function(){ /* 실패 시 조용히 1시간 단위 JSON 값 유지 */ });
+    }catch(e){}
+    var curl = mkt.doc.live_crypto_api;
+    if(!curl) return;
+    try{
+      fetch(curl, { cache: 'no-store' })
+        .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(function(d){ if(d && typeof d === 'object') mktApplyLiveCrypto(d, mktKstHM()); })
+        .catch(function(){ /* 실패·차단 시 조용히 market-rates.json 기준 시세 유지 */ });
     }catch(e){}
   }
   function loadMarket(){
@@ -5744,7 +5940,7 @@
         <button type="button" class="eqx-btn eqx-btn-line eqx-btn-sm" id="eqxRecopy">다시 복사하기</button>
       </div>
       <textarea id="eqxMsg" class="eqx-input eqx-msg" rows="8" readonly spellcheck="false" aria-label="카톡 접수 문구"></textarea>
-      <a class="eqx-btn eqx-kakao" id="eqxKakao" href="https://open.kakao.com/o/sFzBxMHi" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.4 2.8 10.6c0 2.4 1.3 4.5 3.3 5.9-.2 1-.7 2.2-1.4 3.1 1.6-.2 3.3-1 4.4-1.9.9.2 1.9.4 2.9.4 5.1 0 9.2-3.4 9.2-7.5S17.1 3 12 3z"/></svg>카카오톡 오픈채팅 열기 <span aria-hidden="true">→</span></a>
+      <a class="eqx-btn eqx-kakao" id="eqxKakao" href="https://open.kakao.com/o/sQZVea4i" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.4 2.8 10.6c0 2.4 1.3 4.5 3.3 5.9-.2 1-.7 2.2-1.4 3.1 1.6-.2 3.3-1 4.4-1.9.9.2 1.9.4 2.9.4 5.1 0 9.2-3.4 9.2-7.5S17.1 3 12 3z"/></svg>카카오톡 오픈채팅 열기 <span aria-hidden="true">→</span></a>
       <p class="eqx-step-hint">열린 카톡방에서 <b>붙여넣기 → 전송</b>만 하시면 대표님이 확인 후 연결해 드립니다.</p>
       <p class="eqx-step-note">정적 웹 페이지라 자동 전송은 되지 않아요 — 위 문구를 붙여넣어 전송하시면 접수가 완료됩니다.</p>
       <div class="eqx-actions eqx-actions-result">
@@ -5763,7 +5959,7 @@
   var modal = document.getElementById('eqxModal');
   var form = document.getElementById('eqxForm');
   var resultView = document.getElementById('eqxResultView');
-  var KAKAO = 'https://open.kakao.com/o/sFzBxMHi';
+  var KAKAO = 'https://open.kakao.com/o/sQZVea4i';
   var state = { tab:'sell', cat:'all' };
   var tabBtns = [].slice.call(root.querySelectorAll('[data-eqx-tab]'));
   var chipBtns = [].slice.call(root.querySelectorAll('.eqx-chip[data-eqx-cat]'));
